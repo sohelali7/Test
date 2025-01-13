@@ -1,0 +1,1 @@
+export { CommonHeading } from "./CommonHeading"
