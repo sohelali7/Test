@@ -1,15 +1,16 @@
 "use client";
-import React from "react";
+import React, { ReactNode } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 
-import { IconRegistry } from "@/constants";
+import { ImageRegistry } from "@/constants";
+import { UserIcon } from "@/features";
 
 interface SidebarLink {
   path: string;
   name: string;
-  grayIcon: string;
-  blackIcon: string;
+  grayIcon: ReactNode;
+  blackIcon: ReactNode;
 }
 
 interface SidebarProps {
@@ -27,14 +28,14 @@ export function Sidebar({ sidebarLinks, setSidebarVisible }: SidebarProps) {
 
   const handleRedirect = (link: string) => {
     route.push(link);
-    setSidebarVisible(false); 
+    setSidebarVisible(false);
   };
 
   return (
     <aside className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen">
       <div className="flex justify-center items-center self-center w-[5rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
         <Image
-          src={IconRegistry?.CarpetMarketLogo}
+          src={ImageRegistry.AsraeLogo}
           alt="carpet-market-logo"
           className="w-full h-full cursor-pointer"
           onClick={handleNavigation}
@@ -54,11 +55,7 @@ export function Sidebar({ sidebarLinks, setSidebarVisible }: SidebarProps) {
                 }`}
               >
                 <div className="w-[1.5rem] 2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[1.5vw]">
-                  <Image
-                    src={isActive ? link?.blackIcon : link?.grayIcon}
-                    alt={link?.name}
-                    className="w-full h-full"
-                  />
+                  {isActive ? <UserIcon /> : <UserIcon />}
                 </div>
                 <span className="text-[1rem] 2xl:text-[1vw]">{link?.name}</span>
               </button>
@@ -69,4 +66,3 @@ export function Sidebar({ sidebarLinks, setSidebarVisible }: SidebarProps) {
     </aside>
   );
 }
-

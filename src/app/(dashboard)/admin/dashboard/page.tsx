@@ -1,6 +1,3 @@
-// import { AdminView } from "@/components";
-
-export default function Dashboard() {
-  // return <AdminView />; 
+export default function DashboardPage() {
   return <></>;
 }

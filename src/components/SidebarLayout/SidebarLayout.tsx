@@ -1,10 +1,10 @@
 "use client";
-import React, { JSX, useState } from "react";
+import React, { JSX, ReactNode, useState } from "react";
 import { Sidebar } from "@/components";
 import { FiMenu, FiX } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { IconRegistry } from "@/constants";
+import { ImageRegistry } from "@/constants";
 
 /**
  * Type for individual sidebar link items.
@@ -12,8 +12,8 @@ import { IconRegistry } from "@/constants";
 interface SidebarLink {
   path: string;
   name: string;
-  grayIcon: string;
-  blackIcon: string;
+  grayIcon: ReactNode;
+  blackIcon: ReactNode;
 }
 /**
  * Props for the SidebarLayout component.
@@ -51,7 +51,7 @@ export function SidebarLayout({
       <div className="w-full lg:hidden absolute top-[3%] px-4 md:px-10 left-0 flex justify-between">
         <div onClick={handleRedirect} className="w-[10rem] 2xl:w-[5%]">
           <Image
-            src={IconRegistry.CarpetMarketIconWithName}
+            src={ImageRegistry.AsraeLogo}
             alt="Carpet Market Logo"
             className="w-full cursor-pointer relative z-10"
           />
