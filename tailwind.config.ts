@@ -13,14 +13,12 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        golden: "#F4DF83",
-        goldenlite: "#FFF3D4",
-        bg: "#FAFAFA,",
-        borderline: "#B57A3A",
-      },
-      backgroundImage: {
-        backgroundlinear:
-          "linear-gradient(90deg, #AD7B3C 0%, #F3E88A 39%, #F3E88A 62%, #AD7B3C 100%)",
+        customPurple: "#1D052C",
+        customLightPurple:"#AF5AD0",
+        circlepinc:"#F6F0E5",
+        skybluecolor:"#1DC5C4",
+        lightGray:"#F2F2F2"
+    
       },
     },
   },

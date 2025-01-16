@@ -1,0 +1,6 @@
+export * from "./OfferCategories"
+export * from "./HeroSection"
+export * from "./Services"
+export * from "./SupportDesk"
+export * from "./FreshPics"
+export * from "./NewArrivals"
