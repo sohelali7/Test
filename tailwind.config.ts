@@ -15,9 +15,10 @@ const config: Config = {
         foreground: "var(--foreground)",
         customPurple: "#1D052C",
         customLightPurple:"#AF5AD0",
-        circlepinc:"#F6F0E5",
-        skybluecolor:"#1DC5C4",
-        lightGray:"#F2F2F2"
+        lightPink:"#F6F0E5",
+        skyBlue:"#1DC5C4",
+        lightGray:"#F2F2F2",
+        darkBlue:"#103883"
     
       },
     },

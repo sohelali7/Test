@@ -69,7 +69,7 @@ export function Header() {
               id="countries"
               className="asrae-input"
             >
-              <option selected> Dubai</option>
+              <option defaultValue={"Dubai"}> Dubai</option>
               <option value="US">United States</option>
               <option value="CA">Canada</option>
               <option value="FR">France</option>
@@ -95,9 +95,9 @@ export function Header() {
               >
                 <path
                   stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="m1 1 4 4 4-4"
                 />
               </svg>

@@ -8,7 +8,7 @@ interface HeadingTitleProps {
 }
 export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
   return (
-    <div className={`${products ? "flex justify-between" : ""}`}>
+    <div className={`${products ? "flex justify-between items-center flex-wrap " : ""}`}>
       <div>
         {" "}
         <p
@@ -21,7 +21,7 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
         <h1
           className={`${
             products ? "text-left" : "text-center"
-          } text-3xl font-bold mb-8`}
+          } text-2xl lg:text-3xl font-bold mb-6`}
         >
           {subtitle}
         </h1>
@@ -29,7 +29,7 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
 
       <div>
         {products ? (
-          <p className="flex items-center justify-center text-customLightPurple font-bold underline underline-offset-2">
+          <p className="flex items-center justify-center text-customLightPurple font-bold underline underline-offset-4">
             More Products <ArrowRightIcon customMargin={2}  width={18} height={18} fill="#AF5AD0"/>
           </p>
         ) : (
