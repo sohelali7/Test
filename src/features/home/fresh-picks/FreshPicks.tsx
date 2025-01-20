@@ -1,14 +1,14 @@
-import { HeadingTitle } from "@/components/HeadingTitle/HeadingTitle";
+import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
 import React from "react";
 import Image from "next/image";
 import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
-import { Rating } from "@/components/Rating/Rating";
+import { Rating } from "@/components/rating/Rating";
 import { ShopingIcon } from "@/features/icons/ShopingIcon";
 import { Button } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
-export function FreshPics() {
 
-  const {sale,discount,image} = SingleFreshPics
+export function FreshPicks() {
+const {sale,discount,image} = SingleFreshPics
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle

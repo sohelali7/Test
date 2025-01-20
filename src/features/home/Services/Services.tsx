@@ -1,4 +1,4 @@
-import { HeadingTitle } from '@/components/HeadingTitle/HeadingTitle'
+import { HeadingTitle } from '@/components/heading-title/HeadingTitle'
 import { services } from '@/constants'
 import Image from 'next/image'
 import Link from 'next/link'

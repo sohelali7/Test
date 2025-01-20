@@ -1,5 +1,5 @@
-import { HeadingTitle } from "@/components/HeadingTitle/HeadingTitle";
-import { Rating } from "@/components/Rating/Rating";
+import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
+import { Rating } from "@/components/rating/Rating";
 import { NewArrivalsData } from "@/constants/new-arrivals-data";
 import Image from "next/image";
 import React from "react";

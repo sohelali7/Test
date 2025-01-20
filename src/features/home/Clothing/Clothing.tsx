@@ -1,5 +1,5 @@
-import { HeadingTitle } from '@/components/HeadingTitle/HeadingTitle'
-import { Rating } from '@/components/Rating/Rating'
+import { HeadingTitle } from '@/components/heading-title/HeadingTitle'
+import { Rating } from '@/components/rating/Rating'
 import { ClothingItems, SingleElectronic } from '@/constants'
 import Image from 'next/image'
 import React from 'react'
