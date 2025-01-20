@@ -1,11 +1,14 @@
 import { HeadingTitle } from "@/components/HeadingTitle/HeadingTitle";
 import React from "react";
 import Image from "next/image";
-import { ImageRegistry } from "@/constants";
-import { FreshPicsData } from "@/constants/fresh-pics-data";
+import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
 import { Rating } from "@/components/Rating/Rating";
 import { ShopingIcon } from "@/features/icons/ShopingIcon";
+import { Button } from "@/components";
+import { ArrowRightIcon } from "@/features/icons";
 export function FreshPics() {
+
+  const {sale,discount,image} = SingleFreshPics
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle
@@ -17,18 +20,24 @@ export function FreshPics() {
      
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
       
-          <div className="bg-purple-50 border rounded-lg shadow-md text-center flex flex-col items-center w-[280px] h-[390px] ">
+          <div className="bg-purple-50 relative  border rounded-lg shadow-md text-center  flex flex-col items-center w-full lg:w-[280px] lg:h-[390px] md:h-[300px] sm:h-[300px] h-[280px] mx-auto  ">
+          <div className="absolute top-2 inset-0 flex flex-col items-center justify-start">
+          <p className="font-semibold">{sale}</p>
+           <h1 className="text-teal-500 font-bold	my-2 text-[32px]">{discount}</h1>
+               <Button variant="teal" title="Shop Now" rightIcon={<ArrowRightIcon customMargin={2}  width={18} height={18} fill="#ffff"/>}  widthClass="w-40"
+                   heightClass="h-12"/>
+          </div>
+
             <Image
-              src={ImageRegistry.VegetableBanner}
+              src={image}
               alt="Summer Sale"
-              className="w-full h-full mt-4 rounded-lg object-cover"
+              className="w-full h-full rounded-lg object-cover"
             />
           </div>
-        
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 ">
             {FreshPicsData.map((product) => (
               <>
-                <div className="border rounded-lg shadow-sm p-4 w-[300px] h-[120px] flex justify-between items-center	">
+                <div key={product.id} className="border rounded-lg shadow-sm p-4 w-[290px] h-[120px]  flex justify-between items-center	">
                   <div>
                     {" "}
                     <Image
