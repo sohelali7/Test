@@ -15,7 +15,7 @@ export function NewArrivals() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {NewArrivalsData.map((product) => (
           <>
-            <div className="border rounded-lg shadow-sm p-2 w-[230px] h-[400px] ">
+            <div key={product.id} className="border rounded-lg shadow-sm p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col items-center">
               <div>
                 {" "}
                 <Image
@@ -24,7 +24,7 @@ export function NewArrivals() {
                   className="w-[250px] h-[300px] object-cover rounded-lg"
                 />
               </div>
-              <div>
+              <div className="">
                 {" "}
                 <h3 className="text-lg font-bold mt-2 text-[16px]">
                   {product.name}
