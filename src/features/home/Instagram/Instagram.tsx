@@ -11,10 +11,10 @@ export function Instagram() {
           NEWSFEED
         </span>
         <h1 className="text-center text-4xl font-bold mb-2">Instagram</h1>
-        <p className="text-center text-2xl font-semibold">
+        <p className="text-center lg:text-2xl   font-semibold">
           Follow us on social media for more discount & promotions
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2  xl:grid-cols-4 gap-6 mt-4">
           {InstagramLinks.map((product) => (
             <>
               <div key={product.id} className="border rounded-lg shadow-sm w-[262px] h-[262px]">

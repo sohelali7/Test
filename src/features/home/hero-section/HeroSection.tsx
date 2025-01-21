@@ -7,13 +7,13 @@ export function HeroSection() {
   return (
     <div className="main-hero-section flex flex-col md:flex-row items-center justify-between lg:flex sm:row px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[5vw]">
       <div className="flex flex-col items-center justify-center text-center gap-2">
-        <h1 className="text-[30px] leading-[30px] sm:text-[30px] sm:leading-[30px] md:text-[60px] md:leading-[72px] lg:text-[70px] lg:leading-[84.72px] text-white">FRESH DEALS,</h1>
-        <h1 className="text-[30px] leading-[30px] sm:text-[30px] sm:leading-[30px] md:text-[60px] md:leading-[72px] lg:text-[70px] lg:leading-[84.72px] text-white font-bold">
+        <h1 className="text-[30px] 2xl:text-[4vw]  sm:text-[30px]  md:text-[60px]  lg:text-[70px]  text-white">FRESH DEALS,</h1>
+        <h1 className="text-[30px]  2xl:text-[4vw]  sm:text-[30px]  md:text-[60px]  lg:text-[70px]  text-white font-bold">
           FRESH <span className="bg-neutral-950 text-skyBlue rounded px-2">SAVINGS!</span>
         </h1>
-        <p className="text-[20px] sm:text-[30px] leading-[36.31px] text-white">Get Up to 50% Off on Groceries Today!</p>
-        <Button variant="purple" title="Buy Now" leftIcon={<UnionIcon />}  widthClass="w-40"
-        heightClass="h-12"/>
+        <p className="text-[20px] sm:text-[30px] 2xl:text-[2vw] text-white">Get Up to 50% Off on Groceries Today!</p>
+        <Button variant="purple" title="Buy Now" leftIcon={<UnionIcon />}  
+        />
       </div>
       <div className="relative mt-5">
       <Image

@@ -12,10 +12,10 @@ export function NewArrivals() {
         subtitle="New Arrivals"
         products={true}
       />
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="flex  gap-4 new-arrival-container overflow-x-auto">
         {NewArrivalsData.map((product) => (
           <>
-            <div key={product.id} className="border rounded-lg shadow-sm p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col items-center">
+            <div key={product.id} className="min-w-[230px] border rounded-lg shadow-sm p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col items-center ">
               <div>
                 {" "}
                 <Image

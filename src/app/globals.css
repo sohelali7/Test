@@ -23,6 +23,10 @@ body {
   overflow: scroll !important;
 }
 
+.clothing-container::-webkit-scrollbar,
+.offer-category-container::-webkit-scrollbar,
+.category-container::-webkit-scrollbar,
+.new-arrival-container::-webkit-scrollbar,
 .sidebar-link-container::-webkit-scrollbar,
 .table-container::-webkit-scrollbar {
   width: 0;
@@ -71,3 +75,4 @@ body {
   height: auto;
   width: 100%;
 }
+

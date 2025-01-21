@@ -18,9 +18,9 @@ const {sale,discount,image} = SingleFreshPics
       />
       <div className="max-w-7xl mx-auto px-4 py-6">
      
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+        <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 mb-6">
       
-          <div className="bg-purple-50 relative  border rounded-lg shadow-md text-center  flex flex-col items-center w-full lg:w-[280px] lg:h-[390px] md:h-[300px] sm:h-[300px] h-[280px] mx-auto  ">
+          <div className="bg-purple-50 relative  border rounded-lg shadow-md text-center  flex flex-col items-center w-full  xl:w-[280px] xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] mx-auto  ">
           <div className="absolute top-2 inset-0 flex flex-col items-center justify-start">
           <p className="font-semibold">{sale}</p>
            <h1 className="text-teal-500 font-bold	my-2 text-[32px]">{discount}</h1>
@@ -34,7 +34,7 @@ const {sale,discount,image} = SingleFreshPics
               className="w-full h-full rounded-lg object-cover"
             />
           </div>
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 ">
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2  gap-6 ">
             {FreshPicsData.map((product) => (
               <>
                 <div key={product.id} className="border rounded-lg shadow-sm p-4 w-[290px] h-[120px]  flex justify-between items-center	">

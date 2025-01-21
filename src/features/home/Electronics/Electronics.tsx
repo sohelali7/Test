@@ -11,17 +11,17 @@ export function Electronics() {
         subtitle="Explore Our Electronics Range"
         products={false}
       />
- <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="">
           <div className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
-            <div className="w-[500px] h-[500px]  mx-auto"> 
+            <div className="md:w-[500px] w-full h-full md:h-[500px] mx-auto">
               <Image
                 src={ElectronicProducts[0].image}
                 alt={ElectronicProducts[0].name}
                 className="object-fit bg-center	"
                 width={500}
                 height={500}
-              /> 
+              />
             </div>
             <div className="p-4">
               <h2 className="text-lg font-bold">
@@ -42,7 +42,7 @@ export function Electronics() {
               key={product.id}
               className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-row-reverse items-end justify-between"
             >
-              <div className="w-[354px] h-[250px] "> 
+              <div className="w-[354px] h-[250px] ">
                 <Image
                   src={product.image}
                   alt={product.name}
@@ -52,7 +52,9 @@ export function Electronics() {
                 />
               </div>
               <div className="p-4">
-                <h2 className="text-lg font-bold text-[22px]">{product.name}</h2>
+                <h2 className="text-lg font-bold text-[22px]">
+                  {product.name}
+                </h2>
                 <a
                   href={`/${product.category.toLowerCase()}`}
                   className="text-customLightPurple hover:underline underline underline-offset-4"
