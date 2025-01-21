@@ -32,23 +32,10 @@ body {
   width: 0;
 }
 
-.carpet-card-container::-webkit-scrollbar,
-.product-card-container::-webkit-scrollbar {
-  width: 0;
-}
 
-.carpet-and-flooring-container {
-  background-image: url("../../public/images/carpets-and-flooring.jpg");
-  background-position: center;
-}
 
-/* HTML: <div class="rhombus"></div> */
-.rhombus {
-  height: 200px; /* adjust to control the size  */
-  aspect-ratio: 1;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: #debb6a;
-}
+
+
 
 @layer utilities {
   .scrollbar-none {
