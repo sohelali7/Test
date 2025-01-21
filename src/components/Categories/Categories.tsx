@@ -4,12 +4,13 @@ import { categories } from "@/constants";
 import { SmallChevronDownIcon } from "@/features/icons";
 
 export function Categories() {
+
+  //all state
   const [openDropdownId, setOpenDropdownId] = useState<number | null>(null);
 
+  //toggle for open dropdown
   const toggleDropdown = (id: number) => {
     setOpenDropdownId(openDropdownId === id ? null : id);
-
-
   };
 
   return (

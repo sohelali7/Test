@@ -2,19 +2,20 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import AshraeLogo from "../../../public/images/home/asrae-logo.png";
-// import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features";
 import { Button } from "../button";
 import { SlMenu } from "react-icons/sl";
 import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 
-
 export function Header() {
+  // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
   return (
     <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
+      {/* Main container of the header */}
       <div className="flex justify-between items-center ">
+        {/* Logo Section */}
         <div className="w-[10rem] lg:w-[12vw]">
           <Image
             src={AshraeLogo}
@@ -141,6 +142,8 @@ export function Header() {
             widthClass="w-10"
             heightClass="h-10"
           />
+          {/* Action Buttons (User, Wishlist, Cart) */}
+
           <div>
             <Button
               variant="teal"
@@ -152,6 +155,8 @@ export function Header() {
             ;
           </div>
         </div>
+        {/* Hamburger Menu (Mobile) */}
+
         {isVisible ? (
           <RxCross1
             size={24}
