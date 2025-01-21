@@ -13,7 +13,7 @@ export function Header() {
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
   return (
-    <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw]">
+    <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
       <div className="flex justify-between items-center ">
         <div className="w-[10rem] lg:w-[12vw]">
           <Image
@@ -125,7 +125,7 @@ export function Header() {
         <div
           className={`${
             isVisible ? "flex" : "hidden lg:flex"
-          } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3`}
+          } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
           <Button
             variant="white-outline"
