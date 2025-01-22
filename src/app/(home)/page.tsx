@@ -1,5 +1,4 @@
-import { Clothing, Electronics, FreshPicks, HeroSection, Instagram, LimitedEdition, NewArrivals, OfferCategories, SupportDesk } from "@/features";
-import { Services } from "@/features/home/services/Services";
+import { Clothing, Electronics, FreshPicks, HeroSection, Instagram, LimitedEdition, NewArrivals, OfferCategories, Services } from "@/features";
 
 export default function HomePage() {
   return <main>
@@ -12,6 +11,6 @@ export default function HomePage() {
     <Clothing/>
     <LimitedEdition/>
     <Instagram/>
-    <SupportDesk/>
+   
   </main>;
 }

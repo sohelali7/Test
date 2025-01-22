@@ -1,0 +1,2 @@
+export { CommonHero } from "./CommonHero";
+

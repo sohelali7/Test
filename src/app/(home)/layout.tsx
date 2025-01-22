@@ -4,6 +4,7 @@ import { Footer, Header } from "@/components";
 import { Inter } from "next/font/google"
 import "../globals.css"
 import { Categories } from "@/components/categories";
+import { SupportDesk } from "@/features";
 
 const montserrat = Inter({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export default function RootLayout({
           <Header/>
           <Categories/>
           {children}
+          <SupportDesk/>
           <Footer />
         </body>
       </html>

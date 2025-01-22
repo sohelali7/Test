@@ -23,7 +23,8 @@ const config: Config = {
         paleAqua:"#E6F1F0",
         pink:"#F7EDEC",
         lightPurple:"#EAE5F1",
-        cream:"#F3EBE4"
+        cream:"#F3EBE4",
+        textGray:"#999999",
     
       },
     },

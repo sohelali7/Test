@@ -10,8 +10,7 @@ export * from "./table";
 export * from "./upload-file-Input";
 export * from "./modal";
 export * from "./modal-overlay";
-export * from "./modal"
-export * from "./modal-overlay"
 export * from "./heading-title"
 export * from "./rating"
+export * from "./common-hero"
 export { RoleRedirectWrapper } from './role-redirect-wrapper';
