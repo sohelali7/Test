@@ -12,16 +12,16 @@ export function HeroSection() {
       {/* Text Content Section */}
       <div className="flex flex-col items-center justify-center text-center gap-2">
         {/* Headline */}
-        <h1 className="text-[30px] 2xl:text-[4vw]  sm:text-[30px]  md:text-[60px]  lg:text-[70px]  text-white">
+        <h1 className="text-[30px] 2xl:text-[4vw]  sm:text-[30px]  md:text-[40px]  lg:text-[70px]  text-white">
           FRESH DEALS,
         </h1>
-        <h1 className="text-[30px]  2xl:text-[4vw]  sm:text-[30px]  md:text-[60px]  lg:text-[70px]  text-white font-bold">
+        <h1 className="text-[30px]  2xl:text-[4vw]  sm:text-[30px]  md:text-[40px]  lg:text-[70px]  text-white font-bold">
           FRESH{" "}
           <span className="bg-neutral-950 text-skyBlue rounded px-2">
             SAVINGS!
           </span>
         </h1>
-        <p className="text-[20px] sm:text-[30px] 2xl:text-[2vw] text-white">
+        <p className="text-[20px] lg:text-[30px] md:text=[20px] 2xl:text-[2vw] text-white">
           Get Up to 50% Off on Groceries Today!
         </p>
         <Button variant="purple" title="Buy Now" leftIcon={<UnionIcon />} />
@@ -32,7 +32,7 @@ export function HeroSection() {
         <Image
           width={100}
           height={150}
-          className="absolute md:w-[100px] md:h-[100px] w-[70px] h-[70px] object-cover"
+          className="absolute lg:w-[100px] lg:h-[100px] md:w-[80px] md:h-[80px] w-[70px] h-[70px] object-cover"
           src={ImageRegistry.fiftypercentoff}
           alt="image"
         />
@@ -40,7 +40,7 @@ export function HeroSection() {
         <Image
           width={360}
           height={360}
-          className="w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] md:w-[400px] md:h-[400px] lg:w-[400px] lg:h-[400px]"
+          className="w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] md:w-[350px] md:h-[320px] lg:w-[400px] lg:h-[400px]"
           src={ImageRegistry.vegatablesBucket}
           alt="image"
         />

@@ -55,7 +55,7 @@ export function FreshPicks() {
               <>
                 <div
                   key={product.id}
-                  className="border rounded-lg shadow-sm p-4 w-[290px] h-[120px]  flex justify-between items-center	"
+                  className="border rounded-lg shadow-sm p-4 md:w-full  lg:w-[290px] h-[120px]  flex justify-between items-center	"
                 >
                   <div>
                     {" "}

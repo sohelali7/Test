@@ -18,11 +18,25 @@ const config: Config = {
         lightPink:"#F6F0E5",
         skyBlue:"#1DC5C4",
         lightGray:"#F2F2F2",
-        darkBlue:"#103883"
+        darkBlue:"#103883",
+        lightBlue:"#E5F0F6",
+        paleAqua:"#E6F1F0",
+        pink:"#F7EDEC",
+        lightPurple:"#EAE5F1",
+        cream:"#F3EBE4"
     
       },
     },
+    
   },
+  safelist: [
+    "bg-lightPink",
+    "bg-lightBlue",
+    "bg-paleAqua",
+    "bg-pink",
+    "bg-lightPurple",
+    "bg-cream",
+  ],
   plugins: [],
 };
 export default config;
