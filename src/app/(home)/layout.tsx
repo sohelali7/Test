@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { ReactQueryProvider } from "@/services/react-query";
-import { Footer } from "@/components";
-import { Montserrat } from "next/font/google"
+import { Footer, Header } from "@/components";
+import { Inter } from "next/font/google"
 import "../globals.css"
+import { Categories } from "@/components/Categories";
 
-const montserrat = Montserrat({
+const montserrat = Inter({
   subsets: ["latin"],
 })
 
 export const metadata: Metadata = {
-  title: "Carpet-market",
+  title: "Asrae",
   description:
-    "This is carpet market web app",
+    "This is Ecommerce web app",
 };
 
 export default function RootLayout({
@@ -25,6 +26,8 @@ export default function RootLayout({
         <body
           className={`${montserrat.className}`}
         >
+          <Header/>
+          <Categories/>
           {children}
           <Footer />
         </body>

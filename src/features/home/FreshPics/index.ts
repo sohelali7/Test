@@ -1,0 +1,2 @@
+export { FreshPics } from "./FreshPics";
+

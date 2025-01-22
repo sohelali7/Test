@@ -1,104 +1,111 @@
-'use client'
-
-import { useRouter } from "next/navigation";
-import { BiPlay } from "react-icons/bi";
-
-const footerData = [
-  {
-    title: "Categories",
-    items: [
-      { text: "Handmade Carpets", path: "carpet-vintage" },
-      { text: "Vintage Carpets", path: "carpet-vintage" },
-    ],
-  },
-  {
-    title: "About us",
-    items: [
-      { text: "About Us", path: "about" },
-      { text: "Contact Us", path: "support-contact" },
-      { text: "Return Policy", path: "privacy-policy" },
-      { text: "Privacy Policy", path: "privacy-policy" },
-      { text: "Terms & Conditions", path: "terms-condition" },
-      { text: "Warranty Disclaimer", path: "terms-condition" },
-    ],
-  },
-  {
-    title: "Support",
-    items: [
-      { text: "Help", path: "support-contact" },
-      { text: "Contact Us", path: "support-contact" },
-      { text: "Call Us", path: "support-contact" },
-      { text: "Terms", path: "terms-condition" },
-    ],
-  },
-  {
-    title: "Get Social",
-    items: [
-      { text: "Facebook", path: "support-contact" },
-      { text: "Twitter", path: "support-contact" },
-      { text: "YouTube", path: "support-contact" },
-      { text: "Instagram", path: "support-contact" },
-    ],
-  },
-];
-
-interface IFooterCategories {
-  text: string;
-  path: string;
-}
+import Image from "next/image";
+import Link from "next/link";
+// import {
+//   infoLinks,
+//   paymentIcons,
+//   quickLinks,
+//   socialMedia,
+// } from "./footer-links";
+import { ImageRegistry, infoLinks, paymentIcons, quickLinks, socialMedia } from "@/constants";
+import { ArrowRightIcon } from "@/features";
 
 export function Footer() {
-  const router = useRouter()
-  const handleSelectCategory = (value: IFooterCategories) => {
-    router.push(value.path)
-  };
   return (
-    <footer className="bg-[#222222] text-white py-8 px-4 md:px-10 xl:px-[6vw]">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-        {/* Map through footerData to render sections */}
-        {footerData?.map((section, index) => (
-          <div key={index}>
-            <h3 className="font-semibold text-lg mb-2">{section.title}</h3>
-            <div className="w-[3rem] 2xl:w-[3vw] h-[2px] bg-white mb-4"></div>
-            <ul className="space-y-2 text-sm">
-              {section?.items?.map((item, idx) => (
-                <li
-                  key={idx}
-                  onClick={()=>handleSelectCategory(item)}
-                  className="flex items-center gap- cursor-pointer"
-                >
-                  <BiPlay size={24} />
-                  {item?.text}
-                </li>
-              ))}
-            </ul>
+    <footer className="bg-teal-900 text-white px-4 md:px-10 2xl:px-[6vw] py-[5vw]">
+      <div className="flex flex-wrap xl:flex-nowrap justify-between gap-10">
+        <div className="lg:w-[25%]">
+          <div className="flex items-center space-x-2 mb-4 w-[70%] xl:w-[60%] 2xl:w-[50%]">
+            <Image
+              src={ImageRegistry.AsraeLogo}
+              alt="Asrae Logo"
+              className="w-full h-full"
+            />
           </div>
-        ))}
+          <div className="flex space-x-4">
+            {socialMedia.map((social, index) => (
+              <Link
+                key={index}
+                href={social.href}
+                className="hover:bg-primary p-2 2xl:p-[0.5vw] rounded-full duration-300"
+              >
+                <span>{social.icon}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick Links */}
         <div>
-          <h3 className="font-semibold text-lg mb-2">Sign Up for Newsletter</h3>
-          <div className="w-[3rem] 2xl:w-[3vw] h-[2px] bg-white mb-4"></div>
-          <form className="space-y-4">
+          <h3 className="text-lg font-semibold mb-4 2xl:text-[1.2vw] 2xl:mb-[1vw]">
+            Quick Link
+          </h3>
+          <ul className="space-y-4 2xl:space-y-[1vw]">
+            {quickLinks.map((link, index) => (
+              <li key={index} className="2xl:text-[1vw]">
+                <Link href={link.href}>{link.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Info */}
+        <div>
+          <h3 className="text-lg font-semibold mb-4 2xl:text-[1.2vw] 2xl:mb-[1vw]">
+            Info
+          </h3>
+          <ul className="space-y-4 2xl:space-y-[1vw]">
+            {infoLinks.map((link, index) => (
+              <li key={index} className="2xl:text-[1vw]">
+                <Link href={link.href}>{link.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Join Newsletter */}
+        <div className="xl:w-[25%]">
+          <h3 className="text-lg font-semibold mb-4 2xl:text-[1.2vw] 2xl:mb-[1vw]">
+            Join Newsletter
+          </h3>
+          <p className="mb-4 2xl:mb-[1vw] 2xl:text-[1vw]">
+            Subscribe to get more deals, new products, and promotions.
+          </p>
+          <div className="flex items-center border bg-white rounded-full overflow-hidden">
             <input
               type="email"
-              placeholder="Your Email"
-              className="w-full p-2 text-black rounded focus:outline-none"
+              placeholder="Enter your email"
+              className="flex-grow px-4 py-2 2xl:text-[1vw] 2xl:px-[1vw] 2xl:py-[0.5vw] text-black outline-none"
             />
-            <button
-              type="submit"
-              className="w-full bg-golden text-black py-2 rounded hover:bg-goldenlite"
-            >
-              Subscribe
-            </button>
-          </form>
-          <div className="mt-6">
-            <h3 className="font-semibold text-lg mb-4">Payment Method</h3>
-            <div className="flex space-x-4">
-              <div className="w-8 h-8 bg-gray-300 rounded"></div>
-              <div className="w-8 h-8 bg-gray-300 rounded"></div>
-              <div className="w-8 h-8 bg-gray-300 rounded"></div>
-              <div className="w-8 h-8 bg-gray-300 rounded"></div>
-            </div>
+            <span className="bg-skybluecolor p-2 2xl:p-[0.5vw] m-1 2xl:m-[0.25vw] rounded-full">
+              <ArrowRightIcon />
+            </span>
           </div>
+        </div>
+      </div>
+      <div className="flex flex-col xl:flex-row items-center justify-between gap-6 mt-10 2xl:mt-[2.5vw] border-t border-[#6C7275] pt-4 2xl:pt-[1vw] text-center text-sm">
+        <div className="w-full xl:w-[60%] flex flex-col md:flex-row justify-center xl:justify-start items-center gap-4 2xl:gap-[1vw]">
+          <p className="2xl:text-[1vw]">
+            Copyright &copy; 2024 Asrae. All rights reserved
+          </p>
+          <div className="hidden md:flex w-[1px] h-[1rem] bg-[#6C7275]"></div>
+          <div className="flex justify-center space-x-4 2xl:space-x-[1vw]">
+            <Link className="2xl:text-[1vw]" href="#">
+              Privacy Policy
+            </Link>
+            <Link className="2xl:text-[1vw]" href="#">
+              Terms & Conditions
+            </Link>
+          </div>
+        </div>
+        <div className="w-full lg:w-[40%] flex justify-center lg:justify-end gap-4 2xl:gap-[1vw]">
+          {paymentIcons.map((icon, index) => (
+            <Image
+              key={index}
+              src={icon.src}
+              alt={icon.alt}
+              className="w-[15%] md:w-[10%] lg;w-[15%] xl:w-[10%] h-full"
+            />
+          ))}
         </div>
       </div>
     </footer>
