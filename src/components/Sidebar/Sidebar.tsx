@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ImageRegistry } from "@/constants";
 import { UserIcon } from "@/features";
 
+
 interface SidebarLink {
   path: string;
   name: string;
@@ -39,7 +40,7 @@ export function Sidebar({ sidebarLinks, setSidebarVisible }: SidebarProps) {
           alt="carpet-market-logo"
           className="w-full h-full cursor-pointer"
           onClick={handleNavigation}
-        />
+        /> 
       </div>
       <ul className="flex flex-col gap-2 overflow-scroll sidebar-link-container">
         {sidebarLinks?.map((link, index) => {

@@ -1,2 +1,1 @@
-export const IconRegistry = {
-};
+export const IconRegistry = {};

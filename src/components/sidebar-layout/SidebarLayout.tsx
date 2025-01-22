@@ -54,7 +54,7 @@ export function SidebarLayout({
             src={ImageRegistry.AsraeLogo}
             alt="Carpet Market Logo"
             className="w-full cursor-pointer relative z-10"
-          />
+          /> 
         </div>
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}

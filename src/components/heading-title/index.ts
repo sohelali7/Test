@@ -1,0 +1,2 @@
+export { HeadingTitle } from "./HeadingTitle";
+

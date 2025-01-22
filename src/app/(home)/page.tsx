@@ -1,5 +1,17 @@
+import { Clothing, Electronics, FreshPicks, HeroSection, Instagram, LimitedEdition, NewArrivals, OfferCategories, SupportDesk } from "@/features";
+import { Services } from "@/features/home/services/Services";
+
 export default function HomePage() {
   return <main>
-    {/* <HomeComponent /> */}
+    <OfferCategories/>
+    <HeroSection/>
+    <Services/>
+    <FreshPicks/>
+    <NewArrivals/>
+    <Electronics/>
+    <Clothing/>
+    <LimitedEdition/>
+    <Instagram/>
+    <SupportDesk/>
   </main>;
 }
