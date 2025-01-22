@@ -12,11 +12,12 @@ interface Product {
 
 
   export const NewArrivalsData: Product[] = [
+    { id: 5, name: "DJI Drone", price: "$199.00", originalPrice: "$400.00", image:  ImageRegistry.Drone, rating: 5 },
     { id: 1, name: "Amazon Speaker", price: "$199.00", originalPrice: "$400.00",  image: ImageRegistry.Speaker, rating: 4.5 },
     { id: 2, name: "Smart Watch", price: "$24.00",originalPrice: "$400.00", image: ImageRegistry.Watch, rating: 4.2 },
     { id: 3, name: "Mixer grinder", price: "$199.00",originalPrice: "$400.00",  image:  ImageRegistry.Mixer, rating: 5 },
-    { id: 4, name: "Mixer grinder", price: "$199.00", originalPrice: "$400.00", image:  ImageRegistry.Mixer, rating: 5 },
-    { id: 5, name: "Mixer grinder", price: "$199.00", originalPrice: "$400.00", image:  ImageRegistry.Mixer, rating: 5 },
+    { id: 4, name: "Single Seater Sofa", price: "$199.00", originalPrice: "$400.00", image:  ImageRegistry.Sofa, rating: 5 },
+
    
   
   ];

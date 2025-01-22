@@ -76,7 +76,7 @@ export function Footer() {
               placeholder="Enter your email"
               className="flex-grow px-4 py-2 2xl:text-[1vw] 2xl:px-[1vw] 2xl:py-[0.5vw] text-black outline-none"
             />
-            <span className="bg-skybluecolor p-2 2xl:p-[0.5vw] m-1 2xl:m-[0.25vw] rounded-full">
+            <span className="bg-skyBlue p-2 2xl:p-[0.5vw] m-1 2xl:m-[0.25vw] rounded-full">
               <ArrowRightIcon />
             </span>
           </div>

@@ -1,53 +1,51 @@
 "use client";
+import React, { useState } from "react";
 import { categories } from "@/constants";
 import { SmallChevronDownIcon } from "@/features/icons";
-import React from "react";
-
-
-
 
 export function Categories() {
+
+  //all state
+  const [openDropdownId, setOpenDropdownId] = useState<number | null>(null);
+
+  //toggle for open dropdown
+  const toggleDropdown = (id: number) => {
+    setOpenDropdownId(openDropdownId === id ? null : id);
+  };
+
   return (
     <>
-      <nav className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw]">
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex justify-around gap-6 py-2 text-white">
+      <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] overflow-x-auto  category-container ">
+        <div className="flex justify-around gap-6 py-2 text-white ">
           {categories.map((category) => (
-            <a
-              key={category.name}
-              //   href={category.href}
-              className="text-[14px] sm:text-[16px] md:text-[18px] lg:text-[16px]  font-medium flex items-center"
-            >
-              {category.name}
+            <div key={category.id} className="relative">
+              <button
+                onClick={() => toggleDropdown(category.id)}
+                className="text-[12px] sm:text-[14px] md:text-[15px] lg:text-[16px] font-medium flex items-center whitespace-nowrap max-w-[200px]"
+              >
+                <span>{category.name}</span>
+                <SmallChevronDownIcon width={10} height={10} />
+              </button>
 
-              <SmallChevronDownIcon width={10} height={10} />
-            </a>
+              {/* {openDropdownId === category.id && category.subcategories && (
+                <ul className="absolute top-full left-0 mt-2 bg-white text-black rounded-md shadow-md z-10 w-40">
+                  {category.subcategories.map((subcategory) => (
+                    <li
+                      key={subcategory.id}
+                      className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[14px]"
+                      onClick={() =>
+                        console.log(`Selected: ${subcategory.name}`)
+                      }
+                    >
+                      {subcategory.name}
+                    </li>
+                  ))}
+                </ul>
+              )} */}
+            </div>
           ))}
         </div>
-
-        {/* Mobile Navigation */}
-        <div className="lg:hidden bg-customLightPurple  text-white py-2 px-4">
-          <select
-            className="bg-customLightPurple  w-full p-2 rounded-md text-sm focus:outline-none "
-            onChange={(e) => {
-              if (e.target.value) {
-                window.location.href = e.target.value;
-              }
-            }}
-          >
-            <option disabled selected>
-              Select Category
-            </option>
-            {categories.map((category) => (
-              <option key={category.name} value={category.href}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      </nav>
-
- 
+      </div>
     </>
   );
 }

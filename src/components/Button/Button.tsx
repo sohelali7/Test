@@ -61,8 +61,8 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`flex items-center justify-center rounded-md ${widthClass} ${heightClass} ${
-        isIconOnly ? "p-2" : "px-4 py-2"
+      className={`flex items-center justify-center rounded-md  ${widthClass} ${heightClass} ${
+        isIconOnly ? "p-2" : "2xl:px-[1vw] 2xl:py-[1vw] px-4 py-2"
       } space-x-2 ${variantClasses[variant]} ${
         disabled || isLoading ? "opacity-50 cursor-not-allowed" : ""
       }`}
@@ -76,7 +76,7 @@ export const Button: React.FC<ButtonProps> = ({
           {LeftIcon && (
             <span className="w-5 h-5 text-current">{LeftIcon}</span>
           )}
-          {!isIconOnly && title && <span className="text-sm">{title}</span>}
+          {!isIconOnly && title && <span className="text-sm 2xl:text-[1vw]">{title}</span>}
           {RightIcon && (
             <span className="w-5 h-5 text-current">{RightIcon}</span>
           )}

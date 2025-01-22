@@ -23,28 +23,19 @@ body {
   overflow: scroll !important;
 }
 
+.clothing-container::-webkit-scrollbar,
+.offer-category-container::-webkit-scrollbar,
+.category-container::-webkit-scrollbar,
+.new-arrival-container::-webkit-scrollbar,
 .sidebar-link-container::-webkit-scrollbar,
 .table-container::-webkit-scrollbar {
   width: 0;
 }
 
-.carpet-card-container::-webkit-scrollbar,
-.product-card-container::-webkit-scrollbar {
-  width: 0;
-}
 
-.carpet-and-flooring-container {
-  background-image: url("../../public/images/carpets-and-flooring.jpg");
-  background-position: center;
-}
 
-/* HTML: <div class="rhombus"></div> */
-.rhombus {
-  height: 200px; /* adjust to control the size  */
-  aspect-ratio: 1;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: #debb6a;
-}
+
+
 
 @layer utilities {
   .scrollbar-none {
@@ -71,3 +62,4 @@ body {
   height: auto;
   width: 100%;
 }
+
