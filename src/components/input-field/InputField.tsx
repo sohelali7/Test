@@ -71,10 +71,10 @@ export const InputField: FC<InputFieldProps> = ({
           placeholder={placeholder}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          className={`w-full p-2 pr-10 border ${customClassName} mt-1 focus:outline-none focus:ring-2 ${
-            focused ? "focus:ring-[#F4DF83]" : "focus:ring-[#F4DF83]"
+          className={`w-full p-2 pr-10 border rounded ${customClassName} mt-1 focus:outline-none focus:ring-2 ${
+            focused ? "focus:ring-[#3a9942]" : "focus:ring-[#F4DF83]"
           } ${
-            error ? "border-[#F4DF83]" : "border-[#F4DF83]"
+            error ? "border-[#7a7878]" : "border-[#7a7878]"
           }`} // change border color based on figma
           required={required}
           {...props}
