@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Table } from "@/components";
+import { Table } from "@/components";
 import Image, { StaticImageData } from "next/image";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { MdOutlineCancel } from "react-icons/md";
@@ -54,14 +54,14 @@ export function MyShoppingCartProduct({
               return (
                 <div className="flex items-center gap-2 2xl:gap-4">
                   <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      width={200}
-                      height={50}
-                      className="w-full h-full"
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    width={200}
+                    height={50}
+                    className="w-full h-full"
                     />
-                  </div>
+                    </div>
                   {item.name}
                 </div>
               );
@@ -107,9 +107,6 @@ export function MyShoppingCartProduct({
           }
         }}
       />
-      <div className="flex justify-center">
-        <Button variant="teal" title="Return to shop" />
-      </div>
     </div>
   );
 }
