@@ -49,13 +49,10 @@ export const Button: React.FC<ButtonProps> = ({
     "danger-outline":
       "border border-red-500 text-red-500 hover:bg-red-500 hover:text-white",
     blue: "bg-blue-500 text-white hover:bg-blue-600",
-    "blue-outline":
-      "border border-blue-500 text-blue-500 hover:bg-blue-500 ",
+    "blue-outline": "border border-blue-500 text-blue-500 hover:bg-blue-500 ",
     teal: "bg-teal-500 text-white hover:bg-teal-600 ",
-    "teal-outline":
-      "border border-teal-500 text-teal-500 hover:bg-teal-500  ",
-    "white-outline":
-      "border border-white text-white hover:text-teal-500",
+    "teal-outline": "border border-teal-500 text-teal-500 hover:bg-teal-500  ",
+    "white-outline": "border border-white text-white hover:text-teal-500",
     purple: "bg-purple-500 text-white hover:bg-purple-600",
   };
 
@@ -73,10 +70,10 @@ export const Button: React.FC<ButtonProps> = ({
         <span className="animate-spin border-2 border-current border-r-transparent rounded-full w-4 h-4 inline-block"></span>
       ) : (
         <>
-          {LeftIcon && (
-            <span className="w-5 h-5 text-current">{LeftIcon}</span>
+          {LeftIcon && <span className="w-5 h-5 text-current">{LeftIcon}</span>}
+          {!isIconOnly && title && (
+            <span className="text-sm 2xl:text-[1vw] text-nowrap">{title}</span>
           )}
-          {!isIconOnly && title && <span className="text-sm 2xl:text-[1vw]">{title}</span>}
           {RightIcon && (
             <span className="w-5 h-5 text-current">{RightIcon}</span>
           )}

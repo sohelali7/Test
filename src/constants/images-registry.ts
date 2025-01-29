@@ -49,6 +49,9 @@ import HotDeals from "../../public/images/home/offer-category/hot-deals.png"
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png"
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png"
 
+// shopping Cart
+import GreenCapsicum from "../../public/images/shopping-cart/green-capsicum.png"
+import RedCapsicum from "../../public/images/shopping-cart/red-capsicum.png"
 
 export const ImageRegistry = {
   DailyDeals,
@@ -100,7 +103,10 @@ export const ImageRegistry = {
   Corn,
   Tomato,
   Drone,
-  Sofa
+  Sofa ,
+  // shopping cart
+  RedCapsicum,
+  GreenCapsicum
 
 };
 

@@ -55,7 +55,7 @@ export const InputField: FC<InputFieldProps> = ({
       {label && (
         <label
           htmlFor={name}
-          className={`block text-sm text-gray-700 ${labelStyle} font-medium`}
+          className={`block text-[1.1rem] 2xl:text-[1.5vw] text-gray-700 ${labelStyle} font-medium`}
         >
           {label} {required && <span className={"text-red-500"}>*</span>}
         </label>
@@ -71,7 +71,7 @@ export const InputField: FC<InputFieldProps> = ({
           placeholder={placeholder}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          className={`w-full p-2 pr-10 border ${customClassName} mt-1 focus:outline-none focus:ring-2 ${
+          className={`w-full p-2 pr-10 border text-[1rem] 2xl:text-[1.1vw] ${customClassName} mt-1 focus:outline-none focus:ring-2 ${
             focused ? "focus:ring-[#F4DF83]" : "focus:ring-[#F4DF83]"
           } ${
             error ? "border-[#F4DF83]" : "border-[#F4DF83]"
