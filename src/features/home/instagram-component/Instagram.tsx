@@ -16,24 +16,22 @@ export function Instagram() {
         {/* Instagram Grid Section */}
         <div className="grid grid-cols-1 sm:grid-cols-2  xl:grid-cols-4 gap-6 mt-4">
           {InstagramLinks.map((product) => (
-            <>
-              <div
-                key={product.id}
-                className="border rounded-lg shadow-sm w-[262px] h-[262px]"
+            <div
+              key={product.id}
+              className="border rounded-lg shadow-sm w-[262px] h-[262px]"
+            >
+              <Link
+                href={product.href}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <Link
-                  href={product.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Image
-                    src={product.src}
-                    alt={product.alt}
-                    className="w-full h-full object-cover rounded-lg"
-                  />
-                </Link>
-              </div>
-            </>
+                <Image
+                  src={product.src}
+                  alt={product.alt}
+                  className="w-full h-full object-cover rounded-lg"
+                />
+              </Link>
+            </div>
           ))}
         </div>
       </div>
