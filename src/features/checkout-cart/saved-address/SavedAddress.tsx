@@ -49,7 +49,9 @@ export function SavedAddress() {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-3">Saved Address</h2>
+      <h2 className="text-[1rem] 2xl:text-[1.3vw] font-semibold mb-3">
+        Saved Address
+      </h2>
       {addresses.map((address) => (
         <div
           key={address.id}
@@ -83,14 +85,18 @@ export function SavedAddress() {
                 <InputField
                   name=""
                   type="checkbox"
-                  className="mt-1 accent-purple-500"
+                  className="mt-1 mr-2 w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-purple-500"
                 />
 
                 {/* Address Details */}
                 <div className="flex flex-col">
-                  <p className="font-semibold">{address.name}</p>
-                  <p className="text-sm">{address.address}</p>
-                  <p className="text-sm">{address.phone}</p>
+                  <p className="font-semibold text-[1rem] 2xl:text-[1.3vw] ">
+                    {address.name}
+                  </p>
+                  <p className="text-[1rem] 2xl:text-[1vw] ">
+                    {address.address}
+                  </p>
+                  <p className="text-[1rem] 2xl:text-[1vw] ">{address.phone}</p>
                 </div>
               </div>
             )}
@@ -107,6 +113,7 @@ export function SavedAddress() {
               <RiEdit2Fill
                 size={18}
                 onClick={() => handleAddressEdit(address)}
+                className="2xl:w-[5vw] 2xl:h-[1.3vw]"
               />
             )}
           </div>
