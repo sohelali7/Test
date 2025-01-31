@@ -7,9 +7,9 @@ export * from "./sidebar-component";
 export * from "./sidebar-layout";
 export * from "./footer-component";
 export * from "./upload-file-Input";
-export * from "./modal";
+export * from "./modal-component";
 export * from "./modal-overlay";
-export * from "./modal"
+export * from "./modal-component"
 export * from "./modal-overlay"
 export * from "./heading-title"
 export * from "./rating-component"
