@@ -12,5 +12,5 @@ export * from "./modal-overlay";
 export * from "./modal"
 export * from "./modal-overlay"
 export * from "./heading-title"
-export * from "./rating"
+export * from "./rating-component"
 export { RoleRedirectWrapper } from './role-redirect-wrapper';

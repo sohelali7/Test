@@ -3,7 +3,7 @@ import { ReactQueryProvider } from "@/services/react-query";
 import { Footer, Header } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import { Categories } from "@/components/categories";
+import { Categories } from "@/components/categories-component";
 
 const montserrat = Inter({
   subsets: ["latin"],
