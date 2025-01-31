@@ -1,0 +1,2 @@
+export { Clothing } from "./Clothing";
+

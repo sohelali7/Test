@@ -1,0 +1,56 @@
+import { ImageRegistry } from "@/constants";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  PinterestIcon,
+  TwitterIcon,
+} from "@/features";
+import { StaticImageData } from "next/image";
+import { ReactNode } from "react";
+
+interface LinkItem {
+  name: string;
+  href: string;
+}
+
+interface SocialMediaItem {
+  icon: ReactNode;
+  href: string;
+}
+
+interface PaymentIcon {
+  src: StaticImageData;
+  alt: string;
+}
+
+export const quickLinks: LinkItem[] = [
+  { name: "Home", href: "#" },
+  { name: "Shop", href: "#" },
+  { name: "Product", href: "#" },
+  { name: "Articles", href: "#" },
+  { name: "Contact Us", href: "#" },
+];
+
+export const infoLinks: LinkItem[] = [
+  { name: "Shipping Policy", href: "#" },
+  { name: "Return & Refund", href: "#" },
+  { name: "Support", href: "#" },
+  { name: "FAQs", href: "#" },
+];
+
+export const socialMedia: SocialMediaItem[] = [
+  { icon: <FacebookIcon />, href: "#" },
+  { icon: <TwitterIcon />, href: "#" },
+  { icon: <PinterestIcon />, href: "#" },
+  { icon: <InstagramIcon />, href: "#" },
+];
+
+export const paymentIcons: PaymentIcon[] = [
+  { src: ImageRegistry.VisaPaymentMethod, alt: "Visa" },
+  { src: ImageRegistry.AmericanExpressPaymentMethod, alt: "American Express Pay" },
+  { src: ImageRegistry.MasterCardPaymentMethod, alt: "Mastercard" },
+  { src: ImageRegistry.PaypalPaymentMethod, alt: "PayPal" },
+  { src: ImageRegistry.StripePaymentMethod, alt: "Stripe" },
+  { src: ImageRegistry.PayPaymentMethod, alt: "Apple Pay" },
+ 
+];

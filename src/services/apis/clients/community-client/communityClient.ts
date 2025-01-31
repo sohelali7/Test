@@ -5,16 +5,14 @@ import { ILoginPayload, IProductsResponse } from "./types";
 import { fetchAllFeatureProductsUrl, fetchAllHandmadeCarpetProductsUrl, fetchAllNewArrivalsProductsUrl, fetchAllProductsUrl, fetchAllTrendingProductsUrl, fetchAllVintageCarpetProductsUrl } from "./urls";
 
 /**
- * This is provides the API client methods for the application and routes via
- * Woo commerce.
+ * This is provides the API client methods for the application and routes.
  */
-export class CarpetMarketClient extends ApiClient {
-  private static classInstance?: CarpetMarketClient;
+export class CommunityClient extends ApiClient {
+  private static classInstance?: CommunityClient;
 
   private constructor() {
     super({
-      // TODO: use our woo-commerce base URL for API calling.
-      baseURL: process.env.NEXT_PUBLIC_CARPET_MARKET_API_BASE_URL,
+      baseURL: process.env.NEXT_PUBLIC_ASRAE_API_BASE_URL,
     });
   }
 
@@ -23,7 +21,7 @@ export class CarpetMarketClient extends ApiClient {
    */
   public static readonly getClientInstance = () => {
     if (!this.classInstance) {
-      this.classInstance = new CarpetMarketClient();
+      this.classInstance = new CommunityClient();
     }
 
     return this.classInstance;
@@ -166,4 +164,4 @@ export class CarpetMarketClient extends ApiClient {
  * wrapper for All User Accounts identity related requests like login, logout,
  * password reset, etc.
  */
-export const CARPET_MARKET_CLIENT = CarpetMarketClient.getClientInstance();
+export const COMMUNITY_CLIENT = CommunityClient.getClientInstance();

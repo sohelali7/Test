@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { ModalOverlay } from "../ModalOverlay";
+import { ModalOverlay } from "../modal-overlay";
 
 interface IModalProps {
   isModalOpen: boolean;
