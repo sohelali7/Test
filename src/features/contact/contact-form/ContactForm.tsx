@@ -24,7 +24,7 @@ export function ContactForm() {
   return (
     <div className="bg-[#fefaff] rounded-lg p-6">
       <h2 className="text-[1.2rem] 2xl:text-[1.3vw] font-semibold mb-4">Send Message</h2>
-      <div className="border-b-2 border-purple-700 w-[3rem] mt-6 "/>
+      <div className="border-b-2 border-purple-700 w-[3rem] mt-2 mb-4 "/>
       <div onSubmit={handleSubmit} className="space-y-4">
         <InputField
           type="text"
@@ -55,12 +55,12 @@ export function ContactForm() {
           placeholder="Message"
           value={formData.message}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-md focus-border focus:border-red-600 h-24"
+          className="w-full px-4 py-2 border rounded-md focus-border focus:border-red-600 h-24 text-[1rem] 2xl:text-[1.2vw]"
         />
         <Button
           type="submit"
           title="Send Message"
-          className="w-full bg-teal-500 text-white py-2 rounded-md hover:bg-teal-600"
+          className="w-full bg-teal-500 text-white py-2 2xl:py-[0.8vw] rounded-md hover:bg-teal-600 "
         />
       </div>
     </div>

@@ -21,7 +21,7 @@ export function ProductTotalPayment({
   // };
   return (
     <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">
-      <h2 className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold mb-[1rem] 2xl:my-[2vw]">
+      <h2 className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] mb-[1rem] 2xl:my-[2vw]">
         Cart Total
       </h2>
 

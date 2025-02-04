@@ -1,7 +1,7 @@
 export function Map(){
 
 return (
-    <div className="w-full h-72 rounded-lg overflow-hidden">
+    <div className="w-full  2xl:h-[20vw]  h-72 rounded-lg overflow-hidden">
       <iframe
         title="Google Map"
         className="w-full h-full"
