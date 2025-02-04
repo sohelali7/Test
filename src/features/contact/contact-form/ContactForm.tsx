@@ -23,8 +23,8 @@ export function ContactForm() {
 
   return (
     <div className="bg-[#fefaff] rounded-lg p-6">
-      <h2 className="text-xl font-semibold mb-4">Send Message</h2>
-      <div className="border-b-2 border-purple-700 w-[3rem] mb-6 "/>
+      <h2 className="text-[1.2rem] 2xl:text-[1.3vw] font-semibold mb-4">Send Message</h2>
+      <div className="border-b-2 border-purple-700 w-[3rem] mt-6 "/>
       <div onSubmit={handleSubmit} className="space-y-4">
         <InputField
           type="text"
@@ -32,7 +32,7 @@ export function ContactForm() {
           placeholder="Name"
           value={formData.name}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-md"
+        
         />
         <InputField
           type="email"
@@ -40,7 +40,7 @@ export function ContactForm() {
           placeholder="Email"
           value={formData.email}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-md"
+        
         />
         <InputField
           type="text"
@@ -48,14 +48,14 @@ export function ContactForm() {
           placeholder="Phone"
           value={formData.phone}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-md"
+        
         />
         <textarea
           name="message"
           placeholder="Message"
           value={formData.message}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-md h-24"
+          className="w-full px-4 py-2 border rounded-md focus-border focus:border-red-600 h-24"
         />
         <Button
           type="submit"

@@ -1,6 +1,7 @@
 "use client";
 import { InputField } from "@/components";
 import { useState } from "react";
+import { IoSearchOutline } from "react-icons/io5";
 import {
   //   FaUser,
   //   FaShoppingCart,
@@ -27,8 +28,14 @@ export function CanWeHelp() {
   return (
     <div className="flex justify-center mt-10 w-full">
       <div className=" flex flex-col justify-center items-center ">
-        <div>
-          <InputField name="" />
+        <div className="flex items-center border border-gray-300 rounded-md md:w-[50%] w-full px-4 mb-8">
+          <IoSearchOutline size={30} className="mr-2 text-gray-500" />
+          <InputField
+            name="ask me"
+            type="text"
+            placeholder="Ask A question"
+            className="border-none outline-none mt-3"
+          />
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white">
           {tabs.map((tab) => {

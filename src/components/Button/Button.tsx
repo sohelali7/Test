@@ -74,7 +74,7 @@ export const Button: React.FC<ButtonProps> = ({
       ) : (
         <>
           {LeftIcon && (
-            <span className="w-5 h-5 text-current">{LeftIcon}</span>
+            <span className="w-5 h-5 text-current relative z-10">{LeftIcon}</span>
           )}
           {!isIconOnly && title && <span className="text-sm 2xl:text-[1vw]">{title}</span>}
           {RightIcon && (
