@@ -15,36 +15,34 @@ export function NewArrivals() {
       {/* Product List Container */}
       <div className="flex  gap-4 new-arrival-container overflow-x-auto">
         {NewArrivalsData.map((product) => (
-          <>
-            <div
-              key={product.id}
-              className="min-w-[230px] border rounded-lg shadow-sm p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col items-center "
-            >
-              <div>
-                {" "}
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  className="w-[250px] h-[300px] object-cover rounded-lg"
-                />
-              </div>
-              <div className="">
-                {" "}
-                <h3 className="text-lg font-bold mt-2 text-[16px]">
-                  {product.name}
-                </h3>
-                <Rating rating={Math.round(product.rating)} />
-                <div className="flex items-center gap-4">
-                  <p className="text-lg font-semibold text-purple-600  text-[14px]">
-                    {product.price}
-                  </p>
-                  <p className="text-sm line-through text-gray-500 text-[14px]">
-                    {product.originalPrice}
-                  </p>
-                </div>
+          <div
+            key={product.id}
+            className="min-w-[230px] border rounded-lg shadow-sm p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col items-center "
+          >
+            <div>
+              {" "}
+              <Image
+                src={product.image}
+                alt={product.name}
+                className="w-[250px] h-[300px] object-cover rounded-lg"
+              />
+            </div>
+            <div className="">
+              {" "}
+              <h3 className="text-lg font-bold mt-2 text-[16px]">
+                {product.name}
+              </h3>
+              <Rating rating={Math.round(product.rating)} />
+              <div className="flex items-center gap-4">
+                <p className="text-lg font-semibold text-purple-600  text-[14px]">
+                  {product.price}
+                </p>
+                <p className="text-sm line-through text-gray-500 text-[14px]">
+                  {product.originalPrice}
+                </p>
               </div>
             </div>
-          </>
+          </div>
         ))}
       </div>
     </div>

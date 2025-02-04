@@ -1,2 +1,2 @@
-export { services } from "@/constants";
+export { Services } from "./Services";
 
