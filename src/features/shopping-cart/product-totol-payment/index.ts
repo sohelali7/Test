@@ -1,0 +1,1 @@
+export {ProductTotalPayment } from "./ProductTotalPayment"

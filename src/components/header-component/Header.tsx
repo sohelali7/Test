@@ -5,7 +5,7 @@ import AshraeLogo from "../../../public/images/home/asrae-logo.png";
 import { SlMenu } from "react-icons/sl";
 import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
-import { Button } from "../button";
+import { Button } from "../button-component";
 
 export function Header() {
   // State to track the visibility of the mobile menu
