@@ -23,7 +23,7 @@ export function Categories() {
                 onClick={() => toggleDropdown(category.id)}
                 className="text-[12px] sm:text-[14px] md:text-[15px] lg:text-[16px] font-medium flex items-center whitespace-nowrap max-w-[200px]"
               >
-                <span>{category.name}</span>
+                <span >{category.name}</span>
                 <SmallChevronDownIcon width={10} height={10} />
               </button>
 

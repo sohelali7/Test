@@ -9,7 +9,8 @@ export * from "./upload-file-Input";
 export * from "./modal";
 export * from "./modal-overlay";
 export * from "./heading-title";
-export * from "./rating";
 export * from "./support-desk";
 export * from "./table";
-export { RoleRedirectWrapper } from "./role-redirect-wrapper";
+export * from "./rating-component"
+export * from "./categories-component"
+export { RoleRedirectWrapper } from './role-redirect-wrapper';
