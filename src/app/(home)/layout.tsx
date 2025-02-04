@@ -4,8 +4,6 @@ import { Categories, Footer, Header, SupportDesk } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
 
-
-
 const montserrat = Inter({
   subsets: ["latin"],
 });
