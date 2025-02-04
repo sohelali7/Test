@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ReactQueryProvider } from "@/services/react-query";
-import { Categories, Footer, Header, SupportDesk } from "@/components";
+import { Categories, Footer, Header } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
+import { SupportDesk } from "@/components/support-desk";
 
 const montserrat = Inter({
   subsets: ["latin"],

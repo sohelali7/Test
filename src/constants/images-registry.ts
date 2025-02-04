@@ -48,6 +48,8 @@ import GiftCard from "../../public/images/home/offer-category/gift-card.png"
 import HotDeals from "../../public/images/home/offer-category/hot-deals.png"
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png"
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png"
+import RedChilli from "../../public/images/home/checkout/red-chilli.png"
+import GreenChilli from "../../public/images/home/checkout/green-chilli.png"
 
 // shopping Cart
 import GreenCapsicum from "../../public/images/shopping-cart/green-capsicum.png"
@@ -103,11 +105,9 @@ export const ImageRegistry = {
   Corn,
   Tomato,
   Drone,
-  Sofa ,
-  // shopping cart
-  RedCapsicum,
-  GreenCapsicum
-
+  Sofa,
+  RedChilli,
+  GreenChilli,
 };
 
 
