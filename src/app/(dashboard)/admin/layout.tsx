@@ -20,7 +20,7 @@ const sidebarLinks = [
     path: "/admin/dashboard",
     grayIcon: <UserIcon/>,
     blackIcon: <UserIcon/>,
-  },
+  }
 ];
 
 export default function RootAdminLayout({

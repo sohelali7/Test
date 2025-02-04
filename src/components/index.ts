@@ -6,11 +6,10 @@ export * from "./input-field";
 export * from "./sidebar";
 export * from "./sidebar-layout";
 export * from "./footer";
-export * from "./table";
 export * from "./upload-file-Input";
 export * from "./modal";
 export * from "./modal-overlay";
 export * from "./heading-title"
-export * from "./rating"
 export * from "./common-hero"
+export * from "./rating-component"
 export { RoleRedirectWrapper } from './role-redirect-wrapper';

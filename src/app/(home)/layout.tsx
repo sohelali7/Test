@@ -3,17 +3,16 @@ import { ReactQueryProvider } from "@/services/react-query";
 import { Footer, Header } from "@/components";
 import { Inter } from "next/font/google"
 import "../globals.css"
-import { Categories } from "@/components/categories";
+import { Categories } from "@/components/categories-component";
 import { SupportDesk } from "@/features";
 
 const montserrat = Inter({
   subsets: ["latin"],
-})
+});
 
 export const metadata: Metadata = {
-  title: "Asrae",
-  description:
-    "This is Ecommerce web app",
+  title: "asrae",
+  description: "This is asrae web app",
 };
 
 export default function RootLayout({
@@ -24,11 +23,9 @@ export default function RootLayout({
   return (
     <ReactQueryProvider hasDevTools={false}>
       <html lang="en">
-        <body
-          className={`${montserrat.className}`}
-        >
-          <Header/>
-          <Categories/>
+        <body className={`${montserrat.className}`}>
+          <Header />
+          <Categories />
           {children}
           <SupportDesk/>
           <Footer />

@@ -3,6 +3,8 @@ import React, { JSX, ReactNode, useState } from "react";
 import { Sidebar } from "@/components";
 import { FiMenu, FiX } from "react-icons/fi";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { ImageRegistry } from "@/constants";
 
 /**
  * Type for individual sidebar link items.
@@ -48,11 +50,11 @@ export function SidebarLayout({
     <div className="w-full flex justify-end gap-8 md:gap-[2vw]">
       <div className="w-full lg:hidden absolute top-[3%] px-4 md:px-10 left-0 flex justify-between">
         <div onClick={handleRedirect} className="w-[10rem] 2xl:w-[5%]">
-          {/* <Image
-            src={IconRegistry.Logo}
+          <Image
+            src={ImageRegistry.AsraeLogo}
             alt="Carpet Market Logo"
             className="w-full cursor-pointer relative z-10"
-          /> */}
+          /> 
         </div>
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}

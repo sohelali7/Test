@@ -1,7 +1,7 @@
 import { IActiveSession, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
-import { CARPET_MARKET_CLIENT } from "../communityClient";
+import { COMMUNITY_CLIENT } from "../communityClient";
 
 /**
  * This is to track the login mutation keys in react query cache.
@@ -36,7 +36,7 @@ export const useLoginMutation = ({
     mutationKey: [MUT_USER_LOGIN],
     networkMode: "always", // Even make calls when offline
     retry: false, // For login Request, do not retry failed requests.
-    mutationFn: CARPET_MARKET_CLIENT.userLogin,
+    mutationFn: COMMUNITY_CLIENT.userLogin,
     onSuccess: (loginData) => {
       onSuccessCallback(loginData);
     },

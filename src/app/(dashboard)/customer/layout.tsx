@@ -18,7 +18,7 @@ const sidebarLinks = [
   {
     name: "DashBoard",
     path: "/customer/dashboard",
-    grayIcon: <UserIcon />,
+    grayIcon: <UserIcon/>,
     blackIcon: <UserIcon/>,
   },
 ];

@@ -1,16 +1,27 @@
-import { Clothing, Electronics, FreshPicks, HeroSection, Instagram, LimitedEdition, NewArrivals, OfferCategories, Services } from "@/features";
+import {
+  Clothing,
+  Electronics,
+  FreshPicks,
+  HeroSection,
+  Instagram,
+  LimitedEdition,
+  NewArrivals,
+  OfferCategories,
+  Services,
+} from "@/features";
 
 export default function HomePage() {
-  return <main>
-    <OfferCategories/>
-    <HeroSection/>
-    <Services/>
-    <FreshPicks/>
-    <NewArrivals/>
-    <Electronics/>
-    <Clothing/>
-    <LimitedEdition/>
-    <Instagram/>
-   
-  </main>;
+  return (
+    <main>
+      <OfferCategories />
+      <HeroSection />
+      <Services />
+      <FreshPicks />
+      <NewArrivals />
+      <Electronics />
+      <Clothing />
+      <LimitedEdition />
+      <Instagram />
+    </main>
+  );
 }

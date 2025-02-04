@@ -1,6 +1,6 @@
 
 import { useQuery } from '@/services';
-import { CARPET_MARKET_CLIENT } from '../communityClient';
+import { COMMUNITY_CLIENT } from '../communityClient';
 
 /**
  * This is to track the list of products from the backend.
@@ -13,7 +13,7 @@ const PRODUCTS_LIST_QUERY_KEY = 'products-list-query-key';
 export const useAllProductsQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
     queryKey: [PRODUCTS_LIST_QUERY_KEY],
-    queryFn: CARPET_MARKET_CLIENT.fetchAllProducts,
+    queryFn: COMMUNITY_CLIENT.fetchAllProducts,
     networkMode: 'always',
   });
 
