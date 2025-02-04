@@ -51,9 +51,6 @@ import VegetablesTrolley from "../../public/images/home/offer-category/vegetable
 import RedChilli from "../../public/images/home/checkout/red-chilli.png"
 import GreenChilli from "../../public/images/home/checkout/green-chilli.png"
 
-// shopping Cart
-import GreenCapsicum from "../../public/images/shopping-cart/green-capsicum.png"
-import RedCapsicum from "../../public/images/shopping-cart/red-capsicum.png"
 
 export const ImageRegistry = {
   DailyDeals,
