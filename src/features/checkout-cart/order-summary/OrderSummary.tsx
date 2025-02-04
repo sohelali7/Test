@@ -37,32 +37,33 @@ export function OrderSummary() {
       <div className="space-y-2">
         {/* Product List */}
         {products.map((product) => (
-          <div key={product.id} className="flex justify-between items-center">
+          <div
+            key={product.id}
+            className="flex justify-between md:justify-start items-center "
+          >
             <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
               <Image
                 src={product.image}
                 alt="Example Image"
                 width={200} // Small width
                 height={100} // Small height
-                className="object-cover w-full h-full"
+                className="object-contain w-full h-full"
               />
             </div>
-            <span
-              className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap 
-              text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold 
-"
-            >
-              {product.name} x{product.quantity}
-            </span>
-            <span
-              className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] 
-"
-            >
-              ${product.price.toFixed(2)}
-            </span>
+            <div className="flex md:flex-row flex-col md:justify-between md:items-end justify-end items-end  md:w-full ">
+              <div
+                className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap 
+              text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold "
+              >
+                {product.name} x{product.quantity}
+              </div>
+              <div className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw]">
+                ${product.price.toFixed(2)}
+              </div>
+            </div>
           </div>
         ))}
-        <hr />
+
         <div className="flex justify-between">
           <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ">
             Subtotal:
@@ -71,6 +72,7 @@ export function OrderSummary() {
             ${subtotal.toFixed(2)}
           </span>
         </div>
+        <hr />
         <div className="flex justify-between">
           <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
             Shipping:
@@ -79,6 +81,7 @@ export function OrderSummary() {
             Free
           </span>
         </div>
+        <hr />
         <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
           <span className="font-bold">Total:</span>
           <span>${subtotal.toFixed(2)}</span>
@@ -120,10 +123,11 @@ export function OrderSummary() {
         leftIcon={
           <RiShoppingBag3Fill
             // customMargin={2}
-            width={25}
-            height={25}
+            // width={25}
+            // height={25}
+            size={20}
             fill="#ffff"
-            // className="2xl:w-10 2xl:h-10"
+            className="2xl:w-10 2xl:h-10 2xl:mb-16 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
           />
         }
       />
