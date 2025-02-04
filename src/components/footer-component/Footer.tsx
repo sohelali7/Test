@@ -97,7 +97,7 @@ export function Footer() {
             </Link>
           </div>
         </div>
-        <div className="w-full lg:w-[40%] flex justify-center lg:justify-end gap-4 2xl:gap-[1vw]">
+        <div className="w-full lg:w-[40%] flex justify-center flex-wrap lg:justify-end gap-4 2xl:gap-[1vw]">
           {paymentIcons.map((icon, index) => (
             <Image
               key={index}
