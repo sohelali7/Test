@@ -11,7 +11,7 @@ type TCustomIconProps = {
  * ---------------------------------------------------------------------------
  * A custom SVG icon with structured paths.
  */
-export function SuccessPaymentIcon({
+export function PaymentIcon({
   width = 24,
   height = 24,
   fill = "green",
