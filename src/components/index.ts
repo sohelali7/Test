@@ -12,6 +12,6 @@ export * from "./modal-overlay";
 export * from "./heading-title";
 export * from "./support-desk";
 export * from "./table";
-// export * from "./rating-component"
-// export * from "./categories-component"
+export * from "./rating"
+export * from "./categories"
 export { RoleRedirectWrapper } from './role-redirect-wrapper';

@@ -1,9 +1,9 @@
 import "../../globals.css";
 import { ReactQueryProvider } from "@/services/react-query";
 import {
-  Categories,
   Footer,
   Header,
+  Categories,
   HeadingTitle,
   RoleRedirectWrapper,
   SidebarLayout,
