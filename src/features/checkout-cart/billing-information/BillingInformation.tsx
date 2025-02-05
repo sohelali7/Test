@@ -59,6 +59,7 @@ export function BillingInformation() {
           label="Email"
           placeholder="Email Address"
           type="email"
+          
         />
         <InputField
           name=""
@@ -88,8 +89,8 @@ export function BillingInformation() {
         <div>
           <textarea
             name="message"
-            placeholder="Message"
-            className="w-full px-4 py-2 border rounded-md h-24"
+            placeholder="Notes about your order, e.g. special notes for delivery"
+            className="w-full px-4 py-2 border rounded-md h-24 border-gray-500 focus:border-green-500 focus:ring-green-500 text-[1rem] 2xl:text-[1.1vw]"
           />
         </div>
       </div>

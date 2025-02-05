@@ -13,7 +13,7 @@ type TUserIconProps = {
 export function UserIcon({
   width = 20,
   height = 20,
-  stroke = "white",
+  stroke = "#ffff",
 }: TUserIconProps) {
   return (
     <svg
