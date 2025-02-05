@@ -1,24 +1,35 @@
 import { FaEnvelope, FaPhone, FaFax } from "react-icons/fa";
 
+/**
+ * ContactDetails component displays contact information including
+ * email, phone, and fax details with corresponding icons.
+ */
 export function ContactDetails() {
   return (
-    <div className="bg-white  rounded-lg ">
+    <div className="bg-white rounded-lg">
+      {/* Header Section */}
       <div className="my-[2rem]">
         <h2 className="text-[1rem] 2xl:text-[1.3vw] font-semibold mb-4">
           Contact Detail
         </h2>
-        <div className="border-b-2 border-purple-700 w-[3rem] " />
+        {/* Decorative underline */}
+        <div className="border-b-2 border-purple-700 w-[3rem]" />
       </div>
 
+      {/* Organization Name */}
       <p className="text-gray-600 mb-4 text-[1rem] 2xl:text-[1.3vw]">
         The Housing Authority of the City of Austin (HACA)
       </p>
 
+      {/* Contact Information */}
       <div className="space-y-4">
+        {/* Email Section */}
         <div className="flex items-center space-x-4">
+          {/* Icon Container */}
           <div className="flex justify-center items-center bg-teal-500 rounded-lg p-[1rem] 2xl:p-[0.7vw]">
-            <FaEnvelope className="text-white  w-[3rem] h-[3rem]  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <FaEnvelope className="text-white w-[3rem] h-[3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
+          {/* Email Details */}
           <div>
             <p className="font-semibold text-[1rem] 2xl:text-[1.3vw]">
               Drop Us :
@@ -29,11 +40,13 @@ export function ContactDetails() {
           </div>
         </div>
 
-        <div className="flex items-center space-x-4 ">
+        {/* Phone Section */}
+        <div className="flex items-center space-x-4">
+          {/* Icon Container */}
           <div className="flex justify-center items-center bg-teal-500 rounded-lg p-[1rem] 2xl:p-[0.7vw]">
-            <FaPhone className="text-white w-[3rem] h-[3rem]  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <FaPhone className="text-white w-[3rem] h-[3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
-
+          {/* Phone Details */}
           <div>
             <p className="font-semibold text-[1rem] 2xl:text-[1.3vw]">
               Call Us :
@@ -44,10 +57,13 @@ export function ContactDetails() {
           </div>
         </div>
 
+        {/* Fax Section */}
         <div className="flex items-center space-x-4">
+          {/* Icon Container */}
           <div className="flex justify-center items-center bg-teal-500 rounded-lg p-[1rem] 2xl:p-[0.7vw]">
-            <FaFax className="text-white w-[3rem] h-[3rem]  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <FaFax className="text-white w-[3rem] h-[3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
+          {/* Fax Details */}
           <div>
             <p className="font-semibold text-[1rem] 2xl:text-[1.3vw]">Fax :</p>
             <p className="text-gray-600 text-[1rem] 2xl:text-[1vw]">

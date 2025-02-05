@@ -48,8 +48,27 @@ import GiftCard from "../../public/images/home/offer-category/gift-card.png"
 import HotDeals from "../../public/images/home/offer-category/hot-deals.png"
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png"
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png"
+
+/*checkout and shopping images  */
 import RedChilli from "../../public/images/home/checkout/red-chilli.png"
 import GreenChilli from "../../public/images/home/checkout/green-chilli.png"
+
+/* product images  */
+import cabbage from "../../public/images/product/cabbage.png"
+import cabbage1 from "../../public/images/product/cabbage1.png";
+import cabbage2 from "../../public/images/product/cabbage2.png";
+import cabbage3 from "../../public/images/product/cabbage3.png";
+import farmary from "../../public/images/product/farmary.png"
+import products from "../../public/images/product/product-delivery.png"
+import brinjal from "../../public/images/product/brinjal.png"
+import cauliflower from "../../public/images/product/cauliflower.png"
+import apple from "../../public/images/product/apple.png"
+import tomato from "../../public/images/product/tomato.png"
+import profile1 from "../../public/images/product/profile1.png"
+import profile2 from "../../public/images/product/profile2.png"
+import profile3 from "../../public/images/product/profile3.png"
+import profile4 from "../../public/images/product/profile4.png"
+
 
 
 export const ImageRegistry = {
@@ -105,6 +124,20 @@ export const ImageRegistry = {
   Sofa,
   RedChilli,
   GreenChilli,
+  cabbage,
+  cabbage1,
+  cabbage2,
+  cabbage3,
+  farmary,
+  products,
+  brinjal,
+  cauliflower,
+  apple,
+  tomato,
+  profile1,
+  profile2,
+  profile3,
+  profile4,
 };
 
 

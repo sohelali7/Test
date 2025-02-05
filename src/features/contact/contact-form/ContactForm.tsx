@@ -2,6 +2,13 @@
 import { Button, InputField } from "@/components";
 import { useState } from "react";
 
+/**
+ * ContactForm Component
+ *
+ * This component renders a contact form with fields for name, email, phone, and message.
+ * It maintains state using the useState hook and handles user input dynamically.
+ * On form submission, it logs the form data to the console.
+ */
 export function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
@@ -23,8 +30,10 @@ export function ContactForm() {
 
   return (
     <div className="bg-[#fefaff] rounded-lg p-6">
-      <h2 className="text-[1.2rem] 2xl:text-[1.3vw] font-semibold mb-4">Send Message</h2>
-      <div className="border-b-2 border-purple-700 w-[3rem] mt-2 mb-4 "/>
+      <h2 className="text-[1.2rem] 2xl:text-[1.3vw] font-semibold mb-4">
+        Send Message
+      </h2>
+      <div className="border-b-2 border-purple-700 w-[3rem] mt-2 mb-4 " />
       <div onSubmit={handleSubmit} className="space-y-4">
         <InputField
           type="text"
@@ -32,7 +41,6 @@ export function ContactForm() {
           placeholder="Name"
           value={formData.name}
           onChange={handleChange}
-        
         />
         <InputField
           type="email"
@@ -40,7 +48,6 @@ export function ContactForm() {
           placeholder="Email"
           value={formData.email}
           onChange={handleChange}
-        
         />
         <InputField
           type="text"
@@ -48,7 +55,6 @@ export function ContactForm() {
           placeholder="Phone"
           value={formData.phone}
           onChange={handleChange}
-        
         />
         <textarea
           name="message"
@@ -66,4 +72,3 @@ export function ContactForm() {
     </div>
   );
 }
-
