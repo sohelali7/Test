@@ -36,7 +36,7 @@ export default function RootAdminLayout({
           <Header />
           <Categories />
           <div className="px-2 md:px-10 2xl:px-[6vw]">
-            <div className="py-[5vw]">
+            <div className="py-[2vw]">
               <HeadingTitle
                 title="Settings"
                 subtitle="Dashboard"
