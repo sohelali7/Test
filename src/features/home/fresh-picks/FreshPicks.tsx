@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
-import { ShopingIcon } from "@/features/icons/ShopingIcon";
+import { ShopingIcon } from "@/features/icons/ShoppingIcon";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
 
