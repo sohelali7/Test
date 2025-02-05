@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { ReactQueryProvider } from "@/services/react-query";
-import { Categories, Footer, Header } from "@/components";
+import { Categories, Footer, Header, SupportDesk } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import { SupportDesk } from "@/components/support-desk";
 
 const montserrat = Inter({
   subsets: ["latin"],
@@ -26,7 +25,7 @@ export default function RootLayout({
           <Header />
           <Categories />
           {children}
-          <SupportDesk/>
+          <SupportDesk />
           <Footer />
         </body>
       </html>

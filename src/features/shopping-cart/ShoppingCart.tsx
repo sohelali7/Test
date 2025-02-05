@@ -23,14 +23,14 @@ const initialProducts: Product[] = [
     name: "Green Capsicum",
     price: 14,
     quantity: 5,
-    image:ImageRegistry.GreenCapsicum,
+    image: ImageRegistry.GreenChilli,
   },
   {
     id: 2,
     name: "Red Capsicum",
     price: 14,
     quantity: 1,
-    image:ImageRegistry.RedCapsicum,
+    image: ImageRegistry.RedChilli,
   },
 ];
 export function ShoppingCart() {
