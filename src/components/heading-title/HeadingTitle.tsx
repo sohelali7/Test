@@ -21,7 +21,7 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
         <h1
           className={`${
             products ? "text-left" : "text-center"
-          } className="text-[1.2rem] 2xl:text-[1.5vw] font-bold mb-6`}
+          } className="text-[1.3rem] 2xl:text-[1.5vw] font-bold mb-6`}
         >
           {subtitle}
         </h1>

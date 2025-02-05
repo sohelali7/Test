@@ -29,7 +29,7 @@ export function Table<T>({
 }: TableProps<T>): JSX.Element {
   return (
     <div className="table-container overflow-x-auto">
-      <table className={`min-w-full border-2 border-lightGray rounded-lg `}>
+      <table className={`min-w-full border border-lightGray rounded-lg `}>
         <thead className={"bg-golden border-b-2 border-lightGray"}>
           <tr>
             {headers?.map((header, index) => (

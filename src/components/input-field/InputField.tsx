@@ -51,11 +51,11 @@ export const InputField: FC<InputFieldProps> = ({
   };
 
   return (
-    <div className="mb-4">
+    <div className="mb-4 2xl:mb-[2vw]">
       {label && (
         <label
           htmlFor={name}
-          className={`block text-[1rem] 2xl:text-[1.1vw] text-gray-700 ${labelStyle} font-medium`}
+          className={`block text-[1rem] 2xl:text-[1.1vw] 2xl:mb-[0.7rem] text-gray-700 ${labelStyle} font-medium`}
         >
           {label} {required && <span className={"text-red-500"}>*</span>}
         </label>
@@ -71,7 +71,7 @@ export const InputField: FC<InputFieldProps> = ({
           placeholder={placeholder}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          className={`w-full p-2 pr-10 border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 ${
+          className={`w-full p-2 2xl:p-[1vw] pr-10 border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 ${
             focused ? "focus:ring-[#3a9942]" : "focus:ring-[#F4DF83]"
           } ${error ? "border-[#7a7878]" : "border-[#7a7878]"}`} // change border color based on figma
           required={required}
