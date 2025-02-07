@@ -21,20 +21,22 @@ export function CanWeHelp() {
 
   return (
     <div className="flex justify-center mt-10 w-full">
-      <div className="flex flex-col justify-center items-center">
-        {/* Search Input */}
-        <div className="flex items-center border border-gray-300 rounded-md md:w-[50%] w-full px-4 mb-8">
-          <IoSearchOutline size={30} className="mr-2 text-gray-500" />
+      <div className=" flex flex-col justify-center items-center ">
+        <div className="flex items-center border border-gray-300 rounded-md md:w-[50%] 2xl:w-[60%] w-full px-4 mb-8">
+          <IoSearchOutline
+            size={30}
+            className="mr-2 text-gray-500 2xl:w-[2vw] 2xl:h-[2vw]"
+          />
           <InputField
+            // icon={<IoSearchOutline />}
+            type="search"
             name="ask me"
-            type="text"
             placeholder="Ask A question"
-            className="border-none outline-none mt-3"
+            customClassName="border-none outline-none"
           />
         </div>
-
-        {/* Help Categories */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white">
+        <div className="flex flex-col md:flex-row justify-center items-center w-full gap-[1.5rem] 2xl:gap-[2vw]">
+          {/* <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white"> */}
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -47,8 +49,8 @@ export function CanWeHelp() {
                     : "bg-[#FBF9FC] text-black"
                 }`}
               >
-                <Icon className="text-2xl mb-1 w-[6rem] h-[5rem] " />
-                <span className="text-sm">{tab.name}</span>
+                <Icon className="text-2xl mb-1 w-[6rem] h-[5rem] 2xl:w-[6vw] 2xl:h-[5vw] " />
+                <span className="text-[1rem] 2xl:text-[1.3vw]">{tab.name}</span>
               </div>
             );
           })}

@@ -5,8 +5,8 @@ export const paragraphs = [
 
 // Bullet points (unordered list items)
 export const list = [
-  "✅ 100 g of fresh leaves provides.",
-  "✅ Aliquam ac est at augue volutpat elementum.",
-  "✅ Quisque nec enim eget sapien molestie.",
-  "✅ Proin convallis odio volutpat finibus posuere.",
+  " 100 g of fresh leaves provides.",
+  " Aliquam ac est at augue volutpat elementum.",
+  " Quisque nec enim eget sapien molestie.",
+  " Proin convallis odio volutpat finibus posuere.",
 ];
