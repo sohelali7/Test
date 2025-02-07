@@ -75,6 +75,9 @@ import profile3 from "../../public/images/product/profile3.png"
 import profile4 from "../../public/images/product/profile4.png"
 
 
+/////////////////////About us //////////////
+import Testimonialprofile1 from "../../public/images/about-us/testimonial/profile-image-1.png";
+import Testimonialprofile2 from "../../public/images/about-us/testimonial/profile-image-2.png"
 
 export const ImageRegistry = {
   DailyDeals,
@@ -150,4 +153,8 @@ export const ImageRegistry = {
   profile2,
   profile3,
   profile4,
+
+  ///////testimonial//////
+  Testimonialprofile1,
+  Testimonialprofile2,
 };

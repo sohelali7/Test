@@ -2,6 +2,7 @@
 
 import { Table } from "@/components";
 import { ordersHistoryData, Order } from "@/constants";
+import { Pagination } from "./conponents";
 
 /**
  * OrderHistoryView component renders the order history table.
@@ -90,6 +91,10 @@ export function OrderHistoryView() {
           }
         }}
       />
+    <div>
+      <Pagination/>
+    </div>
+
     </div>
   );
 }
