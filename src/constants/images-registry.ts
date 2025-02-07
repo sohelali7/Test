@@ -79,6 +79,20 @@ import profile4 from "../../public/images/product/profile4.png"
 import Testimonialprofile1 from "../../public/images/about-us/testimonial/profile-image-1.png";
 import Testimonialprofile2 from "../../public/images/about-us/testimonial/profile-image-2.png"
 
+
+/////////////brands//////////////////
+import Steps from "../../public/images/about-us/brands/steps.png"
+import Mango from "../../public/images/about-us/brands/mango-1.png"
+import Foodnetwork from "../../public/images/about-us/brands/foodnetwork.png"
+import FoodCoUk from "../../public/images/about-us/brands/foodCoUk.png"
+import Bookoff from "../../public/images/about-us/brands/bookoff-corporation-logo.png"
+import Gseries from "../../public/images/about-us/brands/Gseries.png"
+
+
+
+
+
+
 export const ImageRegistry = {
   DailyDeals,
   HotDeals,
@@ -157,4 +171,12 @@ export const ImageRegistry = {
   ///////testimonial//////
   Testimonialprofile1,
   Testimonialprofile2,
+
+//////brands//////////
+Steps,
+Mango,
+Foodnetwork,
+FoodCoUk,
+Bookoff,
+Gseries
 };

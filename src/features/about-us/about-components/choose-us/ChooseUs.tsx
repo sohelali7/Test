@@ -22,7 +22,7 @@ export function ChooseUs(): JSX.Element {
           {ChooseUsData.map((feature, index) => (
             <li key={index} className="flex items-center gap-4">
               <span className="mr-2 font-semibold 2xl:leading-[2vw] text-customLightPurple">
-                <TfiArrowCircleRight size={25} />
+                <TfiArrowCircleRight className=" w-5 h-5 2xl:w-[2vw] 2xl:h-[2vw]" />
               </span>
               <span className="text-[1.1rem] 2xl:text-[1.5vw] py-[0.7rem]">
                 {feature.description}

@@ -6,7 +6,7 @@ export const Rating = ({ rating }: { rating: number }) => {
         return (
           <svg
             key={starIndex}
-            className={`w-5 h-5 ${
+            className={`w-5 h-5 2xl:w-[2vw] 2xl:h-[2vw] ${
               isFilled ? "text-yellow-500" : "text-lightGray"
             }`}
             fill="currentColor"

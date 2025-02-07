@@ -27,7 +27,7 @@ export function ServiceProvide(): JSX.Element {
 
       {/* Content Section */}
       <div className="m-[1rem]  ">
-        <h2 className="text-[1.5rem] 2xl:text-[1.2vw] font-bold text-gray-900">
+        <h2 className="text-[1.5rem] 2xl:text-[1.3vw] font-bold text-gray-900">
           How It All Began
         </h2>
         <p className="text-gray-600 mt-4 text-[1rem] 2xl:text-[1.2vw]">
@@ -39,7 +39,7 @@ export function ServiceProvide(): JSX.Element {
         <div className="grid md:grid-cols-2 gap-6 items-center mt-6">
           {FeaturesData.map((item) => (
             <div key={item.id} className="flex items-center space-x-2">
-              <span className="text-3xl bg-white p-[0.7rem] rounded-full">{item.icon}</span>
+              <span className="text-3xl bg-white p-[0.7rem] 2xl:p-[1vw] rounded-full">{item.icon}</span>
               <div>
                 <h3 className="text-[1rem] 2xl:text-[1.2vw] font-semibold">
                   {item.title}
