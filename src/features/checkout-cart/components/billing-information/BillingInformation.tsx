@@ -1,10 +1,12 @@
 import { InputField } from "@/components";
 
-
-
-
-
-
+/**
+ * BillingInformation component renders a form to capture billing details,
+ * including contact information, address, and additional notes. It also allows
+ * the user to specify if they wish to ship to a different address.
+ *
+ * @returns {JSX.Element} The billing information form component.
+ */
 export function BillingInformation() {
   return (
     <div className="bg-white">
@@ -59,7 +61,6 @@ export function BillingInformation() {
           label="Email"
           placeholder="Email Address"
           type="email"
-          
         />
         <InputField
           name=""
@@ -96,4 +97,4 @@ export function BillingInformation() {
       </div>
     </div>
   );
-};
+}

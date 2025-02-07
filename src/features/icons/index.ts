@@ -14,6 +14,7 @@ export * from './PinterestIcon'
 export * from './ArrowRightIcon'
 export * from "./HomeIcon"
 export * from "./LeafIcon"
+export * from './PaymentIcon'
 
 
 

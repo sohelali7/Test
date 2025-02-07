@@ -1,33 +1,28 @@
 "use client";
+
 import { InputField } from "@/components";
 import { useState } from "react";
 import { IoSearchOutline } from "react-icons/io5";
-import {
-  //   FaUser,
-  //   FaShoppingCart,
-  FaCreditCard,
-  FaTruck,
-  FaBox,
-  FaShieldAlt,
-} from "react-icons/fa";
+import { tabs } from "@/constants/can-we-help";
 
-import { CiUser } from "react-icons/ci";
-import { AiOutlineShoppingCart } from "react-icons/ai";
-const tabs = [
-  { name: "Account", icon: CiUser },
-  { name: "Shopping", icon: AiOutlineShoppingCart },
-  { name: "Payment", icon: FaCreditCard },
-  { name: "Delivery", icon: FaTruck },
-  { name: "Return", icon: FaBox },
-  { name: "Policy", icon: FaShieldAlt },
-];
-
+/**
+ * CanWeHelp Component
+ *
+ * This component provides a help center UI with a search input and category-based navigation.
+ * Users can click on different tabs to filter help topics based on categories like Account, Shopping, Payment, etc.
+ *
+ * Features:
+ * - Search input for user queries
+ * - Clickable category tabs with icons
+ * - Active state highlighting for selected tab
+ */
 export function CanWeHelp() {
   const [activeTab, setActiveTab] = useState("Account");
 
   return (
     <div className="flex justify-center mt-10 w-full">
-      <div className=" flex flex-col justify-center items-center ">
+      <div className="flex flex-col justify-center items-center">
+        {/* Search Input */}
         <div className="flex items-center border border-gray-300 rounded-md md:w-[50%] w-full px-4 mb-8">
           <IoSearchOutline size={30} className="mr-2 text-gray-500" />
           <InputField
@@ -37,6 +32,8 @@ export function CanWeHelp() {
             className="border-none outline-none mt-3"
           />
         </div>
+
+        {/* Help Categories */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white">
           {tabs.map((tab) => {
             const Icon = tab.icon;

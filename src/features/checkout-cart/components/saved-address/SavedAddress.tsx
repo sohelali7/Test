@@ -4,6 +4,9 @@ import { InputField } from "@/components";
 import { useState } from "react";
 import { RiEdit2Fill } from "react-icons/ri";
 
+/**
+ * Interface representing an address entry.
+ */
 interface Address {
   id: number;
   name: string;
@@ -11,6 +14,9 @@ interface Address {
   phone: string;
 }
 
+/**
+ * Initial list of addresses.
+ */
 const initialAddresses: Address[] = [
   {
     id: 1,
@@ -20,16 +26,32 @@ const initialAddresses: Address[] = [
   },
 ];
 
+/**
+ * SavedAddress component renders the list of saved addresses,
+ * allows for in-place editing, and saving of updated address details.
+ */
 export function SavedAddress() {
+  // State to store the list of addresses.
   const [addresses, setAddresses] = useState(initialAddresses);
+  // State to track which address is currently being edited (by id).
   const [editAddress, setEditAddress] = useState<number | null>(null);
+  // State to hold the current edited data for the address.
   const [editedData, setEditedData] = useState<Address | null>(null);
 
+  /**
+   * Initiates the edit mode for a selected address.
+   * @param address - The address object to be edited.
+   */
   const handleAddressEdit = (address: Address) => {
     setEditAddress(address.id);
     setEditedData({ ...address });
   };
 
+  /**
+   * Handles changes to the input fields in edit mode.
+   * @param e - The change event from the input element.
+   * @param field - The field of the address object being updated.
+   */
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     field: keyof Address
@@ -39,6 +61,9 @@ export function SavedAddress() {
     }
   };
 
+  /**
+   * Saves the updated address details and exits edit mode.
+   */
   const handleSave = () => {
     setAddresses(
       addresses.map((addr) => (addr.id === editedData?.id ? editedData : addr))
@@ -59,6 +84,7 @@ export function SavedAddress() {
         >
           <div>
             {editAddress === address.id ? (
+              // Render input fields for editing address details.
               <>
                 <input
                   type="text"
@@ -80,15 +106,16 @@ export function SavedAddress() {
                 />
               </>
             ) : (
+              // Render the address details when not in edit mode.
               <div className="flex items-start space-x-3">
-                {/* Checkbox */}
+                {/* Checkbox for selecting the address (functionality can be extended) */}
                 <InputField
                   name=""
                   type="checkbox"
                   className="mt-1 mr-2 w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-purple-500"
                 />
 
-                {/* Address Details */}
+                {/* Display address details */}
                 <div className="flex flex-col">
                   <p className="font-semibold text-[1rem] 2xl:text-[1.3vw] ">
                     {address.name}
@@ -103,6 +130,7 @@ export function SavedAddress() {
           </div>
           <div className="text-green-600 hover:text-green-800 flex items-center gap-2">
             {editAddress === address.id ? (
+              // Render save button when in edit mode.
               <button
                 onClick={handleSave}
                 className="text-blue-600 hover:text-blue-800"
@@ -110,6 +138,7 @@ export function SavedAddress() {
                 Save
               </button>
             ) : (
+              // Render edit icon for switching to edit mode.
               <RiEdit2Fill
                 size={18}
                 onClick={() => handleAddressEdit(address)}
