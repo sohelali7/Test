@@ -12,6 +12,7 @@ export * from './TwitterIcon'
 export * from './InstagramIcon'
 export * from './PinterestIcon'
 export * from './ArrowRightIcon'
+export * from './PaymentIcon'
 
 
 

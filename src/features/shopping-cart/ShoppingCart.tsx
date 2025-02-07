@@ -29,7 +29,7 @@ const initialProducts: Product[] = [
     id: 2,
     name: "Red Capsicum",
     price: 14,
-    quantity: 1,
+    quantity: 5,
     image: ImageRegistry.RedChilli,
   },
 ];

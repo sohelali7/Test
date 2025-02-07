@@ -3,27 +3,18 @@
 import { Button, InputField } from "@/components";
 import { useState } from "react";
 import { RiShoppingBag3Fill } from "react-icons/ri";
-import { ImageRegistry } from "@/constants";
+import { products } from "@/constants/product";
 import Image from "next/image";
 
-const products = [
-  {
-    id: 1,
-    name: "Green Capsicum",
-    quantity: 5,
-    price: 70.0,
-    image: ImageRegistry.GreenChilli,
-  },
-  {
-    id: 2,
-    name: "Red Capsicum",
-    quantity: 1,
-    price: 14.0,
-    image: ImageRegistry.RedChilli,
-  },
-];
-
 const paymentMethods = ["COD", "Paypal", "Amazon Pay"];
+
+/**
+ * OrderSummary component displays a summary of the order, including the list
+ * of products, subtotal, shipping information, and total cost. It also allows
+ * the user to select a payment method and proceed to checkout.
+ *
+ * @returns {JSX.Element} The order summary component.
+ */
 export function OrderSummary() {
   const [paymentMethod, setPaymentMethod] = useState("COD");
 
@@ -122,9 +113,6 @@ export function OrderSummary() {
         widthClass="w-[100%] "
         leftIcon={
           <RiShoppingBag3Fill
-            // customMargin={2}
-            // width={25}
-            // height={25}
             size={20}
             fill="#ffff"
             className="2xl:w-10 2xl:h-10 2xl:mb-16 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
