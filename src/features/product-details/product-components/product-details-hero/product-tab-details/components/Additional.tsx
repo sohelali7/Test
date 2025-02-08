@@ -8,19 +8,25 @@ export function Additional() {
       <div className="w-full bg-white">
         <ul className="space-y-3">
           {productAttributes.map((item, index) => (
-            <li key={index} className="flex">
-              <span className="font-semibold w-32">{item.label}</span>
-              <span>{item.value}</span>
+            <li key={index} className="flex gap-4 ">
+              <span className="font-semibold text-[1.2rem] 2xl:text-[1.5vw]">
+                {item.label}
+              </span>
+              <span className="text-[1.2rem] 2xl:text-[1.5vw] text-priceColor ">
+                {item.value}
+              </span>
             </li>
           ))}
         </ul>
 
         {/* Tags row */}
         <div className="flex mt-4">
-          <span className="font-semibold">Tags:</span>
+          <span className="font-semibold text-[1.2rem] 2xl:text-[1.5vw]">
+            Tags:
+          </span>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag, index) => (
-              <span key={index} className="text-blue-600 underline">
+              <span key={index} className="text-priceColor underline">
                 {tag}
               </span>
             ))}

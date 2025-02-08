@@ -13,6 +13,8 @@ export * from './InstagramIcon'
 export * from './PinterestIcon'
 export * from './ArrowRightIcon'
 export * from './PaymentIcon'
+export * from './RightCircle'
+export * from './PriceTagIcon'
 
 
 
