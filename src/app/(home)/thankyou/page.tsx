@@ -1,9 +1,9 @@
-import {  ThankyouComponent } from "@/features";
+import {  Payment } from "@/features";
 
 export default function ThankyouPage() {
   return (
     <main>
-      <ThankyouComponent/>
+      <Payment/>
     </main>
   );
 }

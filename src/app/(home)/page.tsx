@@ -7,15 +7,16 @@ import {
   LimitedEdition,
   NewArrivals,
   OfferCategories,
-  Services,
+ 
 } from "@/features";
+import { Services } from "@/features/home/services";
 
 export default function HomePage() {
   return (
     <main>
       <OfferCategories />
       <HeroSection />
-      <Services />
+      <Services/>
       <FreshPicks />
       <NewArrivals />
       <Electronics />

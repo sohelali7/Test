@@ -2,43 +2,34 @@
 
 import { useState } from "react";
 import { HeadingTitle } from "@/components";
-import { MyShoppingCartProduct } from "./shopping-product-cart";
-import { ProductCouponCart } from "./product-coupon-cart";
-import { ProductTotalPayment } from "./product-totol-payment";
-import { ImageRegistry } from "@/constants";
-import { StaticImageData } from "next/image";
+import {
+  MyShoppingCartProduct,
+  ProductCouponCart,
+  ProductTotalPayment,
+} from "./cart-components";
+import { initialProducts, Product } from "@/constants";
 
-
-interface Product  {
-  id: number;
-  name: string;
-  price: number;
-  quantity: number;
-  image: StaticImageData;
-};
-
-const initialProducts: Product[] = [
-  {
-    id: 1,
-    name: "Green Capsicum",
-    price: 14,
-    quantity: 5,
-    image: ImageRegistry.GreenChilli,
-  },
-  {
-    id: 2,
-    name: "Red Capsicum",
-    price: 14,
-    quantity: 5,
-    image: ImageRegistry.RedChilli,
-  },
-];
-export function ShoppingCart() {
+/**
+ * ShoppingCart component manages the shopping cart functionality, including:
+ * - Displaying cart items
+ * - Applying a discount coupon
+ * - Calculating subtotal, discount, and total payment
+ *
+ * @returns JSX.Element representing the shopping cart page.
+ */
+export function ShoppingCart(): JSX.Element {
+  // State to manage products in the cart
   const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [coupon, setCoupon] = useState("");
-  const [discount, setDiscount] = useState(0);
+  // State to store entered coupon code
+  const [coupon, setCoupon] = useState<string>("");
+  // State to store discount percentage
+  const [discount, setDiscount] = useState<number>(0);
 
-  const applyCoupon = () => {
+  /**
+   * Handles coupon application.
+   * If the correct coupon code is entered, it applies a 30% discount.
+   */
+  const applyCoupon = (): void => {
     if (coupon === "FRENZY30") {
       setDiscount(0.3);
     } else {
@@ -47,21 +38,29 @@ export function ShoppingCart() {
     }
   };
 
-  const subtotal = products.reduce((sum, p) => sum + p.price * p.quantity, 0);
-  const total = subtotal - subtotal * discount;
+  // Calculate subtotal price
+  const subtotal: number = products.reduce(
+    (sum, p) => sum + p.price * p.quantity,
+    0
+  );
+
+  // Calculate total price after discount
+  const total: number = subtotal - subtotal * discount;
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
-      <div className="flex justify-center items-center ">
+      <div className="flex justify-center items-center">
         <HeadingTitle
           title="Cart -"
           subtitle="My Shopping Cart"
           products={false}
         />
       </div>
+
       {/* Main content area */}
       <div className="flex flex-col lg:flex-row gap-4 mt-6">
+        {/* Shopping Cart and Coupon Section */}
         <div className="flex-1">
           <MyShoppingCartProduct
             products={products}
@@ -75,6 +74,7 @@ export function ShoppingCart() {
           />
         </div>
 
+        {/* Payment Summary Section */}
         <ProductTotalPayment
           subtotal={subtotal}
           discount={discount}

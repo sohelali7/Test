@@ -1,8 +1,6 @@
 // import { HeadingTitle } from "@/components";
 import { HeadingTitle } from "@/components";
-import { BillingInformation } from "./billing-information";
-import { OrderSummary } from "./order-summary";
-import { SavedAddress } from "./saved-address";
+import { BillingInformation, OrderSummary, SavedAddress } from "./components";
 
 export function CheckoutCart() {
   return (

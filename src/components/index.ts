@@ -9,11 +9,9 @@ export * from "./footer";
 export * from "./upload-file-Input";
 export * from "./modal";
 export * from "./modal-overlay";
-export * from "./modal"
-export * from "./modal-overlay"
-export * from "./heading-title"
+export * from "./heading-title";
+export * from "./support-desk";
+export * from "./table";
 export * from "./rating"
 export * from "./categories"
-export * from "./table"
-export * from "./support-desk"
 export { RoleRedirectWrapper } from './role-redirect-wrapper';

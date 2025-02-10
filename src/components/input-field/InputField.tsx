@@ -55,7 +55,7 @@ export const InputField: FC<InputFieldProps> = ({
       {label && (
         <label
           htmlFor={name}
-          className={`block text-[1rem] 2xl:text-[1.1vw] text-gray-700 ${labelStyle} font-medium`}
+          className={`block text-[1rem] 2xl:text-[1.1vw] 2xl:mb-[0.7rem] text-gray-700 ${labelStyle} font-medium`}
         >
           {label} {required && <span className={"text-red-500"}>*</span>}
         </label>

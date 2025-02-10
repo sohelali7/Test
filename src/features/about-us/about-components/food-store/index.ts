@@ -1,0 +1,1 @@
+export {FoodStore} from "./FoodStore"
