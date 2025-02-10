@@ -1,11 +1,18 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import { ProductCategories, ProductRatings, ProductTags } from "@/constants";
 import { FilterIcon } from "@/features";
 import { Button } from "../button";
-// import { Rating } from "../rating";
+import { Rating } from "../rating";
+import { RxCross1 } from "react-icons/rx";
 
-export function ProductFilterSidebar() {
+interface ProductFilterSidebarProps {
+  setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export function ProductFilterSidebar({
+  setIsSidebarOpen,
+}: ProductFilterSidebarProps) {
   const [minPrice, setMinPrice] = useState(50);
   const [maxPrice, setMaxPrice] = useState(1500);
 
@@ -31,13 +38,18 @@ export function ProductFilterSidebar() {
   };
   return (
     <div>
-      <div className="mb-2">
+      <div className="mb-2 flex justify-between items-center">
         <Button
           variant="purple"
           title="Filter"
           rightIcon={<FilterIcon />}
           widthClass="w-25"
           heightClass="h-10"
+        />
+        <RxCross1
+          size={24}
+          className="text-xl flex lg:hidden cursor-pointer "
+          onClick={() => setIsSidebarOpen(false)}
         />
       </div>
       <div>
@@ -52,11 +64,12 @@ export function ProductFilterSidebar() {
                     type="radio"
                     value=""
                     name="list-radio"
-                    className="w-4 h-4 text-customLightPurple bg-gray-100 border-gray-300  dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                    className="w-4 h-4 border-purple-600 focus:ring-purple-500"
+                    style={{ accentColor: "#9333ea" }} // Tailwind purple-600 in HEX
                   />
-                  <label className="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
+                  <label className="w-full py-3 ms-2 text-sm font-medium text-black dark:text-black">
                     {data.label}{" "}
-                    <span className="text-gray-400">({data.count})</span>
+                    <span className="text-gray-500">({data.count})</span>
                   </label>
                 </div>
               </li>
@@ -64,32 +77,34 @@ export function ProductFilterSidebar() {
           ))}
         </ul>
       </div>
-      <div className="w-full bg-gray-400 h-[1px] my-"></div>
+      <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="w-full max-w-md mx-auto">
         <div className="flex justify-between items-center mb-2">
           <h2 className="text-lg font-semibold">Price</h2>
-          <button className="text-sm font-medium text-gray-500">
-            <span className="rotate-90 inline-block">^</span>
-          </button>
+          <button className="text-sm font-medium text-black"></button>
         </div>
 
         <div className="relative flex items-center mt-4">
+          {/* Min Price Slider */}
           <input
             type="range"
             min="50"
             max="1500"
             value={minPrice}
             onChange={handleMinChange}
-            className="absolute z-10 pointer-events-auto w-full h-1 bg-transparent appearance-none"
+            className="absolute z-10 w-full h-1 bg-transparent appearance-none accent-purple-500"
           />
+          {/* Max Price Slider */}
           <input
             type="range"
             min="50"
             max="1500"
             value={maxPrice}
             onChange={handleMaxChange}
-            className="absolute z-10 pointer-events-auto w-full h-1 bg-transparent appearance-none"
+            className="absolute z-10 w-full h-1 bg-transparent appearance-none accent-purple-500"
           />
+
+          {/* Track */}
           <div className="relative w-full h-1 bg-gray-300 rounded-full">
             <div
               className="absolute h-1 bg-purple-500 rounded-full"
@@ -100,30 +115,30 @@ export function ProductFilterSidebar() {
             ></div>
           </div>
         </div>
-        <p className="text-sm font-medium text-gray-700 mt-4">
-          Price: {minPrice} — {maxPrice}
+
+        <p className="text-sm font-medium text-black mt-4">
+          <span className="text-gray-500">Price:</span> {minPrice} — {maxPrice}
         </p>
       </div>
-      <div className="w-full bg-gray-400 h-[1px] my-4"></div>
+      <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="rating-filter">
         {" "}
         <h3 className="mb-2 font-bold ">Rating</h3>
-        <ul className="w-48 text-sm font-medium text-gray-900  dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+        <ul className="w-48 text-sm font-medium text-black  dark:bg-lightGray dark:border-lightGray dark:text-white">
           {ProductRatings.map((product) => (
             <>
               <li className="" key={product.id}>
                 <div className="flex items-center ps-3 gap-2">
                   <input
-                    id="vue-checkbox"
                     type="checkbox"
-                    defaultValue=""
-                    className="w-4 h-4  text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                    className="w-5 h-5 accent-purple-600 border-gray-300 rounded focus:ring-purple-500"
                   />
-                  {/* <Rating rating={Math.round(product.rating)} /> */}
+
+                  <Rating rating={Math.round(product.rating ?? 0)} />
 
                   <label
                     htmlFor="vue-checkbox"
-                    className="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+                    className="w-full py-3 ms-2 text-sm font-medium text-black dark:text-black"
                   >
                     {product.label}
                   </label>
@@ -133,7 +148,7 @@ export function ProductFilterSidebar() {
           ))}
         </ul>
       </div>
-      <div className="w-full bg-gray-400 h-[1px] my-4"></div>
+      <div className="w-full bg-gray-300 h-[1px] my-4"></div>
 
       <div className="tag-filter">
         {" "}
@@ -146,7 +161,7 @@ export function ProductFilterSidebar() {
               className={`px-3 py-1 text-sm rounded-full ${
                 selectedTags.includes(tag.id)
                   ? "bg-purple-600 text-white"
-                  : "bg-gray-200 text-gray-800"
+                  : "bg-lightGray text-black"
               }`}
             >
               {tag.label}

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
-import { ShopingIcon } from "@/features/icons/ShoppingIcon";
+import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
 
@@ -82,7 +82,7 @@ export function FreshPicks() {
                   </div>
 
                   <div className="rounded-full bg-lightGray p-2">
-                    <ShopingIcon />
+                    <ShoppingIcon />
                   </div>
                 </div>
               </>
