@@ -48,12 +48,52 @@ import GiftCard from "../../public/images/home/offer-category/gift-card.png"
 import HotDeals from "../../public/images/home/offer-category/hot-deals.png"
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png"
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png"
+
+/*checkout and shopping images  */
 import RedChilli from "../../public/images/home/checkout/red-chilli.png"
 import GreenChilli from "../../public/images/home/checkout/green-chilli.png"
 import Capsicum from "../../public/images/home/fresh-Pics/capsicum.png"
 import RedCapsicum from "../../public/images/home/fresh-Pics/red-capsicum.png"
 import SpongeGourd from "../../public/images/home/fresh-Pics/sponge-gourd.png"
-import Mango from "../../public/images/home/fresh-Pics/mango.png"
+
+///// Shopping Cart ///////
+import FoodStore from "../../public/images/about-us/food-store.png";
+import Shopping from "../../public/images/about-us/shopping.png";
+import ChooseUs from "../../public/images/about-us/choose-us.png";
+
+/* product images  */
+import cabbage from "../../public/images/product/cabbage.png"
+import cabbage1 from "../../public/images/product/cabbage1.png";
+import cabbage2 from "../../public/images/product/cabbage2.png";
+import cabbage3 from "../../public/images/product/cabbage3.png";
+import farmary from "../../public/images/product/farmary.png"
+import products from "../../public/images/product/product-delivery.png"
+import brinjal from "../../public/images/product/brinjal.png"
+import cauliflower from "../../public/images/product/cauliflower.png"
+import apple from "../../public/images/product/apple.png"
+import tomato from "../../public/images/product/tomato.png"
+import profile1 from "../../public/images/product/profile1.png"
+import profile2 from "../../public/images/product/profile2.png"
+import profile3 from "../../public/images/product/profile3.png"
+import profile4 from "../../public/images/product/profile4.png"
+
+
+/////////////////////About us //////////////
+import Testimonialprofile1 from "../../public/images/about-us/testimonial/profile-image-1.png";
+import Testimonialprofile2 from "../../public/images/about-us/testimonial/profile-image-2.png"
+
+
+/////////////brands//////////////////
+import Steps from "../../public/images/about-us/brands/steps.png"
+import Mango from "../../public/images/about-us/brands/mango-1.png"
+import Foodnetwork from "../../public/images/about-us/brands/foodnetwork.png"
+import FoodCoUk from "../../public/images/about-us/brands/foodCoUk.png"
+import Bookoff from "../../public/images/about-us/brands/bookoff-corporation-logo.png"
+import Gseries from "../../public/images/about-us/brands/Gseries.png"
+
+
+
+
 
 
 export const ImageRegistry = {
@@ -110,9 +150,39 @@ export const ImageRegistry = {
   RedChilli,
   GreenChilli,
   Capsicum,
-  Mango,
   RedCapsicum,
-  SpongeGourd
+  SpongeGourd,
+
+  /// About-us ////
+  FoodStore,
+  Shopping,
+  ChooseUs,
+  
+/* product images  */
+  cabbage,
+  cabbage1,
+  cabbage2,
+  cabbage3,
+  farmary,
+  products,
+  brinjal,
+  cauliflower,
+  apple,
+  tomato,
+  profile1,
+  profile2,
+  profile3,
+  profile4,
+
+  ///////testimonial//////
+  Testimonialprofile1,
+  Testimonialprofile2,
+
+//////brands//////////
+Steps,
+Mango,
+Foodnetwork,
+FoodCoUk,
+Bookoff,
+Gseries
 };
-
-

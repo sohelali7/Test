@@ -1,11 +1,8 @@
+import Image from "next/image";
 import { HeadingTitle, Rating } from "@/components";
 import { ClothingItems, SingleElectronic } from "@/constants";
-import Image from "next/image";
-import React from "react";
-
 
 export function Clothing() {
-
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
 

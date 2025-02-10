@@ -1,11 +1,7 @@
-import { Product } from '@/features'
-import React from 'react'
+import { ProductDetails } from "@/features";
 
-export default function ProductPage() {
-  return (
-    <main>
-      <Product/>
-    </main>
-  )
+export default function ProductPage(){
+    return (
+        <main><ProductDetails/></main>
+    )
 }
-

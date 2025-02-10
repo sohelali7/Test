@@ -54,14 +54,14 @@ export function MyShoppingCartProduct({
               return (
                 <div className="flex items-center gap-2 2xl:gap-4">
                   <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    width={200}
-                    height={50}
-                    className="w-full h-full"
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={200}
+                      height={50}
+                      className="w-full h-full"
                     />
-                    </div>
+                  </div>
                   {item.name}
                 </div>
               );
@@ -69,7 +69,7 @@ export function MyShoppingCartProduct({
               return `${item.price.toFixed(2)}`;
             case "Quantity":
               return (
-                <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-2xl ">
+                <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-2xl">
                   <div
                     // type="button"
                     className=" inline-flex justify-center items-center gap-x-2 2xl:p-[0.5rem] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
