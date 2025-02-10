@@ -18,8 +18,8 @@ import { Button } from "@/components";
  */
 export function ChatSupport() {
   return (
-    <div className="w-full md:w-[26rem] h-[26rem] 2xl:w-[40vw] 2xl:h-[30vw] flex justify-center mt-[1.2rem]">
-      <div className="w-full  bg-purple-100 p-4 flex flex-col items-center">
+    <div className="w-full md:w-[26rem] h-[26rem] 2xl:w-[40vw] 2xl:h-[28vw] flex justify-center mt-[1.2rem] 2xl:p-[1vw]">
+      <div className="w-full  bg-purple-100 p-4 2xl:px-[2vw] flex flex-col items-center">
         <FiMessageSquare
           className="w-[8rem] h-[8rem] 2xl:w-[8vw] 2xl:h-[8vw] text-purple-700 py-[2rem] 2xl:py-[2vw]"
           style={{ fill: "#6b46c1" }}
@@ -30,7 +30,7 @@ export function ChatSupport() {
         <p className="text-[1rem] 2xl:text-[1.3vw] font-semibold text-gray-700 text-center mt-2">
           End-to-end payments and financial management in a single solution.
         </p>
-        <div className="mt-[7rem] w-full">
+        <div className=" mt-[7rem] w-full ">
           <Button variant="teal" title="Chat Support" widthClass="w-full" />
         </div>
       </div>

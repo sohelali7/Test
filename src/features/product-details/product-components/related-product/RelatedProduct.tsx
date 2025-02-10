@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { products } from "@/constants/related-product";
 import Image from "next/image";
+import { Button, HeadingTitle, Rating } from "@/components";
+import { ArrowRightIcon } from "@/features/icons";
 
 // Component to display related products
 export function RelatedProduct() {
@@ -16,20 +18,32 @@ export function RelatedProduct() {
   const additionalProducts = products.slice(4);
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className=" px-4 py-4">
       {/* Section Heading */}
-      <div>
-        <h1 className="text-xl font-bold mb-6">Related Product</h1>
+      <div className="flex items-start">
+        <HeadingTitle
+          title="product -"
+          subtitle="Related Product"
+          products={false}
+        />
       </div>
 
       {/* Button to toggle additional products */}
       <div className="mt-8">
-        <button
+        <Button
           onClick={toggleShowMore}
           className="text-sm font-bold hover:underline focus:outline-none"
-        >
-          More Products
-        </button>
+        />
+        {/* More Products */}
+        <p className="flex items-center justify-end text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 mb-5">
+          More Products{" "}
+          <ArrowRightIcon
+            customMargin={2}
+            width={18}
+            height={18}
+            fill="#AF5AD0"
+          />
+        </p>
       </div>
 
       {/* Grid displaying the first four products */}
@@ -39,16 +53,32 @@ export function RelatedProduct() {
             key={products.id}
             className="bg-white rounded-lg overflow-hidden"
           >
-            <div className="relative w-full h-60">
-              <Image
-                src={products.image}
-                alt={products.name}
-                layout="fill"
-                objectFit="cover"
-              />
-            </div>
-            <div className="p-4">
-              <h2 className="text-xl font-semibold">{products.name}</h2>
+            <div className="border  border-[0.5] border-priceColor rounded-md">
+              <div className="relative w-full h-60 2xl:h-[37rem] ">
+                <Image
+                  src={products.image}
+                  alt={products.name}
+                  layout="fill"
+                  objectFit="contain"
+                />
+              </div>
+              <div className="p-4">
+                <h2 className="text-[1.2rem] 2xl:text-[1.5vw]  font-semibold">
+                  {products.name}
+                </h2>
+                <span>
+                  {" "}
+                  <Rating rating={Math.round(products.rating)} />
+                </span>
+
+                <span className="text-purple-500 text-[1.2rem] 2xl:text-[1.5vw]">
+                  ${products.price.toFixed(2)}
+                  <span className="text-priceColor line-through text-[1.2rem] 2xl:text-[1.5vw] ">
+                    {" "}
+                    ${products.oldprice.toFixed(2)}
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
         ))}

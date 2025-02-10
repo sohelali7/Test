@@ -24,7 +24,7 @@ const config: Config = {
         cream: "#F3EBE4",
         gray: "#E6E6E6",
         customButton :'#333333'
-        
+        priceColor: "#6C7275",
       },
     },
   },

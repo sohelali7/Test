@@ -24,6 +24,8 @@ export * from "./TruckIcon"
 export * from "./BagIcon"
 export * from "./UnionsIcon"
 
+export * from './RightCircle'
+export * from './PriceTagIcon'
 
 
 
