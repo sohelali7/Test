@@ -10,7 +10,7 @@ type TCustomIconProps = {
  * ---------------------------------------------------------------------------
  * A custom icon with a customizable width, height, and fill color.
  */
-export function ShopingIcon({
+export function ShoppingIcon({
   width = 20,
   height = 20,
   fill = "white", // default fill is white

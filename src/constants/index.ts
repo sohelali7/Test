@@ -8,6 +8,9 @@ export * from './electronic-products';
 export * from './clothing-items';
 export * from './offer-categories-data';
 export * from './sidebar-links';
+export * from './product-list-data';
+export * from './products-data';
+
 export * from "./shopping-cart"
 export * from "./order-history"
 export * from "./about-us"

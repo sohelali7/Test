@@ -1,7 +1,7 @@
-import { ProductDetails } from "@/features";
+import { Product } from "@/features";
 
 export default function ProductPage(){
     return (
-        <main><ProductDetails/></main>
+        <main><Product/></main>
     )
 }

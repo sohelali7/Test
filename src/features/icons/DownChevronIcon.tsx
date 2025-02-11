@@ -1,8 +1,8 @@
 import React from "react";
 
 type TCustomIconProps = {
-  width?: number;
-  height?: number;
+  // width?: number;
+  // height?: number;
   fill?: string;
 };
 
@@ -11,14 +11,14 @@ type TCustomIconProps = {
  * A close icon with a custom fill, width, and height.
  */
 export function DownChevronIcon({
-  width = 20,
-  height = 20,
+  // width = 20,
+  // height = 20,
   fill = "white", // default fill is white
 }: TCustomIconProps) {
   return (
     <svg
-      width={width}
-      height={height}
+      width=""
+      height=""
       viewBox="0 0 28 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -36,15 +36,15 @@ export function DownChevronIcon({
  * Small Chevron Down Icon.
  */
 export function SmallChevronDownIcon({
-  width = 7,
-  height = 4,
+  // width = 7,
+  // height = 4,
   fill = "white", // default fill is white
 }: TCustomIconProps) {
   return (
     <svg
-    className="ml-1"
-      width={width}
-      height={height}
+    className="2xl:w-[1vw] 2xl:h-[1vw] w-4 h-4"
+      width=""
+      height=""
       viewBox="0 0 7 4"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

@@ -5,6 +5,7 @@ export * from "./checkout-cart";
 export * from "./about-us";
 export * from "./payment";
 export * from "./product-details";
+export * from "./product";
 
 //////////Admin////////////////
 

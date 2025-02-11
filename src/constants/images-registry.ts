@@ -52,6 +52,9 @@ import VegetablesTrolley from "../../public/images/home/offer-category/vegetable
 /*checkout and shopping images  */
 import RedChilli from "../../public/images/home/checkout/red-chilli.png"
 import GreenChilli from "../../public/images/home/checkout/green-chilli.png"
+import Capsicum from "../../public/images/home/fresh-Pics/capsicum.png"
+import RedCapsicum from "../../public/images/home/fresh-Pics/red-capsicum.png"
+import SpongeGourd from "../../public/images/home/fresh-Pics/sponge-gourd.png"
 
 ///// Shopping Cart ///////
 import FoodStore from "../../public/images/about-us/food-store.png";
@@ -146,6 +149,9 @@ export const ImageRegistry = {
   Sofa,
   RedChilli,
   GreenChilli,
+  Capsicum,
+  RedCapsicum,
+  SpongeGourd,
 
   /// About-us ////
   FoodStore,
