@@ -28,6 +28,7 @@ const config: Config = {
         textGray:"#999999",
         customButton :'#333333',
         priceColor: "#6C7275",
+        textgraycolor:"#666666",
       },
     },
   },

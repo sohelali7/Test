@@ -1,1 +1,1 @@
-export {MyShoppingCartProduct} from "./MyShoppingCartProduct"
+export {ShoppingCartProduct} from "./ShoppingCartProduct"
