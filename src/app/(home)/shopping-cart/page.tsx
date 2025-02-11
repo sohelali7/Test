@@ -1,9 +1,9 @@
-// import { ShoppingCart } from "@/features";
+import { ShoppingCart } from "@/features";
 
 export default function ShoppingCartPage() {
   return (
     <main>
-      {/* <ShoppingCart /> */}
+      <ShoppingCart />
     </main>
   );
 }
