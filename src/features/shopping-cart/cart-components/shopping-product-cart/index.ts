@@ -1,0 +1,1 @@
+export {MyShoppingCartProduct} from "./MyShoppingCartProduct"

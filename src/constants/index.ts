@@ -6,9 +6,14 @@ export * from './services-data';
 export * from './support-links';
 export * from './electronic-products';
 export * from './clothing-items';
-export * from './offer-catagories-data';
+export * from './offer-categories-data';
+export * from './sidebar-links';
+export * from './product-list-data';
+export * from './products-data';
 
-// export { default as CATEGORIES } from './categories';
+export * from "./shopping-cart"
+export * from "./order-history"
+export * from "./about-us"
 
 
 

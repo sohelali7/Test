@@ -1,2 +1,16 @@
-export * from './home'
-export * from './icons'
+export * from "./home";
+export * from "./icons";
+export * from "./shopping-cart";
+export * from "./checkout-cart";
+export * from "./about-us";
+export * from "./payment";
+export * from "./product-details";
+export * from "./term-condition"
+export * from "./privacy-policy"
+export * from "./clean-services"
+export * from "./product";
+
+//////////Admin////////////////
+
+export * from "./account-from";
+export * from "./order-history";

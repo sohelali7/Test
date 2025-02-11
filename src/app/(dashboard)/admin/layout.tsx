@@ -1,9 +1,17 @@
 import "../../globals.css";
 import { ReactQueryProvider } from "@/services/react-query";
-import { RoleRedirectWrapper, SidebarLayout } from "@/components";
+import {
+  Footer,
+  Header,
+  Categories,
+  HeadingTitle,
+  RoleRedirectWrapper,
+  SidebarLayout,
+  SupportDesk,
+} from "@/components";
 import { Montserrat } from "next/font/google";
 import { Metadata } from "next";
-import { UserIcon } from "@/features";
+import { sidebarLinks } from "@/constants";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -14,15 +22,6 @@ export const metadata: Metadata = {
   description: "This is carpet market web app",
 };
 
-const sidebarLinks = [
-  {
-    name: "Dashboard",
-    path: "/admin/dashboard",
-    grayIcon: <UserIcon/>,
-    blackIcon: <UserIcon/>,
-  }
-];
-
 export default function RootAdminLayout({
   children,
 }: Readonly<{
@@ -31,12 +30,27 @@ export default function RootAdminLayout({
   return (
     <ReactQueryProvider hasDevTools={false}>
       <html lang="en">
-        <body className={`${montserrat.className} flex justify-between`}>
-          <RoleRedirectWrapper allowedRoles={["admin"]} redirectTo="/">
-            <SidebarLayout sidebarLinks={sidebarLinks}>
-              {children}
-            </SidebarLayout>
-          </RoleRedirectWrapper>
+        <body
+          className={`${montserrat.className} flex flex-col justify-between`}
+        >
+          <Header />
+          <Categories />
+          <div className="px-2 md:px-10 2xl:px-[6vw]">
+            <div className="py-[2vw]">
+              <HeadingTitle
+                title="Settings"
+                subtitle="Dashboard"
+                products={false}
+              />
+            </div>
+            <RoleRedirectWrapper>
+              <SidebarLayout sidebarLinks={sidebarLinks}>
+                {children}
+              </SidebarLayout>
+            </RoleRedirectWrapper>
+          </div>
+          <SupportDesk />
+          <Footer />
         </body>
       </html>
     </ReactQueryProvider>
