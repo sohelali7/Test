@@ -3,6 +3,7 @@ import { ImageRegistry } from "./images-registry";
 
 interface ProductInterface {
   id: number;
+  slug:string;
   name: string;
   category: string;
   price: string;
@@ -10,11 +11,13 @@ interface ProductInterface {
   image: StaticImageData
   rating: number;
   inStock: boolean;
+
 }
 
 export const ProductsData:ProductInterface[] = [
   {
     id: 1,
+    slug:"potatoes",
     name: "Potatoes",
     category: "Vegetables",
     price: "$199.00",
@@ -25,6 +28,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 2,
+    slug:"basil-leaves",
     name: "Basil Leaves",
     category: "Vegetables",
     price: "$199.00",
@@ -35,6 +39,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 3,
+    slug:"corn",
     name: "Corn",
     category: "Vegetables",
     price: "$199.00",
@@ -45,7 +50,8 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 4,
-    name: "Brinjel",
+    slug:"brinjal",
+    name: "Brinjal",
     category: "Vegetables",
     price: "$199.00",
     originalPrice: "$400.00",
@@ -55,6 +61,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 5,
+    slug:"cauli-flower",
     name: "Cauliflower",
     category: "Vegetables",
     price: "$199.00",
@@ -65,6 +72,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 6,
+    slug:"green-apples",
     name: "Green Apples",
     category: "Fresh Fruit",
     price: "$199.00",
@@ -75,6 +83,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 7,
+    slug:"green-capsicum",
     name: "Green Capsicum",
     category: "Vegetables",
     price: "$199.00",
@@ -84,7 +93,8 @@ export const ProductsData:ProductInterface[] = [
     inStock: true,
   },
   {
-    id: 8, // Corrected ID value
+    id: 8, 
+    slug:"green-chilli",
     name: "Green Chilli",
     category: "Vegetables",
     price: "$199.00",
@@ -95,6 +105,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 9,
+    slug:"sponge-gourd",
     name: "Sponge Gourd",
     category: "Vegetables",
     price: "$199.00",
@@ -105,6 +116,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 10,
+    slug:"cauli-flower",
     name: "CauliFlower",
     category: "Vegetables",
     price: "$199.00",
@@ -115,6 +127,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 11,
+    slug:"leady-finger",
     name: "LeadyFinger",
     category: "Vegetables",
     price: "$199.00",
@@ -125,6 +138,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 12,
+    slug:"red-capsicum",
     name: "Red Capsicum",
     category: "Vegetables",
     price: "$199.00",
@@ -135,6 +149,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 13,
+    slug:"red-chilli",
     name: "Red Chilli",
     category: "Vegetables",
     price: "$199.00",
@@ -145,6 +160,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 14,
+    slug:"tomato",
     name: "Tomato",
     category: "Vegetables",
     price: "$199.00",
@@ -155,6 +171,7 @@ export const ProductsData:ProductInterface[] = [
   },
   {
     id: 15,
+    slug:"mango",
     name: "Mango",
     category: "Fresh Fruit",
     price: "$199.00",

@@ -15,5 +15,4 @@ export * from "./rating"
 export * from "./categories"
 export * from "./table"
 export * from "./support-desk"
-export * from "./product-filter-sidebar"
 export { RoleRedirectWrapper } from './role-redirect-wrapper';

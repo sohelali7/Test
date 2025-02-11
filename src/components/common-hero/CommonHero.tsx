@@ -3,11 +3,12 @@ import { NextArrowIcon } from "@/features/icons/NextArrowIcon";
 import Link from "next/link";
 import React from "react";
 
-interface BreadcrumbHeaderProps {
-  breadcrumbs: { label: string; href?: string }[]; // Array of breadcrumb links
+// Array of breadcrumb links
+interface IBreadcrumbHeaderProps {
+  breadcrumbs: { label: string; href?: string }[]; 
 }
 
-export function  CommonHero({ breadcrumbs}:BreadcrumbHeaderProps){
+export function  CommonHero({ breadcrumbs}:IBreadcrumbHeaderProps){
   return (
     <div className="common-hero-container flex justify-start items-center px-4 md:px-10 xl:px-[6vw] py-4 lg:py-[2vw]">
         <nav className="text-sm ">

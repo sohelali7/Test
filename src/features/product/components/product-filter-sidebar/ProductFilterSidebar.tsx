@@ -2,32 +2,37 @@
 import React, { useState } from "react";
 import { ProductCategories, ProductRatings, ProductTags } from "@/constants";
 import { FilterIcon } from "@/features";
-import { Button } from "../button";
-import { Rating } from "../rating";
 import { RxCross1 } from "react-icons/rx";
+import { Button, Rating } from "@/components";
 
-interface ProductFilterSidebarProps {
+//setIsSidebarOpen: Function to toggle the visibility of the sidebar.
+interface IProductFilterSidebarProps {
   setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export function ProductFilterSidebar({
   setIsSidebarOpen,
-}: ProductFilterSidebarProps) {
+}: IProductFilterSidebarProps) {
+  //state for set min price and max price for range slider
   const [minPrice, setMinPrice] = useState(50);
   const [maxPrice, setMaxPrice] = useState(1500);
 
+  //state for select popular tags
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  //function for min price change for range slider
   const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = Math.min(Number(e.target.value), maxPrice - 1);
     setMinPrice(value);
   };
 
+  //function for max price change for range slider
   const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = Math.max(Number(e.target.value), minPrice + 1);
     setMaxPrice(value);
   };
 
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-
+  //function for popular tags select
   const handleTagClick = (id: string) => {
     setSelectedTags(
       (prev) =>
@@ -53,12 +58,14 @@ export function ProductFilterSidebar({
         />
       </div>
       <div>
-        <h3 className="mb-2 font-bold ">All Categories</h3>
-        <ul className="w-48 ">
+        <h3 className="mb-2 font-bold text-[1rem] 2xl:text-[1vw] ">
+          All Categories
+        </h3>
+        <ul className="w-full ">
           {ProductCategories.map((data) => (
             <>
               <li className="w-full " key={data.id}>
-                <div className="flex items-center ps-3">
+                <div className="flex items-center ">
                   <input
                     id="list-radio-license"
                     type="radio"
@@ -67,7 +74,7 @@ export function ProductFilterSidebar({
                     className="w-4 h-4 border-purple-600 focus:ring-purple-500"
                     style={{ accentColor: "#9333ea" }} // Tailwind purple-600 in HEX
                   />
-                  <label className="w-full py-3 ms-2 text-sm font-medium text-black dark:text-black">
+                  <label className="w-full py-3 ms-2 text-[0.9rem] 2xl:text-[0.9vw] font-medium text-black dark:text-black">
                     {data.label}{" "}
                     <span className="text-gray-500">({data.count})</span>
                   </label>
@@ -80,8 +87,10 @@ export function ProductFilterSidebar({
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="w-full max-w-md mx-auto">
         <div className="flex justify-between items-center mb-2">
-          <h2 className="text-lg font-semibold">Price</h2>
-          <button className="text-sm font-medium text-black"></button>
+          <h2 className="text-lg font-semibold text-[1rem] 2xl:text-[1vw]">
+            Price
+          </h2>
+          <button className="text-[0.9rem] 2xl:text-[1vw] font-medium text-black"></button>
         </div>
 
         <div className="relative flex items-center mt-4">
@@ -123,12 +132,12 @@ export function ProductFilterSidebar({
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="rating-filter">
         {" "}
-        <h3 className="mb-2 font-bold ">Rating</h3>
-        <ul className="w-48 text-sm font-medium text-black  dark:bg-lightGray dark:border-lightGray dark:text-white">
+        <h3 className="mb-2 font-bold text-[1rem] 2xl:text-[1vw]">Rating</h3>
+        <ul className="w-full text-sm font-medium text-black  dark:bg-lightGray dark:border-lightGray dark:text-white">
           {ProductRatings.map((product) => (
             <>
               <li className="" key={product.id}>
-                <div className="flex items-center ps-3 gap-2">
+                <div className="flex items-center gap-2 text-center">
                   <input
                     type="checkbox"
                     className="w-5 h-5 accent-purple-600 border-gray-300 rounded focus:ring-purple-500"
@@ -138,7 +147,7 @@ export function ProductFilterSidebar({
 
                   <label
                     htmlFor="vue-checkbox"
-                    className="w-full py-3 ms-2 text-sm font-medium text-black dark:text-black"
+                    className="py-3 text-[0.9rem] 2xl:text-[0.9vw] font-medium text-black dark:text-black"
                   >
                     {product.label}
                   </label>
@@ -152,13 +161,15 @@ export function ProductFilterSidebar({
 
       <div className="tag-filter">
         {" "}
-        <h3 className="mb-3 font-bold ">Popular tag</h3>
+        <h3 className="mb-3 font-bold text-[1rem] 2xl:text-[1vw]">
+          Popular tag
+        </h3>
         <div className="flex flex-wrap gap-3">
           {ProductTags.map((tag) => (
             <button
               key={tag.id}
               onClick={() => handleTagClick(tag.id)}
-              className={`px-3 py-1 text-sm rounded-full ${
+              className={`px-3 py-1 text-[0.9rem] 2xl:text-[0.9vw] rounded-full ${
                 selectedTags.includes(tag.id)
                   ? "bg-purple-600 text-white"
                   : "bg-lightGray text-black"
