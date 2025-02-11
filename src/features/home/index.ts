@@ -1,6 +1,6 @@
 export * from "./offer-categories"
 export * from "./hero-section"
-export * from "./services"
+export * from "./services-component"
 export * from "./fresh-picks"
 export * from "./new-arrivals"
 export * from "./electronics"
