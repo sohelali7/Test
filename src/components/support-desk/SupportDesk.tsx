@@ -11,10 +11,10 @@ export function SupportDesk() {
             className="text-center flex flex-col items-center justify-center  p-4 "
           >
             <span className="mb-2">{data?.icon}</span>
-            <h1 className="mt-2 font-bold md:text-[20px] text-[15px]">
+            <h1 className="mt-2 font-bold md:text-[20px] text-[15px] 2xl:text-[1vw]">
               {data?.title}
             </h1>
-            <p className="mt-2 font-light md:text-[16px] text-[14px]">
+            <p className="mt-2 font-light md:text-[16px] text-[14px] 2xl:text-[0.9vw]">
               {data?.subTitle}
             </p>
           </div>

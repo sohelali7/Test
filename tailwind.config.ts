@@ -2,6 +2,7 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/features/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -23,6 +24,8 @@ const config: Config = {
         lightPurple: "#EAE5F1",
         cream: "#F3EBE4",
         gray: "#E6E6E6",
+        darkGray: "#E6E6E6",
+        textGray:"#999999",
         customButton :'#333333',
         priceColor: "#6C7275",
       },

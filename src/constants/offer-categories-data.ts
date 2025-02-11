@@ -16,48 +16,48 @@ export const OfferCategoriesData: OfferCategories[] = [
     image: ImageRegistry.HotDeals,
     title: "Hot Deals",
     bgColor: "lightPink",
-    className:"5"
+    className:"p-5 2xl:p-[2vw]"
   },
   {
     id: 2,
     image: ImageRegistry.NewArrivals,
     title: "New Arrivals",
     bgColor: "lightBlue",
-    className:"5"
+    className:"p-5 2xl:p-[2vw]"
   },
   {
     id: 3,
     image: ImageRegistry.DailyDeals,
     title: "Daily Deals",
     bgColor: "paleAqua",
-    className:"5"
+    className:"p-5 2xl:p-[2vw]"
   },
   {
     id: 4,
     image: ImageRegistry.GiftCard,
     title: "Gift Card",
     bgColor: "pink",
-    className:"5"
+    className:"p-5 2xl:p-[2vw]"
   },
   {
     id: 5,
     image: ImageRegistry.ChairSofa,
     title: "25% Off",
     bgColor: "pink",
-    className:"2"
+    className:"p-2 2xl:p-[0.7vw]"
   },
   {
     id: 6,
     image: ImageRegistry.VegetablesTrolley,
     title: "10% Off",
     bgColor: "pink",
-    className:"2"
+    className:"p-2 2xl:p-[0.7vw]"
   },
   {
     id: 7,
     image: ImageRegistry.Mobile,
     title: "10% Off",
     bgColor: "cream",
-    className:"2"
+    className:"p-2 2xl:p-[0.7vw]"
   },
 ];
