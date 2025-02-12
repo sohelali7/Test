@@ -20,7 +20,7 @@ export function Categories() {
             <div key={category.id} className="relative ">
               <button
                 onClick={() => toggleDropdown(category.id)}
-                className="w-max 2xl:gap-[0.5vw] gap-2 text-[16px]  2xl:text-[1vw] font-medium flex items-center "
+                className="w-max 2xl:gap-[0.5vw] gap-2 lg:text-[1rem]  2xl:text-[1vw] text-[0.9rem] font-medium flex items-center "
               >
                 <p>{category.name}</p>
                 <SmallChevronDownIcon />
