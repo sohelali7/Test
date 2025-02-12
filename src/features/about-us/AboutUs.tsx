@@ -13,7 +13,7 @@ import {
  *
  * @returns JSX.Element representing the About Us page layout.
  */
-export function AboutUsView(): JSX.Element {
+export function AboutUs(): JSX.Element {
   return (
     <div>
       <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
