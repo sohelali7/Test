@@ -1,1 +1,1 @@
-export {AboutUsView} from "./AboutUsView"
+export {AboutUs} from "./AboutUs"

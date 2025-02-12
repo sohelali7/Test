@@ -46,7 +46,7 @@ export const Button: React.FC<ButtonProps> = ({
       "border border-black text-black hover:bg-black hover:text-white",
     secondary: "bg-gray-500 text-white hover:bg-gray-600",
     "secondary-outline":
-      "border border-gray-500 text-gray-500 hover:bg-gray-500 ",
+      "border border-gray-500 text-gray-500 hover:bg-gray-500",
 
     danger: "bg-red-500 text-white hover:bg-red-600",
     "danger-outline":

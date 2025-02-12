@@ -37,7 +37,7 @@ interface CartProductsProps {
  *
  * @returns JSX.Element representing the table of products in the cart.
  */
-export function MyShoppingCartProduct({
+export function ShoppingCartProduct({
   products,
   setProducts,
 }: CartProductsProps) {
@@ -102,7 +102,7 @@ export function MyShoppingCartProduct({
                 return (
                   <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-2xl ">
                     <div
-                      className="inline-flex justify-center items-center gap-x-2 2xl:p-[0.5rem] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
+                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
                       onClick={() => updateQuantity(item.id, -1)}
                       aria-label="Decrease"
                     >
@@ -112,7 +112,7 @@ export function MyShoppingCartProduct({
                       {item.quantity}
                     </div>
                     <div
-                      className="inline-flex justify-center items-center gap-x-2 2xl:p-[0.5rem] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
+                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
                       onClick={() => updateQuantity(item.id, 1)}
                       aria-label="Increase"
                     >
@@ -141,8 +141,8 @@ export function MyShoppingCartProduct({
       <div className="flex justify-center items-center py-[1rem] border-b border-x border-gray ">
         <Button
           variant="secondary"
-          title="Apply Coupon"
-          heightClass="h-[3rem]"
+          title="Return to Shop"
+          heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw]"
         />
       </div>
     </div>
