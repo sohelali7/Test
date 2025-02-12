@@ -18,7 +18,7 @@ interface CartProductsProps {
   setProducts: (products: IProduct[]) => void;
 }
 
-export function MyShoppingCartProduct({
+export function ShoppingCartProduct({
   products,
   setProducts,
 }: CartProductsProps) {
