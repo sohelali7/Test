@@ -18,32 +18,33 @@ export function RelatedProduct() {
   const additionalProducts = products.slice(4);
 
   return (
-    <div className=" px-4 py-4">
+    <div className="py-5 2xl:py-[1.25vw]">
       {/* Section Heading */}
-      <div className="flex items-start">
-        <HeadingTitle
-          title="product -"
-          subtitle="Related Product"
-          products={false}
-        />
-      </div>
-
-      {/* Button to toggle additional products */}
-      <div className="mt-8">
-        <Button
-          onClick={toggleShowMore}
-          className="text-sm font-bold hover:underline focus:outline-none"
-        />
-        {/* More Products */}
-        <p className="flex items-center justify-end text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 mb-5">
-          More Products{" "}
-          <ArrowRightIcon
-            customMargin={2}
-            width={18}
-            height={18}
-            fill="#AF5AD0"
+      <div className="flex justify-between items-center ">
+        <div className="flex items-start">
+          <HeadingTitle
+            title="product -"
+            subtitle="Related Product"
+            products={false}
           />
-        </p>
+        </div>
+        {/* Button to toggle additional products */}
+        <div>
+          <Button
+            onClick={toggleShowMore}
+            className="text-sm 2xl:text-[1.3vw] font-bold hover:underline focus:outline-none"
+          />
+          {/* More Products */}
+          <p className="flex items-center justify-end text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 mb-5">
+            More Products{" "}
+            <ArrowRightIcon
+              customMargin={2}
+              width={18}
+              height={18}
+              fill="#AF5AD0"
+            />
+          </p>
+        </div>
       </div>
 
       {/* Grid displaying the first four products */}

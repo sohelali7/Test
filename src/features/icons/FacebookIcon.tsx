@@ -15,7 +15,7 @@ export function FacebookIcon({
   width = 24,
   height = 24,
   fill = "white",
-  background = "#1dc4c4",
+  background = "",
 }: TFacebookIconProps) {
   return (
     <svg
