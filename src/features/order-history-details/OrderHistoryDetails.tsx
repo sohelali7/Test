@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { initialProducts, Product, } from "@/constants";
+import { initialProducts, Product } from "@/constants";
 import {
   AddressCard,
   OrderDetails,
@@ -8,7 +8,6 @@ import {
   ProgressBar,
 } from "./components";
 import { addressDataArray } from "@/constants/order-history-details";
-
 
 interface AddressData {
   title: string;
@@ -50,16 +49,20 @@ export function OrderHistoryDetails() {
           <ProgressBar />
         </div>
         <OrderDetails products={products} setProducts={setProducts} />
-        <OrderTotalPayment
-          subtotal={subtotal}
-          discount={discount}
-          total={total}
-        />
-        <div className="p-6 flex gap-4">
+       <div className="flex flex-col md:flex-row justify-between items-center ">
+        <div className="flex gap-2">
           {addressDataArray.map((item: AddressData, index: number) => (
             <AddressCard key={index} {...item} />
           ))}
         </div>
+        <div>
+          <OrderTotalPayment
+            subtotal={subtotal}
+            discount={discount}
+            total={total}
+          />
+        </div>
+       </div>
       </div>
     </div>
   );

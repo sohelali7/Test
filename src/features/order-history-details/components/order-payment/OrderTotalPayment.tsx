@@ -1,7 +1,5 @@
 "use client";
 
-import { Button } from "@/components";
-
 // Interface defining the props for the CartSummary component.
 interface CartSummaryProps {
   /** The subtotal amount of all products in the cart. */
@@ -33,7 +31,7 @@ export function OrderTotalPayment({
   // };
 
   return (
-    <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">
+    <div className="w-full  border-2  border-lightGray p-4 rounded-lg  bg-white">
       <h2 className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] mb-[1rem] 2xl:my-[2vw]">
         Cart Total
       </h2>
@@ -79,14 +77,6 @@ export function OrderTotalPayment({
           ${total.toFixed(2)}
         </span>
       </p>
-
-      {/* Checkout Button */}
-      <Button
-        variant="teal"
-        title="Check out"
-        widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"
-        // onClick={handleNavigation}
-      />
     </div>
   );
 }

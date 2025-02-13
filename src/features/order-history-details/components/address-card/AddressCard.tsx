@@ -16,8 +16,8 @@ export function AddressCard({
   phone,
 }: AddressCardProps) {
   return (
-    <div className="w-full md:w-1/2 p-4 border-r">
-      <h2 className="text-lg font-semibold mb-2">{title}</h2>
+    <div className="w-full p-2 border-r ">
+      <h2 className="text-lg font-semibold mb-2 border-b">{title}</h2>
       <p className="font-semibold">{name}</p>
       <p className="text-gray-600">{address}</p>
       <p className="text-gray-600 mt-2">
