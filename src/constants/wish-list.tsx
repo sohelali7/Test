@@ -1,4 +1,10 @@
 import { ImageRegistry } from "@/constants";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  PinterestIcon,
+  TwitterIcon,
+} from "@/features";
 import { StaticImageData } from "next/image";
 
 export interface WishListItem {
@@ -30,5 +36,24 @@ export const initialWishList: WishListItem[] = [
     price: 12,
     stock: "in stock",
     image: ImageRegistry.GreenChilli,
+  },
+];
+
+export const Icons = [
+  { id: 1, component: FacebookIcon, props: { width: 20, height: 20 } },
+  {
+    id: 2,
+    component: TwitterIcon,
+    props: { fill: "black", width: 20, height: 20 },
+  },
+  {
+    id: 3,
+    component: PinterestIcon,
+    props: { fill: "black", width: 20, height: 20 },
+  },
+  {
+    id: 4,
+    component: InstagramIcon,
+    props: { fill: "black", width: 20, height: 20 },
   },
 ];
