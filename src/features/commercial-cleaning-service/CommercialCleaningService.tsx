@@ -1,6 +1,7 @@
 import { Button, HeadingTitle, Rating } from "@/components";
 import Image from "next/image";
 import { service } from "@/constants/commercial-service";
+import { RiShoppingBag3Fill } from "react-icons/ri";
 
 /**
  * CommercialCleaningService Component
@@ -19,7 +20,7 @@ export function CommercialCleaningService() {
       </div>
 
       {/* Service Packages Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
         {service.map((service) => (
           <div
             key={service.id}
@@ -36,23 +37,27 @@ export function CommercialCleaningService() {
 
             {/* Service Details */}
             <div className="p-5">
-              <h2 className="font-semibold text-gray-800">{service.title}</h2>
-              <p className="text-priceColor text-sm mt-2">
+              <h2 className="font-semibold text-[1rem] 2xl:text-[1.2vw] text-gray-800">
+                {service.title}
+              </h2>
+              <p className="text-priceColor text-[1rem] 2xl:text-[0.9vw] text-wrap mt-2">
                 {service.description}
               </p>
 
               {/* Price and Add to Cart Button */}
-              <div className="flex flex-col md:flex-row justify-between items-center">
+              <div className="flex flex-col lg:flex-row justify-between items-start">
                 <div>
                   {/* Uncomment this line to include ratings */}
-                  <p className="mb-1">
-                    {" "}
-                    <Rating rating={service.rating} />{" "}
+                  <p className="mb-1 flex self-start">
+                    
+                    <Rating rating={service.rating}  />
                   </p>
-                  <p className="text-purple-600 mt-2">{service.price}</p>
+                  <p className="text-purple-600 text-[1rem] 2xl:text-[0.9vw] mt-2">
+                    {service.price}
+                  </p>
                 </div>
-                <div>
-                  <Button title="Add to cart" variant="teal" />
+                <div className="py-[1rem]">
+                  <Button title="Add to cart" variant="teal"  leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}/>
                 </div>
               </div>
             </div>

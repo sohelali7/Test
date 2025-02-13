@@ -22,7 +22,7 @@ export const product = {
   sku: "2,51,594",
   rating: 5,
   review: 4,
-  brand: { name: "Jamong", logo: ImageRegistry.farmary },
+  brand: {logo: ImageRegistry.farmary },
   images: [
     ImageRegistry.cabbage,
     ImageRegistry.cabbage1,

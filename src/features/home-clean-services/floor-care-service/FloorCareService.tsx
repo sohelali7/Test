@@ -29,7 +29,7 @@ export function FloorCareService() {
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
-        <div>
+        <div className="">
           <Image
             src={selectedImage}
             alt={productData.name}
@@ -38,7 +38,7 @@ export function FloorCareService() {
             className="w-full max-w-md object-contain h-[70vh]"
           />
         </div>
-        <div className="flex flex-row md:flex-col justify-center gap-2 mt-4">
+        <div className="flex flex-row md:flex-col absolute left-[3%] justify-center gap-2 mt-4">
           {products.images.map((img, index) => (
             <div key={index} className="h-16 w-full 2xl:h-[4vw]">
               <Image
@@ -92,7 +92,7 @@ export function FloorCareService() {
 
         <div className="flex flex-row justify-start items-center gap-5">
           {/* Quantity Selector */}
-          <div className="flex justify-center 2xl:p-2 p-[.5rem] items-center gap-2 border-2 border-lightGray rounded-full">
+          <div className="flex justify-center 2xl:p-2 p-[.3rem] items-center gap-2 border-2 border-lightGray rounded-full">
             <div
               className="inline-flex justify-center items-center gap-x-2 p-2 text-[1.2rem] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none"
               onClick={() => updateQuantity(-1)}
@@ -122,7 +122,7 @@ export function FloorCareService() {
 
           {/* Wishlist Button */}
           <div className="bg-[#e4f7f7] rounded-full p-3">
-            <HeartIcon fill="#1dc4c4" />
+            <HeartIcon fill="#1dc4c4" customSize=""/>
           </div>
         </div>
 

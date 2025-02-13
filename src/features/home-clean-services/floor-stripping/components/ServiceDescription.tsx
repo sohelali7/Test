@@ -3,9 +3,9 @@ import { RightCircleIcon } from "@/features/icons";
 
 export function ServiceDescription() {
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+    <main className="flex flex-col items-center justify-center bg-gray-50">
       {/* Container with responsive max-width */}
-      <div className="w-full px-4 py-8">
+      <div className="w-full px-4 ">
         {/* Render paragraphs */}
         {paragraph.map((text, index) => (
           <p

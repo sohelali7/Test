@@ -1,11 +1,12 @@
-import { FaCreditCard, FaTruck, FaBox, FaShieldAlt } from "react-icons/fa";
-import { CiUser } from "react-icons/ci";
-import { AiOutlineShoppingCart } from "react-icons/ai";
+// import {  FaShieldAlt } from "react-icons/fa";
+// import { CiUser } from "react-icons/ci";
+// import { AiOutlineShoppingCart } from "react-icons/ai";
+import { AccountIcon, DeliveryIcon, PolicyIcon, ReturnIcon,   Shopping,   WalletIcon } from "@/features";
 export const tabs = [
-  { name: "Account", icon: CiUser },
-  { name: "Shopping", icon: AiOutlineShoppingCart },
-  { name: "Payment", icon: FaCreditCard },
-  { name: "Delivery", icon: FaTruck },
-  { name: "Return", icon: FaBox },
-  { name: "Policy", icon: FaShieldAlt },
+  { name: "Account", icon: AccountIcon },
+  { name: "Shopping", icon: Shopping},
+  { name: "Payment", icon: WalletIcon },
+  { name: "Delivery", icon: DeliveryIcon },
+  { name: "Return", icon: ReturnIcon },
+  { name: "Policy", icon: PolicyIcon },
 ];

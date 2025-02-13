@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { product, Icons } from "@/constants";
+import { product } from "@/constants/product-details-hero";
+import { Icons } from "@/constants/product-details-hero";
 import { Button, Rating } from "@/components";
 import { RiShoppingBag3Fill } from "react-icons/ri";
 import { HeartIcon } from "@/features/icons";
@@ -86,13 +87,13 @@ export function ProductDetailsHero() {
 
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
-          <span className="line-through text-priceColor">
+          <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
             ${productData.oldPrice.toFixed(2)}
           </span>
-          <span className="font-semibold text-purple-500">
+          <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
             ${productData.price.toFixed(2)}
           </span>
-          <span className="text-red-500 bg-red-50 px-2 py-1 rounded-xl">
+          <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {productData.discount}% OFF
           </span>
         </div>
@@ -100,17 +101,17 @@ export function ProductDetailsHero() {
         {/* Brand Info */}
         <div className="flex md:justify-between justify-start flex-col md:flex-row space-y-2">
           <div className="flex items-center gap-2">
-            <span>Brand: {productData.brand.name}</span>
+            <span className="text-[1rem] 2xl:text-[1.2vw]">Brand:</span>
             <Image
               src={productData.brand.logo}
-              alt={productData.brand.name}
+              alt={""}
               width={100}
               height={100}
             />
           </div>
           {/* Share Icons */}
           <div className="flex items-center gap-2">
-            <span>Share item:</span>
+            <span className="text-[1rem] 2xl:text-[1.2vw]">Share item:</span>
             {Icons.map((icon, index) => {
               const IconComponent = icon.component;
               return (
@@ -126,18 +127,20 @@ export function ProductDetailsHero() {
         </div>
 
         {/* Product Description */}
-        <p className="text-priceColor">{productData.description}</p>
+        <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
+          {productData.description}
+        </p>
 
         {/* Quantity and Buttons */}
         <div className="flex flex-row justify-start items-center gap-5">
           {/* Quantity Selector */}
-          <div className="flex items-center gap-2 border-2 border-lightGray rounded-full p-[.5rem]">
+          <div className="flex items-center gap-2 border-2 border-lightGray rounded-full p-[.4rem] 2xl:p-[0.5vw]">
             <div onClick={() => updateQuantity(-1)} aria-label="Decrease">
-              <AiOutlineMinus className="w-[1.3rem] h-[1.3rem]" />
+              <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1vw] bg-gray rounded-full" />
             </div>
             <div>{productData.quantity}</div>
             <div onClick={() => updateQuantity(1)} aria-label="Increase">
-              <AiOutlinePlus className="w-[1.3rem] h-[1.3rem]" />
+              <AiOutlinePlus className="w-[1.3rem] h-[1.3rem] bg-gray rounded-full" />
             </div>
           </div>
 
@@ -150,20 +153,25 @@ export function ProductDetailsHero() {
 
           {/* Wishlist Button */}
           <div className="bg-[#e4f7f7] rounded-full p-3">
-            <HeartIcon fill="#1dc4c4" />
+            <HeartIcon
+              fill="#1dc4c4"
+              customSize="2xl:w-[1vw] 2xl:h-[1vw] w-4 h-4"
+            />
           </div>
         </div>
 
         {/* Categories and Tags */}
-        <p>
+        <p className="text-[1rem] 2xl:text-[1.2vw]">
           Category:{" "}
-          <span className="text-priceColor">
+          <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
             {productData.categories.join(", ")}
           </span>
         </p>
-        <p>
+        <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:{" "}
-          <span className="text-priceColor">{productData.tags.join(", ")}</span>
+          <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
+            {productData.tags.join(", ")}
+          </span>
         </p>
       </div>
     </div>
