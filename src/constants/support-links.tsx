@@ -9,31 +9,32 @@ interface Supports {
   subTitle: string;
   icon: ReactNode;
   alt: string;
+  customSize?:string
 }
 
 export const SupportLinks: Supports[] = [
   {
     title: "Free Shipping",
     subTitle: "Order above $200",
-   icon: <CarIcon />,
+   icon: <CarIcon customSize="w-[2rem] 2xl:w-[2vw]"/>,
     alt: "CarIcon",
   },
   {
     title: "Money-back",
     subTitle: "30 days guarantee",
-    icon: <MoneyIcon />,
+    icon: <MoneyIcon customSize="w-[2rem] 2xl:w-[2vw]"/>,
     alt: "MoneyIcon",
   },
   {
     title: "Secure Payments",
     subTitle: "Secured by Stripe",
-    icon: <LockIcon />,
+    icon: <LockIcon customSize="w-[2rem] 2xl:w-[2vw]"/>,
     alt: "LockIcon",
   },
   {
     title: "24/7 Support",
     subTitle: "Phone and Email support",
-    icon: <CallIcon />,
+    icon: <CallIcon customSize="w-[2rem] 2xl:w-[2vw]"/>,
     alt: "CallIcon",
   },
 ];

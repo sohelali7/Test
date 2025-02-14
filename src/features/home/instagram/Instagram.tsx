@@ -8,9 +8,9 @@ export function Instagram() {
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Header Section */}
       <div className="flex flex-col items-center justify-center">
-        <span className="text-skyBlue text-center font-bold">NEWSFEED</span>
-        <h1 className="text-center text-4xl font-bold mb-2">Instagram</h1>
-        <p className="text-center lg:text-2xl   font-semibold">
+        <span className="text-skyBlue text-center font-semibold text-[0.9rem] md:text-[1.2rem] 2xl:text-[1.2vw]">NEWSFEED</span>
+        <h1 className="text-center font-medium mb-2 text-[1.8rem] md:text-[2.2rem] 2xl:text-[2.4vw]">Instagram</h1>
+        <p className="text-center font-normal text-[0.9rem] md:text-[1.2rem] 2xl:text-[1.4vw]">
           Follow us on social media for more discount & promotions
         </p>
         {/* Instagram Grid Section */}
@@ -18,7 +18,7 @@ export function Instagram() {
           {InstagramLinks.map((product) => (
             <div
               key={product.id}
-              className="border rounded-lg shadow-sm w-[262px] h-[262px]"
+              className="border rounded-lg shadow-sm w-[262px] h-[262px] 2xl:w-[17vw] 2xl:h-[17vw]"
             >
               <Link
                 href={product.href}

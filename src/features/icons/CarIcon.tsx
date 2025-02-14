@@ -1,9 +1,8 @@
 import React from "react";
 
 type TInstagramIconProps = {
-  width?: number;
-  height?: number;
   fill?: string;
+  customSize?: string;
 };
 
 /**
@@ -11,16 +10,16 @@ type TInstagramIconProps = {
  * A custom Instagram-like icon with multiple paths for the design.
  */
 export function CarIcon({
-    width = 48,
-    height = 48,
+  customSize = "", 
 //   fill = "white",
 }: TInstagramIconProps) {
   return (
     <svg
-    width={width}
-    height={height}
+    width=""
+    height=""
     viewBox="0 0 48 48"
     fill="none"
+    className={customSize}
     xmlns="http://www.w3.org/2000/svg"
  
   >
