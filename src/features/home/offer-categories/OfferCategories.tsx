@@ -19,7 +19,7 @@ export function OfferCategories() {
                 />
               </div>
             
-            <h3 className="mt-2 font-inter font-normal  text-center 2xl:text-[1.2vw] text-[1.2rem] ">
+            <h3 className="mt-2 font-inter font-normal text-center 2xl:text-[1.2vw] lg:text-[1.2rem] text-[0.9rem]	">
               {category.title}
             </h3>
           </div>

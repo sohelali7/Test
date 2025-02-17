@@ -58,10 +58,10 @@ export function LimitedEdition() {
       </div>
       {/* Content Section */}
       <div className="flex flex-col items-center lg:items-start gap-4 pb-4">
-        <p className="text-s">{LimitedEditionData.subtitle}</p>
-        <h2 className="text-3xl font-semibold">{LimitedEditionData.title}</h2>
-        <p className="text-lg">{LimitedEditionData.description}</p>
-        <p className="mt-4">{LimitedEditionData.text}</p>
+        <p className="text-[0.9rem] md:text-[1rem] 2xl:text-[1vw] text-skyBlue font-medium">{LimitedEditionData.subtitle}</p>
+        <h2 className="text-[1.8rem] md:text-[2rem] 2xl:text-[2vw] font-semibold">{LimitedEditionData.title}</h2>
+        <p className="text-[1rem] md:text-[1.2rem] 2xl:text-[1.2vw] font-light">{LimitedEditionData.description}</p>
+        <p className="text-[0.8rem] md:text-[0.9rem] 2xl:text-[0.9vw] font-light">{LimitedEditionData.text}</p>
         {/* Countdown Timer */}
         <div className="flex items-center gap-4">
           <span className="bg-gray-800 text-white font-mono px-4 py-2 rounded-md border">

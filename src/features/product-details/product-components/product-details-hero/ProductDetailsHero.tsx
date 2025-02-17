@@ -2,27 +2,23 @@
 import { useState } from "react";
 import Image from "next/image";
 import { product } from "@/constants/product-details-hero";
-import { Button } from "@/components";
+import { Icons } from "@/constants/product-details-hero";
+import { Button, Rating } from "@/components";
 import { RiShoppingBag3Fill } from "react-icons/ri";
-import {
-  FacebookIcon,
-  HeartIcon,
-  InstagramIcon,
-  PinterestIcon,
-  TwitterIcon,
-} from "@/features/icons";
+import { HeartIcon } from "@/features/icons";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
 export function ProductDetailsHero() {
+  // State to manage selected image
   const [selectedImage, setSelectedImage] = useState(product.images[0]);
+  // State to manage product details including quantity
   const [productData, setProductData] = useState({ ...product, quantity: 1 });
 
   // Calculate subtotal price
   const subtotal: number = productData.price * productData.quantity;
   console.log(subtotal);
-  // Apply discount
 
-  // Function to update quantity
+  // Function to update quantity with min limit of 1
   const updateQuantity = (change: number) => {
     setProductData((prevProduct) => ({
       ...prevProduct,
@@ -34,6 +30,7 @@ export function ProductDetailsHero() {
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
+        {/* Main product image */}
         <div>
           <Image
             src={selectedImage}
@@ -43,6 +40,7 @@ export function ProductDetailsHero() {
             className="w-full max-w-md object-contain h-[70vh]"
           />
         </div>
+        {/* Thumbnail images */}
         <div className="flex flex-row md:flex-col justify-center gap-2 mt-4">
           {product.images.map((img, index) => (
             <div key={index} className="h-16 w-full 2xl:h-[4vw]">
@@ -63,6 +61,7 @@ export function ProductDetailsHero() {
 
       {/* Product Info Section */}
       <div className="lg:w-1/2 space-y-4">
+        {/* Product Name and Stock Status */}
         <div className="flex items-center gap-4">
           <h1 className="text-[1.2rem] 2xl:text-[1.8vw] font-bold">
             {productData.name}
@@ -70,100 +69,109 @@ export function ProductDetailsHero() {
           <p className="text-green-600 bg-green-100 rounded-md p-1 text-[1.2rem] 2xl:text-[1vw]">
             {productData.stockStatus}
           </p>
-          <h1>{/* <Rating rating={Math.round(product.rating)} /> */}</h1>
+        </div>
+        {/* Rating and SKU */}
+        <div className="flex flex-row items-center gap-4">
+          <div className="flex items-center">
+            <div className="mb-1">
+              <Rating rating={product.rating} />
+            </div>
+            <p className="px-4 text-priceColor text-[1rem] 2xl:text-[1.2vw]">
+              {product.review} <span className="pl-2">Review</span>
+            </p>
+          </div>
+          <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
+            SKU: {productData.sku}
+          </p>
         </div>
 
+        {/* Pricing Section */}
         <div className="flex items-center gap-2">
-          <span className="line-through text-priceColor text-[1.2rem] 2xl:text-[1.5vw]">
+          <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
             ${productData.oldPrice.toFixed(2)}
           </span>
-          <span className="font-semibold text-purple-500 text-[1.2rem] 2xl:text-[1.5vw]">
+          <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
             ${productData.price.toFixed(2)}
           </span>
-          <span className="text-red-500 bg-red-50 px-2 2xl:p-[0.5vw] py-1 rounded-xl text-[1.2rem] 2xl:text-[1.2vw]">
+          <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {productData.discount}% OFF
           </span>
         </div>
 
-        <p className="text-gray-300 text-[1.2rem] 2xl:text-[1.2vw]">
-          SKU: {productData.sku}
-        </p>
-
+        {/* Brand Info */}
         <div className="flex md:justify-between justify-start flex-col md:flex-row space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-gray-700 text-[1.2rem] 2xl:text-[1.2vw]">
-              Brand: {productData.brand.name}
-            </span>
-            <div>
-              <Image
-                src={productData.brand.logo}
-                alt={productData.brand.name}
-                width={100}
-                height={100}
-                className="2xl:w-[6rem] 2xl:h-[6rem] w-12 h-8"
-              />
-            </div>
+            <span className="text-[1rem] 2xl:text-[1.2vw]">Brand:</span>
+            <Image
+              src={productData.brand.logo}
+              alt={""}
+              width={100}
+              height={100}
+            />
           </div>
           {/* Share Icons */}
-          <div className="flex items-center gap-4">
-            <span className="text-gray-700 text-[1.2rem] 2xl:text-[1.2vw]">
-              Share item:
-            </span>
-            <FacebookIcon width={20} />
-            <TwitterIcon fill="black" width={20} />
-            <PinterestIcon fill="black" width={20} />
-            <InstagramIcon fill="black" width={20} />
+          <div className="flex items-center gap-2">
+            <span className="text-[1rem] 2xl:text-[1.2vw]">Share item:</span>
+            {Icons.map((icon, index) => {
+              const IconComponent = icon.component;
+              return (
+                <div
+                  key={index}
+                  className="p-[0.7rem] rounded-full bg-teal-500"
+                >
+                  <IconComponent {...icon.props} />
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <p className="text-priceColor text-[1.2rem] 2xl:text-[1.2vw]">
+        {/* Product Description */}
+        <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
           {productData.description}
         </p>
 
-        <div className="flex flex-row justify-center items-center gap-5">
+        {/* Quantity and Buttons */}
+        <div className="flex flex-row justify-start items-center gap-5">
           {/* Quantity Selector */}
-          <div className="flex justify-center 2xl:p-2 p-[.5rem] items-center gap-2 border-2 border-lightGray rounded-2xl">
-            <button
-              className="inline-flex justify-center items-center gap-x-2 p-2 text-[1.2rem] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none"
-              onClick={() => updateQuantity(-1)}
-              aria-label="Decrease"
-            >
-              <AiOutlineMinus className="w-[1.3rem] h-[1.3rem]" />
-            </button>
-            <div className="text-[1.2rem] px-2">{productData.quantity}</div>
-            <button
-              className="inline-flex justify-center items-center gap-x-2 p-2 text-[1.2rem] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none"
-              onClick={() => updateQuantity(1)}
-              aria-label="Increase"
-            >
-              <AiOutlinePlus className="w-[1.3rem] h-[1.3rem]" />
-            </button>
+          <div className="flex items-center gap-2 border-2 border-lightGray rounded-full p-[.4rem] 2xl:p-[0.5vw]">
+            <div onClick={() => updateQuantity(-1)} aria-label="Decrease">
+              <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1vw] bg-gray rounded-full" />
+            </div>
+            <div>{productData.quantity}</div>
+            <div onClick={() => updateQuantity(1)} aria-label="Increase">
+              <AiOutlinePlus className="w-[1.3rem] h-[1.3rem] bg-gray rounded-full" />
+            </div>
           </div>
 
           {/* Add to Cart Button */}
           <Button
             variant="teal"
             title="Add to Cart"
-            widthClass="w-[40%]"
             leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}
           />
 
           {/* Wishlist Button */}
           <div className="bg-[#e4f7f7] rounded-full p-3">
-            <HeartIcon fill="#1dc4c4" />
+            <HeartIcon
+              fill="#1dc4c4"
+              customSize="2xl:w-[1vw] 2xl:h-[1vw] w-4 h-4"
+            />
           </div>
         </div>
 
         {/* Categories and Tags */}
-        <p className="text-black font-semibold text-[1rem] 2xl:text-[1.2vw]">
+        <p className="text-[1rem] 2xl:text-[1.2vw]">
           Category:{" "}
-          <span className="text-priceColor">
+          <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
             {productData.categories.join(", ")}
           </span>
         </p>
-        <p className="text-black font-semibold text-[1rem] 2xl:text-[1.2vw]">
+        <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:{" "}
-          <span className="text-priceColor">{productData.tags.join(", ")}</span>
+          <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
+            {productData.tags.join(", ")}
+          </span>
         </p>
       </div>
     </div>

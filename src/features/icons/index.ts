@@ -30,6 +30,14 @@ export * from "./UnionsIcon"
 export * from './RightCircle'
 export * from './PriceTagIcon'
 
+export* from './WalletIcon'
+export * from './Shopping'
+export * from './DeliveryIcon'
+export * from './ReturnIcon'
+export * from './PolicyIcon'
+
+export * from './AccountIcon'
+
 
 
 

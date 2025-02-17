@@ -92,6 +92,22 @@ import Bookoff from "../../public/images/about-us/brands/bookoff-corporation-log
 import Gseries from "../../public/images/about-us/brands/Gseries.png"
 
 
+///////////Home clean service////////////////
+import homeimg from "../../public/images/home-clean-service/home-clean-image.png"
+import homeimg1 from "../../public/images/home-clean-service/home-clean-image1.png";
+import homeimg2 from "../../public/images/home-clean-service/home-clean-image2.png";
+import homeimg3 from "../../public/images/home-clean-service/home-clean-image3.png";
+import homeimg4 from "../../public/images/home-clean-service/home-clean-image4.png";
+import floorcleanimg from "../../public/images/home-clean-service/floor-clean-image.png"
+
+////////commercial cleaning///////
+import floorcare from "../../public/images/commercial-service/floor-care.png"
+import windowclean from "../../public/images/commercial-service/window-cleaning.png";
+import carpetclean from "../../public/images/commercial-service/carpet-cleaning.png";
+import disinfection from "../../public/images/commercial-service/disinfection.png";
+import parking from "../../public/images/commercial-service/parking-lot.png";
+import ceilingclean from "../../public/images/commercial-service/ceiling-cleaning.png";
+
 
 
 
@@ -157,8 +173,8 @@ export const ImageRegistry = {
   FoodStore,
   Shopping,
   ChooseUs,
-  
-/* product images  */
+
+  /* product images  */
   cabbage,
   cabbage1,
   cabbage2,
@@ -178,11 +194,27 @@ export const ImageRegistry = {
   Testimonialprofile1,
   Testimonialprofile2,
 
-//////brands//////////
-Steps,
-Mango,
-Foodnetwork,
-FoodCoUk,
-Bookoff,
-Gseries
+  //////brands//////////
+  Steps,
+  Mango,
+  Foodnetwork,
+  FoodCoUk,
+  Bookoff,
+  Gseries,
+
+  ///////////Home clean service///////
+  homeimg,
+  homeimg1,
+  homeimg2,
+  homeimg3,
+  homeimg4,
+  floorcleanimg,
+
+  /////commercial cleaning///
+  floorcare,
+  windowclean,
+  carpetclean,
+  disinfection,
+  parking,
+  ceilingclean,
 };

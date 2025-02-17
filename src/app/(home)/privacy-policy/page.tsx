@@ -1,7 +1,7 @@
 import { PrivacyPolicy } from "@/features";
 
 
-export default function PolicyPage() {
+export default function PrivacyPolicyPage() {
   return (
     <main>
       <PrivacyPolicy/>
