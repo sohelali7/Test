@@ -16,6 +16,8 @@ export * from "./order-history"
 export * from "./about-us"
 export * from "./save-item"
 export * from"./account-part"
+export * from"./how-it-works-data"
+export * from"./features-and-tools"
 
 
 

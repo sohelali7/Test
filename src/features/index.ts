@@ -20,3 +20,4 @@ export * from "./order-history-details"
 export * from "./address";
 export * from "./wish-list"
 export * from "./saved-card"
+export * from "./for-sellers"
