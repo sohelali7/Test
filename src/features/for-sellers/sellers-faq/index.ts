@@ -1,0 +1,1 @@
+export { SellersFaq } from "./SellersFaq";

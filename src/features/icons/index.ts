@@ -29,6 +29,13 @@ export * from "./UnionsIcon"
 
 export * from './RightCircle'
 export * from './PriceTagIcon'
+export * from './EarthIcon'
+export * from './ArrowCircleIcon'
+export * from './SettingIcon'
+export * from './FeesIcon'
+export * from './SecurePaymentIcon'
+export * from './SupportiveIcon'
+export * from './MarketingToolsIcon'
 
 export* from './WalletIcon'
 export * from './Shopping'
