@@ -4,7 +4,7 @@ type TCustomIconProps = {
   // width?: number;
   // height?: number;
   fill?: string;
-  customSize:string;
+  customSize?:string;
 };
 
 /**
