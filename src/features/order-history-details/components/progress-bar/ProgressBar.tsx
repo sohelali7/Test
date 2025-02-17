@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle } from "lucide-react";
+import { BiCheckCircle } from "react-icons/bi";
 
 const steps = [
   { id: 1, label: "Order received" },
@@ -37,7 +37,7 @@ export function ProgressBar() {
       } transition-all`}
     >
       {step.id < currentStep ? (
-        <CheckCircle size={20} />
+        <BiCheckCircle size={20} />
       ) : (
         <span className="font-semibold">{`${step.id}`}</span>
       )}

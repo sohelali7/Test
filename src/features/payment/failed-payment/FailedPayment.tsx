@@ -1,4 +1,5 @@
 import { Button } from "@/components";
+import { FailedPaymentIcon } from "@/features/icons";
 
 export function FailedPayment(){
    const orders = [
@@ -13,24 +14,22 @@ export function FailedPayment(){
   return (
     <div className="flex justify-center items-center bg-gray-100 p-4">
       <div className="bg-white p-6 text-center max-w-md w-full">
-        <div className="flex justify-center mb-4"></div>
-        <h2 className="text-[1.3rem] 2xl:text-[1.4vw] 2xl:leading-[2vw] font-bold text-gray-800 2xl:text-nowrap">
+        <div className="flex justify-center mb-4">
+          <FailedPaymentIcon customSize="text-2xl mb-1 w-[6rem] h-[6rem] 2xl:w-[7vw] 2xl:h-[6vw]" />
+        </div>
+        <h2 className="text-[1.2rem] 2xl:text-[1.4vw] 2xl:leading-[2vw] font-bold text-gray-800 2xl:text-nowrap">
           Thank You For Your Order!
         </h2>
         {orders.map((order) => (
           <div key={order.id} className="mt-2">
-            <p className="text-gray-600 text-[1.3rem] 2xl:text-[1vw] 2xl:leading-[2vw]">
+            <p className="text-gray-600 text-[1.2rem] 2xl:text-[1vw] 2xl:leading-[2vw]">
               Your order <span>{order.message}</span>
             </p>
           </div>
         ))}
-       <div className="flex justify-center mt-3">
-  <Button
-    variant="teal"
-    title="Track Order"
-    widthClass="w-[50%]"
-  />
-</div>
+        <div className="flex justify-center mt-3">
+          <Button variant="teal" title="Retry Payment" widthClass="w-[50%]" />
+        </div>
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export function Description() {
               key={index}
               className="mb-2 flex items-center gap-2 text-[1rem] 2xl:text-[1.2vw]"
             >
-              <RightCircleIcon width={18} height={18} />
+              <RightCircleIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[2vw]" />
               {point}
             </li>
           ))}
