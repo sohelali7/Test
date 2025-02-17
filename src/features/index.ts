@@ -9,6 +9,8 @@ export * from "./term-condition"
 export * from "./privacy-policy"
 export * from "./clean-services"
 export * from "./product";
+export * from "./home-clean-services"
+export * from "./commercial-cleaning-service"
 
 //////////Admin////////////////
 

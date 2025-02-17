@@ -1,4 +1,4 @@
-import { Button, Rating } from "@/components";
+import { Rating } from "@/components";
 import { reviews } from "@/constants/review";
 
 import Image from "next/image";
@@ -22,7 +22,7 @@ export function Reviews() {
                     className="rounded-full object-cover 2xl:w-[4vw] "
                   />
                 </div>
-                 
+
                 {/* Name & Date */}
 
                 <div className="flex flex-col">
@@ -42,9 +42,7 @@ export function Reviews() {
                   {review.date}
                 </span>
               </div>
-              
             </div>
-            
 
             {/* Review Text */}
 
@@ -56,8 +54,10 @@ export function Reviews() {
       </div>
 
       {/* Load More Button */}
-      <div className="flex justify-center mt-6">
-        <Button />
+      <div className="flex mt-6">
+        <p className="flex items-start justify-start text-[1rem] 2xl:text-[1.2vw] text-customLightPurple font-bold mb-5 bg-lightGray p-[0.8rem]">
+          Load More
+        </p>
       </div>
     </div>
   );

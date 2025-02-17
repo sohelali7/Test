@@ -35,8 +35,8 @@ export function CanWeHelp() {
             customClassName="border-none outline-none"
           />
         </div>
-        <div className="flex flex-col md:flex-row justify-center items-center w-full gap-[1.5rem] 2xl:gap-[2vw]">
-          {/* <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white"> */}
+        {/* <div className="flex flex-col md:flex-row justify-center  items-center w-full gap-5 2xl:gap-[2vw]"> */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -49,7 +49,7 @@ export function CanWeHelp() {
                     : "bg-[#FBF9FC] text-black"
                 }`}
               >
-                <Icon className="text-2xl mb-1 w-[6rem] h-[5rem] 2xl:w-[6vw] 2xl:h-[5vw] " />
+                <Icon  />
                 <span className="text-[1rem] 2xl:text-[1.3vw]">{tab.name}</span>
               </div>
             );

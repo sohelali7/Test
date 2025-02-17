@@ -1,17 +1,40 @@
-import { ProductDetailsHero, ProductTabDetails, RelatedProduct } from "./product-components";
+import {
+  ProductDetailsHero,
+  ProductTabDetails,
+  RelatedProduct,
+} from "./product-components";
 
-export function ProductDetails(){
-    return (
-      <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
+/**
+ * ProductDetails Component
+ *
+ * This component serves as the main container for displaying product details.
+ * It includes the product hero section, tabbed product details, and related products.
+ *
+ * Components Used:
+ * - ProductDetailsHero: Displays the main product image, title, and summary.
+ * - ProductTabDetails: Provides detailed information through a tabbed interface.
+ * - RelatedProduct: Shows related products that users might be interested in.
+ *
+ * Styling:
+ * - Uses responsive padding for different screen sizes.
+ */
+export function ProductDetails() {
+  return (
+    <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
+      {/* Main Product Hero Section */}
+      <div>
+        <ProductDetailsHero />
+
+        {/* Product Details with Tabs */}
         <div>
-          <ProductDetailsHero />
-          <div>
-            <ProductTabDetails />
-          </div>
-          <div>
-            <RelatedProduct />
-          </div>
+          <ProductTabDetails />
+        </div>
+
+        {/* Related Products Section */}
+        <div>
+          <RelatedProduct />
         </div>
       </div>
-    );
+    </div>
+  );
 }
