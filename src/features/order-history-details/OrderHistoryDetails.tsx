@@ -41,7 +41,7 @@ export function OrderHistoryDetails() {
             Order History
           </h2>
           <span className="pl-4 text-[1rem] 2xl:text-[1.3vw] font-semibold">
-            23 Dec 2024 - 01 :30 PM
+            13 Fab 2025 - 01 :30 PM
           </span>
         </div>
         {/* Main content area */}
@@ -49,7 +49,7 @@ export function OrderHistoryDetails() {
           <ProgressBar />
         </div>
         <OrderDetails products={products} setProducts={setProducts} />
-       <div className="flex flex-col md:flex-row justify-between items-center ">
+       <div className="flex flex-col md:flex-row justify-between items-center py-[4rem]">
         <div className="flex gap-2">
           {addressDataArray.map((item: AddressData, index: number) => (
             <AddressCard key={index} {...item} />

@@ -31,7 +31,17 @@ export function OrderTotalPayment({
   // };
 
   return (
-    <div className="w-full  border-2  border-lightGray p-4 rounded-lg  bg-white">
+    <div className="w-full p-4 bg-white">
+      <div className="mt-4 flex justify-between">
+        <div className="border-r pr-3">
+          <p className="font-semibold">ORDER ID:</p>
+          <p>#4152</p>
+        </div>
+        <div>
+          <p className="font-semibold">PAYMENT METHOD:</p>
+          <p>Credit Card</p>
+        </div>
+      </div>
       <h2 className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] mb-[1rem] 2xl:my-[2vw]">
         Cart Total
       </h2>
