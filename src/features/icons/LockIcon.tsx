@@ -6,6 +6,7 @@ type TCarIconProps = {
   height?: number; // Height of the icon
   fill?: string; // Fill color for the primary path
   stroke?: string; // Stroke color for the outlined path
+  customSize?:string
 };
 
 /**
@@ -13,17 +14,17 @@ type TCarIconProps = {
  * A Car icon with customizable width, height, fill, and stroke color.
  */
 export function LockIcon({
-  width = 48,
-  height = 48,
+  customSize = "", 
   fill = "#EAB4FE",
   stroke = "#141718",
 }: TCarIconProps) {
   return (
     <svg
-      width={width}
-      height={height}
+      width=""
+      height="{height}"
       viewBox="0 0 48 48"
       fill="none"
+      className={customSize}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path

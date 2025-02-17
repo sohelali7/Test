@@ -4,47 +4,52 @@ import Image from "next/image";
 import React from "react";
 import { ImageRegistry } from "@/constants";
 
-
-
 export function HeroSection() {
   return (
     <div className="main-hero-section flex flex-col md:flex-row items-center justify-between lg:flex sm:row px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[5vw]">
       {/* Text Content Section */}
-      <div className="flex flex-col items-center justify-center text-center gap-2">
+      <div className=" w-max flex  flex-col items-center justify-center text-center gap-2">
         {/* Headline */}
-        <h1 className="text-[30px] 2xl:text-[4vw]  sm:text-[30px]  md:text-[40px]  lg:text-[70px]  text-white">
+        <h1 className="text-[1.5rem] xl:text-[4rem] lg:text-[3rem] md:text-[2.2rem] 2xl:text-[4vw]  text-white font-light">
           FRESH DEALS,
         </h1>
-        <h1 className="text-[30px]  2xl:text-[4vw]  sm:text-[30px]  md:text-[40px]  lg:text-[70px]  text-white font-bold">
+        <h1 className="text-[1.5rem] xl:text-[4rem] lg:text-[3rem] md:text-[2.2rem] 2xl:text-[4vw] text-white font-extrabold">
           FRESH{" "}
-          <span className="bg-neutral-950 text-skyBlue rounded px-2">
+          <span className="bg-deepTeal text-skyBlue rounded px-2">
             SAVINGS!
           </span>
         </h1>
-        <p className="text-[20px] lg:text-[30px] md:text=[20px] 2xl:text-[2vw] text-white">
+        <p className="lg:text-[1.5rem] text-[1rem]  2xl:text-[2vw] text-white">
           Get Up to 50% Off on Groceries Today!
         </p>
         <Button variant="purple" title="Buy Now" leftIcon={<UnionIcon />} />
       </div>
       {/* Image Content Section */}
-      <div className="relative mt-5">
+      {/* <div className='w-full'> */}
+      <div className="relative mt-5 w-[50%] flex justify-center">
         {/* Discount Badge */}
-        <Image
-          width={100}
-          height={150}
-          className="absolute lg:w-[100px] lg:h-[100px] md:w-[80px] md:h-[80px] w-[70px] h-[70px] object-cover"
-          src={ImageRegistry.fiftypercentoff}
-          alt="image"
-        />
+        <div className="absolute left-[12%] top-[2%] w-[25%]">
+          <Image
+            width={100}
+            height={150}
+            className="w-full h-full"
+            src={ImageRegistry.fiftypercentoff}
+            alt="image"
+          />
+        </div>
+
         {/* Product Display */}
-        <Image
-          width={360}
-          height={360}
-          className="w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] md:w-[350px] md:h-[320px] lg:w-[400px] lg:h-[400px]"
-          src={ImageRegistry.vegatablesBucket}
-          alt="image"
-        />
+        <div className="w-[80%] ">
+          <Image
+            width={360}
+            height={360}
+            className="w-full h-full"
+            src={ImageRegistry.vegatablesBucket}
+            alt="image"
+          />
+        </div>
       </div>
+      {/* </div> */}
     </div>
   );
 }
