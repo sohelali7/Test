@@ -35,7 +35,6 @@ interface CartProductsProps {
  * @param {IProduct[]} products - The list of products in the cart.
  * @param {(products: IProduct[]) => void} setProducts - Function to update the product list.
  *
- * @returns JSX.Element representing the table of products in the cart.
  */
 export function ShoppingCartProduct({
   products,
@@ -100,19 +99,19 @@ export function ShoppingCartProduct({
                 return `${item.price.toFixed(2)}`;
               case "Quantity":
                 return (
-                  <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-2xl ">
+                  <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full ">
                     <div
-                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
+                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
                       onClick={() => updateQuantity(item.id, -1)}
                       aria-label="Decrease"
                     >
-                      <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                      <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
                     </div>
-                    <div className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:px-[0.5vw] ">
+                    <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw] ">
                       {item.quantity}
                     </div>
                     <div
-                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] text-[1.2rem] 2xl:text-[1.5vw] font-medium rounded-full bg-gray text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none"
+                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
                       onClick={() => updateQuantity(item.id, 1)}
                       aria-label="Increase"
                     >

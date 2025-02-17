@@ -41,7 +41,7 @@ export function AccountForm(): JSX.Element {
   };
 
   return (
-    <div className="bg-white px-[4rem] py-[4rem] rounded-lg shadow-md">
+    <div className="bg-white px-[1rem] md:px-[4rem] py-[2rem] md:py-[4rem] rounded-lg shadow-md">
       <h2 className="text-[1rem] 2xl:text-[1.5vw] font-semibold text-purple-700 mb-4">
         Edit Your Profile
       </h2>
@@ -155,11 +155,11 @@ export function AccountForm(): JSX.Element {
         </div>
 
         {/* Buttons */}
-        <div className="flex justify-end mt-4 2xl:mt-[2vw] 2xl:gap-7 ">
+        <div className="flex flex-col md:flex-row justify-end mt-4 2xl:mt-[2vw] 2xl:gap-7 ">
           <Button
             title="Cancel"
             type="button"
-            className="px-4 py-2 text-gray-700 bg-gray-200 rounded-md"
+            // className="px-4 py-2 text-gray-700 bg-gray-200 rounded-md"
           />
           <Button title="Save Changes" type="submit" variant="teal" />
         </div>

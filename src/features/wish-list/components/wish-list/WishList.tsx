@@ -1,5 +1,5 @@
 import { Button, Table } from "@/components";
-import { WishListItem } from "@/constants";
+import { Icons, WishListItem } from "@/constants";
 import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 
@@ -12,10 +12,10 @@ export function WishList({ data }: WishListProps) {
     <div className="space-y-4">
       <Table
         headerStyles={{
-          "PRODUCTS": "min-w-[14rem] 2xl: min-w-[20vw]",
-          "PRICE": "min-w-[10rem] 2xl: min-w-[12vw]",
+          PRODUCTS: "min-w-[14rem] 2xl: min-w-[20vw]",
+          PRICE: "min-w-[10rem] 2xl: min-w-[12vw]",
           "STOCK STATUS": "min-w-[15rem] 2xl: min-w-[14vw]",
-          "Action": "min-w-[6rem] 2xl: min-w-[8vw]",
+          Action: "min-w-[12rem] 2xl: min-w-[8vw]",
         }}
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
         data={data}
@@ -37,10 +37,16 @@ export function WishList({ data }: WishListProps) {
                 </div>
               );
             case "PRICE":
-              return `${item.price.toFixed(2)}`;
+              return `$${item.price.toFixed(2)}`;
             case "STOCK STATUS":
               return (
-                <div className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:px-[0.5vw] ">
+                <div
+                  className={`text-[1.2rem] 2xl:text-[1.5vw]  px-2 py-1 rounded-lg w-[9rem] ${
+                    item.stock.toLowerCase() === "in stock"
+                      ? "bg-green-200 text-green-600"
+                      : "bg-red-200 text-red-500"
+                  }`}
+                >
                   {item.stock}
                 </div>
               );
@@ -59,7 +65,23 @@ export function WishList({ data }: WishListProps) {
           }
         }}
       />
-      <div></div>
+      <div className=" flex flex-row gap-2 items-center py-4 2xl:py-[1vw] ">
+        <h2 className="text-lg 2xl:text-[1.5vw] font-semibold">Share:</h2>
+
+        <div className=" flex flex-row gap-2 ">
+          {Icons.map((items) => {
+            const IconComponent = items.component;
+            return (
+              <div
+                key={items.id}
+                className="p-[0.7rem] rounded-full bg-teal-500"
+              >
+                <IconComponent {...items.props} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

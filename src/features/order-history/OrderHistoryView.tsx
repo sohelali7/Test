@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Table } from "@/components";
 import { ordersHistoryData, Order } from "@/constants";
 import { Pagination } from "./conponents";
+import { useRouter } from "next/navigation";
 
 /**
  * OrderHistoryView component renders the order history table with pagination.
@@ -11,6 +12,7 @@ import { Pagination } from "./conponents";
  * @returns JSX element for the order history table.
  */
 export function OrderHistoryView() {
+  const router = useRouter();
   const entriesPerPage: number = 5; // Maximum number of entries per page
   const [currentPage, setCurrentPage] = useState<number>(1);
 
@@ -48,6 +50,11 @@ export function OrderHistoryView() {
     currentPage * entriesPerPage
   );
 
+  const handleNavigate = () => {
+    // Navigate to the next page
+    router.push("./order-history-details");
+  };
+
   return (
     <div>
       <div>
@@ -60,11 +67,11 @@ export function OrderHistoryView() {
            * Header styles for table columns.
            */
           headerStyles={{
-            orderId: "min-w-[14rem] 2xl:min-w-[20vw]",
-            date: "min-w-[10rem] 2xl:min-w-[12vw]",
-            total: "min-w-[10rem] 2xl:min-w-[14vw]",
-            status: "min-w-[12rem] 2xl:min-w-[12vw]",
-            action: "min-w-[6rem] 2xl:min-w-[8vw]",
+            "orderId": "min-w-[14rem] 2xl:min-w-[14vw]",
+            "Date": "min-w-[10rem] 2xl:min-w-[10vw]",
+            "Total": "min-w-[8rem] 2xl:min-w-[8vw]",
+            "Status": "min-w-[12rem] 2xl:min-w-[12vw]",
+            "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
           /**
            * Headers for the table.
@@ -98,7 +105,10 @@ export function OrderHistoryView() {
                 );
               case "Action":
                 return (
-                  <p className="text-blue-500 hover:underline cursor-pointer">
+                  <p
+                    className="text-blue-500 hover:underline cursor-pointer"
+                    onClick={handleNavigate}
+                  >
                     View
                   </p>
                 );
@@ -119,4 +129,3 @@ export function OrderHistoryView() {
     </div>
   );
 }
-

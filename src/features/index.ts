@@ -16,6 +16,7 @@ export * from "./commercial-cleaning-service"
 
 export * from "./account-from";
 export * from "./order-history";
+export * from "./order-history-details"
 export * from "./address";
 export * from "./wish-list"
 export * from "./saved-card"
