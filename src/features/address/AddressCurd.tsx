@@ -39,8 +39,8 @@ export function AddressCurd() {
   };
 
   return (
-    <div className=" flex flex-col items-center p-6 pb-[15rem] 2xl:pb-[15vw]">
-      <div className="w-full bg-white p-6 rounded-lg shadow-lg">
+    <div className=" flex flex-col items-center  pb-[15rem] 2xl:pb-[15vw]">
+      <div className="w-full bg-white p-3 rounded-lg shadow-lg">
         {/* Address Header with Add Button */}
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] py-4 2xl:py-[1vw] font-bold text-purple-600">

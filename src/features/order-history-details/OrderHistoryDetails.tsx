@@ -35,8 +35,8 @@ export function OrderHistoryDetails() {
 
   return (
     <div className="pb-[15rem] 2xl:pb-[15vw]">
-      <div className="w-full bg-white p-6 rounded-lg shadow-lg">
-        <div className="flex flex-row justify-start items-center py-2 2xl:py-[0.5vw]">
+      <div className="w-full bg-white p-4 md:p-6 rounded-lg shadow-lg">
+        <div className="flex flex-col md:flex-row justify-start items-center py-2 2xl:py-[0.5vw]">
           <h2 className="text-[1.2rem] 2xl:text-[1.5vw] font-semibold text-purple-700 ">
             Order History
           </h2>
@@ -49,13 +49,13 @@ export function OrderHistoryDetails() {
           <ProgressBar />
         </div>
         <OrderDetails products={products} setProducts={setProducts} />
-       <div className="flex flex-col md:flex-row justify-between items-center py-[4rem]">
-        <div className="flex gap-2">
+       <div className="flex flex-col xl:flex-row justify-start lg:justify-between  items-start xl:items-center py-[4rem]">
+        <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
           {addressDataArray.map((item: AddressData, index: number) => (
             <AddressCard key={index} {...item} />
           ))}
         </div>
-        <div>
+        <div className="gap-2 2xl:gap-[1vw]">
           <OrderTotalPayment
             subtotal={subtotal}
             discount={discount}
