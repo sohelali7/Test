@@ -30,7 +30,7 @@ export function SidebarLayout({
     <div className="relative w-full flex ">
       {/* Mobile Sidebar Toggle Button */}
       <button
-        className="md:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 text-black rounded-md"
+        className="md:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 text-white rounded-md"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
         {isSidebarOpen ? (
@@ -46,7 +46,6 @@ export function SidebarLayout({
           />
         )}
       </button>
-
       {/* Sidebar */}
       <div
         className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[50%] lg:w-[26%] xl:w-[20%] h-full z-40 
@@ -57,9 +56,9 @@ export function SidebarLayout({
       >
         <Sidebar sidebarLinks={sidebarLinks} />
       </div>
-
       {/* Main Content */}
       <div className="w-full lg:w-[75%] xl:w-[80%] p-4">{children}</div>
-    </div>
-  );
+         
+    </div>
+  );
 }

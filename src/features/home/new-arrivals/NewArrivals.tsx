@@ -13,17 +13,17 @@ export function NewArrivals() {
         products={true}
       />
       {/* Product List Container */}
-      <div className="flex gap-4 ">
+      <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-4 ">
         {NewArrivalsData.map((product) => (
           <div
             key={product.id}
-            className="p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col 2xl:w-[18vw] 2xl:h-[22vw] "
+            className="p-2 md:w-[230px] h-[400px] xl:[30rem] w-[300px] flex flex-col 2xl:w-[18vw] 2xl:h-[22vw] "
           >
-            <div>
-              <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 2xl:pb-4">
+            <div className="pb-[1.5rem] absolute">
+              <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4">
                 New
               </h5>
-              <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[1rem] 2xl:text-[1.1vw] rounded-xl">
+              <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw]  text-[1rem] 2xl:text-[1.1vw] rounded-xl">
                 {product.discount}
               </span>
             </div>
@@ -33,7 +33,7 @@ export function NewArrivals() {
                 alt={product.name}
                 height={100}
                 width={200}
-                className="w-[250px] h-[300px] 2xl:w-[11vw] 2xl:h-[11vw] object-cover rounded-lg"
+                className="w-[250px] h-[300px] xl:h-[18rem] 2xl:w-[15vw] 2xl:h-[11vw] object-cover"
               />
             </div>
             <div className=" flex flex-col justify-start items-start">
