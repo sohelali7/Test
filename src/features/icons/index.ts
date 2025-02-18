@@ -44,6 +44,11 @@ export * from './ReturnIcon'
 export * from './PolicyIcon'
 
 export * from './AccountIcon'
+export * from './PriceIcon'
+export * from './ProductLeafIcon'
+export * from './PlayIcon'
+export * from './FailedPaymentIcon'
+
 
 
 

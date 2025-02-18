@@ -1,28 +1,32 @@
 import React from "react";
 
 type TReturnIconProps = {
-  width?: number;
-  height?: number;
+  // width?: number;
+  // height?: number;
   stroke?: string;
   fill?: string;
+  customSize?:string
 };
 
 /**
  * A custom SVG icon component.
  */
 export function ReturnIcon({
-  width = 50,
-  height = 50,
+  // width = 50,
+  // height = 50,
   stroke = "black",
   fill = "none",
+  customSize=""
+  
 }: TReturnIconProps) {
   return (
     <svg
-      width={width}
-      height={height}
+      width=""
+      height=""
       viewBox="0 0 50 50"
       fill={fill}
       xmlns="http://www.w3.org/2000/svg"
+      className={customSize}
     >
       <path
         d="M26.0746 24.6418V49L1 38.2537V14.6119M26.0746 24.6418L1 14.6119M26.0746 24.6418L37.5373 18.5522M1 14.6119L13.5373 7.80597M49 12.4627L26.0746 1L13.5373 7.80597M49 12.4627L37.5373 18.5522M49 12.4627V31.806M37.5373 18.5522L13.5373 7.80597"

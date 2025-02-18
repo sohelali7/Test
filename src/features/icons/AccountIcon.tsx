@@ -1,26 +1,29 @@
 import React from "react";
 
 type TAccountIconProps = {
-  width?: number;
-  height?: number;
+  // width?: number;
+  // height?: number;
   stroke?: string;
+  customSize?:string
 };
 
 /**
  * A user icon component based on the given SVG structure.
  */
 export function AccountIcon({
-  width = 34,
-  height = 48,
-  stroke = "#AF5AD0",
+  // width = 34,
+  // height = 48,
+  stroke = "black",
+  customSize=""
 }: TAccountIconProps) {
   return (
     <svg
       fill="none"
-      height={height}
+      height=""
       viewBox="0 0 34 48"
-      width={width}
+      width=""
       xmlns="http://www.w3.org/2000/svg"
+      className={customSize}
     >
       <g clipPath="url(#clip0)">
         <path

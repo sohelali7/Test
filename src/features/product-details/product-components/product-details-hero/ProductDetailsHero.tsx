@@ -7,6 +7,8 @@ import { Button, Rating } from "@/components";
 import { RiShoppingBag3Fill } from "react-icons/ri";
 import { HeartIcon } from "@/features/icons";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
+import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
+
 
 export function ProductDetailsHero() {
   // State to manage selected image
@@ -42,6 +44,12 @@ export function ProductDetailsHero() {
         </div>
         {/* Thumbnail images */}
         <div className="flex flex-row md:flex-col justify-center gap-2 mt-4">
+          <div className="flex justify-center items-center">
+            <IoIosArrowUp
+              color="gray"
+              className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
+            />
+          </div>
           {product.images.map((img, index) => (
             <div key={index} className="h-16 w-full 2xl:h-[4vw]">
               <Image
@@ -56,6 +64,12 @@ export function ProductDetailsHero() {
               />
             </div>
           ))}
+          <div className="flex justify-center items-center">
+            <IoIosArrowDown
+              color="gray"
+              className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
+            />
+          </div>
         </div>
       </div>
 
@@ -132,31 +146,35 @@ export function ProductDetailsHero() {
         </p>
 
         {/* Quantity and Buttons */}
-        <div className="flex flex-row justify-start items-center gap-5">
+        <div className="flex md:flex-row flex-col justify-start items-center gap-5">
           {/* Quantity Selector */}
-          <div className="flex items-center gap-2 border-2 border-lightGray rounded-full p-[.4rem] 2xl:p-[0.5vw]">
+          <div className="flex items-center gap-2 border-2 border-lightGray rounded-full p-[0.5rem] 2xl:p-[0.8vw]">
             <div onClick={() => updateQuantity(-1)} aria-label="Decrease">
-              <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1vw] bg-gray rounded-full" />
+              <AiOutlineMinus className="text-2xl mb-1 w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] bg-gray rounded-full" />
             </div>
-            <div>{productData.quantity}</div>
-            <div onClick={() => updateQuantity(1)} aria-label="Increase">
-              <AiOutlinePlus className="w-[1.3rem] h-[1.3rem] bg-gray rounded-full" />
+            <div className="text-[1rem] 2xl:text-[1.2vw] px-2 2xl:px-[1vw]">
+              {productData.quantity}
+            </div>
+            <div onClick={() => updateQuantity(1)} aria-label="Increase ">
+              <AiOutlinePlus className="text-2xl mb-1 w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] bg-gray rounded-full" />
             </div>
           </div>
 
           {/* Add to Cart Button */}
-          <Button
-            variant="teal"
-            title="Add to Cart"
-            leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}
-          />
-
-          {/* Wishlist Button */}
-          <div className="bg-[#e4f7f7] rounded-full p-3">
-            <HeartIcon
-              fill="#1dc4c4"
-              customSize="2xl:w-[1vw] 2xl:h-[1vw] w-4 h-4"
+          <div className="flex flex-row justify-center items-center space-x-2">
+            <Button
+              variant="teal"
+              title="Add to Cart"
+              leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}
             />
+
+            {/* Wishlist Button */}
+            <div className="bg-[#e4f7f7] rounded-full p-[0.8rem] 2xl:p-[1vw]">
+              <HeartIcon
+                fill="#1dc4c4"
+                customSize="text-2xl mb-1 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
+              />
+            </div>
           </div>
         </div>
 

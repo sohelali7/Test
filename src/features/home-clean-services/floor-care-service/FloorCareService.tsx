@@ -122,7 +122,7 @@ export function FloorCareService() {
 
           {/* Wishlist Button */}
           <div className="bg-[#e4f7f7] rounded-full p-3">
-            <HeartIcon fill="#1dc4c4" customSize=""/>
+            <HeartIcon fill="#1dc4c4" width={20} height={20}/>
           </div>
         </div>
 

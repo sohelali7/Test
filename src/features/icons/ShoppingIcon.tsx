@@ -1,9 +1,10 @@
 import React from "react";
 
 type TCustomIconProps = {
-  width?: number;
-  height?: number;
+  // width?: number;
+  // height?: number;
   fill?: string;
+  customSize?: string
 };
 
 /**
@@ -11,17 +12,19 @@ type TCustomIconProps = {
  * A custom icon with a customizable width, height, and fill color.
  */
 export function ShoppingIcon({
-  width = 20,
-  height = 20,
+  // width = 20,
+  // height = 20,
   fill = "white", // default fill is white
+  customSize=""
 }: TCustomIconProps) {
   return (
     <svg
-    width={width}
-    height={height}
+    width=""
+    height=""
     viewBox="0 0 20 20"
     fill={fill}
     xmlns="http://www.w3.org/2000/svg"
+    className={customSize}
   
   >
     <path

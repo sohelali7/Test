@@ -17,22 +17,20 @@ export function Electronics() {
         {/* Highlighted Product */}
         <div className="">
           <div className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
-            <div className="md:w-[500px] w-full h-full md:h-[500px] mx-auto">
+            <div className="md:w-[500px] w-full h-full md:h-[500px] 2xl:w-[30vw] 2xl:h-[30vw]">
               <Image
                 src={ElectronicProducts[0].image}
                 alt={ElectronicProducts[0].name}
-                className="object-fit bg-center	"
-                width={500}
-                height={500}
+                className="object-fit bg-center w-full h-full"
               />
             </div>
             <div className="p-4">
-              <h2 className="text-lg font-bold">
+              <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold">
                 {ElectronicProducts[0].name}
               </h2>
               <a
                 href={`/${ElectronicProducts[0].category.toLowerCase()}`}
-                className="text-customLightPurple hover:underline underline underline-offset-4"
+                className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]"
               >
                 {ElectronicProducts[0].category} →
               </a>
@@ -46,22 +44,21 @@ export function Electronics() {
               key={product.id}
               className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-row-reverse items-end justify-between"
             >
-              <div className="w-[354px] h-[250px] ">
+              <div className="w-[354px] h-[250px] 2xl:w-[20vw] 2xl:h-[15vw]">
                 <Image
                   src={product.image}
                   alt={product.name}
-                  className="object-fit bg-center	w-[300px] h-[250px] "
-                  width={354}
-                  height={319}
+                  // className="object-fit bg-center	w-[300px] h-[250px] "
+                  className="object-fit bg-center w-full h-full"
                 />
               </div>
               <div className="p-4">
-                <h2 className="text-lg font-bold text-[22px]">
+                <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold ">
                   {product.name}
                 </h2>
                 <a
                   href={`/${product.category.toLowerCase()}`}
-                  className="text-customLightPurple hover:underline underline underline-offset-4"
+                  className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]"
                 >
                   {product.category} →
                 </a>

@@ -14,7 +14,7 @@ export function OrderPayment() {
     <div className="flex justify-center items-center bg-gray-100 p-4">
       <div className="bg-white p-6 text-center w-full">
         <div className="flex justify-center items-center mb-4">
-          <PaymentIcon width={50} height={50} />
+          <PaymentIcon customSize="text-2xl mb-1 w-[5rem] h-[5rem] 2xl:w-[6vw] 2xl:h-[5vw]" />
         </div>
         <h2 className="text-[1.3rem] 2xl:text-[1.4vw] 2xl:leading-[2vw] font-bold text-gray-800 2xl:text-nowrap ">
           Thank You For Your Order!

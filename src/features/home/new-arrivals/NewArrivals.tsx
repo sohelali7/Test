@@ -13,31 +13,40 @@ export function NewArrivals() {
         products={true}
       />
       {/* Product List Container */}
-      <div className="flex  gap-4 new-arrival-container overflow-x-auto">
+      <div className="flex gap-4 ">
         {NewArrivalsData.map((product) => (
           <div
             key={product.id}
-            className="min-w-[230px] border rounded-lg shadow-sm p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col items-center "
+            className="p-2 md:w-[230px] h-[400px] w-[300px] flex flex-col 2xl:w-[18vw] 2xl:h-[22vw] "
           >
             <div>
-              {" "}
+              <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 2xl:pb-4">
+                New
+              </h5>
+              <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[1rem] 2xl:text-[1.1vw] rounded-xl">
+                {product.discount}
+              </span>
+            </div>
+            <div className=" flex justify-center items-center 2xl:py-[1.5vw]">
               <Image
                 src={product.image}
                 alt={product.name}
-                className="w-[250px] h-[300px] object-cover rounded-lg"
+                height={100}
+                width={200}
+                className="w-[250px] h-[300px] 2xl:w-[11vw] 2xl:h-[11vw] object-cover rounded-lg"
               />
             </div>
-            <div className="">
+            <div className=" flex flex-col justify-start items-start">
               {" "}
-              <h3 className="text-lg font-bold mt-2 text-[16px]">
+              <h3 className="text-[1rem] 2xl:text-[1.2vw] font-bold mt-2 text-start ">
                 {product.name}
               </h3>
               <Rating rating={Math.round(product.rating)} />
               <div className="flex items-center gap-4">
-                <p className="text-lg font-semibold text-purple-600  text-[14px]">
+                <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600 text-start">
                   {product.price}
                 </p>
-                <p className="text-sm line-through text-gray-500 text-[14px]">
+                <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500 text-start">
                   {product.originalPrice}
                 </p>
               </div>

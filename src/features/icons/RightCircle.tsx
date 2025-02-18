@@ -1,10 +1,11 @@
 import React from "react";
 
 type TCheckIconProps = {
-  width?: number;
-  height?: number;
+  // width?: number;
+  // height?: number;
   fill?: string;
   stroke?: string;
+  customSize?: string;
 };
 
 /**
@@ -12,18 +13,20 @@ type TCheckIconProps = {
  * A circular check icon with a check mark inside.
  */
 export function RightCircleIcon({
-  width = 20,
-  height = 20,
+  // width = 20,
+  // height = 20,
   fill = "#AF5AD0",
   stroke = "white",
+  customSize=""
 }: TCheckIconProps) {
   return (
     <svg
-      width={width}
-      height={height}
+      width=""
+      height=""
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={customSize}
     >
       <g clipPath="url(#clip0_106_1686)">
         <rect width="20" height="20" rx="10" fill={fill} />
