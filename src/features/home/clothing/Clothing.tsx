@@ -15,58 +15,62 @@ export function Clothing() {
         products={true}
       />
       {/* Main content area */}
-      <div className="mx-auto px-4 py-6">
-        <div className="gap-6 flex lg:flex-row flex-col">
+      <div className="py-6">
+        <div className="flex lg:flex-row flex-col">
           {/* Highlighted product card */}
-          <div className="bg-purple-50 relative  border rounded-lg shadow-md text-center  min-w-[300px]  w-full lg:w-[280px] lg:h-[400px] md:h-[300px] sm:h-[300px] h-[280px] mx-auto  ">
-            <div className="absolute w-full top-2 flex flex-col items-center justify-start ">
-              <p className="font-semibold">{season}</p>
-              <h1 className="text-darkBlue font-bold	my-2 text-[30px]">
+          <div className="bg-purple-50 relative text-center w-full lg:w-[280px] lg:h-[400px] md:h-[300px] sm:h-[300px] h-[280px] 2xl:h-[20vw] 2xl:w-[16vw] flex flex-col items-center justify-center">
+            <div className="absolute top-2 w-full flex flex-col items-center">
+              <p className="font-semibold text-[1rem] 2xl:text-[1vw]">
+                {season}
+              </p>
+              <h1 className="text-darkBlue font-bold my-2 text-[30px]">
                 {name}
               </h1>
-              <h1 className="text-darkBlue font-bold	 text-[30px]">
+              <h1 className="text-darkBlue font-bold text-[1rem] 2xl:text-[1.2vw]">
                 {discount}
               </h1>
             </div>
-            <Image
-              src={image}
-              alt="Summer Sale"
-              className="w-full h-full lg:h-[265px] rounded-lg object-cover lg:absolute lg:bottom-0"
-            />
+            <div className="relative w-full h-full flex items-end justify-center">
+              <Image
+                src={image}
+                alt="Summer Sale"
+                layout="intrinsic"
+                width={240}
+                height={280}
+                className="rounded-lg object-cover max-w-full max-h-full 2xl:w-[15vw] 2xl:h-[14vw]"
+              />
+            </div>
           </div>
           {/* Clothing items list */}
           <div className="flex overflow-x-auto clothing-container gap-2">
             {ClothingItems.map((product) => (
-              <>
-                <div
-                  key={product.id}
-                  className="border rounded-lg shadow-sm p-2 min-w-[300px] md:w-[200px] h-[400px] w-[350px] "
-                >
-                  <div>
-                    {" "}
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      className="w-[250px] h-[300px] object-cover rounded-lg"
-                    />
-                  </div>
-                  <div>
-                    {" "}
-                    <h3 className="text-lg font-bold mt-2 text-[16px]">
-                      {product.name}
-                    </h3>
-                    <Rating rating={Math.round(product.rating)} />
-                    <div className="flex items-center gap-4">
-                      <p className="text-lg font-semibold text-purple-600  text-[14px]">
-                        {product.price}
-                      </p>
-                      <p className="text-sm line-through text-gray-500 text-[14px]">
-                        {product.originalPrice}
-                      </p>
-                    </div>
-                  </div>
+              <div
+                key={product.id}
+                className="p-2 min-w-[300px] md:w-[200px] h-[400px] w-[350px] 2xl:h-[20vw] 2xl:w-[16vw] flex flex-col items-center"
+              >
+                <div className="relative w-full h-[250px] 2xl:h-[14vw] flex items-center justify-center">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    layout="intrinsic"
+                    width={240}
+                    height={250}
+                    className="rounded-lg object-cover max-w-full max-h-full 2xl:w-[15vw] 2xl:h-[14vw]"
+                  />
                 </div>
-              </>
+                <h3 className="text-[1rem] 2xl:text-[1.2vw] font-bold mt-2 text-nowrap">
+                  {product.name}
+                </h3>
+                <Rating rating={Math.round(product.rating)} />
+                <div className="flex items-center gap-4">
+                  <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
+                    {product.price}
+                  </p>
+                  <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
+                    {product.originalPrice}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </div>

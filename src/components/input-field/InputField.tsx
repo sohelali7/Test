@@ -51,7 +51,7 @@ export const InputField: FC<InputFieldProps> = ({
   };
 
   return (
-    <div className="mb-4">
+    <div className="my-1">
       {label && (
         <label
           htmlFor={name}
