@@ -48,6 +48,7 @@ import GiftCard from "../../public/images/home/offer-category/gift-card.png";
 import HotDeals from "../../public/images/home/offer-category/hot-deals.png";
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png";
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png";
+import banner from "../../public/images/home/bannar.png"
 
 /*checkout and shopping images  */
 import RedChilli from "../../public/images/home/checkout/red-chilli.png";
@@ -55,6 +56,7 @@ import GreenChilli from "../../public/images/home/checkout/green-chilli.png";
 import Capsicum from "../../public/images/home/fresh-Pics/capsicum.png";
 import RedCapsicum from "../../public/images/home/fresh-Pics/red-capsicum.png";
 import SpongeGourd from "../../public/images/home/fresh-Pics/sponge-gourd.png";
+import greenchilli1 from "../../public/images/home/fresh-Pics/green-chilli1.png"
 
 ///// Shopping Cart ///////
 import FoodStore from "../../public/images/about-us/food-store.png";
@@ -84,6 +86,8 @@ import Testimonialprofile2 from "../../public/images/about-us/testimonial/profil
 /////////////brands//////////////////
 import Steps from "../../public/images/about-us/brands/steps.png"
 import Mango from "../../public/images/about-us/brands/mango-1.png"
+import Mango1 from "../../public/images/home/fresh-Pics/mango.png"
+
 import Foodnetwork from "../../public/images/about-us/brands/foodnetwork.png"
 import FoodCoUk from "../../public/images/about-us/brands/foodCoUk.png"
 import Bookoff from "../../public/images/about-us/brands/bookoff-corporation-logo.png"
@@ -106,6 +110,8 @@ import disinfection from "../../public/images/commercial-service/disinfection.pn
 import parking from "../../public/images/commercial-service/parking-lot.png";
 import ceilingclean from "../../public/images/commercial-service/ceiling-cleaning.png";
 
+import redchilli1 from "../../public/images/home/fresh-Pics/red-chilli1.png"
+
 
 
 ///////////////////////for saller////////////////////
@@ -119,6 +125,7 @@ import Ellipse1 from "../../public/images/for-sellers/ellipset.png";
 import Ellipse2 from "../../public/images/for-sellers/ellipsef.png";
 import Ellipse3 from "../../public/images/for-sellers/ellipset.png";
 import BgSaller from "../../public/images/for-sellers/bg-saller.png";
+
 
 export const ImageRegistry = {
   DailyDeals,
@@ -226,17 +233,22 @@ export const ImageRegistry = {
   parking,
   ceilingclean,
 
-    //////for sellers//////////
+  //////for sellers//////////
 
-    SmileyWoman,
-    Vector,
-    StartSelling,
-    SignUp,
-    ProductList,
-    Graph,
-    Ellipse1,
-    Ellipse2,
-    Ellipse3,
-    BgSaller,
+   
+  BgSaller,
+  SmileyWoman,
+  Vector,
+  StartSelling,
+  SignUp,
+  ProductList,
+  Graph,
+  Ellipse1,
+  Ellipse2,
+  Ellipse3,
+  Mango1,
+  greenchilli1,
+  redchilli1,
+  banner,
 };
 

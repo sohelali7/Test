@@ -1,3 +1,5 @@
+import { ImageRegistry } from "./images-registry";
+
 export interface FilterOption {
     id: string;
     label: string;
@@ -36,4 +38,14 @@ export interface FilterOption {
     { id: "11", label: "Dinner" },
     { id: "12", label: "Breakfast" },
     { id: "13", label: "Fruit" },
+  ];
+
+
+  export const discountData = [
+    {
+      // discount: "79% Discount",
+      // description: "on your first order",
+      // linkText: "Shop Now",
+      imageSrc: ImageRegistry.banner,
+    },
   ];

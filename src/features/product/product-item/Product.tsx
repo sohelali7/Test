@@ -41,23 +41,23 @@ export function Product() {
           <div className="flex flex-col w-full">
             <div className="flex md:flex-row flex-col gap-4 items-center justify-between w-full px-2 py-2 space-x-4 sm:space-x-8 my-2">
               {/* Sort By Section */}
-              <div className="flex  justify-between items-center space-x-2 w-full">
+              <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
-                  size={24}
+                  size={30}
                   className="cursor-pointer flex lg:hidden"
                   onClick={toggleSidebar}
                 />
                 <div>
                   <label
                     htmlFor="sort"
-                    className="text-[0.9rem] 2xl:text-[0.9vw]  font-medium text-gray-700"
+                    className="text-[1rem] 2xl:text-[1vw] text-gray-700 "
                   >
                     Sort by:
                   </label>
                   <select
                     id="sort"
                     name="sort"
-                    className="text-[0.9rem] 2xl:text-[0.9vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
                   >
                     <option value="latest">Latest</option>
                     <option value="popular">Popular</option>
@@ -74,14 +74,14 @@ export function Product() {
             </div>
 
             {/* Products */}
-            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2  gap-6 ">
+            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
               {ProductsData?.map((product) => (
                 <Link
                   href={`/product/${product.slug}`}
                   key={product.id}
-                  className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full   lg:w-[290px] h-[300px] flex flex-col justify-between "
+                  className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center "
                 >
-                  <div className="w-[200px] h-[100px] 2xl:w-[9vw] 2xl:h-[5vw]">
+                  <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
                     {" "}
                     <Image
                       src={product.image}
@@ -89,25 +89,27 @@ export function Product() {
                       className="w-full object-cover rounded-lg"
                     />
                   </div>
-                  <div className="flex justify-between items-end">
-                    {" "}
-                    <div>
-                      {" "}
-                      <h3 className="text-lg font-bold mt-2 text-[1rem] 2xl:text-[1vw]">
-                        {product.name}
-                      </h3>
-                      <Rating rating={Math.round(product.rating)} />
-                      <div className="flex items-center gap-4 2xl:gap-5">
-                        <p className="text-lg font-semibold text-purple-600  text-[0.9rem] 2xl:text-[0.9vw]">
-                          {product.price}
-                        </p>
-                        <p className="line-through text-gray-500 text-[0.9rem] 2xl:text-[0.9vw]">
-                          {product.originalPrice}
-                        </p>
+                  <div className="w-full">
+                    <div className="flex justify-between items-end">
+                    
+                      <div>
+                        {" "}
+                        <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                          {product.name}
+                        </h3>
+                        <Rating rating={Math.round(product.rating)} />
+                        <div className="flex items-center gap-4 2xl:gap-5">
+                          <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
+                            {product.price}
+                          </p>
+                          <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                            {product.originalPrice}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="rounded-full bg-skyBlue p-2">
-                      <ShoppingIcon />
+                      <div className="rounded-full bg-skyBlue p-2">
+                        <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
+                      </div>
                     </div>
                   </div>
                 </Link>

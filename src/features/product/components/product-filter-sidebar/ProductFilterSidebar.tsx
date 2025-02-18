@@ -1,9 +1,10 @@
 "use client";
 import React, { useState } from "react";
-import { ProductCategories, ProductRatings, ProductTags } from "@/constants";
+import { discountData, ProductCategories, ProductRatings, ProductTags } from "@/constants";
 import { FilterIcon } from "@/features";
 import { RxCross1 } from "react-icons/rx";
 import { Button, Rating } from "@/components";
+import Image from "next/image";
 
 //setIsSidebarOpen: Function to toggle the visibility of the sidebar.
 interface IProductFilterSidebarProps {
@@ -71,12 +72,14 @@ export function ProductFilterSidebar({
                     type="radio"
                     value=""
                     name="list-radio"
-                    className="w-4 h-4 border-purple-600 focus:ring-purple-500"
+                    className="w-4 h-4 2xl:w-[2vw] 2xl:h-[1.5vw] border-purple-600 focus:ring-purple-500"
                     style={{ accentColor: "#9333ea" }} // Tailwind purple-600 in HEX
                   />
-                  <label className="w-full py-3 ms-2 text-[0.9rem] 2xl:text-[0.9vw] font-medium text-black dark:text-black">
+                  <label className="w-full py-3 ms-2 text-[0.9rem] 2xl:text-[1vw] font-medium text-black dark:text-black">
                     {data.label}{" "}
-                    <span className="text-gray-500">({data.count})</span>
+                    <span className="text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                      ({data.count})
+                    </span>
                   </label>
                 </div>
               </li>
@@ -87,9 +90,7 @@ export function ProductFilterSidebar({
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="w-full max-w-md mx-auto">
         <div className="flex justify-between items-center mb-2">
-          <h2 className="text-lg font-semibold text-[1rem] 2xl:text-[1vw]">
-            Price
-          </h2>
+          <h2 className="font-semibold text-[1rem] 2xl:text-[1vw]">Price</h2>
           <button className="text-[0.9rem] 2xl:text-[1vw] font-medium text-black"></button>
         </div>
 
@@ -125,8 +126,11 @@ export function ProductFilterSidebar({
           </div>
         </div>
 
-        <p className="text-sm font-medium text-black mt-4">
-          <span className="text-gray-500">Price:</span> {minPrice} — {maxPrice}
+        <p className="text-[0.8rem] 2xl:text-[1vw] font-medium text-black mt-4">
+          <span className="text-gray-500 text-[1rem] 2xl:text-[1vw]">
+            Price:
+          </span>{" "}
+          {minPrice} — {maxPrice}
         </p>
       </div>
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
@@ -147,7 +151,7 @@ export function ProductFilterSidebar({
 
                   <label
                     htmlFor="vue-checkbox"
-                    className="py-3 text-[0.9rem] 2xl:text-[0.9vw] font-medium text-black dark:text-black"
+                    className="py-3 text-[0.9rem] 2xl:text-[1vw] font-medium text-black dark:text-black"
                   >
                     {product.label}
                   </label>
@@ -166,19 +170,44 @@ export function ProductFilterSidebar({
         </h3>
         <div className="flex flex-wrap gap-3">
           {ProductTags.map((tag) => (
-            <button
+            <div
               key={tag.id}
               onClick={() => handleTagClick(tag.id)}
-              className={`px-3 py-1 text-[0.9rem] 2xl:text-[0.9vw] rounded-full ${
+              className={`px-3 py-1 text-[0.9rem] 2xl:text-[1vw] rounded-full ${
                 selectedTags.includes(tag.id)
                   ? "bg-purple-600 text-white"
                   : "bg-lightGray text-black"
               }`}
             >
               {tag.label}
-            </button>
+            </div>
           ))}
         </div>
+      </div>
+      <div>
+        {discountData.map((item, index) => (
+          <div key={index} className="">
+            {/* <div className="text-center">
+              <span className="text-xl font-semibold text-yellow-500">
+                {item.discount}
+              </span>
+              <p className="text-gray-600 text-sm">{item.description}</p>
+              <a
+                href="#"
+                className="text-purple-600 font-medium mt-2 inline-block"
+              >
+                {item.linkText} &rarr;
+              </a>
+            </div> */}
+            <div className="w-40% md:w-10% h-40% mt-4">
+              <Image
+                src={item.imageSrc}
+                alt="Fresh Vegetables"
+                className="rounded-lg w-full h-full"
+              />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
