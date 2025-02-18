@@ -1,54 +1,46 @@
+export { SmallChevronDownIcon } from "./DownChevronIcon";
 
-export { SmallChevronDownIcon } from './DownChevronIcon'
+export * from "./UserIcon";
+export * from "./HeartIcon";
+export * from "./UnioIcon";
+export * from "./SearchIcon";
+export * from "./DownChevronIcon";
+export * from "./FacebookIcon";
+export * from "./TwitterIcon";
+export * from "./InstagramIcon";
+export * from "./PinterestIcon";
+export * from "./ArrowRightIcon";
+export * from "./LeafIcon";
+export * from "./DiscountIcon";
+export * from "./FilterIcon";
+export * from "./ShoppingIcon";
+export * from "./HomeIcon";
 
+export * from "./PaymentIcon";
+export * from "./HeadPhoneIcon";
+export * from "./StarIcon";
+export * from "./BoxIcon";
+export * from "./TruckIcon";
+export * from "./BagIcon";
+export * from "./UnionsIcon";
 
-export * from './UserIcon'
-export * from './HeartIcon'
-export * from './UnioIcon'
-export * from './SearchIcon'
-export * from './DownChevronIcon'
-export * from './FacebookIcon'
-export * from './TwitterIcon'
-export * from './InstagramIcon'
-export * from './PinterestIcon'
-export * from './ArrowRightIcon'
-export * from './LeafIcon'
-export * from './DiscountIcon'
-export * from './FilterIcon'
-export * from './ShoppingIcon'
-export * from "./HomeIcon"
+export * from "./RightCircle";
+export * from "./PriceTagIcon";
+export * from "./EarthIcon";
+export * from "./ArrowCircleIcon";
+export * from "./SettingIcon";
+export * from "./FeesIcon";
+export * from "./SecurePaymentIcon";
+export * from "./SupportiveIcon";
+export * from "./MarketingToolsIcon";
 
+export * from "./WalletIcon";
+export * from "./Shopping";
+export * from "./DeliveryIcon";
+export * from "./ReturnIcon";
+export * from "./PolicyIcon";
 
-export * from './PaymentIcon'
-export * from "./HeadPhoneIcon"
-export * from "./StarIcon"
-export * from "./BoxIcon"
-export * from "./TruckIcon"
-export * from "./BagIcon"
-export * from "./UnionsIcon"
-
-export * from './RightCircle'
-export * from './PriceTagIcon'
-export * from './EarthIcon'
-export * from './ArrowCircleIcon'
-export * from './SettingIcon'
-export * from './FeesIcon'
-export * from './SecurePaymentIcon'
-export * from './SupportiveIcon'
-export * from './MarketingToolsIcon'
-
-export* from './WalletIcon'
-export * from './Shopping'
-export * from './DeliveryIcon'
-export * from './ReturnIcon'
-export * from './PolicyIcon'
-
-export * from './AccountIcon'
-
-
-
-
-
-
-
-
+export * from "./AccountIcon";
+export * from "./MoneyBackIcon";
+export * from "./SetUpFeesIcon";
+export * from "./MonthlySubscriptionIcon";
