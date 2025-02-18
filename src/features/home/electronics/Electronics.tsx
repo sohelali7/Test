@@ -8,7 +8,7 @@ export function Electronics() {
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
       <HeadingTitle
-        title="Gadget Haven -"
+        title="Gadget Heaven -"
         subtitle="Explore Our Electronics Range"
         products={false}
       />
@@ -16,7 +16,7 @@ export function Electronics() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Highlighted Product */}
         <div className="">
-          <div className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
+          <div className="border rounded-lg bg-lightMistGray shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
             <div className="md:w-[500px] w-full h-full md:h-[500px] 2xl:w-[30vw] 2xl:h-[30vw]">
               <Image
                 src={ElectronicProducts[0].image}
@@ -42,7 +42,7 @@ export function Electronics() {
           {ElectronicProducts.slice(1).map((product) => (
             <div
               key={product.id}
-              className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-row-reverse items-end justify-between"
+              className="border bg-lightMistGray rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-row-reverse items-end justify-between"
             >
               <div className="w-[354px] h-[250px] 2xl:w-[20vw] 2xl:h-[15vw]">
                 <Image
