@@ -1,6 +1,6 @@
 import React from "react";
 
-type TInstagramIconProps = {
+interface TInstagramIconProps  {
   fill?: string;
   customSize?: string;
 };

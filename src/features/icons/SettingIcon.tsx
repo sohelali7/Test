@@ -8,8 +8,8 @@ type TSettingIconProps = {
 export function SettingIcon({ customSize = "" }: TSettingIconProps) {
   return (
     <svg
-      width="53"
-      height="53"
+      width=""
+      height=""
       viewBox="0 0 53 53"
       fill="none"
       className={customSize}

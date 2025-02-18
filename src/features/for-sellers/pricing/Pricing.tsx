@@ -1,6 +1,14 @@
 "use client";
-import React from "react";
-import { FaCheckCircle, FaUndoAlt, FaDollarSign, FaTags } from "react-icons/fa";
+
+import { FaCheckCircle } from "react-icons/fa";
+import Image from "next/image";
+import { ImageRegistry } from "@/constants";
+import { Button } from "@/components";
+import {
+  MoneyBackIcon,
+  MonthlySubscriptionIcon,
+  SetUpFeesIcon,
+} from "@/features/icons";
 
 interface PricingProps {
   title: string;
@@ -29,64 +37,92 @@ const pricingData: PricingProps = {
   ],
 };
 
-export const Pricing: React.FC = () => {
+export function Pricing() {
   return (
-    <div className="px-4 md:px-10 xl:px-[6vw] py-[5vw] bg-customLightPurple">
-       <div className="text-center flex-wrap " >
-           <p
-             className="text-center text-white font-light text-[1rem] 2xl:text-[1.5vw]" 
-           >
-           Pricing -
-           </p>
-           <h1
-             className="text-center text-white text-[1.5rem] 2xl:text-[2.5vw] font-semibold mb-6"
-             
-           >
-             Simple And Transparent Pricing
-           </h1>
-       </div>
-      <div className="">
-
-        {/* Pricing Box */}
-        <div className="bg-gray-100 p-6 mt-6 rounded-lg flex flex-col md:flex-row items-center">
-          {/* Left Side - Price */}
-          <div className="w-full md:w-1/3 text-center p-4">
-            <h3 className="text-lg font-bold text-gray-800">{pricingData.title}</h3>
-            <p className="text-3xl font-extrabold text-gray-900">${pricingData.price}</p>
-            <p className="text-gray-600">{pricingData.description}</p>
-            <button className="mt-4 bg-teal-500 text-white px-6 py-2 rounded-lg hover:bg-teal-600 transition">
-              {pricingData.buttonText}
-            </button>
-          </div>
-
-          {/* Right Side - Features */}
-          <div className="w-full md:w-2/3 p-4">
-            {pricingData.features.map((feature, index) => (
-              <div key={index} className="flex items-center gap-2 text-gray-700 mb-2">
-                <FaCheckCircle className="text-purple-500" />
-                <p>{feature}</p>
-              </div>
-            ))}
-          </div>
+    <div className="bg-customLightPurple">
+      <Image
+        src={ImageRegistry.BgSaller}
+        alt={""}
+        className="absolute object-cover"
+      />
+      <div className="relative z-10 px-4 md:px-10 xl:px-[6vw] py-[5vw]">
+        <div className="text-center flex-wrap ">
+          <p className="text-center text-white font-light text-[1rem] 2xl:text-[1.5vw]">
+            Pricing -
+          </p>
+          <h1 className="text-center text-white text-[1.5rem] 2xl:text-[2.5vw] font-semibold mb-6">
+            Simple And Transparent Pricing
+          </h1>
         </div>
+        <div className=" flex justify-center items-center flex-col">
+          {/* Pricing Box */}
+          <div className="bg-gray-100 mt-6 rounded-lg flex flex-col md:flex-row items-center 2xl:w-[76vw] 2xl:h-[20vw] ">
+            {/* Left Side - Price */}
+            <div className="w-full md:w-1/2 flex flex-col justify-center text-center p-4 bg-teal-100 rounded-lg h-[20rem] xl:h-[20vw] ">
+              <h3 className="text-[1.1rem] 2xl:text-[1.2vw] font-bold text-gray-800">
+                {pricingData.title}
+              </h3>
+              <p className="text-[3.5rem] 2xl:text-[5vw] font-extrabold text-gray-900">
+                ${pricingData.price}
+              </p>
+              <p className="text-gray-600 text-[1.1rem] 2xl:text-[1.2vw] font-bold">
+                {pricingData.description}
+              </p>
+              <div className="flex justify-center text-center p-4">
+                <Button
+                  variant="teal"
+                  title={pricingData.buttonText}
+                  widthClass="w-[10rem] 2xl:w-[12vw]"
+                  //   className="mt-4 bg-teal-500 text-white px-6 py-2
+                  // rounded-lg hover:bg-teal-600 transition"
+                ></Button>
+              </div>
+            </div>
 
-        {/* Guarantee Section */}
-        <div className="flex justify-between items-center mt-5">
-          <div className="flex items-center gap-2">
-            <FaUndoAlt className="text-purple-500" />
-            <p>{pricingData.guarantee[0]}</p>
+            {/* Right Side - Features */}
+            <div className="w-full md:w-1/2 p-4 gap-4 2xl:pl-[2vw]">
+              <p className=" text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] py-8 ">
+                Access these features when you get this pricing package for your
+                business.
+              </p>
+
+              {pricingData.features.map((feature, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 text-gray-700 mb-2"
+                >
+                  <FaCheckCircle className="text-purple-500 w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
+                  <p className=" text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] ">
+                    {feature}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <FaTags className="text-purple-500" />
-            <p>{pricingData.guarantee[1]}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <FaDollarSign className="text-purple-500" />
-            <p>{pricingData.guarantee[2]}</p>
+
+          {/* Guarantee Section */}
+          <div className="flex flex-col md:flex-row justify-between items-center mt-5 gap-4 w-[18rem] md:w-[44rem] lg:w-[52rem] 2xl:w-[76vw]">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <MoneyBackIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />
+              <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
+                {pricingData.guarantee[0]}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <SetUpFeesIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />
+              <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
+                {pricingData.guarantee[1]}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <MonthlySubscriptionIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />
+              <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
+                {pricingData.guarantee[2]}
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   );
-};
-
+}

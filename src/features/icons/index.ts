@@ -54,6 +54,31 @@ export * from './FailedPaymentIcon'
 
 
 
+export * from "./PaymentIcon";
+export * from "./HeadPhoneIcon";
+export * from "./StarIcon";
+export * from "./BoxIcon";
+export * from "./TruckIcon";
+export * from "./BagIcon";
+export * from "./UnionsIcon";
 
+export * from "./RightCircle";
+export * from "./PriceTagIcon";
+export * from "./EarthIcon";
+export * from "./ArrowCircleIcon";
+export * from "./SettingIcon";
+export * from "./FeesIcon";
+export * from "./SecurePaymentIcon";
+export * from "./SupportiveIcon";
+export * from "./MarketingToolsIcon";
 
+export * from "./WalletIcon";
+export * from "./Shopping";
+export * from "./DeliveryIcon";
+export * from "./ReturnIcon";
+export * from "./PolicyIcon";
 
+export * from "./AccountIcon";
+export * from "./MoneyBackIcon";
+export * from "./SetUpFeesIcon";
+export * from "./MonthlySubscriptionIcon";

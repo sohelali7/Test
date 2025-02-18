@@ -65,8 +65,8 @@ export function WishList({ data }: WishListProps) {
           }
         }}
       />
-      <div className=" flex flex-row gap-2 items-center py-4 2xl:py-[1vw] ">
-        <h2 className="text-lg 2xl:text-[1.5vw] font-semibold">Share:</h2>
+      <div className=" flex flex-col md:flex-row gap-2 items-start md:items-center py-4 2xl:py-[1vw] ">
+        <h2 className="text-lg 2xl:text-[1.5vw] font-semibold">Share :</h2>
 
         <div className=" flex flex-row gap-2 ">
           {Icons.map((items) => {

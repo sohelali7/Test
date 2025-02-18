@@ -108,7 +108,7 @@ import ceilingclean from "../../public/images/commercial-service/ceiling-cleanin
 
 
 
-
+///////////////////////for saller////////////////////
 import SmileyWoman from "../../public/images/for-sellers/medium-shot-smiley-woman.png";
 import Vector from "../../public/images/for-sellers/vector.png";
 import StartSelling from "../../public/images/for-sellers/start-selling.png";
@@ -118,6 +118,7 @@ import Graph from "../../public/images/for-sellers/graph.png";
 import Ellipse1 from "../../public/images/for-sellers/ellipset.png";
 import Ellipse2 from "../../public/images/for-sellers/ellipsef.png";
 import Ellipse3 from "../../public/images/for-sellers/ellipset.png";
+import BgSaller from "../../public/images/for-sellers/bg-saller.png";
 
 export const ImageRegistry = {
   DailyDeals,
@@ -236,5 +237,6 @@ export const ImageRegistry = {
     Ellipse1,
     Ellipse2,
     Ellipse3,
+    BgSaller,
 };
 

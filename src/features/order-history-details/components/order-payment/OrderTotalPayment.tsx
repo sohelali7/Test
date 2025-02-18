@@ -31,37 +31,35 @@ export function OrderTotalPayment({
   // };
 
   return (
-    <div className="w-full p-4 bg-white">
-      <div className="mt-4 flex justify-between">
-        <div className="border-r pr-3">
-          <p className="font-semibold">ORDER ID:</p>
-          <p>#4152</p>
+    <div className="w-full md:px-4 bg-white">
+      <div className="mt-4 flex justify-between border-b pb-4">
+        <div className="pr-2 py-4">
+          <p className="text-gray-400 font-medium text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">ORDER ID:</p>
+          <p className=" font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">#4152</p>
         </div>
-        <div>
-          <p className="font-semibold">PAYMENT METHOD:</p>
-          <p>Credit Card</p>
+        <div className="border-r" />
+        <div className="pl-2 py-4">
+          <p className="text-gray-400 font-medium text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">PAYMENT METHOD:</p>
+          <p className="font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">Credit Card</p>
         </div>
       </div>
-      <h2 className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] mb-[1rem] 2xl:my-[2vw]">
-        Cart Total
-      </h2>
 
       {/* Display Subtotal */}
       <p className="flex justify-between ">
-        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw]">
+        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw]">
           Subtotal:
         </span>
-        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold">
+        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw] font-semibold">
           ${subtotal.toFixed(2)}
         </span>
       </p>
 
       {/* Display Shipping Fee */}
       <p className="flex justify-between border border-x-0 border-lightGray my-[0.75rem] ">
-        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] my-[0.75rem]">
+        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw] my-[0.75rem]">
           Shipping:
         </span>
-        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold my-[0.75rem]">
+        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw] font-semibold my-[0.75rem]">
           Free
         </span>
       </p>
@@ -69,10 +67,10 @@ export function OrderTotalPayment({
       {/* Display Discount if applicable */}
       {discount > 0 && (
         <p className="flex justify-between text-green-600">
-          <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw]">
+          <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw]">
             Discount:
           </span>
-          <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold ">
+          <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw] font-semibold ">
             - ${(subtotal * discount).toFixed(2)}
           </span>
         </p>

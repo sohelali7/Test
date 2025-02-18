@@ -18,44 +18,44 @@ export function Clothing() {
       <div className="py-6">
         <div className="flex lg:flex-row flex-col">
           {/* Highlighted product card */}
-          <div className="bg-purple-50 relative text-center w-full lg:w-[280px] lg:h-[400px] md:h-[300px] sm:h-[300px] h-[280px] 2xl:h-[20vw] 2xl:w-[16vw] flex flex-col items-center justify-center">
+          <div className="bg-purple-50 relative text-center  flex flex-col items-center justify-center">
             <div className="absolute top-2 w-full flex flex-col items-center">
-              <p className="font-semibold text-[1rem] 2xl:text-[1vw]">
+              <p className="font-semibold text-[1rem] 2xl:text-[1vw] 2xl:leading-[2vw]">
                 {season}
               </p>
-              <h1 className="text-darkBlue font-bold my-2 text-[30px]">
+              <h1 className="text-darkBlue font-bold my-2 text-[30px] 2xl:leading-[2vw]">
                 {name}
               </h1>
-              <h1 className="text-darkBlue font-bold text-[1rem] 2xl:text-[1.2vw]">
+              <h1 className="text-darkBlue font-bold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">
                 {discount}
               </h1>
             </div>
-            <div className="relative w-full h-full flex items-end justify-center">
+            <div className="relative w-full h-[25rem] md:w-[20rem] md:h-[28rem] 2xl:w-[18vw] 2xl:h-[25vw] flex items-end justify-center">
               <Image
                 src={image}
                 alt="Summer Sale"
                 layout="intrinsic"
                 width={240}
                 height={280}
-                className="rounded-lg object-cover max-w-full max-h-full 2xl:w-[15vw] 2xl:h-[14vw]"
+                className="rounded-lg object-cover w-full h-full"
               />
             </div>
           </div>
           {/* Clothing items list */}
-          <div className="flex overflow-x-auto clothing-container gap-2">
+          <div className="flex overflow-hidden gap-2">
             {ClothingItems.map((product) => (
               <div
                 key={product.id}
-                className="p-2 min-w-[300px] md:w-[200px] h-[400px] w-[350px] 2xl:h-[20vw] 2xl:w-[16vw] flex flex-col items-center"
+                className="p-2 w-[15rem] 2xl:w-[20vw] flex flex-col items-center"
               >
-                <div className="relative w-full h-[250px] 2xl:h-[14vw] flex items-center justify-center">
-                  <Image
+                <div className="relative w-[10rem] h-[13rem] 2xl:w-[15vw] 2xl:h-[20vw] overflow-hidden flex items-center justify-center">
+                <Image
                     src={product.image}
                     alt={product.name}
                     layout="intrinsic"
                     width={240}
                     height={250}
-                    className="rounded-lg object-cover max-w-full max-h-full 2xl:w-[15vw] 2xl:h-[14vw]"
+                    className="object-cover w-full h-full"
                   />
                 </div>
                 <h3 className="text-[1rem] 2xl:text-[1.2vw] font-bold mt-2 text-nowrap">
