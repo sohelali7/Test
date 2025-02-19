@@ -1,3 +1,5 @@
+// Move metadata declaration outside of the "use client" component
+
 import "../../globals.css";
 import { ReactQueryProvider } from "@/services/react-query";
 import {
@@ -10,14 +12,16 @@ import {
   SupportDesk,
 } from "@/components";
 import { Montserrat } from "next/font/google";
-import { Metadata } from "next";
+// import { useState } from "react";
+// import { RxCross1 } from "react-icons/rx";
+// import { BiMenuAltRight } from "react-icons/bi";
 import { sidebarLinks } from "@/constants";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Asrae",
   description: "This is carpet market web app",
 };
@@ -27,6 +31,12 @@ export default function RootAdminLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+
+  // const toggleSidebar = () => {
+  //   setIsSidebarOpen((prev) => !prev);
+  // };
+
   return (
     <ReactQueryProvider hasDevTools={false}>
       <html lang="en">
@@ -35,21 +45,43 @@ export default function RootAdminLayout({
         >
           <Header />
           <Categories />
-          <div className="px-2 md:px-10 2xl:px-[6vw]">
-            <div className="py-[2vw]">
-              <HeadingTitle
-                title="Settings"
-                subtitle="Dashboard"
-                products={false}
-              />
+          {/* <div className="flex flex-row"> */}
+            {/* <div>
+              <button
+                className="md:hidden absolute top-[11rem] left-4 z-50 p-2 bg-gray-800 text-white rounded-md"
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              >
+                {isSidebarOpen ? (
+                  <RxCross1
+                    size={24}
+                    className="text-xl flex lg:hidden cursor-pointer"
+                  />
+                ) : (
+                  <BiMenuAltRight
+                    size={24}
+                    className="cursor-pointer flex lg:hidden"
+                    onClick={toggleSidebar}
+                  />
+                )}
+              </button>
+            </div> */}
+
+            <div className=" relative px-2 md:px-10 2xl:px-[6vw]">
+              <div className="py-[2vw]">
+                <HeadingTitle
+                  title="Settings"
+                  subtitle="Dashboard"
+                  products={false}
+                />
+              </div>
+              <RoleRedirectWrapper>
+                <SidebarLayout sidebarLinks={sidebarLinks}>
+                  {children}
+                </SidebarLayout>
+              </RoleRedirectWrapper>
             </div>
-            <RoleRedirectWrapper>
-              <SidebarLayout sidebarLinks={sidebarLinks}>
-                {children}
-              </SidebarLayout>
-            </RoleRedirectWrapper>
-          </div>
-          <SupportDesk />  
+          {/* </div> */}
+          <SupportDesk />
           <Footer />
         </body>
       </html>

@@ -41,7 +41,7 @@ export function WishList({ data }: WishListProps) {
             case "STOCK STATUS":
               return (
                 <div
-                  className={`text-[1.2rem] 2xl:text-[1.5vw]  px-2 py-1 rounded-lg w-[9rem] ${
+                  className={`text-[1.2rem] 2xl:text-[1.5vw]  px-2 py-1 rounded-lg w-[9rem] 2xl:w-[11vw] ${
                     item.stock.toLowerCase() === "in stock"
                       ? "bg-green-200 text-green-600"
                       : "bg-red-200 text-red-500"
