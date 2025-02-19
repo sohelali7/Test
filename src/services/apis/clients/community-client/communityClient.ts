@@ -1,8 +1,8 @@
 import { useAuthStore } from "@/services/stores";
 import { ApiClient } from "../../api-client";
 
-import { ILoginPayload, IProductsResponse } from "./types";
-import { fetchAllFeatureProductsUrl, fetchAllHandmadeCarpetProductsUrl, fetchAllNewArrivalsProductsUrl, fetchAllProductsUrl, fetchAllTrendingProductsUrl, fetchAllVintageCarpetProductsUrl } from "./urls";
+import { IElectronicRangeResponse, IInfoHomeResponse, ILimitedEditionResponse, ILoginPayload, INewArrivalResponse, IOrderHistoryResponse, IProductsResponse, IQuickLinkResponse, ISupportDeskResponse, IUltimateFashionResponse, IWishListResponse } from "./types";
+import { fetchAllFeatureProductsUrl, fetchAllHandmadeCarpetProductsUrl, fetchAllNewArrivalsProductsUrl, fetchAllProductsUrl, fetchAllTrendingProductsUrl, fetchAllVintageCarpetProductsUrl, fetchElectronicRangeListUrl, fetchInfoHomeListUrl, fetchLimitedEditionListUrl, fetchNewArrivalListUrl, fetchOrderHistoryListUrl, fetchQuickLinkListUrl, fetchSupportDeskListUrl, fetchUltimateFashionListUrl, fetchWishListUrl } from "./urls";
 
 /**
  * This is provides the API client methods for the application and routes.
@@ -157,7 +157,137 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+  public fetchNewArrivalList = async () => {
+    const response = await this.get<INewArrivalResponse>(
+      fetchNewArrivalListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchElectronicRangeList = async () => {
+    const response = await this.get<IElectronicRangeResponse>(
+      fetchElectronicRangeListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchUltimateFashionList = async () => {
+    const response = await this.get<IUltimateFashionResponse>(
+      fetchUltimateFashionListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchLimitedEditionList = async () => {
+    const response = await this.get<ILimitedEditionResponse>(
+      fetchLimitedEditionListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchSupportDeskList = async () => {
+    const response = await this.get<ISupportDeskResponse>(
+      fetchSupportDeskListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchQuickLinkList = async () => {
+    const response = await this.get<IQuickLinkResponse>(
+      fetchQuickLinkListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchInfoHomeList = async () => {
+    const response = await this.get<IInfoHomeResponse>(fetchInfoHomeListUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchOrderHistoryList = async () => {
+    const response = await this.get<IOrderHistoryResponse>(
+      fetchOrderHistoryListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchWishList = async () => {
+    const response = await this.get<IWishListResponse>(fetchWishListUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
 }
+
 
 /**
  * This creates a new instance of the class. is th base Axios API client Class

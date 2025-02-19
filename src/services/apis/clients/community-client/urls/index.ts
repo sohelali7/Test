@@ -26,3 +26,20 @@ export const fetchAllNewArrivalsProductsUrl = () => '/getNewArrivalsProducts';
 
 export const fetchAllTrendingProductsUrl = () => '/getTrendingProducts';
 
+export const fetchNewArrivalListUrl = () =>'/'
+
+export const fetchElectronicRangeListUrl= () =>'/'
+
+export const fetchQuickLinkListUrl = () =>'/'
+
+export const fetchSupportDeskListUrl = () =>'/'
+
+export const fetchInfoHomeListUrl = () =>'/'
+
+export const fetchOrderHistoryListUrl = () =>'/'
+
+export const fetchLimitedEditionListUrl = () =>'/'
+
+export const fetchUltimateFashionListUrl = () =>'/'
+
+export const fetchWishListUrl = () =>'/'

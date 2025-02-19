@@ -59,10 +59,30 @@ export function Product() {
                     name="sort"
                     className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
                   >
-                    <option value="latest">Latest</option>
-                    <option value="popular">Popular</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
+                    <option
+                      value="latest"
+                      className="text-[0.9rem] 2xl:text-[0.8rem]"
+                    >
+                      Latest
+                    </option>
+                    <option
+                      value="popular"
+                      className="text-[0.9rem] 2xl:text-[0.8rem]"
+                    >
+                      Popular
+                    </option>
+                    <option
+                      value="price-asc"
+                      className="text-[0.9rem] 2xl:text-[0.8rem]"
+                    >
+                      Price: Low to High
+                    </option>
+                    <option
+                      value="price-desc"
+                      className="text-[0.9rem] 2xl:text-[0.8rem]"
+                    >
+                      Price: High to Low
+                    </option>
                   </select>
                 </div>
               </div>
@@ -91,7 +111,6 @@ export function Product() {
                   </div>
                   <div className="w-full">
                     <div className="flex justify-between items-end">
-                    
                       <div>
                         {" "}
                         <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
