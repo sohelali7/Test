@@ -29,7 +29,7 @@ export function Header() {
         <div
           className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
-          <div className="">
+          <div className="w-full px-[2vw]">
             <select id="countries" className="asrae-input">
               <option defaultValue={"Dubai"}> Dubai</option>
               <option value="US">United States</option>
