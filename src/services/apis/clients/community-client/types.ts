@@ -6,37 +6,52 @@ export interface ILoginPayload {
   password: string;
 }
 
-export type TProduct = {
-  id: number
-  name: string
-  price: number
-  category: string
-  brand: string
-  color: string
-  quantity: number
-  sizes: string[]
-  material: string
-  image: string
-  slug: string
-}
+export type TCategory = {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  brand: string;
+  color: string;
+  quantity: number;
+  sizes: string[];
+  material: string;
+  image: string;
+  slug: string;
+};
 
 /**
- * This API response of all the products on the platform
+ * This API response of all the category on the platform
  */
-export interface IProductsResponse {
+export interface ICategoryResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TProduct[];
+  data: TCategory[];
 }
+ 
+export type TSubCategory = {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  brand: string;
+  color: string;
+  quantity: number;
+  sizes: string[];
+  material: string;
+  image: string;
+  slug: string;
+};
 
-export interface IProductProps {
-  productData: TProduct
-  relatedProducts?: TProduct[]
-}
-
-export interface IAllProductProps {
-  allProductData: TProduct[]
+/**
+ * This API response of all the category on the platform
+ */
+export interface ISubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TSubCategory[];
 }
 
 export interface ICreateProductPayload {
