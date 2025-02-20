@@ -14,9 +14,9 @@ export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
   `https://${tenantName}.b2clogin.com/${tenantName}.onmicrosoft.com/oauth2/v2.0/token?p=${policyName}`;
 
 
-export const fetchAllCategoryUrl = () => '/getCategory';
+export const fetchAllCategoryUrl = () => '/admin/categories';
 
-export const fetchAllSubCategoryUrl = () => '/getCategory';
+export const fetchAllSubCategoryUrl = (id: string) => `/admin/subcategories${id}`;
 
 export const fetchAllFeatureProductsUrl = () => '/getFeatureProducts';
 

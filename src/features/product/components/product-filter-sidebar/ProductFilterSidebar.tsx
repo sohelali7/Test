@@ -1,6 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import { discountData, ProductCategories, ProductRatings, ProductTags } from "@/constants";
+import {
+  discountData,
+  ProductCategories,
+  ProductRatings,
+  ProductTags,
+} from "@/constants";
 import { FilterIcon } from "@/features";
 import { RxCross1 } from "react-icons/rx";
 import { Button, Rating } from "@/components";
@@ -96,14 +101,17 @@ export function ProductFilterSidebar({
 
         <div className="relative flex items-center mt-4">
           {/* Min Price Slider */}
+          {/* Min Price Slider */}
           <input
             type="range"
             min="50"
             max="1500"
             value={minPrice}
             onChange={handleMinChange}
-            className="absolute z-10 w-full h-1 bg-transparent appearance-none accent-purple-500"
+            className="absolute w-full h-1 bg-transparent appearance-none pointer-events-auto"
+            style={{ accentColor: "#9333ea", zIndex: 2 }}
           />
+
           {/* Max Price Slider */}
           <input
             type="range"
@@ -111,7 +119,8 @@ export function ProductFilterSidebar({
             max="1500"
             value={maxPrice}
             onChange={handleMaxChange}
-            className="absolute z-10 w-full h-1 bg-transparent appearance-none accent-purple-500"
+            className="absolute w-full h-1 bg-transparent appearance-none pointer-events-auto"
+            style={{ accentColor: "#9333ea", zIndex: 1 }}
           />
 
           {/* Track */}
@@ -120,7 +129,7 @@ export function ProductFilterSidebar({
               className="absolute h-1 bg-purple-500 rounded-full"
               style={{
                 left: `${((minPrice - 50) / (1500 - 50)) * 100}%`,
-                right: `${100 - ((maxPrice - 50) / (1500 - 50)) * 100}%`,
+                width: `${((maxPrice - minPrice) / (1500 - 50)) * 100}%`,
               }}
             ></div>
           </div>
