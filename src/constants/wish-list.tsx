@@ -40,20 +40,20 @@ export const initialWishList: WishListItem[] = [
 ];
 
 export const Icons = [
-  { id: 1, component: FacebookIcon, props: { width: 20, height: 20 } },
+  {
+    id: 1,
+    icon: <FacebookIcon customSize="2xl:w-[2vw] 2xl:h-[2vw]" />,
+  },
   {
     id: 2,
-    component: TwitterIcon,
-    props: { fill: "black", width: 20, height: 20 },
+    icon: <TwitterIcon customSize="2xl:w-[2vw] 2xl:h-[2vw]" />,
   },
   {
     id: 3,
-    component: PinterestIcon,
-    props: { fill: "black", width: 20, height: 20 },
+    icon: <PinterestIcon customSize="2xl:w-[2vw] 2xl:h-[2vw]" />,
   },
   {
     id: 4,
-    component: InstagramIcon,
-    props: { fill: "black", width: 20, height: 20 },
+    icon: <InstagramIcon customSize="2xl:w-[2vw] 2xl:h-[2vw]" />,
   },
 ];

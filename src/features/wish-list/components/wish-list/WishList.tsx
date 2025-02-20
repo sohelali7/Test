@@ -70,13 +70,12 @@ export function WishList({ data }: WishListProps) {
 
         <div className=" flex flex-row gap-2 ">
           {Icons.map((items) => {
-            const IconComponent = items.component;
             return (
               <div
                 key={items.id}
-                className="p-[0.7rem] rounded-full bg-teal-500"
+                className="p-[0.7rem] 2xl:p-[0.7vw] rounded-full bg-teal-500"
               >
-                <IconComponent {...items.props} />
+                {items.icon}
               </div>
             );
           })}
