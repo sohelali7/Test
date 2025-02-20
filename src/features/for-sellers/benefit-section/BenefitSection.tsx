@@ -2,6 +2,14 @@
 import { HeadingTitle } from "@/components";
 import { BenefitData } from "@/constants/benefit-data";
 
+/**
+ * `BenefitSection` component displays a section showcasing key benefits
+ * of selling on the Asrae Marketplace.
+ *
+ * It includes a title and subtitle section and dynamically renders
+ * benefit data such as icon, name, and description in a grid layout.
+ */
+
 export function BenefitSection() {
   return (
     <div className="bg-mediumGray px-4 md:px-10 xl:px-[6vw] py-[5vw]">

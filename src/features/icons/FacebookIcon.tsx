@@ -11,7 +11,7 @@ type TFacebookIconProps = {
  * ---------------------------------------------------------------------------
  * A Facebook icon with dynamic width, height, and fill color.
  */
-export function FacebookIcon({
+export function   FacebookIcon({
   width = 24,
   height = 24,
   fill = "white",

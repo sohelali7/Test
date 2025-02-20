@@ -1,7 +1,8 @@
 "use client";
-import React, { JSX, useState } from "react";
+import React, { JSX, useState,  } from "react";
 import { Sidebar } from "@/components";
 import { ISidebarLayoutProps } from "@/constants";
+// import RootAdminLayout from "@/app/(dashboard)/admin/layout";
 import { RxCross1 } from "react-icons/rx";
 import { BiMenuAltRight } from "react-icons/bi";
 /**
@@ -28,6 +29,7 @@ export function SidebarLayout({
 
   return (
     <div className="relative w-full flex ">
+      {/* <RootAdminLayout isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar}/> */}
       {/* Mobile Sidebar Toggle Button */}
       <button
         className="md:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 text-white rounded-md"
