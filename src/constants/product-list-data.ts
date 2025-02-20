@@ -18,7 +18,7 @@ export interface FilterOption {
   ];
   
   export const ProductRatings: FilterOption[] = [
-    { id: "5", label: "5.0 & up", rating: 5.1},
+    { id: "5", label: "5.0", rating: 5},
     { id: "4", label: "4.0 & up" , rating: 4.1},
     { id: "3", label: "3.0 & up" , rating: 3.1},
     { id: "2", label: "2.0 & up" , rating: 2.1},

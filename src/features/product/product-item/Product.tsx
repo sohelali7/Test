@@ -44,13 +44,13 @@ export function Product() {
               <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
                   size={30}
-                  className="cursor-pointer flex lg:hidden"
+                  className="cursor-pointer flex lg:hidden mt-5"
                   onClick={toggleSidebar}
                 />
-                <div>
+                <div className="md:space-x-2">
                   <label
                     htmlFor="sort"
-                    className="text-[1rem] 2xl:text-[1vw] text-gray-700 "
+                    className="text-[1rem] 2xl:text-[1vw] text-gray-700"
                   >
                     Sort by:
                   </label>
