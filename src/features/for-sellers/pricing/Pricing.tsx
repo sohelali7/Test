@@ -10,6 +10,9 @@ import {
   SetUpFeesIcon,
 } from "@/features/icons";
 
+/**
+ * Interface for Pricing Component Props
+ */
 interface PricingProps {
   title: string;
   price: number;
@@ -19,6 +22,12 @@ interface PricingProps {
   guarantee: string[];
 }
 
+/**
+ * Pricing Component
+ * 
+ * This component displays the pricing section for the Asrae Marketplace.
+ * It includes details about the pricing plan, its features, and a guarantee section.
+ */
 const pricingData: PricingProps = {
   title: "Premium PRO",
   price: 329,
@@ -37,15 +46,24 @@ const pricingData: PricingProps = {
   ],
 };
 
+/**
+ * Pricing Component
+ * 
+ * This component renders the pricing details, including plan features, pricing,
+ * and guarantee information. It ensures a responsive layout and uses icons for
+ * enhanced user experience.
+ */
 export function Pricing() {
   return (
     <div className="bg-customLightPurple">
+      {/* Background Image */}
       <Image
         src={ImageRegistry.BgSaller}
         alt={""}
         className="absolute object-cover"
       />
       <div className="relative z-10 px-4 md:px-10 xl:px-[6vw] py-[5vw]">
+        {/* Section Header */}
         <div className="text-center flex-wrap ">
           <p className="text-center text-white font-light text-[1rem] 2xl:text-[1.5vw]">
             Pricing -
@@ -54,7 +72,7 @@ export function Pricing() {
             Simple And Transparent Pricing
           </h1>
         </div>
-        <div className=" flex justify-center items-center flex-col">
+        <div className="flex justify-center items-center flex-col">
           {/* Pricing Box */}
           <div className="bg-gray-100 mt-6 rounded-lg flex flex-col md:flex-row items-center 2xl:w-[76vw] 2xl:h-[20vw] ">
             {/* Left Side - Price */}
@@ -73,15 +91,13 @@ export function Pricing() {
                   variant="teal"
                   title={pricingData.buttonText}
                   widthClass="w-[10rem] 2xl:w-[12vw]"
-                  //   className="mt-4 bg-teal-500 text-white px-6 py-2
-                  // rounded-lg hover:bg-teal-600 transition"
                 ></Button>
               </div>
             </div>
 
             {/* Right Side - Features */}
             <div className="w-full md:w-1/2 p-4 gap-4 2xl:pl-[2vw]">
-              <p className=" text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] py-8 ">
+              <p className="text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] py-8 ">
                 Access these features when you get this pricing package for your
                 business.
               </p>
@@ -92,7 +108,7 @@ export function Pricing() {
                   className="flex items-center gap-2 text-gray-700 mb-2"
                 >
                   <FaCheckCircle className="text-purple-500 w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
-                  <p className=" text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] ">
+                  <p className="text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] ">
                     {feature}
                   </p>
                 </div>
@@ -102,24 +118,16 @@ export function Pricing() {
 
           {/* Guarantee Section */}
           <div className="flex flex-col md:flex-row justify-between items-center mt-5 gap-4 w-[18rem] md:w-[44rem] lg:w-[52rem] 2xl:w-[76vw]">
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <MoneyBackIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />
-              <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
-                {pricingData.guarantee[0]}
-              </p>
-            </div>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <SetUpFeesIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />
-              <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
-                {pricingData.guarantee[1]}
-              </p>
-            </div>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <MonthlySubscriptionIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />
-              <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
-                {pricingData.guarantee[2]}
-              </p>
-            </div>
+            {pricingData.guarantee.map((guarantee, index) => (
+              <div key={index} className="flex items-center gap-2 w-full sm:w-auto">
+                {index === 0 && <MoneyBackIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />}
+                {index === 1 && <SetUpFeesIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />}
+                {index === 2 && <MonthlySubscriptionIcon customSize="w-[3rem] h-[3rem] 2xl:w-[3.5vw] 2xl:h-[3.5vw]" />}
+                <p className="block text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] text-white">
+                  {guarantee}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

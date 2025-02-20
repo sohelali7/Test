@@ -5,15 +5,15 @@ import { COMMUNITY_CLIENT } from '../communityClient';
 /**
  * This is to track the list of products from the backend.
  */
-const PRODUCTS_LIST_QUERY_KEY = 'products-list-query-key';
+const SUB_CATEGORY_QUERY_KEY = 'sub-category-query-key';
 
 /**
  * This hook fetches a list of all the products in the bloom portal.
  */
-export const useAllFeatureProductsQuery = () => {
+export const useSubCategoryQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
-    queryKey: [PRODUCTS_LIST_QUERY_KEY],
-    queryFn: COMMUNITY_CLIENT.fetchAllProducts,
+    queryKey: [SUB_CATEGORY_QUERY_KEY],
+    queryFn: COMMUNITY_CLIENT.fetchAllSubCategory,
     networkMode: 'always',
   });
 
@@ -23,6 +23,6 @@ export const useAllFeatureProductsQuery = () => {
     data,
     isLoading,
     isPending,
-    productsRefetch: refetch,
+    subCategoryRefetch: refetch,
   };
 };

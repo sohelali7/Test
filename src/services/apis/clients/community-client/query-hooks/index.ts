@@ -1,5 +1,5 @@
-export { useAllProductsQuery } from './useAllProductsQuery';
-export { useAllFeatureProductsQuery } from './useAllFeatureProductsQuery';
+export { useAllCategoryQuery } from './useAllCategoryQuery';
+export { useSubCategoryQuery } from './useSubCategoryQuery';
 export { useAllHandmadeCarpetProductsQuery } from './useAllHandmadeCarpetProductsQuery';
 export { useAllVintageCarpetProductsQuery } from './useAllVintageCarpetProductsQuery';
 export { useAllNewArrivalsProductsQuery } from './useAllNewArrivalsProductsQuery';

@@ -1,8 +1,42 @@
 import { useAuthStore } from "@/services/stores";
 import { ApiClient } from "../../api-client";
 
-import { IElectronicRangeResponse, IInfoHomeResponse, ILimitedEditionResponse, ILoginPayload, INewArrivalResponse, IOrderHistoryResponse, IProductsResponse, IQuickLinkResponse, ISupportDeskResponse, IUltimateFashionResponse, IWishListResponse } from "./types";
-import { fetchAllFeatureProductsUrl, fetchAllHandmadeCarpetProductsUrl, fetchAllNewArrivalsProductsUrl, fetchAllProductsUrl, fetchAllTrendingProductsUrl, fetchAllVintageCarpetProductsUrl, fetchElectronicRangeListUrl, fetchInfoHomeListUrl, fetchLimitedEditionListUrl, fetchNewArrivalListUrl, fetchOrderHistoryListUrl, fetchQuickLinkListUrl, fetchSupportDeskListUrl, fetchUltimateFashionListUrl, fetchWishListUrl } from "./urls";
+import {
+  IElectronicRangeResponse,
+  IInfoHomeResponse,
+  ILimitedEditionResponse,
+  INewArrivalResponse,
+  IOrderHistoryResponse,
+  IQuickLinkResponse,
+  ISupportDeskResponse,
+  IUltimateFashionResponse,
+  IWishListResponse,
+  ILoginPayload,
+  ICategoryResponse,
+  ISubCategoryResponse,
+} from "./types";
+
+
+import {
+  fetchAllCategoryUrl,
+  fetchAllSubCategoryUrl,
+  fetchAllFeatureProductsUrl,
+  fetchAllHandmadeCarpetProductsUrl,
+  fetchAllNewArrivalsProductsUrl,
+  fetchAllTrendingProductsUrl,
+  fetchAllVintageCarpetProductsUrl,
+
+
+  fetchElectronicRangeListUrl,
+  fetchInfoHomeListUrl,
+  fetchLimitedEditionListUrl,
+  fetchNewArrivalListUrl,
+  fetchOrderHistoryListUrl,
+  fetchQuickLinkListUrl,
+  fetchSupportDeskListUrl,
+  fetchUltimateFashionListUrl,
+  fetchWishListUrl,
+} from "./urls";
 
 /**
  * This is provides the API client methods for the application and routes.
@@ -54,12 +88,30 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of products on the carpet market platform.
+   * This fetches the list of category on the carpet market platform.
    */
-  public fetchAllProducts = async () => {
-    const response = await this.get<IProductsResponse>(fetchAllProductsUrl(), {
+  public fetchAllCategory = async () => {
+    const response = await this.get<ICategoryResponse>(fetchAllCategoryUrl(), {
       requiresAuth: false,
     });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Sub-category on the carpet market platform.
+   */
+  public fetchAllSubCategory = async () => {
+    const response = await this.get<ISubCategoryResponse>(
+      fetchAllSubCategoryUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
 
     if (!response?.success) {
       throw response?.errorData;
@@ -72,7 +124,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of products on the carpet market platform.
    */
   public fetchAllFeatureProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllFeatureProductsUrl(),
       {
         requiresAuth: false,
@@ -90,7 +142,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of handmade carpet products on the carpet market platform.
    */
   public fetchAllHandmadeCarpetProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllHandmadeCarpetProductsUrl(),
       {
         requiresAuth: false,
@@ -108,7 +160,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of vintage carpet products on the carpet market platform.
    */
   public fetchAllVintageCarpetProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllVintageCarpetProductsUrl(),
       {
         requiresAuth: false,
@@ -126,7 +178,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of new arrivals products on the carpet market platform.
    */
   public fetchAllNewArrivalsProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllNewArrivalsProductsUrl(),
       {
         requiresAuth: false,
@@ -144,7 +196,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of trending products on the carpet market platform.
    */
   public fetchAllTrendingProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllTrendingProductsUrl(),
       {
         requiresAuth: false,
