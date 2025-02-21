@@ -23,7 +23,7 @@ export function RelatedProduct() {
       <div className="flex justify-between items-center ">
         <div className="flex items-start">
           <HeadingTitle
-            title="product -"
+            title="Product -"
             subtitle="Related Product"
             products={false}
           />

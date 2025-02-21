@@ -14,7 +14,7 @@ export function Categories() {
 
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
-      <div className="flex justify-around gap-6 py-2 text-white relative">
+      <div className="flex justify-around gap-6 py-2 text-white relative overflow-hidden">
         {categories.map((category) => (
           <div key={category.id} className="relative">
             <button

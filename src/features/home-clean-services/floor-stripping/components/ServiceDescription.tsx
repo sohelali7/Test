@@ -23,7 +23,7 @@ export function ServiceDescription() {
               key={index}
               className="mb-2 flex items-center gap-2 text-[1rem] 2xl:text-[1.2vw]"
             >
-              <RightCircleIcon width={18} height={18} />
+              <RightCircleIcon customSize="" />
               {point}
             </li>
           ))}
