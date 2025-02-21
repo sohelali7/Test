@@ -61,3 +61,82 @@ export interface ICreateProductPayload {
   vendorId: string;
   subCategory: string;
 }
+
+export type TNewArrival = {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  brand: string;
+  color: string;
+  quantity: number;
+  sizes: string[];
+  material: string;
+  image: string;
+  slug: string;
+};
+
+export interface INewArrivalResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+
+ 
+}
+
+ export interface IElectronicRangeResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+ }
+
+  export interface IUltimateFashionResponse {
+    status: boolean;
+    message: string;
+    success: true;
+    data: TNewArrival[];
+  }
+
+   export interface ILimitedEditionResponse {
+     status: boolean;
+     message: string;
+     success: true;
+     data: TNewArrival[];
+   }
+
+   export interface ISupportDeskResponse {
+     status: boolean;
+     message: string;
+     success: true;
+     data: TNewArrival[];
+   }
+
+   export interface IQuickLinkResponse {
+     status: boolean;
+     message: string;
+     success: true;
+     data: TNewArrival[];
+   }
+
+    export interface IInfoHomeResponse {
+      status: boolean;
+      message: string;
+      success: true;
+      data: TNewArrival[];
+    }
+
+     export interface IOrderHistoryResponse {
+       status: boolean;
+       message: string;
+       success: true;
+       data: TNewArrival[];
+     }
+
+      export interface IWishListResponse {
+        status: boolean;
+        message: string;
+        success: true;
+        data: TNewArrival[];
+      }

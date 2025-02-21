@@ -8,7 +8,11 @@ interface HeadingTitleProps {
 }
 export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
   return (
-    <div className={`${products ? "flex justify-between items-center flex-wrap " : ""}`}>
+    <div
+      className={`${
+        products ? "flex justify-between items-center flex-wrap " : ""
+      }`}
+    >
       <div>
         {" "}
         <p
@@ -29,8 +33,16 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
 
       <div>
         {products ? (
-          <p className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4">
-            More Products <ArrowRightIcon customMargin={2}  width={18} height={18} fill="#AF5AD0"/>
+          <p className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 gap-1">
+            More Products{" "}
+            <span>
+              <ArrowRightIcon
+                customMargin={2}
+                width={18}
+                height={18}
+                fill="#AF5AD0"
+              />
+            </span>
           </p>
         ) : (
           ""

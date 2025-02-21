@@ -30,8 +30,11 @@ export function Categories() {
     isCategoryLoading || isCategoryError || categoryHasNoData;
 
   /* Handling loading and errors */
-  // const shouldRenderFallback =
-  //   isCategoryLoading || isCategoryError || !categoryData || categoryData.length === 0;
+  const subCategoryShouldRenderFallback =
+    isSubCategoryLoading ||
+    isSubCategoryError ||
+    !categoryData ||
+    categoryData.length === 0;
 
   console.log("Categories Data>>>", categoryData);
   console.log("Subcategories Data>>>", subCategoryData);
@@ -42,7 +45,7 @@ export function Categories() {
       <div className="relative whitespace-nowrap">
         {categoryShouldRenderFallback ? null : (
           <div className="flex gap-6 py-2 text-white w-max">
-            {categories.map((category) => {
+            {categoryData.map((category) => {
               const subcategories = subCategoryData?.filter(
                 (sub) => sub.categoryId === category.id
               );
