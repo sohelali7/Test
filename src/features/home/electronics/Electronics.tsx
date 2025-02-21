@@ -38,22 +38,26 @@ export function Electronics() {
           </div>
         </div>
         {/* Additional Products Grid */}
+
         <div className="grid grid-rows-2 gap-8">
           {ElectronicProducts.slice(1).map((product) => (
             <div
               key={product.id}
-              className="border bg-lightMistGray rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-row-reverse items-end justify-between"
+              className="border bg-lightMistGray rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 
+      flex flex-col md:flex-row-reverse md:items-end md:justify-center gap-8 py-2 "
             >
-              <div className="w-[354px] h-[250px] 2xl:w-[20vw] 2xl:h-[15vw]">
+              {/* Image (Centered on Mobile) */}
+              <div className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0">
                 <Image
                   src={product.image}
                   alt={product.name}
-                  // className="object-fit bg-center	w-[300px] h-[250px] "
-                  className="object-fit bg-center w-full h-full"
+                  className="object-contain bg-center w-full h-full"
                 />
               </div>
-              <div className="p-4">
-                <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold ">
+
+              {/* Name & Category (Start from Left) */}
+              <div className="p-4 text-start md:text-left">
+                <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold">
                   {product.name}
                 </h2>
                 <a

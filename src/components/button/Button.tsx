@@ -16,7 +16,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     | "purple" // Added purple variant
     | "CustomBtn"
     | "white"
-    |"skyBlue";
+    | "skyBlue";
   // |"CustomBtn-outline";
   isLoading?: boolean;
   title?: string; // Button label text
@@ -59,8 +59,8 @@ export const Button: React.FC<ButtonProps> = ({
     "teal-outline": "border border-teal-500 text-teal-500 hover:bg-teal-500  ",
     "white-outline": "border border-white text-white hover:text-teal-500",
     purple: "bg-purple-500 text-white hover:bg-purple-600",
-    skyBlue:"bg-skyBlue text-white hover:bg-skyBlue",
-    white:"bg-white text-customLightPurple ",
+    skyBlue: "bg-skyBlue text-white hover:bg-skyBlue",
+    white: "bg-white text-customLightPurple ",
     CustomBtn: "bg-customButton text-white ",
   };
 
@@ -78,12 +78,20 @@ export const Button: React.FC<ButtonProps> = ({
         <span className="animate-spin border-2 border-current border-r-transparent rounded-full w-4 h-4 inline-block"></span>
       ) : (
         <>
-          {LeftIcon && <span className="w-5 h-5 text-current">{LeftIcon}</span>}
+          {LeftIcon && (
+            <span className="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] text-current">
+              {LeftIcon}
+            </span>
+          )}
           {!isIconOnly && title && (
-            <span className="text-sm 2xl:text-[1vw] text-nowrap">{title}</span>
+            <span className="text-sm 2xl:text-[1.2vw] text-nowrap">
+              {title}
+            </span>
           )}
           {RightIcon && (
-            <span className="w-5 h-5 text-current">{RightIcon}</span>
+            <span className="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] text-current">
+              {RightIcon}
+            </span>
           )}
           {ActionIcon && ActionIcon}
         </>

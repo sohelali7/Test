@@ -10,7 +10,7 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
   return (
     <div
       className={`${
-        products ? "flex justify-between items-center flex-wrap " : ""
+        products ? "flex justify-between items-center flex-wrap w-full " : ""
       }`}
     >
       <div>

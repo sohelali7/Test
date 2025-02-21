@@ -20,11 +20,10 @@ import {
  * - Uses responsive padding for different screen sizes.
  */
 export function ProductDetails() {
-
-   const breadcrumbs = [
-     { label: "Categories", href: "#" },
-     { label: "Chinese Cabbage" },
-   ];
+  const breadcrumbs = [
+    { label: "Categories", href: "#" },
+    { label: "Chinese Cabbage" },
+  ];
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />
@@ -43,7 +42,7 @@ export function ProductDetails() {
             <RelatedProduct />
           </div>
         </div>
-      </div> 
+      </div>
     </div>
   );
 }
