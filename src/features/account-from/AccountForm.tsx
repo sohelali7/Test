@@ -47,7 +47,7 @@ export function AccountForm(): JSX.Element {
       </h2>
       <form onSubmit={handleSubmit(onSubmit)}>
         {/* First Name & Last Name */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
           <div>
             <InputField
               labelStyle="font-semibold"
@@ -75,7 +75,7 @@ export function AccountForm(): JSX.Element {
         </div>
 
         {/* Email & Address */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 pt-2 ">
           <div>
             <InputField
               labelStyle="font-semibold"
@@ -107,8 +107,8 @@ export function AccountForm(): JSX.Element {
         </div>
 
         {/* Password Change Fields */}
-        <div>
-          <label className="block text-gray-700 text-[1rem] 2xl:text-[1.3vw]"></label>
+        <div className="pt-2" >
+          {/* <label className="block text-gray-700 text-[1rem] 2xl:text-[1.3vw] pt-2"></label> */}
           <InputField
             labelStyle="font-semibold"
             label="Current Password"
@@ -124,7 +124,7 @@ export function AccountForm(): JSX.Element {
           )}
         </div>
 
-        <div>
+        <div className="pt-2">
           <InputField
             labelStyle="font-semibold"
             label="New Password"
@@ -138,7 +138,7 @@ export function AccountForm(): JSX.Element {
           )}
         </div>
 
-        <div>
+        <div className="pt-2">
           <InputField
             labelStyle="font-semibold"
             label=" Confirm New Password"
@@ -155,7 +155,7 @@ export function AccountForm(): JSX.Element {
         </div>
 
         {/* Buttons */}
-        <div className="flex flex-col md:flex-row justify-end mt-4 2xl:mt-[2vw] 2xl:gap-7 ">
+        <div className="flex flex-col md:flex-row justify-center md:justify-end mt-4 2xl:mt-[2vw] 2xl:gap-7 ">
           <Button
             title="Cancel"
             type="button"

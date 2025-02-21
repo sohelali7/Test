@@ -10,10 +10,10 @@ const SUB_CATEGORY_QUERY_KEY = 'sub-category-query-key';
 /**
  * This hook fetches a list of all the products in the bloom portal.
  */
-export const useSubCategoryQuery = () => {
+export const useSubCategoryQuery = (id:string) => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
     queryKey: [SUB_CATEGORY_QUERY_KEY],
-    queryFn: COMMUNITY_CLIENT.fetchAllSubCategory,
+    queryFn: COMMUNITY_CLIENT.fetchAllSubCategory(id),
     networkMode: 'always',
   });
 

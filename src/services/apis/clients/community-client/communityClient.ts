@@ -105,11 +105,11 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Sub-category on the carpet market platform.
    */
-  public fetchAllSubCategory = async () => {
+  public fetchAllSubCategory = async (id:string) => {
     const response = await this.get<ISubCategoryResponse>(
-      fetchAllSubCategoryUrl(),
+      fetchAllSubCategoryUrl(id),
       {
-        requiresAuth: false,
+        requiresAuth: true,
       }
     );
 

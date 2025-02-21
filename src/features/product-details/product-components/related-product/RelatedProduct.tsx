@@ -4,7 +4,7 @@ import { useState } from "react";
 import { products } from "@/constants/related-product";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
-import { ArrowRightIcon } from "@/features/icons";
+// import { ArrowRightIcon } from "@/features/icons";
 
 // Component to display related products
 export function RelatedProduct() {
@@ -20,12 +20,12 @@ export function RelatedProduct() {
   return (
     <div className="py-5 2xl:py-[1.25vw]">
       {/* Section Heading */}
-      <div className="flex justify-between items-center ">
-        <div className="flex items-start">
+      <div className="flex flex-col md:flex-row justify-between items-center ">
+        <div className="flex items-start w-full">
           <HeadingTitle
             title="Product -"
             subtitle="Related Product"
-            products={false}
+            products={true}
           />
         </div>
         {/* Button to toggle additional products */}
@@ -34,16 +34,6 @@ export function RelatedProduct() {
             onClick={toggleShowMore}
             className="text-sm 2xl:text-[1.3vw] font-bold hover:underline focus:outline-none"
           />
-          {/* More Products */}
-          <p className="flex items-center justify-end text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 mb-5">
-            More Products{" "}
-            <ArrowRightIcon
-              customMargin={2}
-              width={18}
-              height={18}
-              fill="#AF5AD0"
-            />
-          </p>
         </div>
       </div>
 
@@ -54,7 +44,7 @@ export function RelatedProduct() {
             key={products.id}
             className="bg-white rounded-lg overflow-hidden"
           >
-            <div className="border  border-[0.5] border-priceColor rounded-md">
+            <div className="border-2  border-[0.5] border-lightGray rounded-md">
               <div className="relative w-full h-60 2xl:h-[37rem] ">
                 <Image
                   src={products.image}

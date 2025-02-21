@@ -4,6 +4,7 @@ type TInstagramIconProps = {
   width?: number;
   height?: number;
   fill?: string;
+  customSize?: string;
 };
 
 /**
@@ -11,6 +12,7 @@ type TInstagramIconProps = {
  * A custom Instagram-like icon with multiple paths for the design.
  */
 export function InstagramIcon({
+  customSize = "", 
   width = 24,
   height = 24,
   fill = "white",
@@ -21,6 +23,7 @@ export function InstagramIcon({
       height={height}
       viewBox="0 0 18 18"
       fill="none"
+      className={customSize}
       xmlns="http://www.w3.org/2000/svg"
     >
       <g clipPath="url(#clip0)">

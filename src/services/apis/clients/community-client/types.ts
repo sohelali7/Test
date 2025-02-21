@@ -9,15 +9,8 @@ export interface ILoginPayload {
 export type TCategory = {
   id: number;
   name: string;
-  price: number;
-  category: string;
-  brand: string;
-  color: string;
-  quantity: number;
-  sizes: string[];
-  material: string;
-  image: string;
-  slug: string;
+  image:string[]
+  href: string;
 };
 
 /**
@@ -33,14 +26,8 @@ export interface ICategoryResponse {
 export type TSubCategory = {
   id: number;
   name: string;
-  price: number;
-  category: string;
-  brand: string;
-  color: string;
-  quantity: number;
-  sizes: string[];
-  material: string;
-  image: string;
+  image:string[]
+  href: string;
   slug: string;
 };
 

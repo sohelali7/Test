@@ -1,48 +1,89 @@
 "use client";
-import React, { useState } from "react";
-import { categories } from "@/constants";
+import { useState } from "react";
 import { SmallChevronDownIcon } from "@/features/icons";
+import { useAllCategoryQuery, useSubCategoryQuery } from "@/services";
+import { categories } from "@/constants";
 
 export function Categories() {
-  // All state
   const [openDropdownId, setOpenDropdownId] = useState<number | null>(null);
 
-  // Toggle for open dropdown
   const toggleDropdown = (id: number) => {
     setOpenDropdownId(openDropdownId === id ? null : id);
   };
 
+  /* Fetching categories */
+  const {
+    isError: isCategoryError,
+    isLoading: isCategoryLoading,
+    data: categoryData,
+  } = useAllCategoryQuery();
+
+  /* Fetching subcategories */
+  const {
+    isError: isSubCategoryError,
+    isLoading: isSubCategoryLoading,
+    data: subCategoryData,
+  } = useSubCategoryQuery();
+
+  const categoryHasNoData = !categoryData || categoryData.length <= 0;
+  const categoryShouldRenderFallback =
+    isCategoryLoading || isCategoryError || categoryHasNoData;
+
+  /* Handling loading and errors */
+  const subCategoryShouldRenderFallback =
+    isSubCategoryLoading ||
+    isSubCategoryError ||
+    !categoryData ||
+    categoryData.length === 0;
+
+  console.log("Categories Data>>>", categoryData);
+  console.log("Subcategories Data>>>", subCategoryData);
+
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
-      <div className="flex justify-around gap-6 py-2 text-white relative overflow-hidden">
-        {categories.map((category) => (
-          <div key={category.id} className="relative">
-            <button
-              onClick={() => toggleDropdown(category.id)}
-              className="w-max 2xl:gap-[0.5vw] gap-2 lg:text-[1rem] 2xl:text-[1vw] text-[0.9rem] font-medium flex items-center"
-            >
-              <p>{category.name}</p>
-              <SmallChevronDownIcon />
-            </button>
+      {/* Horizontal scroll container */}
+      <div className="relative whitespace-nowrap">
+        {categoryShouldRenderFallback ? null : (
+          <div className="flex gap-6 py-2 text-white w-max">
+            {categoryData.map((category) => {
+              const subcategories = subCategoryData?.filter(
+                (sub) => sub.categoryId === category.id
+              );
 
-            {openDropdownId === category.id && category.subcategories && (
-              <ul
-                className="absolute z-20 top-full left-0 mt-2 bg-white text-black               rounded-md 
-                  shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
-              >
-                {category.subcategories.map((subcategory) => (
-                  <li
-                    key={subcategory.id}
-                    className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
-                    onClick={() => console.log(`Selected: ${subcategory.name}`)}
+              return (
+                <div key={category.id} className="relative">
+                  <button
+                    onClick={() => toggleDropdown(category.id)}
+                    className="w-max flex items-center gap-2 lg:text-[1rem] 2xl:text-[1vw] text-[0.9rem] font-medium"
                   >
-                    {subcategory.name}
-                  </li>
-                ))}
-              </ul>
-            )}
+                    <p>{category.name}</p>
+                    <SmallChevronDownIcon />
+                  </button>
+
+                  {openDropdownId === category.id &&
+                    subcategories?.length > 0 && (
+                      <ul
+                        className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
+                      shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
+                      >
+                        {subcategories.map((subcategory) => (
+                          <li
+                            key={subcategory.id}
+                            className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
+                            onClick={() =>
+                              console.log(`Selected: ${subcategory.name}`)
+                            }
+                          >
+                            {subcategory.name}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                </div>
+              );
+            })}
           </div>
-        ))}
+        )}
       </div>
     </div>
   );
