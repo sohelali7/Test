@@ -1,4 +1,3 @@
-
 import { useQuery } from '@/services';
 import { COMMUNITY_CLIENT } from '../communityClient';
 

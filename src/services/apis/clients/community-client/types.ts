@@ -140,3 +140,19 @@ export interface INewArrivalResponse {
         success: true;
         data: TNewArrival[];
       }
+      export type TServices= {
+        id: number;
+        name: string;
+        image:string[]
+        href: string;
+      };
+      
+      /**
+       * This API response of all the category on the platform
+       */
+      export interface IServicesResponse {
+        status: boolean;
+        message: string;
+        success: true;
+        data: TServices[];
+      }
