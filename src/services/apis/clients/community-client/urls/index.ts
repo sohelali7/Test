@@ -16,7 +16,10 @@ export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
 
 export const fetchAllCategoryUrl = () => '/admin/categories';
 
-export const fetchAllSubCategoryUrl = (id: string) => `/admin/subcategories${id}`;
+// export const fetchAllSubCategoryUrl = () => `/admin/subcategories`;
+
+export const fetchAllSubCategoryUrl = () => `/admin/subcategories`;
+export const fetchSingleubCategoryUrl = (id: string) => `/admin/subcategories?${id}`;
 
 export const fetchAllFeatureProductsUrl = () => '/getFeatureProducts';
 

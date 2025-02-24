@@ -15,6 +15,7 @@ import {
   ICategoryResponse,
   ISubCategoryResponse,
   IServicesResponse,
+  ISingleSubCategoryResponse,
 } from "./types";
 
 import {
@@ -34,6 +35,7 @@ import {
   fetchUltimateFashionListUrl,
   fetchWishListUrl,
   fetchAllServicesUrl,
+  fetchSingleubCategoryUrl,
 } from "./urls";
 
 /**
@@ -103,18 +105,35 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Sub-category on the carpet market platform.
    */
-  public fetchAllSubCategory = async (id: string) => {
+  public fetchAllSubCategory = async () => {
     const response = await this.get<ISubCategoryResponse>(
-      fetchAllSubCategoryUrl(id),
+      fetchAllSubCategoryUrl(),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  // /**
+  //  * This fetches the list of Sub-category on the carpet market platform.
+  //  */
+  public fetchSingleSubCategory = async (id: string) => {
+    console.log(">>>>>fetchSingleSubCategory>>>>>>>>ID", id);
+    const response = await this.get<ISingleSubCategoryResponse>(
+      fetchSingleubCategoryUrl(id),
       {
         requiresAuth: true,
       }
     );
 
+    console.log(">>>>>>>>>fetchSingleSubCategory>>>>>responnse", response.success);
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 

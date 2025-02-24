@@ -1,6 +1,8 @@
 export { useAllCategoryQuery } from "./useAllCategoryQuery";
 export { useSubCategoryQuery } from "./useSubCategoryQuery";
-// export { useAllServicesQuery } from "./useAllServicesQuery";
+export { useSingleSubCategoryQuery } from "./useSingleSubCategoryQuery";
+
+export { useAllServicesQuery } from "./useAllServicesQuery";
 
 export { useAllNewArrivalsProductsQuery } from "./useAllNewArrivalsProductsQuery";
 export { useAllTrendingProductsQuery } from "./useAllTrendingProductsQuery";

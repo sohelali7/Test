@@ -45,10 +45,17 @@ export abstract class ApiClient implements IApiClient {
     apiConfiguration: IApiConfiguration
   ): AxiosInstance {
     const JSON_HEADER = "application/json";
-    const { accessToken, responseType, timeout, contentType, acceptHeader } =
-      apiConfiguration;
-
-    return axios.create({
+    const {
+      accessToken,
+      responseType,
+      timeout,
+      contentType,
+      acceptHeader,
+    } = apiConfiguration;
+    //  const accessToken =
+      //  "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxODU5ZWM3My01OTdkLTQ2NmQtYWMwNS04NzlkNGJmYmQzYTUiLCJpYXQiOjE3NDAzOTkxMDYsImV4cCI6MTc0MDQ4NTUwNn0.YzsUTQqayfxolPf3vDfMqQc7PQrXinu_cALfIzIaoqFkRH-yyInqqt0S9AnEHtBYIAZN1qWWcvySlT76Kx6wpHXfCMaAXFvoy0WlqsHFvsJG5qrdUMYclnDnQr5UyfmnXzTDTPFOxLEeTlgJ_6gbx99_qOGMDpWv1WaYxQvzkNY"
+    
+      return axios.create({
       baseURL: apiConfiguration.baseURL,
       responseType: responseType ?? "json",
       timeout: timeout ?? 20 * 1000, // Fallback to 20 seconds

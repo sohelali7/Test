@@ -1,6 +1,6 @@
+" use client"
 import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
 import { services } from "@/constants";
-// import { useAllServicesQuery } from "@/services";
 // import { useAllServicesQuery } from "@/services";
 import Image from "next/image";
 import Link from "next/link";
