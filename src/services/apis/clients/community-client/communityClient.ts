@@ -15,6 +15,7 @@ import {
   ICategoryResponse,
   ISubCategoryResponse,
   IServicesResponse,
+  ISubServicesResponse,
 } from "./types";
 
 import {
@@ -34,6 +35,7 @@ import {
   fetchUltimateFashionListUrl,
   fetchWishListUrl,
   fetchAllServicesUrl,
+  fetchSubServicesUrl,
 } from "./urls";
 
 /**
@@ -324,6 +326,18 @@ export class CommunityClient extends ApiClient {
    */
   public fetchAllServices = async () => {
     const response = await this.get<IServicesResponse>(fetchAllServicesUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchSubServicesList = async (id:string) => {
+    const response = await this.get<ISubServicesResponse>(fetchSubServicesUrl(id), {
       requiresAuth: false,
     });
 

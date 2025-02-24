@@ -79,7 +79,7 @@ export const Button: React.FC<ButtonProps> = ({
       ) : (
         <>
           {LeftIcon && (
-            <span className="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] text-current">
+            <span className="flex items-center justify-center w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] text-current">
               {LeftIcon}
             </span>
           )}
@@ -89,7 +89,7 @@ export const Button: React.FC<ButtonProps> = ({
             </span>
           )}
           {RightIcon && (
-            <span className="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] text-current">
+            <span className="flex items-center justify-center w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] text-current">
               {RightIcon}
             </span>
           )}
