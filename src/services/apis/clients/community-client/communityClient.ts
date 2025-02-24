@@ -14,8 +14,8 @@ import {
   ILoginPayload,
   ICategoryResponse,
   ISubCategoryResponse,
+  IServicesResponse,
 } from "./types";
-
 
 import {
   fetchAllCategoryUrl,
@@ -24,9 +24,6 @@ import {
   fetchAllHandmadeCarpetProductsUrl,
   fetchAllNewArrivalsProductsUrl,
   fetchAllTrendingProductsUrl,
-  fetchAllVintageCarpetProductsUrl,
-
-
   fetchElectronicRangeListUrl,
   fetchInfoHomeListUrl,
   fetchLimitedEditionListUrl,
@@ -36,6 +33,7 @@ import {
   fetchSupportDeskListUrl,
   fetchUltimateFashionListUrl,
   fetchWishListUrl,
+  fetchAllServicesUrl,
 } from "./urls";
 
 /**
@@ -105,7 +103,7 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Sub-category on the carpet market platform.
    */
-  public fetchAllSubCategory = async (id:string) => {
+  public fetchAllSubCategory = async (id: string) => {
     const response = await this.get<ISubCategoryResponse>(
       fetchAllSubCategoryUrl(id),
       {
@@ -144,24 +142,6 @@ export class CommunityClient extends ApiClient {
   public fetchAllHandmadeCarpetProducts = async () => {
     const response = await this.get<ICategoryResponse>(
       fetchAllHandmadeCarpetProductsUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
-
-    if (!response?.success) {
-      throw response?.errorData;
-    }
-
-    return response?.data?.data;
-  };
-
-  /**
-   * This fetches the list of vintage carpet products on the carpet market platform.
-   */
-  public fetchAllVintageCarpetProducts = async () => {
-    const response = await this.get<ICategoryResponse>(
-      fetchAllVintageCarpetProductsUrl(),
       {
         requiresAuth: false,
       }
@@ -338,8 +318,22 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-}
 
+  /**
+   * This fetches the list of vintage carpet products on the carpet market platform.
+   */
+  public fetchAllServices = async () => {
+    const response = await this.get<IServicesResponse>(fetchAllServicesUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+}
 
 /**
  * This creates a new instance of the class. is th base Axios API client Class

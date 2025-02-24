@@ -22,7 +22,7 @@ export const fetchAllFeatureProductsUrl = () => '/getFeatureProducts';
 
 export const fetchAllHandmadeCarpetProductsUrl = () => '/getHandmadeCarpetProducts';
 
-export const fetchAllVintageCarpetProductsUrl = () => '/getVintageCarpetProducts';
+export const fetchAllServicesUrl = () => '/';
 
 export const fetchAllNewArrivalsProductsUrl = () => '/getNewArrivalsProducts';
 
