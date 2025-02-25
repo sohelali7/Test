@@ -16,13 +16,14 @@ import {
   ISubCategoryResponse,
   IServicesResponse,
   ISingleSubCategoryResponse,
+  IOfferResponse,
 } from "./types";
 
 import {
   fetchAllCategoryUrl,
   fetchAllSubCategoryUrl,
   fetchAllFeatureProductsUrl,
-  fetchAllHandmadeCarpetProductsUrl,
+  fetchAllOfferUrl,
   fetchAllNewArrivalsProductsUrl,
   fetchAllTrendingProductsUrl,
   fetchElectronicRangeListUrl,
@@ -35,7 +36,7 @@ import {
   fetchUltimateFashionListUrl,
   fetchWishListUrl,
   fetchAllServicesUrl,
-  fetchSingleubCategoryUrl,
+  fetchSingleSubCategoryUrl,
 } from "./urls";
 
 /**
@@ -98,7 +99,6 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
@@ -122,19 +122,17 @@ export class CommunityClient extends ApiClient {
   //  * This fetches the list of Sub-category on the carpet market platform.
   //  */
   public fetchSingleSubCategory = async (id: string) => {
-    console.log(">>>>>fetchSingleSubCategory>>>>>>>>ID", id);
     const response = await this.get<ISingleSubCategoryResponse>(
-      fetchSingleubCategoryUrl(id),
+      fetchSingleSubCategoryUrl(id),
       {
-        requiresAuth: true,
+        requiresAuth: false,
       }
     );
 
-    console.log(">>>>>>>>>fetchSingleSubCategory>>>>>responnse", response.success);
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data?.data;
+    return response?.data.data;
   };
 
   /**
@@ -158,9 +156,9 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of handmade carpet products on the carpet market platform.
    */
-  public fetchAllHandmadeCarpetProducts = async () => {
-    const response = await this.get<ICategoryResponse>(
-      fetchAllHandmadeCarpetProductsUrl(),
+  public fetchAllOffer = async () => {
+    const response = await this.get<IOfferResponse>(
+      fetchAllOfferUrl(),
       {
         requiresAuth: false,
       }

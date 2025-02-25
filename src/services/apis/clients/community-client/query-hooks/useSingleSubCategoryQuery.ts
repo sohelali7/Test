@@ -25,6 +25,6 @@ export const useSingleSubCategoryQuery = (id: string) => {
     data,
     isLoading,
     isPending,
-    subCategoryRefetch: refetch,
+    refetchSubCategory: refetch,
   };
 };

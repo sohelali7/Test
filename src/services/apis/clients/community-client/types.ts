@@ -10,7 +10,6 @@ export type TCategory = {
   id: string;
   name: string;
 };
-
 /**
  * This API response of all the category on the platform
  */
@@ -33,7 +32,6 @@ export type TSubCategory = {
 export interface ISubCategoryResponse {
   status: boolean;
   message: string;
-  success: true;
   data: TSubCategory[];
 }
 
@@ -49,7 +47,6 @@ export type TSingleSubCategory = {
 export interface ISingleSubCategoryResponse {
   status: boolean;
   message: string;
-  success: true;
   data: TSingleSubCategory[];
 }
 
@@ -165,4 +162,22 @@ export interface IServicesResponse {
   message: string;
   success: true;
   data: TServices[];
+}
+
+export type TOfferProduct = {
+  className: any;
+  bgColor: any;
+  title: string;
+  id: string;
+  name: string;
+  image: string;
+};
+/**
+ * This API response of all the category on the platform
+ */
+export interface IOfferResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TOfferProduct[];
 }
