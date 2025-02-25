@@ -22,6 +22,6 @@ export const useSubServicesQuery = (id:string) => {
     data,
     isLoading,
     isPending,
-    SubServicesRefetch: refetch,
+    refetchSubServices: refetch,
   };
 };

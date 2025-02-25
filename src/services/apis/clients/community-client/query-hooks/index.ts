@@ -14,3 +14,4 @@ export { useQuickLinkQuery } from "./useQuickLinkQuery";
 export { useInfoHomeQuery } from "./useInfoHomeQuery";
 export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
 export { useWishListQuery } from "./useWishListQuery";
+export { usePackagesQuery } from "./usePackagesQuery";

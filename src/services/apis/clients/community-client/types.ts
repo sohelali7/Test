@@ -1,5 +1,6 @@
 import { StaticImageData } from "next/image";
 
+
 /**
  * Sample format to be passed to the login form
  */
@@ -143,7 +144,11 @@ export interface INewArrivalResponse {
         data: TNewArrival[];
       }
       export type TServices= {
-         id: number;
+        price: number;
+        rating: number;
+        description: string;
+        title: string;
+         id: string;
           name: string;
           image: StaticImageData;
           href: string;
@@ -159,6 +164,13 @@ export interface INewArrivalResponse {
         data: TServices[];
       }
       export interface ISubServicesResponse {
+        status: boolean;
+        message: string;
+        success: true;
+        data: TServices[];
+      }
+
+      export interface IPackagesResponse {
         status: boolean;
         message: string;
         success: true;

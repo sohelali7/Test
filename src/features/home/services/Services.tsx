@@ -1,18 +1,24 @@
-'use client'
+"use client";
 
 import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
 // import { services } from "@/constants";
 import { useAllServicesQuery } from "@/services";
 
 import Image from "next/image";
-// import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export function Services() {
+  const route = useRouter();
   const { isError, isLoading, data } = useAllServicesQuery();
 
   const hasNoData = !data || data.length <= 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback)
+  console.log(shouldRenderFallback);
+ 
+
+  const handleServices = (id: string) => {
+    route.push(`/cleaning-service?id=${id}`);
+  };
 
   return (
     <div className="bg-gray-100  px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
@@ -26,22 +32,24 @@ export function Services() {
         {/* {shouldRenderFallback ? null : ( */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8">
           {data?.map((service) => (
-            // <Link href={service.href} key={service.id}>
-              <div key={service.id} className="bg-white relative rounded-lg shadow-md overflow-hidden w-full h-[21rem] 2xl:h-[21vw]">
-                <Image
-                  src={service.image}
-                  alt={service.name}
-                  width={400}
-                  height={200}
-                  className="w-full h-full object-cover"
-                />
-                <div className="w-full h-[50px] 2xl:h-[2.3vw] absolute bottom-0 flex items-end justify-center bg-black bg-opacity-50 p-2">
-                  <h2 className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-white">
-                    {service.name}
-                  </h2>
-                </div>
+            <div
+              key={service.id}
+              onClick={() => handleServices(service.id)}
+              className="bg-white relative rounded-lg shadow-md overflow-hidden w-full h-[21rem] 2xl:h-[21vw]"
+            >
+              <Image
+                src={service.image}
+                alt={service.name}
+                width={400}
+                height={200}
+                className="w-full h-full object-cover"
+              />
+              <div className="w-full h-[50px] 2xl:h-[2.3vw] absolute bottom-0 flex items-end justify-center bg-black bg-opacity-50 p-2">
+                <h2 className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-white">
+                  {service.name}
+                </h2>
               </div>
-            // </Link>
+            </div>
           ))}
         </div>
         {/* )} */}

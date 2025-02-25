@@ -46,4 +46,6 @@ export const fetchUltimateFashionListUrl = () =>'/'
 
 export const fetchWishListUrl = () =>'/'
 
-export const fetchSubServicesUrl = (id: string) => `/admin/sub-services?${id}`;
+export const fetchSubServicesUrl = (id: string) => `/admin/sub-services/${id}`;
+
+export const fetchPackagesUrl = (id: string) => `/admin/packages/${id}`;

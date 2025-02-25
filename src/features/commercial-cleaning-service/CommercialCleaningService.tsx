@@ -1,13 +1,33 @@
+'use client'
+
 import { Button, HeadingTitle, Rating } from "@/components";
 import Image from "next/image";
-import { service } from "@/constants/commercial-service";
 import { RiShoppingBag3Fill } from "react-icons/ri";
+
+import { usePackagesQuery } from "@/services";
+import { useSearchParams } from "next/navigation";
+
+// import { useState } from "react";
 
 /**
  * CommercialCleaningService Component
- * Renders a grid of commercial cleaning service packages with images, descriptions, and prices.
+ * Fetches and displays commercial cleaning service packages dynamically.
  */
 export function CommercialCleaningService() {
+  // const [selectedService, setSelectedService] = useState<string | null>(null);
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id") as string;
+
+  // Fetch packages based on the ID
+  const { isError, isLoading, data } = usePackagesQuery(id);
+  const hasNoData = !data || data.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log("object",data)
+
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
+
   return (
     <div className="bg-gray-100 px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Heading Section */}
@@ -21,7 +41,7 @@ export function CommercialCleaningService() {
 
       {/* Service Packages Grid */}
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {service.map((service) => (
+        {data.map((service) => (
           <div
             key={service.id}
             className="bg-white border border-gray overflow-hidden p-2 2xl:p-[0.5vw]"
@@ -47,17 +67,19 @@ export function CommercialCleaningService() {
               {/* Price and Add to Cart Button */}
               <div className="flex flex-col lg:flex-row justify-between items-start">
                 <div>
-                  {/* Uncomment this line to include ratings */}
                   <p className="mb-1 flex self-start">
-                    
-                    <Rating rating={service.rating}  />
+                    <Rating rating={service.rating} />
                   </p>
                   <p className="text-purple-600 text-[1rem] 2xl:text-[0.9vw] mt-2">
                     {service.price}
                   </p>
                 </div>
                 <div className="py-[1rem]">
-                  <Button title="Add to cart" variant="teal"  leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}/>
+                  <Button
+                    title="Add to cart"
+                    variant="teal"
+                    leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}
+                  />
                 </div>
               </div>
             </div>
