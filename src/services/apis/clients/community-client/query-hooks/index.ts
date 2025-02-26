@@ -1,6 +1,6 @@
 export { useAllCategoryQuery } from "./useAllCategoryQuery";
 export { useSubCategoryQuery } from "./useSubCategoryQuery";
-// export { useAllServicesQuery } from "./useAllServicesQuery";
+export { useAllServicesQuery } from "./useAllServicesQuery";
 
 export { useAllNewArrivalsProductsQuery } from "./useAllNewArrivalsProductsQuery";
 export { useAllTrendingProductsQuery } from "./useAllTrendingProductsQuery";
@@ -14,3 +14,4 @@ export { useQuickLinkQuery } from "./useQuickLinkQuery";
 export { useInfoHomeQuery } from "./useInfoHomeQuery";
 export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
 export { useWishListQuery } from "./useWishListQuery";
+export { usePackagesQuery } from "./usePackagesQuery";

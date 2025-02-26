@@ -115,7 +115,7 @@ export function Header() {
               />
               <button
                 type="submit"
-                className="absolute top-0 m-1 p-1 end-0 text-white bg-purple-700 rounded border border-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-800"
+                className="absolute top-0 m-1 p-1 end-0 text-white bg-purple-700 rounded border border-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-800 mt-[0.4rem]"
               >
                 <SearchIcon />
                 <span className="sr-only">Search</span>
