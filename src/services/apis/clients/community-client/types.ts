@@ -1,5 +1,7 @@
 // import { StaticImageData } from "next/image";
 
+import { StaticImageData } from "next/image";
+
 
 /**
  * Sample format to be passed to the login form
@@ -75,17 +77,15 @@ export interface ICreateProductPayload {
 }
 
 export type TNewArrival = {
+ 
   id: number;
   name: string;
-  price: number;
-  category: string;
-  brand: string;
-  color: string;
-  quantity: number;
-  sizes: string[];
-  material: string;
-  image: string;
-  slug: string;
+  originalPrice: string;
+  price: string;
+  image: StaticImageData;
+  rating: number;
+  discount:string
+  
 };
 
 export interface INewArrivalResponse {
@@ -95,11 +95,18 @@ export interface INewArrivalResponse {
   data: TNewArrival[];
 }
 
+export type TElectronic = {
+  id: number;
+  name: string;
+  category: string;
+  image: StaticImageData;
+};
+
 export interface IElectronicRangeResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: TElectronic[];
 }
 
 export interface IUltimateFashionResponse {
@@ -150,11 +157,15 @@ export interface IWishListResponse {
   success: true;
   data: TNewArrival[];
 }
-export type TServices = {
-  id: number;
-  name: string;
-  image: string[];
-  href: string;
+export type TServices= {
+  price: number;
+  rating: number;
+  description: string;
+  title: string;
+   id: string;
+    name: string;
+    image: StaticImageData;
+    href: string;
 };
 
 /**
@@ -166,16 +177,39 @@ export interface IServicesResponse {
   success: true;
   data: TServices[];
 }
+export interface ISubServicesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+export interface IPackagesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+/**
+ * This API response of all the category on the platform
+ */
+export interface IServicesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+  
+}
 
 export type TOfferProduct = {
-  // className: any;
-  // bgColor: any;
   title: string;
   id: string;
   name: string;
   image: string;
 };
 /**
+ * 
  * This API response of all the category on the platform
  */
 export interface IOfferResponse {
@@ -183,4 +217,24 @@ export interface IOfferResponse {
   message: string;
   success: true;
   data: TOfferProduct[];
+}
+
+export type TClothingProduct = {
+  id: number;
+  name: string;
+  originalPrice: string;
+  price: string;
+  image: StaticImageData;
+  rating: number;
+  discount:string
+  
+}
+/**
+ * This API response of all the Clothing on the platform
+ */
+export interface IClothingResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TClothingProduct[];
 }

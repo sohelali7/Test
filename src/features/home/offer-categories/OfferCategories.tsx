@@ -1,4 +1,4 @@
-"use client"; // 👈 यह सबसे ऊपर जोड़ें
+"use client"; 
 
 import Image from "next/image";
 import { useAllOfferQuery } from "@/services/apis/clients/community-client/query-hooks/useAllOfferQuery";
@@ -9,8 +9,7 @@ export function OfferCategories() {
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log(shouldRenderFallback);
-  console.log(data);
+ 
 
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;

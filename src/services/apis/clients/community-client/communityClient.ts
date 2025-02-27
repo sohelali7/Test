@@ -19,6 +19,7 @@ import {
   IOfferResponse,
   ISubServicesResponse,
   IPackagesResponse,
+  IClothingResponse,
 } from "./types";
 
 import {
@@ -41,6 +42,7 @@ import {
   fetchSingleSubCategoryUrl,
   fetchSubServicesUrl,
   fetchPackagesUrl,
+  fetchClothingListUrl,
 } from "./urls";
 
 /**
@@ -381,6 +383,23 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+  public fetchClothingList = async () => {
+    const response = await this.get<IClothingResponse>(
+      fetchClothingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+
 }
 
 /**
