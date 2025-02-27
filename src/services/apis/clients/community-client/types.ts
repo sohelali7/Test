@@ -10,12 +10,11 @@ export interface ILoginPayload {
 }
 
 export type TCategory = {
-  id: number;
+  id: string;
   name: string;
   image: string[];
   href: string;
 };
-
 /**
  * This API response of all the category on the platform
  */
@@ -27,21 +26,33 @@ export interface ICategoryResponse {
 }
 
 export type TSubCategory = {
-  id: number;
+  categoryId: string;
+  id: string;
   name: string;
-  image: string[];
-  href: string;
-  slug: string;
+  length: number;
 };
-
 /**
  * This API response of all the category on the platform
  */
 export interface ISubCategoryResponse {
   status: boolean;
   message: string;
-  success: true;
   data: TSubCategory[];
+}
+
+export type TSingleSubCategory = {
+  categoryId: string;
+  id: string;
+  name: string;
+  length: number;
+};
+/**
+ * This API response of all the category on the platform
+ */
+export interface ISingleSubCategoryResponse {
+  status: boolean;
+  message: string;
+  data: TSingleSubCategory[];
 }
 
 export interface ICreateProductPayload {
