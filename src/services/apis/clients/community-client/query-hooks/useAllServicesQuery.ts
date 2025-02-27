@@ -7,7 +7,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 const SERVICES_LIST_QUERY_KEY = "services-list-query-key";
 
 /**
- * This hook fetches a list of all the services in the
+ * This hook fetches a list of all the services in the Asrae Market place
  */
 export const useAllServicesQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({

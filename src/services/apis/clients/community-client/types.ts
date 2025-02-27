@@ -1,4 +1,4 @@
-import { StaticImageData } from "next/image";
+// import { StaticImageData } from "next/image";
 
 
 /**
@@ -10,12 +10,9 @@ export interface ILoginPayload {
 }
 
 export type TCategory = {
-  id: number;
+  id: string;
   name: string;
-  image:string[]
-  href: string;
 };
-
 /**
  * This API response of all the category on the platform
  */
@@ -25,23 +22,35 @@ export interface ICategoryResponse {
   success: true;
   data: TCategory[];
 }
- 
-export type TSubCategory = {
-  id: number;
-  name: string;
-  image:string[]
-  href: string;
-  slug: string;
-};
 
+export type TSubCategory = {
+  categoryId: string;
+  id: string;
+  name: string;
+  length: number;
+};
 /**
  * This API response of all the category on the platform
  */
 export interface ISubCategoryResponse {
   status: boolean;
   message: string;
-  success: true;
   data: TSubCategory[];
+}
+
+export type TSingleSubCategory = {
+  categoryId: string;
+  id: string;
+  name: string;
+  length: number;
+};
+/**
+ * This API response of all the category on the platform
+ */
+export interface ISingleSubCategoryResponse {
+  status: boolean;
+  message: string;
+  data: TSingleSubCategory[];
 }
 
 export interface ICreateProductPayload {
@@ -84,95 +93,94 @@ export interface INewArrivalResponse {
   message: string;
   success: true;
   data: TNewArrival[];
-
- 
 }
 
- export interface IElectronicRangeResponse {
+export interface IElectronicRangeResponse {
   status: boolean;
   message: string;
   success: true;
   data: TNewArrival[];
- }
+}
 
-  export interface IUltimateFashionResponse {
-    status: boolean;
-    message: string;
-    success: true;
-    data: TNewArrival[];
-  }
+export interface IUltimateFashionResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-   export interface ILimitedEditionResponse {
-     status: boolean;
-     message: string;
-     success: true;
-     data: TNewArrival[];
-   }
+export interface ILimitedEditionResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-   export interface ISupportDeskResponse {
-     status: boolean;
-     message: string;
-     success: true;
-     data: TNewArrival[];
-   }
+export interface ISupportDeskResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-   export interface IQuickLinkResponse {
-     status: boolean;
-     message: string;
-     success: true;
-     data: TNewArrival[];
-   }
+export interface IQuickLinkResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-    export interface IInfoHomeResponse {
-      status: boolean;
-      message: string;
-      success: true;
-      data: TNewArrival[];
-    }
+export interface IInfoHomeResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-     export interface IOrderHistoryResponse {
-       status: boolean;
-       message: string;
-       success: true;
-       data: TNewArrival[];
-     }
+export interface IOrderHistoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-      export interface IWishListResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TNewArrival[];
-      }
-      export type TServices= {
-        price: number;
-        rating: number;
-        description: string;
-        title: string;
-         id: string;
-          name: string;
-          image: StaticImageData;
-          href: string;
-      };
-      
-      /**
-       * This API response of all the category on the platform
-       */
-      export interface IServicesResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TServices[];
-      }
-      export interface ISubServicesResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TServices[];
-      }
+export interface IWishListResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
+export type TServices = {
+  id: number;
+  name: string;
+  image: string[];
+  href: string;
+};
 
-      export interface IPackagesResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TServices[];
-      }
+/**
+ * This API response of all the category on the platform
+ */
+export interface IServicesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+export type TOfferProduct = {
+  // className: any;
+  // bgColor: any;
+  title: string;
+  id: string;
+  name: string;
+  image: string;
+};
+/**
+ * This API response of all the category on the platform
+ */
+export interface IOfferResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TOfferProduct[];
+}

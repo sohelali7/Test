@@ -15,6 +15,8 @@ import {
   ICategoryResponse,
   ISubCategoryResponse,
   IServicesResponse,
+  ISingleSubCategoryResponse,
+  IOfferResponse,
   ISubServicesResponse,
   IPackagesResponse,
 } from "./types";
@@ -23,7 +25,7 @@ import {
   fetchAllCategoryUrl,
   fetchAllSubCategoryUrl,
   fetchAllFeatureProductsUrl,
-  fetchAllHandmadeCarpetProductsUrl,
+  fetchAllOfferUrl,
   fetchAllNewArrivalsProductsUrl,
   fetchAllTrendingProductsUrl,
   fetchElectronicRangeListUrl,
@@ -36,6 +38,7 @@ import {
   fetchUltimateFashionListUrl,
   fetchWishListUrl,
   fetchAllServicesUrl,
+  fetchSingleSubCategoryUrl,
   fetchSubServicesUrl,
   fetchPackagesUrl,
 } from "./urls";
@@ -100,26 +103,40 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
   /**
    * This fetches the list of Sub-category on the carpet market platform.
    */
-  public fetchAllSubCategory = async (id: string) => {
+  public fetchAllSubCategory = async () => {
     const response = await this.get<ISubCategoryResponse>(
-      fetchAllSubCategoryUrl(id),
+      fetchAllSubCategoryUrl(),
       {
         requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  // /**
+  //  * This fetches the list of Sub-category on the carpet market platform.
+  //  */
+  public fetchSingleSubCategory = async (id: string) => {
+    const response = await this.get<ISingleSubCategoryResponse>(
+      fetchSingleSubCategoryUrl(id),
+      {
+        requiresAuth: false,
       }
     );
 
     if (!response?.success) {
       throw response?.errorData;
     }
-
-    return response?.data?.data;
+    return response?.data.data;
   };
 
   /**
@@ -143,9 +160,9 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of handmade carpet products on the carpet market platform.
    */
-  public fetchAllHandmadeCarpetProducts = async () => {
-    const response = await this.get<ICategoryResponse>(
-      fetchAllHandmadeCarpetProductsUrl(),
+  public fetchAllOffer = async () => {
+    const response = await this.get<IOfferResponse>(
+      fetchAllOfferUrl(),
       {
         requiresAuth: false,
       }
