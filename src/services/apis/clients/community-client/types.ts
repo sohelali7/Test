@@ -1,3 +1,6 @@
+// import { StaticImageData } from "next/image";
+
+
 /**
  * Sample format to be passed to the login form
  */
@@ -165,8 +168,8 @@ export interface IServicesResponse {
 }
 
 export type TOfferProduct = {
-  className: any;
-  bgColor: any;
+  // className: any;
+  // bgColor: any;
   title: string;
   id: string;
   name: string;

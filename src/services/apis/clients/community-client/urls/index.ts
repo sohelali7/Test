@@ -26,7 +26,7 @@ export const fetchAllFeatureProductsUrl = () => '/getFeatureProducts';
 
 export const fetchAllOfferUrl = () => '/offers';
 
-export const fetchAllServicesUrl = () => '/';
+export const fetchAllServicesUrl = () => "/admin/services";
 
 export const fetchAllNewArrivalsProductsUrl = () => '/getNewArrivalsProducts';
 
@@ -49,3 +49,7 @@ export const fetchLimitedEditionListUrl = () =>'/'
 export const fetchUltimateFashionListUrl = () =>'/'
 
 export const fetchWishListUrl = () =>'/'
+
+export const fetchSubServicesUrl = (id: string) => `/admin/sub-services/${id}`;
+
+export const fetchPackagesUrl = (id: string) => `/admin/packages/${id}`;
