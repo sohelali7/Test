@@ -1,14 +1,21 @@
 "use client";
 import { CommonHero, Rating } from "@/components";
-import { ProductsData } from "@/constants";
+// import { ProductsData } from "@/constants";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
+import { useProductListingQuery } from "@/services";
 
 export function Product() {
+
+const { isError, isLoading, data } = useProductListingQuery();
+        const hasNoData = !data || data.length === 0;
+        const shouldRenderFallback = isLoading || isError || hasNoData;
+        console.log(shouldRenderFallback);
+  
   //state for toggle the visibility of the sidebar
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
@@ -95,7 +102,7 @@ export function Product() {
 
             {/* Products */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
-              {ProductsData?.map((product) => (
+              {data?.map((product) => (
                 <Link
                   href={`/product/${product.slug}`}
                   key={product.id}
@@ -104,7 +111,7 @@ export function Product() {
                   <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
                     {" "}
                     <Image
-                      src={product.image}
+                      src={product.gallery[0]}
                       alt={product.name}
                       className="w-full object-cover rounded-lg"
                     />

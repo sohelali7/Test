@@ -1,13 +1,20 @@
+'use client'
+
 import { Button, Table } from "@/components";
-import { Icons, WishListItem } from "@/constants";
+import { Icons } from "@/constants";
+import {  useWishListQuery } from "@/services";
 import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 
-interface WishListProps {
-  data: WishListItem[];
-}
 
-export function WishList({ data }: WishListProps) {
+
+export function WishList() {
+
+   const { isError, isLoading, data } = useWishListQuery();
+        const hasNoData = !data || data.length === 0;
+        const shouldRenderFallback = isLoading || isError || hasNoData;
+        console.log(shouldRenderFallback);
+        console.log("->>>>>>>>>>>>>>>>>>>.",data)
   return (
     <div className="space-y-4">
       <Table
@@ -18,36 +25,38 @@ export function WishList({ data }: WishListProps) {
           Action: "min-w-[12rem] 2xl: min-w-[8vw]",
         }}
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
-        data={data}
+        data={data || []}
         renderCell={(item, header) => {
+          console.log("->>>>>>>>",item)
           switch (header) {
             case "PRODUCTS":
               return (
                 <div className="flex items-center gap-2 2xl:gap-4">
                   <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
                     <Image
-                      src={item.image}
-                      alt={item.name}
+                      src={item.product.image}
+                      
+                      alt={item.product.name}
                       width={200}
                       height={50}
                       className="w-full h-full"
                     />
                   </div>
-                  {item.name}
+                  {item.product.name}
                 </div>
               );
             case "PRICE":
-              return `$${item.price.toFixed(2)}`;
+              return `AED ${item.product.price}`;
             case "STOCK STATUS":
               return (
                 <div
-                  className={`text-[1.2rem] 2xl:text-[1.5vw]  px-2 py-1 rounded-lg w-[9rem] 2xl:w-[11vw] ${
-                    item.stock.toLowerCase() === "in stock"
-                      ? "bg-green-200 text-green-600"
-                      : "bg-red-200 text-red-500"
+                  className={`text-[1.2rem] 2xl:text-[1.5vw] px-2 py-1 rounded-lg w-[9rem] 2xl:w-[11vw] ${
+                    item?.product?.status
+                      ? "text-green-600" // Green for active items
+                      : "text-red-500" // Red for inactive items
                   }`}
                 >
-                  {item.stock}
+                  {item?.product?.status ? "In Stock" : "Out of Stock"}
                 </div>
               );
             case "Action":

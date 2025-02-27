@@ -1,5 +1,5 @@
 import { StaticImageData } from "next/image";
-
+import { ReactNode } from "react";
 
 /**
  * Sample format to be passed to the login form
@@ -12,7 +12,7 @@ export interface ILoginPayload {
 export type TCategory = {
   id: number;
   name: string;
-  image:string[]
+  image: string[];
   href: string;
 };
 
@@ -25,11 +25,11 @@ export interface ICategoryResponse {
   success: true;
   data: TCategory[];
 }
- 
+
 export type TSubCategory = {
   id: number;
   name: string;
-  image:string[]
+  image: string[];
   href: string;
   slug: string;
 };
@@ -66,6 +66,9 @@ export interface ICreateProductPayload {
 }
 
 export type TNewArrival = {
+  originalPrice: ReactNode;
+  rating: number;
+  discount: ReactNode;
   id: number;
   name: string;
   price: number;
@@ -84,95 +87,184 @@ export interface INewArrivalResponse {
   message: string;
   success: true;
   data: TNewArrival[];
-
- 
 }
 
- export interface IElectronicRangeResponse {
+export interface IFreshPicksResponse {
   status: boolean;
   message: string;
   success: true;
   data: TNewArrival[];
- }
+}
 
-  export interface IUltimateFashionResponse {
-    status: boolean;
-    message: string;
-    success: true;
-    data: TNewArrival[];
-  }
+export interface IElectronicRangeResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-   export interface ILimitedEditionResponse {
-     status: boolean;
-     message: string;
-     success: true;
-     data: TNewArrival[];
-   }
+export interface IUltimateFashionResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-   export interface ISupportDeskResponse {
-     status: boolean;
-     message: string;
-     success: true;
-     data: TNewArrival[];
-   }
+export interface ILimitedEditionResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-   export interface IQuickLinkResponse {
-     status: boolean;
-     message: string;
-     success: true;
-     data: TNewArrival[];
-   }
+export interface ISupportDeskResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-    export interface IInfoHomeResponse {
-      status: boolean;
-      message: string;
-      success: true;
-      data: TNewArrival[];
-    }
+export interface IQuickLinkResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-     export interface IOrderHistoryResponse {
-       status: boolean;
-       message: string;
-       success: true;
-       data: TNewArrival[];
-     }
+export interface IInfoHomeResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-      export interface IWishListResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TNewArrival[];
-      }
-      export type TServices= {
-        price: number;
-        rating: number;
-        description: string;
-        title: string;
-         id: string;
-          name: string;
-          image: StaticImageData;
-          href: string;
-      };
-      
-      /**
-       * This API response of all the category on the platform
-       */
-      export interface IServicesResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TServices[];
-      }
-      export interface ISubServicesResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TServices[];
-      }
+export interface IOrderHistoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 
-      export interface IPackagesResponse {
-        status: boolean;
-        message: string;
-        success: true;
-        data: TServices[];
-      }
+export interface IWishListItem {
+  created_at: string;
+  id: string;
+  product: {
+    created_at: string;
+    description: string;
+    discount: number;
+    image: StaticImageData;
+    id: string;
+    isApproved: boolean;
+    isFeatured: boolean;
+    name: string;
+    price: number;
+    quantity: number;
+    status: string;
+    updated_at: string;
+  };
+  updated_at: string;
+}
+
+export interface IWishListResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IWishListItem[];
+}
+export type TServices = {
+  priceType: string;
+  rating: number;
+
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  image: StaticImageData;
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+  href: string;
+};
+
+/**
+ * This API response of all the category on the platform
+ */
+export interface IServicesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+export interface ISubServicesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+export interface IPackagesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+export type IProductList = {
+  rating: number;
+  originalPrice: number;
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  gallery: string[];
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+  href: string;
+};
+
+export interface IProductListingResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IProductList[];
+}
+
+export type IProductDetails = {
+  rating: number;
+  originalPrice: number;
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  gallery: string[];
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+  href: string;
+};
+
+
+
+export interface IProductDetailsResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IProductDetails[];
+}
+

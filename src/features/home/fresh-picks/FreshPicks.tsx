@@ -1,11 +1,19 @@
+'use client'
+
 import React from "react";
 import Image from "next/image";
 import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
+import { useFreshPicksQuery } from "@/services";
 
 export function FreshPicks() {
+
+  const { isError, isLoading, data } = useFreshPicksQuery();
+      const hasNoData = !data || data.length === 0;
+      const shouldRenderFallback = isLoading || isError || hasNoData;
+      console.log(shouldRenderFallback);
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, discount, image } = SingleFreshPics;
   return (

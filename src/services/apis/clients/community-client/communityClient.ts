@@ -17,6 +17,9 @@ import {
   IServicesResponse,
   ISubServicesResponse,
   IPackagesResponse,
+  IFreshPicksResponse,
+  IProductListingResponse,
+  IProductDetailsResponse,
 } from "./types";
 
 import {
@@ -38,6 +41,9 @@ import {
   fetchAllServicesUrl,
   fetchSubServicesUrl,
   fetchPackagesUrl,
+  fetchFreshPicksListUrl,
+  fetchProductListingUrl,
+  fetchProductDetailsUrl,
 } from "./urls";
 
 /**
@@ -209,6 +215,21 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  public fetchFreshPicksList = async () => {
+    const response = await this.get<IFreshPicksResponse>(
+      fetchFreshPicksListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
   public fetchElectronicRangeList = async () => {
     const response = await this.get<IElectronicRangeResponse>(
       fetchElectronicRangeListUrl(),
@@ -357,6 +378,36 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IPackagesResponse>(fetchPackagesUrl(id), {
       requiresAuth: false,
     });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchProductListing = async () => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductListingUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchProductDetails = async () => {
+    const response = await this.get<IProductDetailsResponse>(
+      fetchProductDetailsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
 
     if (!response?.success) {
       throw response?.errorData;
