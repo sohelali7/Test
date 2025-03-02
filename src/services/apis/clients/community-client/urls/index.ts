@@ -58,5 +58,7 @@ export const fetchFreshPicksListUrl = () =>'/'
 
 export const fetchProductListingUrl = () => "/products/listing";
 
-export const fetchProductDetailsUrl = () => "./"
+export const fetchProductDetailsUrl = (id: string) => `/products/${id}/details`;
 
+export const fetchProductFilterUrl = (id: string) =>
+  `/products/productFilter?${id}`;

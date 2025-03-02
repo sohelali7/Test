@@ -10,6 +10,8 @@ export interface ILoginPayload {
 }
 
 export type TCategory = {
+  count: string;
+  label: string;
   id: string;
   name: string;
   image: string[];
@@ -276,6 +278,30 @@ export interface IProductDetailsResponse {
   status: boolean;
   message: string;
   success: true;
-  data: IProductDetails[];
+  data: IProductDetails;
 }
 
+export type IProductFilter = {
+  rating: number;
+  originalPrice: number;
+  created_at: string;
+  description: string;
+  discount: number;
+  gallery: string[];
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+
+};
+
+export interface IProductFilterResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IProductFilter;
+}

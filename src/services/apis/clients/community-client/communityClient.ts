@@ -16,19 +16,19 @@ import {
   ISubCategoryResponse,
   IServicesResponse,
   ISingleSubCategoryResponse,
-  IOfferResponse,
   ISubServicesResponse,
   IPackagesResponse,
   IFreshPicksResponse,
   IProductListingResponse,
   IProductDetailsResponse,
+  IProductFilterResponse,
 } from "./types";
 
 import {
   fetchAllCategoryUrl,
   fetchAllSubCategoryUrl,
   fetchAllFeatureProductsUrl,
-  fetchAllOfferUrl,
+  // fetchAllOfferUrl,
   fetchAllNewArrivalsProductsUrl,
   fetchAllTrendingProductsUrl,
   fetchElectronicRangeListUrl,
@@ -47,6 +47,7 @@ import {
   fetchFreshPicksListUrl,
   fetchProductListingUrl,
   fetchProductDetailsUrl,
+  fetchProductFilterUrl,
 } from "./urls";
 
 /**
@@ -166,20 +167,20 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of handmade carpet products on the carpet market platform.
    */
-  public fetchAllOffer = async () => {
-    const response = await this.get<IOfferResponse>(
-      fetchAllOfferUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
+  // public fetchAllOffer = async () => {
+  //   const response = await this.get<IOfferResponse>(
+  //     fetchAllOfferUrl(),
+  //     {
+  //       requiresAuth: false,
+  //     }
+  //   );
 
-    if (!response?.success) {
-      throw response?.errorData;
-    }
+  //   if (!response?.success) {
+  //     throw response?.errorData;
+  //   }
 
-    return response?.data?.data;
-  };
+  //   return response?.data?.data;
+  // };
 
   /**
    * This fetches the list of new arrivals products on the carpet market platform.
@@ -232,6 +233,12 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * Fetches the list of fresh picks.
+   *
+   * @returns {Promise<IFreshPicksResponse['data']['data']>} A promise that resolves to the list of fresh picks.
+   * @throws Will throw an error if the response is unsuccessful.
+   */
   public fetchFreshPicksList = async () => {
     const response = await this.get<IFreshPicksResponse>(
       fetchFreshPicksListUrl(),
@@ -418,9 +425,24 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-  public fetchProductDetails = async () => {
+  public fetchProductDetails = async (id: string) => {
     const response = await this.get<IProductDetailsResponse>(
-      fetchProductDetailsUrl(),
+      fetchProductDetailsUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchProductFilter = async (id: string) => {
+    const response = await this.get<IProductFilterResponse>(
+      fetchProductFilterUrl(id),
       {
         requiresAuth: false,
       }

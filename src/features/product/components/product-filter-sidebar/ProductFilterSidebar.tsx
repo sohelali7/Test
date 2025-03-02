@@ -1,22 +1,51 @@
 "use client";
 import React, { useState } from "react";
-import { discountData, ProductCategories, ProductRatings, ProductTags } from "@/constants";
+import { discountData, ProductRatings, ProductTags } from "@/constants";
 import { FilterIcon } from "@/features";
 import { RxCross1 } from "react-icons/rx";
 import { Button, Rating } from "@/components";
 import Image from "next/image";
+import { useAllCategoryQuery, useProductFilterQuery } from "@/services";
 
 //setIsSidebarOpen: Function to toggle the visibility of the sidebar.
+
+/**
+ * Interface for the product filter sidebar props.
+ * @param setIsSidebarOpen - Function to toggle the visibility of the sidebar.
+ */
 interface IProductFilterSidebarProps {
   setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+
+/**
+ * Interface for tag structure.
+ * @param id - Unique identifier for the tag.
+ * @param label - Display label for the tag.
+ */
+
+interface ITag{
+  id:string;
+  label:string;
 }
 
 export function ProductFilterSidebar({
   setIsSidebarOpen,
 }: IProductFilterSidebarProps) {
+  const { isError, isLoading, data } = useAllCategoryQuery();
+
+  const hasNoData = !data || data.length <= 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+
   //state for set min price and max price for range slider
   const [minPrice, setMinPrice] = useState(50);
   const [maxPrice, setMaxPrice] = useState(1500);
+
+  const [filterProducts, setFilterProducts] = useState("");
+  const [selectedOptions, setSelectedOptions] = useState<
+    Record<string, string>
+  >({});
 
   //state for select popular tags
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -34,14 +63,44 @@ export function ProductFilterSidebar({
   };
 
   //function for popular tags select
-  const handleTagClick = (id: string) => {
-    setSelectedTags(
-      (prev) =>
-        prev.includes(id)
-          ? prev.filter((tagId) => tagId !== id) // Remove if already selected
-          : [...prev, id] // Add if not selected
-    );
+  // const handleTagClick = (id: string) => {
+  //   setSelectedTags(
+  //     (prev) =>
+  //       prev.includes(id)
+  //         ? prev.filter((tagId) => tagId !== id) // Remove if already selected
+  //         : [...prev, id] // Add if not selected
+  //   );
+  // };
+
+  const { data: allProductFilter, ProductFilterRefetch } =
+    useProductFilterQuery(filterProducts);
+
+    console.log("allProductFilter::::", allProductFilter);
+
+  const handleSearch = (filters: Record<string, string>) => {
+    const result = Object?.entries(filters)
+      ?.map(([key, value]) => {
+        return `${key}=${encodeURIComponent(value)}`;
+      })
+      .join("&"); // Update the query string state
+    setFilterProducts(result);
+    ProductFilterRefetch();
   };
+
+  const handleSelect = (category: string, option: string) => {
+    const updatedFilters = { ...selectedOptions, [category]: option };
+    setSelectedOptions(updatedFilters);
+  };
+
+  const handleSelectTag = (tag:ITag) => {
+    handleSelect("tags", tag.label);
+   if (selectedTags.includes(tag.id)) {
+     setSelectedTags((prevState) => prevState.filter((id) => id !== tag.id)); // Remove tag
+   } else {
+     setSelectedTags((prevState) => [...prevState, tag.id]); // Add tag
+   }
+  };
+
   return (
     <div>
       <div className="mb-2 flex justify-between items-center">
@@ -51,6 +110,7 @@ export function ProductFilterSidebar({
           rightIcon={<FilterIcon />}
           widthClass="w-25"
           heightClass="h-10"
+          onClick={() => handleSearch(selectedOptions)}
         />
         <RxCross1
           size={24}
@@ -63,28 +123,32 @@ export function ProductFilterSidebar({
           All Categories
         </h3>
         <ul className="w-full ">
-          {ProductCategories.map((data) => (
-            <>
-              <li className="w-full " key={data.id}>
-                <div className="flex items-center ">
-                  <input
-                    id="list-radio-license"
-                    type="radio"
-                    value=""
-                    name="list-radio"
-                    className="w-4 h-4 2xl:w-[2vw] 2xl:h-[1.5vw] border-purple-600 focus:ring-purple-500"
-                    style={{ accentColor: "#9333ea" }} // Tailwind purple-600 in HEX
-                  />
-                  <label className="w-full py-3 ms-2 text-[0.9rem] 2xl:text-[1vw] font-medium text-black dark:text-black">
-                    {data.label}{" "}
-                    <span className="text-gray-500 text-[1rem] 2xl:text-[1vw]">
-                      ({data.count})
-                    </span>
-                  </label>
-                </div>
-              </li>
-            </>
-          ))}
+          {data?.map((data) => {
+            console.log("data:::", data);
+            return (
+              <>
+                <li className="w-full " key={data.id}>
+                  <div className="flex items-center ">
+                    <input
+                      id="list-radio-license"
+                      type="radio"
+                      value=""
+                      name="list-radio"
+                      onClick={() => handleSelect("category", data.name)}
+                      className="w-4 h-4 2xl:w-[2vw] 2xl:h-[1.5vw] border-purple-600 focus:ring-purple-500"
+                      style={{ accentColor: "#9333ea" }} // Tailwind purple-600 in HEX
+                    />
+                    <label className="w-full py-3 ms-2 text-[0.9rem] 2xl:text-[1vw] font-medium text-black dark:text-black">
+                      {data.name}{" "}
+                      <span className="text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                        ({data?.count})
+                      </span>
+                    </label>
+                  </div>
+                </li>
+              </>
+            );
+          })}
         </ul>
       </div>
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
@@ -102,6 +166,7 @@ export function ProductFilterSidebar({
             max="1500"
             value={minPrice}
             onChange={handleMinChange}
+            onClick={() => handleSelect("minPrice", String(minPrice))}
             className="absolute z-10 w-full h-1 bg-transparent appearance-none accent-purple-500"
           />
           {/* Max Price Slider */}
@@ -111,6 +176,7 @@ export function ProductFilterSidebar({
             max="1500"
             value={maxPrice}
             onChange={handleMaxChange}
+            onClick={() => handleSelect("maxPrice", String(maxPrice))}
             className="absolute z-10 w-full h-1 bg-transparent appearance-none accent-purple-500"
           />
 
@@ -144,6 +210,9 @@ export function ProductFilterSidebar({
                 <div className="flex items-center gap-2 text-center">
                   <input
                     type="checkbox"
+                    onClick={() =>
+                      handleSelect("rating", String(product.rating))
+                    }
                     className="w-5 h-5 accent-purple-600 border-gray-300 rounded focus:ring-purple-500"
                   />
 
@@ -172,7 +241,9 @@ export function ProductFilterSidebar({
           {ProductTags.map((tag) => (
             <div
               key={tag.id}
-              onClick={() => handleTagClick(tag.id)}
+              onClick={() => {
+                handleSelectTag(tag)
+              }}
               className={`px-3 py-1 text-[0.9rem] 2xl:text-[1vw] rounded-full ${
                 selectedTags.includes(tag.id)
                   ? "bg-purple-600 text-white"

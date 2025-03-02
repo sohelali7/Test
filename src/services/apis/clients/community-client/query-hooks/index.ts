@@ -17,3 +17,4 @@ export { usePackagesQuery } from "./usePackagesQuery";
 export { useFreshPicksQuery } from "./useFreshPicksQuery";
 export { useProductListingQuery } from "./useProductListingQuery";
 export { useProductDetailsQuery } from "./useProductDetailsQuery";
+export { useProductFilterQuery } from "./useProductFilterQuery";
