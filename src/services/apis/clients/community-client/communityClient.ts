@@ -95,7 +95,7 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of category on the carpet market platform.
+   * This fetches the list of category on the Asrae Marketplace.
    */
   public fetchAllCategory = async () => {
     const response = await this.get<ICategoryResponse>(fetchAllCategoryUrl(), {
@@ -109,7 +109,7 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of Sub-category on the carpet market platform.
+   * This fetches the list of Sub-category on the Asrae Marketplace.
    */
   public fetchAllSubCategory = async () => {
     const response = await this.get<ISubCategoryResponse>(
@@ -125,7 +125,7 @@ export class CommunityClient extends ApiClient {
   };
 
   // /**
-  //  * This fetches the list of Sub-category on the carpet market platform.
+  //  * This fetches the list of Sub-category on the Asrae Marketplace.
   //  */
   public fetchSingleSubCategory = async (id: string) => {
     const response = await this.get<ISingleSubCategoryResponse>(
@@ -142,7 +142,7 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of products on the carpet market platform.
+   * This fetches the list of products on the Asrae Marketplace.
    */
   public fetchAllFeatureProducts = async () => {
     const response = await this.get<ICategoryResponse>(
@@ -160,15 +160,12 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of handmade carpet products on the carpet market platform.
+   * This fetches the list of handmade carpet products on the Asrae Marketplace.
    */
   public fetchAllOffer = async () => {
-    const response = await this.get<IOfferResponse>(
-      fetchAllOfferUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
+    const response = await this.get<IOfferResponse>(fetchAllOfferUrl(), {
+      requiresAuth: false,
+    });
 
     if (!response?.success) {
       throw response?.errorData;
@@ -178,7 +175,7 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of new arrivals products on the carpet market platform.
+   * This fetches the list of new arrivals products on the Asrae Marketplace.
    */
   public fetchAllNewArrivalsProducts = async () => {
     const response = await this.get<ICategoryResponse>(
@@ -196,7 +193,7 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of trending products on the carpet market platform.
+   * This fetches the list of trending products on the Asrae Marketplace.
    */
   public fetchAllTrendingProducts = async () => {
     const response = await this.get<ICategoryResponse>(
@@ -227,7 +224,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Electronic on the Asrae Marketplace.
+   */
   public fetchElectronicRangeList = async () => {
     const response = await this.get<IElectronicRangeResponse>(
       fetchElectronicRangeListUrl(),
@@ -243,6 +242,9 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * This fetches the list of Ultimate Fashion on the Asrae Marketplace.
+   */
   public fetchUltimateFashionList = async () => {
     const response = await this.get<IUltimateFashionResponse>(
       fetchUltimateFashionListUrl(),
@@ -257,7 +259,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Limited Edition on the Asrae Marketplace.
+   */
   public fetchLimitedEditionList = async () => {
     const response = await this.get<ILimitedEditionResponse>(
       fetchLimitedEditionListUrl(),
@@ -272,7 +276,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Support Desk on the Asrae Marketplace.
+   */
   public fetchSupportDeskList = async () => {
     const response = await this.get<ISupportDeskResponse>(
       fetchSupportDeskListUrl(),
@@ -287,7 +293,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Quick Link on the Asrae Marketplace.
+   */
   public fetchQuickLinkList = async () => {
     const response = await this.get<IQuickLinkResponse>(
       fetchQuickLinkListUrl(),
@@ -302,7 +310,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Info Home on the Asrae Marketplace.
+   */
   public fetchInfoHomeList = async () => {
     const response = await this.get<IInfoHomeResponse>(fetchInfoHomeListUrl(), {
       requiresAuth: false,
@@ -314,7 +324,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Order History on the Asrae Marketplace.
+   */
   public fetchOrderHistoryList = async () => {
     const response = await this.get<IOrderHistoryResponse>(
       fetchOrderHistoryListUrl(),
@@ -330,6 +342,9 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * This fetches the list of Wish List on the Asrae Marketplace.
+   */
   public fetchWishList = async () => {
     const response = await this.get<IWishListResponse>(fetchWishListUrl(), {
       requiresAuth: false,
@@ -343,7 +358,7 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of vintage carpet products on the carpet market platform.
+   * This fetches the list of All Services on the Asrae Marketplace.
    */
   public fetchAllServices = async () => {
     const response = await this.get<IServicesResponse>(fetchAllServicesUrl(), {
@@ -357,6 +372,9 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * This fetches the list of Sub-Services on the Asrae Marketplace.
+   */
   public fetchSubServicesList = async (id: string) => {
     const response = await this.get<ISubServicesResponse>(
       fetchSubServicesUrl(id),
@@ -371,7 +389,9 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Packages List on the Asrae Marketplace.
+   */
   public fetchPackagesList = async (id: string) => {
     const response = await this.get<IPackagesResponse>(fetchPackagesUrl(id), {
       requiresAuth: false,
@@ -383,14 +403,13 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  /**
+   * This fetches the list of Clothing List on the Asrae Marketplace.
+   */
   public fetchClothingList = async () => {
-    const response = await this.get<IClothingResponse>(
-      fetchClothingListUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
+    const response = await this.get<IClothingResponse>(fetchClothingListUrl(), {
+      requiresAuth: false,
+    });
 
     if (!response?.success) {
       throw response?.errorData;
@@ -399,7 +418,7 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-
+ 
 }
 
 /**

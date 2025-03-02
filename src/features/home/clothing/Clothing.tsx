@@ -1,10 +1,40 @@
-"use client"
-import Image from "next/image";
-import { HeadingTitle, Rating } from "@/components";
-import { ClothingItems, SingleElectronic } from "@/constants";
-import { useClothingQuery } from "@/services";
+"use client";
 
+import { useState } from "react";
+import Image from "next/image";
+import { Button, HeadingTitle, Rating } from "@/components";
+import { ClothingItems, SingleElectronic } from "@/constants";
+import { TClothingProduct, useClothingQuery } from "@/services";
+import { useCartStore } from "@/services";
+
+/**
+ * Clothing Component
+ *
+ * This component displays a collection of clothing items with a highlighted featured product.
+ * It fetches data using `useClothingQuery` and shows a loading message if data is unavailable.
+ * Users can add items to their cart, and the interface includes dynamic ratings and pricing.
+ *
+ * Features:
+ * - Displays a highlighted product with name, season, discount, and image.
+ * - Fetches and renders a list of clothing items with pricing and ratings.
+ * - Implements an "Add to Cart" button that redirects users to the cart page.
+ * - Responsive design using Tailwind CSS.
+ */
 export function Clothing() {
+
+  const { addItem, items, updateItemQuantity } = useCartStore();
+  const [quantities, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    items?.reduce(
+      (acc, item) => ({
+        ...acc,
+        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+      }),
+      {}
+    )
+  );
+
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
 
@@ -15,7 +45,32 @@ export function Clothing() {
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;
   }
-console.log("first?????????",data)
+
+  // Function to handle Add to Cart
+  const handleAddToCart = (item: TClothingProduct) => {
+    const hashProductInCart = items.find((i) => i.id === item.id);
+    if (hashProductInCart) {
+    } else {
+      handleIncrement(item.id)
+      addItem(item);
+    }
+  };
+  console.log(quantities);
+  console.log("quantities",data);
+
+  const handleIncrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = currentQuantity + 1;
+
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
+  };
+
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
@@ -24,19 +79,20 @@ console.log("first?????????",data)
         subtitle="The Ultimate Fashion"
         products={true}
       />
+
       {/* Main content area */}
       <div className="mx-auto px-4 py-6">
         <div className="gap-6 flex lg:flex-row flex-col">
           {/* Highlighted product card */}
-          <div className="bg-paleBlue  relative  border rounded-lg shadow-md text-center  ">
+          <div className="bg-paleBlue relative border rounded-lg shadow-md text-center">
             <div className="flex flex-col items-center justify-start pt-2">
               <p className="font-light text-[1.2rem] 2xl:text-[1.4vw]">
                 {season}
               </p>
-              <h1 className="text-darkBlue font-bold	text-[1.7rem] 2xl:text-[2vw]">
+              <h1 className="text-darkBlue font-bold text-[1.7rem] 2xl:text-[2vw]">
                 {name}
               </h1>
-              <h1 className="text-darkBlue font-bold	text-[1.7rem] 2xl:text-[2vw]">
+              <h1 className="text-darkBlue font-bold text-[1.7rem] 2xl:text-[2vw]">
                 {discount}
               </h1>
             </div>
@@ -48,39 +104,43 @@ console.log("first?????????",data)
               />
             </div>
           </div>
+
           {/* Clothing items list */}
           <div className="flex overflow-x-auto clothing-container gap-2">
-            {data.map((product,index) => (
-              <>
-                <div
-                  key={product.id}
-                  className="border rounded-lg shadow-sm p-1 md:p-2 "
-                >
-                  <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw]">
-                    {" "}
-                    <Image
-                      src={ClothingItems[index].image}
-                      alt={product.name}
-                      className="object-contain w-full h-full rounded-lg"
-                    />
-                  </div>
-                  <div className="flex flex-col 2xl:gap-[0.8vw] 2xl:p-[0.5vw] ">
-                    {" "}
-                    <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.4vw]">
-                      {product.name}
-                    </h3>
-                    <Rating rating={Math.round(product.rating)} />
-                    <div className="flex items-center gap-4 ">
-                      <p className="font-semibold text-purple-600  text-[0.9rem] 2xl:text-[1.1vw]">
-                        {product.price}
-                      </p>
-                      <p className="line-through text-gray-500 text-[0.9rem] 2xl:text-[1.1vw]">
-                        {product.originalPrice}
-                      </p>
-                    </div>
+            {data.map((product, index) => (
+              <div
+                key={product.id}
+                className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
+              >
+                <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
+                  <Image
+                    src={ClothingItems[index].image}
+                    alt={product.name}
+                    className="object-contain w-full h-full rounded-lg"
+                  />
+                  {/* Add to Cart button appears on hover */}
+                  <Button
+                    title="Add to Cart"
+                    variant="teal"
+                    onClick={() => handleAddToCart(product)}
+                    customeclass="absolute bottom-[6rem] left-1/2 -translate-x-1/2 px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                  />
+                </div>
+                <div className="flex flex-col 2xl:gap-[0.8vw] 2xl:p-[0.5vw]">
+                  <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.4vw]">
+                    {product.name}
+                  </h3>
+                  <Rating rating={Math.round(product.rating)} />
+                  <div className="flex items-center gap-4">
+                    <p className="font-semibold text-purple-600 text-[0.9rem] 2xl:text-[1.1vw]">
+                      {product.price}
+                    </p>
+                    {/* <p className="line-through text-gray-500 text-[0.9rem] 2xl:text-[1.1vw]">
+                      {product.originalPrice}
+                    </p> */}
                   </div>
                 </div>
-              </>
+              </div>
             ))}
           </div>
         </div>

@@ -7,7 +7,8 @@ import {
   ProductCouponCart,
   ProductTotalPayment,
 } from "./cart-components";
-import { initialProducts, Product } from "@/constants";
+// import { initialProducts, Product } from "@/constants";
+import { TClothingProduct, useCartStore } from "@/services";
 
 /**
  * ShoppingCart component manages the shopping cart functionality, including:
@@ -17,9 +18,14 @@ import { initialProducts, Product } from "@/constants";
  *
  * @returns JSX.Element representing the shopping cart page.
  */
-export function ShoppingCart(){
+export function ShoppingCart() {
+  const {
+    items,
+ 
+    // updateItemQuantity.
+  } = useCartStore();
   // State to manage products in the cart
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products, setProducts] = useState<TClothingProduct[]>(items);
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
 
@@ -37,8 +43,8 @@ export function ShoppingCart(){
   };
 
   // Calculate subtotal price
-  const subtotal: number = products.reduce(
-    (sum, p) => sum + p.price * p.quantity,
+  const subtotal: number = items.reduce(
+    (sum, p) => sum + p.price * (p.productQuantity || 1),
     0
   );
 
@@ -60,10 +66,7 @@ export function ShoppingCart(){
       <div className="flex flex-col lg:flex-row gap-4 mt-6">
         {/* Shopping Cart and Coupon Section */}
         <div className="flex-1">
-          <ShoppingCartProduct
-            products={products}
-            setProducts={setProducts}
-          />
+          <ShoppingCartProduct products={products} setProducts={setProducts} />
 
           {/* ✅ Only passing applyCoupon */}
           <ProductCouponCart applyCoupon={applyCoupon} />

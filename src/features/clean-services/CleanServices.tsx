@@ -12,7 +12,7 @@ import { useRouter, useSearchParams } from "next/navigation";
  * Users can select a service, and the component includes a heading and a "Next" button for navigation.
  */
 export function CleanServices() {
-  const route = useRouter()
+  const route = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id") as string;
 
@@ -20,11 +20,10 @@ export function CleanServices() {
   const { isError, isLoading, data } = useSubServicesQuery(id);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-     
-  const handleCleanService = (id:string) =>{
+
+  const handleCleanService = (id: string) => {
     route.push(`/commercial-service?id=${id}`);
-  }
-  
+  };
 
   // State to track the selected service
   const [selectedService, setSelectedService] = useState<string | null>(null);
@@ -46,7 +45,10 @@ export function CleanServices() {
           <p className="text-gray-500 text-center">No services available</p>
         ) : (
           data?.map((service) => (
-            <div key={service.id} onClick={()=>handleCleanService(service.id)}>
+            <div
+              key={service.id}
+              onClick={() => handleCleanService(service.id)}
+            >
               <div
                 onClick={() => setSelectedService(service.id)}
                 className={`w-full p-4 2xl:p-[1rem] border-2 border-lightGray rounded-lg text-center mb-4 2xl:mb-[1vw] text-[1.2rem] 2xl:text-[1.2vw] flex items-center justify-center
@@ -65,6 +67,7 @@ export function CleanServices() {
 
       {/* Next Button */}
       <Button
+        customeclass=""
         variant="teal"
         title="Next"
         widthClass="w-[8rem] md:w-[12rem] 2xl:w-[15vw]"

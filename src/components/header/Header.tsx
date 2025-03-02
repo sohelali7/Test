@@ -6,8 +6,17 @@ import { SlMenu } from "react-icons/sl";
 import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
+import { useCartStore } from "@/services";
+import { useRouter } from "next/navigation";
 
 export function Header() {
+  const { items } = useCartStore();
+  const route = useRouter();
+
+  const handleNavigate = () => {
+    route.push("/shopping-cart");
+  };
+
   // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
@@ -129,6 +138,7 @@ export function Header() {
           } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
           <Button
+            customeclass=""
             variant="white-outline"
             leftIcon={<UserIcon />}
             isIconOnly={true}
@@ -136,6 +146,7 @@ export function Header() {
             heightClass="h-10"
           />
           <Button
+            customeclass=""
             variant="white-outline"
             leftIcon={<HeartIcon />}
             isIconOnly={true}
@@ -145,14 +156,22 @@ export function Header() {
           {/* Action Buttons (User, Wishlist, Cart) */}
 
           <div>
+            <div
+             
+              className="flex absolute z-50   justify-center items-center w-[1.5rem] 2xl:w-[1.5vw] h-[2rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
+            >
+              {items?.length}
+            </div>
             <Button
+             onClick={handleNavigate}
+              value={items?.length}
+              customeclass=" relative  "
               variant="teal"
               title="Cart"
               leftIcon={<UnionIcon />}
               widthClass="w-25"
               heightClass="h-10"
             />
-            ;
           </div>
         </div>
         {/* Hamburger Menu (Mobile) */}

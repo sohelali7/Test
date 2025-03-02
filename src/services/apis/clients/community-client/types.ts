@@ -2,7 +2,6 @@
 
 import { StaticImageData } from "next/image";
 
-
 /**
  * Sample format to be passed to the login form
  */
@@ -77,15 +76,13 @@ export interface ICreateProductPayload {
 }
 
 export type TNewArrival = {
- 
   id: number;
   name: string;
   originalPrice: string;
   price: string;
   image: StaticImageData;
   rating: number;
-  discount:string
-  
+  discount: string;
 };
 
 export interface INewArrivalResponse {
@@ -157,15 +154,15 @@ export interface IWishListResponse {
   success: true;
   data: TNewArrival[];
 }
-export type TServices= {
+export type TServices = {
   price: number;
   rating: number;
   description: string;
   title: string;
-   id: string;
-    name: string;
-    image: StaticImageData;
-    href: string;
+  id: string;
+  name: string;
+  image: StaticImageData;
+  href: string;
 };
 
 /**
@@ -199,7 +196,6 @@ export interface IServicesResponse {
   message: string;
   success: true;
   data: TServices[];
-  
 }
 
 export type TOfferProduct = {
@@ -209,7 +205,7 @@ export type TOfferProduct = {
   image: string;
 };
 /**
- * 
+ *
  * This API response of all the category on the platform
  */
 export interface IOfferResponse {
@@ -219,16 +215,24 @@ export interface IOfferResponse {
   data: TOfferProduct[];
 }
 
-export type TClothingProduct = {
-  id: number;
-  name: string;
-  originalPrice: string;
-  price: string;
-  image: StaticImageData;
-  rating: number;
-  discount:string
-  
-}
+  export type TClothingProduct = {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+    description: string;
+    price: number;
+    quantity: number;
+    discount: number;
+    gallery: string[];
+    isApproved: boolean;
+    status: string;
+    isFeatured: boolean;
+    rating: number;
+    popularTags: string[] | null;
+    offer: string | null;
+    productQuantity?:number
+  };
 /**
  * This API response of all the Clothing on the platform
  */
@@ -238,3 +242,4 @@ export interface IClothingResponse {
   success: true;
   data: TClothingProduct[];
 }
+

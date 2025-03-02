@@ -4,13 +4,23 @@ import { ElectronicProducts } from "@/constants";
 import { useElectronicRangeQuery } from "@/services";
 import Image from "next/image";
 
+/**
+ * Electronics Component
+ * 
+ * This component fetches and displays a range of electronic products.
+ * It includes a highlighted product and additional product listings in a grid layout.
+ *
+ * Features:
+ * - Displays a featured electronic product with name and category.
+ * - Lists additional electronic products in a structured grid.
+ * - Uses `useElectronicRangeQuery` to fetch product data.
+ * - Handles loading and error states gracefully.
+ */
 export function Electronics() {
   const { isError, isLoading, data } = useElectronicRangeQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("first>>>>>>>>", data);
  
-
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading Product...</div>;
   }

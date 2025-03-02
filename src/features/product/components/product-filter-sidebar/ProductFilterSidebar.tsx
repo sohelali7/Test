@@ -1,6 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import { discountData, ProductCategories, ProductRatings, ProductTags } from "@/constants";
+import {
+  discountData,
+  ProductCategories,
+  ProductRatings,
+  ProductTags,
+} from "@/constants";
 import { FilterIcon } from "@/features";
 import { RxCross1 } from "react-icons/rx";
 import { Button, Rating } from "@/components";
@@ -46,6 +51,7 @@ export function ProductFilterSidebar({
     <div>
       <div className="mb-2 flex justify-between items-center">
         <Button
+          customeclass=""
           variant="purple"
           title="Filter"
           rightIcon={<FilterIcon />}
