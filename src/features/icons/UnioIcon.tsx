@@ -4,6 +4,7 @@ type TCustomIconProps = {
   width?: number;
   height?: number;
   fill?: string;
+  customSize:string
 };
 
 /**
@@ -14,6 +15,7 @@ export function UnionIcon({
   width = 20,
   height = 20,
   fill = "white", // default fill is white
+  customSize=""
 }: TCustomIconProps) {
   return (
     <svg
@@ -22,6 +24,7 @@ export function UnionIcon({
       viewBox="0 0 23 26"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={customSize}
     >
       <path
         fillRule="evenodd"
