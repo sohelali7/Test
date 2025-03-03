@@ -49,11 +49,6 @@ export * from './ProductLeafIcon'
 export * from './PlayIcon'
 export * from './FailedPaymentIcon'
 
-
-
-
-
-
 export * from "./PaymentIcon";
 export * from "./HeadPhoneIcon";
 export * from "./StarIcon";
@@ -82,3 +77,13 @@ export * from "./AccountIcon";
 export * from "./MoneyBackIcon";
 export * from "./SetUpFeesIcon";
 export * from "./MonthlySubscriptionIcon";
+
+//vendor sidebar icon
+export * from "./DashboardIcon";
+export * from "./OrdersIcon";
+export * from "./CalendarIcon";
+export * from "./ProductIcon";
+export * from "./InventoryIcon"
+export * from "./SidebarSupportIcon"
+export * from "./SidebarSettingIcon"
+export * from "./ServicesIcon"
