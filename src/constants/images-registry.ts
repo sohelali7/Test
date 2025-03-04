@@ -49,6 +49,7 @@ import HotDeals from "../../public/images/home/offer-category/hot-deals.png";
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png";
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png";
 import banner from "../../public/images/home/bannar.png"
+import Loginscreen from "../../public/images/login/backgroundAsraeImage.png"
 
 /*checkout and shopping images  */
 import RedChilli from "../../public/images/home/checkout/red-chilli.png";
@@ -128,6 +129,7 @@ import BgSaller from "../../public/images/for-sellers/bg-saller.png";
 
 
 export const ImageRegistry = {
+  Loginscreen,
   DailyDeals,
   HotDeals,
   GiftCard,

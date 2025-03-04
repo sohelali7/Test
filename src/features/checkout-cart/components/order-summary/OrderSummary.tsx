@@ -107,7 +107,7 @@ export function OrderSummary() {
       </div>
 
       {/* Checkout Button */}
-      <Button
+      <Button customeclass=""
         variant="teal"
         title="Check Out"
         widthClass="w-[100%] "

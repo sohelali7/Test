@@ -105,6 +105,7 @@ export function ProductFilterSidebar({
     <div>
       <div className="mb-2 flex justify-between items-center">
         <Button
+          customeclass=""
           variant="purple"
           title="Filter"
           rightIcon={<FilterIcon />}

@@ -64,6 +64,7 @@ export function ContactForm() {
           className="w-full px-4 py-2 border rounded-md focus-border focus:border-red-600 h-24 text-[1rem] 2xl:text-[1.2vw]"
         />
         <Button
+        customeclass=""
           type="submit"
           title="Send Message"
           className="w-full bg-teal-500 text-white py-2 2xl:py-[0.8vw] rounded-md hover:bg-teal-600 "

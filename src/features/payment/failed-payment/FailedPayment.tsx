@@ -28,7 +28,7 @@ export function FailedPayment(){
           </div>
         ))}
         <div className="flex justify-center mt-3">
-          <Button variant="teal" title="Retry Payment" widthClass="w-[50%]" />
+          <Button customeclass="" variant="teal" title="Retry Payment" widthClass="w-[50%]" />
         </div>
       </div>
     </div>

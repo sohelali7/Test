@@ -57,7 +57,7 @@ export function ServiceCustomer(){
 
       {/* Load More Button */}
       <div className="flex justify-center mt-6">
-        <Button />
+        <Button customeclass="" />
       </div>
     </div>
   );

@@ -1,5 +1,8 @@
 import { StaticImageData } from "next/image";
 import { ReactNode } from "react";
+// import { StaticImageData } from "next/image";
+
+
 
 /**
  * Sample format to be passed to the login form
@@ -79,20 +82,13 @@ export interface ICreateProductPayload {
 }
 
 export type TNewArrival = {
-  originalPrice: ReactNode;
-  rating: number;
-  discount: ReactNode;
   id: number;
   name: string;
-  price: number;
-  category: string;
-  brand: string;
-  color: string;
-  quantity: number;
-  sizes: string[];
-  material: string;
-  image: string;
-  slug: string;
+  originalPrice: string;
+  price: string;
+  image: StaticImageData;
+  rating: number;
+  discount: string;
 };
 
 export interface INewArrivalResponse {
@@ -108,12 +104,18 @@ export interface IFreshPicksResponse {
   success: true;
   data: TNewArrival[];
 }
+export type TElectronic = {
+  id: number;
+  name: string;
+  category: string;
+  image: StaticImageData;
+};
 
 export interface IElectronicRangeResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: TElectronic[];
 }
 
 export interface IUltimateFashionResponse {
@@ -235,6 +237,27 @@ export type IProductList = {
   description: string;
   discount: number;
   gallery: string[];
+}
+
+export interface IPackagesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+/**
+ * This API response of all the category on the platform
+ */
+export interface IServicesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
+export type TOfferProduct = {
+  title: string;
   id: string;
   isApproved: boolean;
   isFeatured: boolean;
@@ -306,9 +329,44 @@ export interface IProductFilterResponse {
   data: IProductFilter;
 }
 
+/**
+ *
+ * This API response of all the category on the platform
+ */
 export interface IOfferResponse {
   status: boolean;
   message: string;
   success: true;
   data: IOfferResponse;
 }
+  
+
+
+  export type TClothingProduct = {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+    description: string;
+    price: number;
+    quantity: number;
+    discount: number;
+    gallery: string[];
+    isApproved: boolean;
+    status: string;
+    isFeatured: boolean;
+    rating: number;
+    popularTags: string[] | null;
+    offer: string | null;
+    productQuantity?:number
+  };
+/**
+ * This API response of all the Clothing on the platform
+ */
+export interface IClothingResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TClothingProduct[];
+}
+

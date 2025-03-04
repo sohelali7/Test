@@ -183,7 +183,7 @@ export function ProductDetailsHero() {
 
           {/* Add to Cart Button */}
           <div className="flex flex-row justify-center items-center space-x-2">
-            <Button
+            <Button customeclass=""
               variant="teal"
               title="Add to Cart"
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"

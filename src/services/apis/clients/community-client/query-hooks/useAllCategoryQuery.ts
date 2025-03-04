@@ -7,7 +7,7 @@ import { COMMUNITY_CLIENT } from '../communityClient';
 const CATEGORY_QUERY_KEY = 'category-query-key';
 
 /**
- * This hook fetches a list of all the category products in theAsrae Market place.
+ * This hook fetches a list of all the category products in the Asrae Marketplace.
  */
 export const useAllCategoryQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({

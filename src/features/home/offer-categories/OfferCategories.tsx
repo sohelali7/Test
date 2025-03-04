@@ -9,8 +9,7 @@ export function OfferCategories() {
   const hasNoData = !Array.isArray(data) || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log(shouldRenderFallback);
-  console.log(data);
+ 
 
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;

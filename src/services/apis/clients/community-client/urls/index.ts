@@ -34,7 +34,7 @@ export const fetchAllTrendingProductsUrl = () => '/getTrendingProducts';
 
 export const fetchNewArrivalListUrl = () => "/products/new-arrivals";
 
-export const fetchElectronicRangeListUrl= () =>'/'
+export const fetchElectronicRangeListUrl= () =>'/products/electronics'
 
 export const fetchQuickLinkListUrl = () =>'/'
 
@@ -49,6 +49,8 @@ export const fetchLimitedEditionListUrl = () =>'/'
 export const fetchUltimateFashionListUrl = () =>'/'
 
 export const fetchWishListUrl = () => "/favorites";
+
+export const fetchClothingListUrl = () =>'/products/clothing'
 
 export const fetchSubServicesUrl = (id: string) => `/admin/sub-services/${id}`;
 

@@ -22,7 +22,7 @@ export function HeroSection() {
         <p className="lg:text-[1.5rem] text-[1rem]  2xl:text-[2vw] text-white">
           Get Up to 50% Off on Groceries Today!
         </p>
-        <Button variant="purple" title="Buy Now" leftIcon={<UnionIcon customSize="" />} />
+        <Button customeclass="" variant="purple" title="Buy Now" leftIcon={<UnionIcon />} />
       </div>
       {/* Image Content Section */}
       {/* <div className='w-full'> */}

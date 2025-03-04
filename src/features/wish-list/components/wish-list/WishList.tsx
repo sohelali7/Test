@@ -73,7 +73,7 @@ export function WishList() {
             case "Action":
               return (
                 <div className="flex justify-center items-center gap-5">
-                  <Button variant="teal" title="Add to Cart" />
+                  <Button customeclass="" variant="teal" title="Add to Cart" />
                   <MdOutlineCancel
                     color="gray"
                     className=" w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] "
