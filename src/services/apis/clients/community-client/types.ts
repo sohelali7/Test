@@ -305,3 +305,10 @@ export interface IProductFilterResponse {
   success: true;
   data: IProductFilter;
 }
+
+export interface IOfferResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IOfferResponse;
+}

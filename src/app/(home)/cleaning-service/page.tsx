@@ -1,10 +1,12 @@
 import { CleanServices } from "@/features";
-
+import { Suspense } from "react";
 
 export default function CleaningServicesPage() {
   return (
     <main>
-      <CleanServices/>
+      <Suspense fallback={<div>Loading...</div>}>
+        <CleanServices />
+      </Suspense>
     </main>
   );
 }

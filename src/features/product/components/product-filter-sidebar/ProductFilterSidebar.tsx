@@ -75,7 +75,7 @@ export function ProductFilterSidebar({
   const { data: allProductFilter, ProductFilterRefetch } =
     useProductFilterQuery(filterProducts);
 
-    console.log("allProductFilter::::", allProductFilter);
+    console.log( allProductFilter);
 
   const handleSearch = (filters: Record<string, string>) => {
     const result = Object?.entries(filters)

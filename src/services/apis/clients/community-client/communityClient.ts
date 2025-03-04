@@ -22,6 +22,7 @@ import {
   IProductListingResponse,
   IProductDetailsResponse,
   IProductFilterResponse,
+  IOfferResponse,
 } from "./types";
 
 import {
@@ -48,6 +49,7 @@ import {
   fetchProductListingUrl,
   fetchProductDetailsUrl,
   fetchProductFilterUrl,
+  fetchAllOfferUrl,
 } from "./urls";
 
 /**
@@ -167,20 +169,20 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of handmade carpet products on the carpet market platform.
    */
-  // public fetchAllOffer = async () => {
-  //   const response = await this.get<IOfferResponse>(
-  //     fetchAllOfferUrl(),
-  //     {
-  //       requiresAuth: false,
-  //     }
-  //   );
+  public fetchAllOffer = async () => {
+    const response = await this.get<IOfferResponse>(
+      fetchAllOfferUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
 
-  //   if (!response?.success) {
-  //     throw response?.errorData;
-  //   }
+    if (!response?.success) {
+      throw response?.errorData;
+    }
 
-  //   return response?.data?.data;
-  // };
+    return response?.data?.data;
+  };
 
   /**
    * This fetches the list of new arrivals products on the carpet market platform.
