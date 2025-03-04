@@ -31,7 +31,8 @@ const config: Config = {
         deepTeal:"#0D3F3F",
          mediumGray: "#F9F9F9",
         lightMistGray:"#F3F5F7",
-        paleBlue:"#C3D4F3"
+        paleBlue:"#C3D4F3",
+        signupbg:"#1D052C"
       },
     },
   },

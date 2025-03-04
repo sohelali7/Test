@@ -111,7 +111,7 @@ export function Clothing() {
               <div
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
-              >
+              > 
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
                     src={ClothingItems[index].image}

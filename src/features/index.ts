@@ -21,3 +21,4 @@ export * from "./address";
 export * from "./wish-list"
 export * from "./saved-card"
 export * from "./for-sellers"
+export * from "./email-verification"

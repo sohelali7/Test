@@ -113,7 +113,7 @@ export function FloorCareService() {
           </div>
 
           {/* Add to Cart Button */}
-          <Button
+          <Button customeclass=""
             variant="teal"
             title="Add to Cart"
             widthClass="w-[40%]"

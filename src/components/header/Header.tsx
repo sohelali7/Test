@@ -153,17 +153,18 @@ export function Header() {
             widthClass="w-10"
             heightClass="h-10"
           />
+
           {/* Action Buttons (User, Wishlist, Cart) */}
 
           <div>
             <div
-             
-              className="flex absolute z-50   justify-center items-center w-[1.5rem] 2xl:w-[1.5vw] h-[2rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
+              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-0 bottom-[1.5rem]
+               2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
             >
               {items?.length}
             </div>
             <Button
-             onClick={handleNavigate}
+              onClick={handleNavigate}
               value={items?.length}
               customeclass=" relative  "
               variant="teal"

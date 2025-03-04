@@ -31,7 +31,7 @@ export function OrderPayment() {
             </p>
           </div>
         ))}
-        <Button
+        <Button customeclass=""
           variant="teal"
           title="Track Order"
           widthClass="w-[50%] mx-auto flex justify-center mt-3"

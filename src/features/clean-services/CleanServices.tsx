@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, HeadingTitle } from "@/components";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSubServicesQuery } from "@/services/apis/clients/community-client/query-hooks/useSubServicesQuery";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -29,6 +29,7 @@ export function CleanServices() {
   const [selectedService, setSelectedService] = useState<string | null>(null);
 
   return (
+    <Suspense fallback={<div>Loading...</div>}>
     <div className="flex flex-col items-center justify-center px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Heading Section */}
       <div className="flex justify-center items-center">
@@ -75,5 +76,6 @@ export function CleanServices() {
         disabled={!selectedService}
       />
     </div>
+    </Suspense>
   );
 }

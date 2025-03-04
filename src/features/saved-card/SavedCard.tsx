@@ -24,7 +24,7 @@ export function SavedCard() {
           <h2 className="text-lg 2xl:text-[1.5vw] font-semibold text-purple-600">
             Saved Card
           </h2>
-          <Button title=" Add Card" variant="teal" />
+          <Button customeclass="" title=" Add Card" variant="teal" />
         </div>
 
         {/* SaveCard List */}

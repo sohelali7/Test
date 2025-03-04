@@ -1,5 +1,5 @@
 "use client";
-import React, { JSX, useState,  } from "react";
+import React, { JSX, useState } from "react";
 import { Sidebar } from "@/components";
 import { ISidebarLayoutProps } from "@/constants";
 // import RootAdminLayout from "@/app/(dashboard)/admin/layout";
@@ -32,7 +32,7 @@ export function SidebarLayout({
       {/* <RootAdminLayout isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar}/> */}
       {/* Mobile Sidebar Toggle Button */}
       <button
-        className="md:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 text-white rounded-md"
+        className="md:hidden absolute bottom-[53rem] left-2 z-50 p-2 bg-gray-800 text-white rounded-md"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
         {isSidebarOpen ? (
@@ -50,7 +50,8 @@ export function SidebarLayout({
       </button>
       {/* Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[50%] lg:w-[26%] xl:w-[20%] h-full z-40 
+        className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[50%] 
+          lg:w-[26%] xl:w-[20%] h-full z-50 
           transition-transform duration-300 ease-in-out scrollbar-none 
           ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full"

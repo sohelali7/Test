@@ -1,16 +1,16 @@
 "use client";
-import { HeadingTitle, Rating } from "@/components";
+import { Button, HeadingTitle, Rating } from "@/components";
 import { useNewArrivalQuery } from "@/services";
 import Image from "next/image";
 import { NewArrivalsData } from "@/constants/new-arrivals-data";
 
 /**
  * NewArrivals Component
- * 
+ *
  * This component fetches and displays a list of newly arrived products.
  * It fetches data using `useNewArrivalQuery` and handles loading states.
  * Each product card displays an image, name, discount, rating, and price details.
- * 
+ *
  * Features:
  * - Displays a "New" badge on each product.
  * - Shows discount percentage.
@@ -54,6 +54,12 @@ export function NewArrivals() {
                 src={NewArrivalsData[0].image}
                 alt={product.name}
                 className="object-cover w-full h-full"
+              />
+              <Button 
+                title="Add to Cart"
+                variant="teal"
+                // onClick={() => handleAddToCart(product)}
+                customeclass="absolute bottom-[6rem] left-1/2 -translate-x-1/2 px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-300"
               />
             </div>
             <div className="flex flex-col items-center 2xl:gap-[1vw] gap-[0.5rem]">

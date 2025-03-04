@@ -30,7 +30,7 @@ export function RelatedProduct() {
         </div>
         {/* Button to toggle additional products */}
         <div>
-          <Button
+          <Button customeclass=""
             onClick={toggleShowMore}
             className="text-sm 2xl:text-[1.3vw] font-bold hover:underline focus:outline-none"
           />
