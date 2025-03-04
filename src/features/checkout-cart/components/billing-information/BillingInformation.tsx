@@ -71,13 +71,13 @@ export function BillingInformation() {
       </div>
 
       {/* Ship to different address */}
-      <div className="flex items-center mt-4 gap-1">
+      <div className="flex items-center mt-3 gap-1">
         <InputField
           name=""
           type="checkbox"
-          customClassName="mr-2 mt-5 w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw]"
+          customClassName="mr-2 mt-5 w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-purple-500"
         />
-        <span className="text-[1rem] 2xl:text-[1.1vw] font-semibold text-gray-700">
+        <span className="text-[1rem] 2xl:text-[1.1vw] font-semibold text-gray-700 mt-3">
           Ship to a different address
         </span>
       </div>

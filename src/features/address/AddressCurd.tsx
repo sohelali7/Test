@@ -47,6 +47,7 @@ export function AddressCurd() {
             Address
           </h2>
           <Button
+          customeclass=""
             title="Add Address"
             variant="teal"
             // onClick={addAddress}

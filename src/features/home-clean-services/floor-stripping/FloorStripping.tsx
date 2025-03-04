@@ -58,7 +58,7 @@ const [activeTab, setActiveTab] = useState("description");
                 className="rounded-lg w-full h-full"
               />
             </div>
-            <Button />
+            <Button customeclass=""  />
           </div>
           <div className="grid grid-cols-1 md:m-5">
             <div className="border rounded-lg flex items-center p-4 gap-8 flex-col md:flex-row">

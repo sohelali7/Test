@@ -4,6 +4,7 @@ type TUserIconProps = {
   width?: number;
   height?: number;
   stroke?: string;
+  customSize?: string
 };
 
 /**
@@ -14,6 +15,7 @@ export function UserIcon({
   width = 20,
   height = 20,
   stroke = "#ffff",
+  customSize=""
 }: TUserIconProps) {
   return (
     <svg
@@ -22,6 +24,7 @@ export function UserIcon({
       viewBox="0 0 16 20"
       width={width}
       xmlns="http://www.w3.org/2000/svg"
+      className={customSize}
     >
       <path
         d="M7.98475 13.3457C4.11713 13.3457 0.81427 13.9305 0.81427 16.2724C0.81427 18.6143 4.09617 19.22 7.98475 19.22C11.8524 19.22 15.1543 18.6343 15.1543 16.2933C15.1543 13.9524 11.8733 13.3457 7.98475 13.3457Z"

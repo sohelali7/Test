@@ -46,36 +46,41 @@ export function CommercialCleaningService() {
             key={service.id}
             className="bg-white border border-gray overflow-hidden p-2 2xl:p-[0.5vw]"
           >
-            {/* Service Image */}
-            <Image
-              src={service.image}
-              alt={service.title}
-              height={200}
-              width={300}
-              className="w-full object-contain"
-            />
+            <div className="w-[20rem] h-[12rem] md:w-[24rem] md:h-[14rem] lg:w-[28rem] lg:h-[16rem] xl:w-[32rem] xl:h-[18rem] 2xl:w-[36rem] 2xl:h-[20rem]">
+              {/* Service Image */}
+              <Image
+                src={service.image}
+                alt={service.name}
+                height={200}
+                width={300}
+                className="w-full h-full object-contain"
+              />
+            </div>
 
             {/* Service Details */}
             <div className="p-5">
               <h2 className="font-semibold text-[1rem] 2xl:text-[1.2vw] text-gray-800">
-                {service.title}
+                {service.name}
               </h2>
               <p className="text-priceColor text-[1rem] 2xl:text-[0.9vw] text-wrap mt-2">
                 {service.description}
               </p>
 
               {/* Price and Add to Cart Button */}
-              <div className="flex flex-col lg:flex-row justify-between items-start">
-                <div>
-                  <p className="mb-1 flex self-start">
-                    <Rating rating={service.rating} />
-                  </p>
-                  <p className="text-purple-600 text-[1rem] 2xl:text-[0.9vw] mt-2">
-                    {service.price}
-                  </p>
+              <div className="flex flex-row justify-between items-start">
+                <div className="flex flex-col lg:flex-row justify-between items-start">
+                  <div>
+                    <p className="mb-1 flex self-start">
+                      <Rating rating={service.rating} />
+                    </p>
+                    <p className="text-purple-600 text-[1rem] 2xl:text-[0.9vw] mt-2">
+                      {service.price} <span>{service.priceType}</span>
+                    </p>
+                  </div>
                 </div>
                 <div className="py-[1rem]">
                   <Button
+                  customeclass=""
                     title="Add to cart"
                     variant="teal"
                     leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}

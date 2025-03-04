@@ -87,7 +87,7 @@ export function Pricing() {
                 {pricingData.description}
               </p>
               <div className="flex justify-center text-center p-4">
-                <Button
+                <Button customeclass=""
                   variant="teal"
                   title={pricingData.buttonText}
                   widthClass="w-[10rem] 2xl:w-[12vw]"

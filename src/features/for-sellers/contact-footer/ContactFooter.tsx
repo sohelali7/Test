@@ -10,8 +10,8 @@ export function ContactFooter() {
           Ready To Join Asrae Marketplace?
         </h1>
         <div className="flex sm:flex-row flex-col md:gap-8 gap-4">
-          <Button variant="purple" title="Sign Up as a Seller" />
-          <Button variant="white" title="Contact Our Team" />
+          <Button customeclass="" variant="purple" title="Sign Up as a Seller" />
+          <Button customeclass="" variant="white" title="Contact Our Team" />
         </div>
       </div>
     </div>

@@ -81,7 +81,7 @@ export function OrderSummary() {
 
       {/* Payment Method */}
       <div className="mt-4">
-        <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-2">
+        <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4">
           Payment Method
         </h3>
         <div>
@@ -98,7 +98,7 @@ export function OrderSummary() {
                 onChange={() => setPaymentMethod(method)}
                 customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
               />
-              <span className="mb-[1.3rem] text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
+              <span className="mb-[1rem] text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
                 {method}
               </span>
             </div>
@@ -107,7 +107,7 @@ export function OrderSummary() {
       </div>
 
       {/* Checkout Button */}
-      <Button
+      <Button customeclass=""
         variant="teal"
         title="Check Out"
         widthClass="w-[100%] "
@@ -115,7 +115,7 @@ export function OrderSummary() {
           <RiShoppingBag3Fill
             size={20}
             fill="#ffff"
-            className="2xl:w-10 2xl:h-10 2xl:mb-16 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+            className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
           />
         }
       />

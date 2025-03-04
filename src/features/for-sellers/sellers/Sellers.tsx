@@ -26,7 +26,7 @@ export function Sellers() {
             />
           </div>
           <h1 className="text-center italic text-[1rem] md:text-[1.2rem] 2xl:text-[1.6vw] font-medium">&quot;Reach Millions Of Buyers. Grow Your Business&quot;</h1>
-          <Button
+          <Button customeclass=""
             variant="skyBlue"
             title="Sign Up as a Seller"
             widthClass="w-25"

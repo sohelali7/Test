@@ -31,7 +31,7 @@ export function ChatSupport() {
           End-to-end payments and financial management in a single solution.
         </p>
         <div className=" mt-[7rem] w-full ">
-          <Button variant="teal" title="Chat Support" widthClass="w-full" />
+          <Button customeclass="" variant="teal" title="Chat Support" widthClass="w-full" />
         </div>
       </div>
     </div>

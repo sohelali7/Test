@@ -40,7 +40,7 @@ export function HowItWorks() {
             </h2>
             <p className="text-[1rem] 2xl:text-[1.1vw]">{description}</p>
 
-            <Button variant="skyBlue" title={buttonText} />
+            <Button customeclass="" variant="skyBlue" title={buttonText} />
           </div>
         ))}
       </div>

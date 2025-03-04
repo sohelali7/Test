@@ -87,7 +87,7 @@ export function LimitedEdition() {
           </span>
         </div>
         {/* Action Button */}
-        <Button title="Buy Now" variant="teal" widthClass="2xl:w-[10vw]" />
+        <Button customeclass="" title="Buy Now" variant="teal" widthClass="2xl:w-[10vw]" />
       </div>
     </div>
   );
