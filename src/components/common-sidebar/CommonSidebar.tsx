@@ -1,8 +1,8 @@
 "use client";
 import React, { ReactNode } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { IconRegistry, ImageRegistry } from "@/constants";
+import {  ImageRegistry } from "@/constants";
 
 interface SidebarLink {
   path: string;

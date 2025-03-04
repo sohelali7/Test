@@ -10,7 +10,7 @@ type TIconProps = {
  * ---------------------------------------------------------------------------
  * A custom Car-like icon with multiple paths for the design.
  */
-export function OrdersIcon({ customSize = "", fill = "#1DC5C4" }: TIconProps) {
+export function OrdersIcon({ customSize = ""}: TIconProps) {
   return (
     <svg
       width="" 

@@ -11,8 +11,7 @@ type TIconProps = {
  * A custom Car-like icon with multiple paths for the design.
  */
 export function SidebarSupportIcon({
-  customSize = "",
-  fill = "#1DC5C4",
+  customSize = ""
 }: TIconProps) {
   return (
     <svg

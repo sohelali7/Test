@@ -12,7 +12,7 @@ type TIconProps = {
  */
 export function CalendarIcon({
   customSize = "",
-  fill = "#1DC5C4",
+
 }: TIconProps) {
   return (
     <svg

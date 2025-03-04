@@ -1,10 +1,8 @@
 "use client";
 import React, { JSX, useState } from "react";
-import { CommonSidebar, Sidebar } from "@/components";
+import { CommonSidebar } from "@/components";
 import { FiMenu, FiX } from "react-icons/fi";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
-import { IconRegistry } from "@/constants";
+
 
 /**
  * Type for individual sidebar link items.
@@ -40,22 +38,12 @@ export function CommonSidebarLayout({
 }: ISidebarLayoutProps): JSX.Element {
   const [isSidebarVisible, setSidebarVisible] = useState<boolean>(false);
 
-  const router = useRouter();
 
-  const handleRedirect = () => {
-    router.push("/");
-  };
 
   return (
     <div className="w-full flex justify-end gap-8 md:gap-[2vw]">
-      <div className="w-full lg:hidden absolute top-[3%] px-4 md:px-10 left-0 flex justify-between">
-        <div onClick={handleRedirect} className="w-[10rem] 2xl:w-[5%]">
-          <Image
-            src=""
-            alt="Asrae Market PlaceLogo"
-            className="w-full cursor-pointer relative z-10"
-          />
-        </div>
+      <div className="w-full lg:hidden absolute top-[30%] px-4 md:px-10 left-0 flex justify-end">
+    
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}
           aria-label="Toggle Sidebar"

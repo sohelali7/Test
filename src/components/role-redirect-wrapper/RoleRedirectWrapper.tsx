@@ -22,5 +22,5 @@ export function RoleRedirectWrapper({
   //   );
   // }
 
-  return <div>{children}</div>;
+  return <div className="w-full">{children}</div>;
 }
