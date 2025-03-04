@@ -29,7 +29,7 @@ const config: Config = {
         priceColor: "#6C7275",
         textgraycolor:"#666666",
         deepTeal:"#0D3F3F",
-         mediumGray: "#F9F9F9",
+        mediumGray: "#F9F9F9",
         lightMistGray:"#F3F5F7",
         paleBlue:"#C3D4F3",
         darkPurple:"#1D052C",
