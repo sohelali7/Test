@@ -2,13 +2,10 @@
 
 import { WishList } from "./components";
 
-
 export function WishListCard() {
   return (
     <div className="pb-[15rem] 2xl:pb-[15vw]">
-   
       <div className="w-full bg-white p-6 rounded-lg shadow-lg">
-
         <div className="flex justify-between items-center mb-4 2xl:py-[1.5vw]">
           <h2 className="text-lg 2xl:text-[1.5vw] font-semibold text-purple-600">
             WishList
