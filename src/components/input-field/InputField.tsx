@@ -1,5 +1,5 @@
 "use client";
-import { useState, FC, ChangeEvent, InputHTMLAttributes } from "react";
+import { FC, ChangeEvent, InputHTMLAttributes } from "react";
 
 interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -11,7 +11,8 @@ interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 
   error?: string;
   required?: boolean;
-  icon?: React.ReactNode;
+  lefticon?: React.ReactNode;
+  righticon?: React.ReactNode;
   onIconClick?: () => void;
   onButtonChange?: () => void;
   labelStyle?: string;
@@ -33,23 +34,14 @@ export const InputField: FC<InputFieldProps> = ({
   onChange,
   error = "",
   required = false,
-  icon,
+  lefticon,
+  righticon,
   onIconClick,
   labelStyle,
   customClassName,
   onButtonChange,
   ...props
 }) => {
-  const [focused, setFocused] = useState(false);
-
-  const handleFocus = () => {
-    setFocused(true);
-  };
-
-  const handleBlur = () => {
-    setFocused(false);
-  };
-
   return (
     <div className="my-1">
       {label && (
@@ -61,6 +53,14 @@ export const InputField: FC<InputFieldProps> = ({
         </label>
       )}
       <div className="relative">
+        {lefticon && (
+          <span
+            onClick={onButtonChange}
+            className="absolute left-3 top-1/2 transform -translate-y-1/2 z-50 cursor-pointer "
+          >
+            {lefticon}
+          </span>
+        )}
         <input
           type={type}
           name={name}
@@ -69,20 +69,17 @@ export const InputField: FC<InputFieldProps> = ({
           onChange={onChange}
           onClick={onIconClick}
           placeholder={placeholder}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          className={`w-full p-2 py-2 pr-10 border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 ${
-            focused ? "focus:ring-[#3a9942]" : "focus:ring-[#F4DF83]"
-          } ${error ? "border-[#7a7878]" : "border-[#7a7878]"}`} // change border color based on figma
+          className={`w-full p-2 py-2 px-12 border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 
+           ${error ? "border-[#7a7878]" : "border-[#7a7878]"}`} // change border color based on figma
           required={required}
           {...props}
         />
-        {icon && (
+        {righticon && (
           <span
             onClick={onButtonChange}
             className="absolute right-3 top-1/2 transform -translate-y-1/2 z-50 cursor-pointer"
           >
-            {icon}
+            {righticon}
           </span>
         )}
       </div>

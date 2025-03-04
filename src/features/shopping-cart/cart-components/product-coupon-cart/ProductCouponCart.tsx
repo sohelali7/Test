@@ -57,7 +57,7 @@ export const ProductCouponCart: React.FC<CouponSectionProps> = ({
 
           {/* Apply coupon button */}
           <div>
-            <Button
+            <Button customeclass=""
               onClick={handleApplyCoupon}
               variant="CustomBtn"
               title="Apply Coupon"
@@ -75,7 +75,7 @@ export const ProductCouponCart: React.FC<CouponSectionProps> = ({
             {" "}
             <span className="text-black text-[1rem] 2xl:text-[1.1vw] flex items-center">{coupon}</span>
           </div>
-          <Button
+          <Button customeclass=""
             onClick={handleRemoveCoupon}
             variant="CustomBtn"
             title="Remove"

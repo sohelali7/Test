@@ -14,3 +14,4 @@ export { useInfoHomeQuery } from "./useInfoHomeQuery";
 export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
 export { useWishListQuery } from "./useWishListQuery";
 export { usePackagesQuery } from "./usePackagesQuery";
+export { useClothingQuery } from "./useClothingQuery";

@@ -76,6 +76,7 @@ export function CommercialCleaningService() {
                 </div>
                 <div className="py-[1rem]">
                   <Button
+                  customeclass=""
                     title="Add to cart"
                     variant="teal"
                     leftIcon={<RiShoppingBag3Fill size={20} fill="#ffff" />}

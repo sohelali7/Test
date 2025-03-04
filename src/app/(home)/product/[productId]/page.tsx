@@ -17,7 +17,6 @@ console.log(productId,"productId")
 
   return (
     <div className="flex flex-col gap-[3vw]">
-
       <ProductDetails   />
     </div>
   );

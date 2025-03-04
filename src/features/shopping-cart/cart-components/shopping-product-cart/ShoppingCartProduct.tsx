@@ -1,30 +1,19 @@
 "use client";
 
-import { Button, Table } from "@/components";
-import Image, { StaticImageData } from "next/image";
-import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
+import { useState } from "react";
+import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
+import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
-// Interface for product data in the cart
-interface IProduct {
-  /** Unique identifier for the product */
-  id: number;
-  /** Name of the product */
-  name: string;
-  /** Image source for the product */
-  image: StaticImageData;
-  /** Price of the product */
-  price: number;
-  /** Quantity of the product in the cart */
-  quantity: number;
-}
+import { Button, Table } from "@/components";
+import { TClothingProduct, useCartStore } from "@/services";
 
 // Props for the MyShoppingCartProduct component
 interface CartProductsProps {
   /** List of products in the cart */
-  products: IProduct[];
+  products: TClothingProduct[];
   /** Function to update the products in the cart */
-  setProducts: (products: IProduct[]) => void;
+  setProducts: (products: TClothingProduct[]) => void;
 }
 
 /**
@@ -32,38 +21,77 @@ interface CartProductsProps {
  * allowing the user to update the quantity, remove products, and see a breakdown
  * of product details such as price, quantity, and subtotal.
  *
- * @param {IProduct[]} products - The list of products in the cart.
- * @param {(products: IProduct[]) => void} setProducts - Function to update the product list.
+ * @param {TClothingProduct[]} products - The list of products in the cart.
+ * @param {(products: TClothingProduct[]) => void} setProducts - Function to update the product list.
  *
  */
 export function ShoppingCartProduct({
   products,
   setProducts,
 }: CartProductsProps) {
+  const { items, removeItem, updateItemQuantity } = useCartStore();
   /**
    * Update the quantity of a product in the cart.
    *
-   * @param {number} id - The id of the product to update.
+   * @param {string} id - The id of the product to update.
    * @param {number} change - The change in quantity (positive or negative).
    */
-  const updateQuantity = (id: number, change: number) => {
-    setProducts(
-      products.map((product) =>
-        product.id === id
-          ? { ...product, quantity: Math.max(1, product.quantity + change) }
-          : product
-      )
-    );
+
+  const [quantities, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    items?.reduce(
+      (acc, item) => ({
+        ...acc,
+        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+      }),
+      {}
+    )
+  );
+  console.log("quantities:::::",quantities);
+  
+  const handleIncrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = currentQuantity + 1;
+
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
   };
 
+  const handleDecrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = Math.max(currentQuantity - 1, 0);
+
+      if (newQuantity === 0) {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { [itemId]: _, ...rest } = prevState; // Remove the key when quantity is 0
+        removeItem(itemId);
+        updateItemQuantity(itemId, 0);
+        return rest;
+      }
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
+  };
   /**
    * Remove a product from the cart.
    *
-   * @param {number} id - The id of the product to remove.
+   * @param {string} id - The id of the product to remove.
    */
-  const removeProduct = (id: number) => {
+  const removeProduct = (id: string) => {
+    removeItem(id);
     setProducts(products.filter((product) => product.id !== id));
   };
+  console.log("items>>>",items)
 
   return (
     <div>
@@ -77,7 +105,7 @@ export function ShoppingCartProduct({
             Action: "min-w-[6rem] 2xl: min-w-[8vw]",
           }}
           headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
-          data={products}
+          data={items}
           renderCell={(item, header) => {
             switch (header) {
               case "Product":
@@ -85,7 +113,7 @@ export function ShoppingCartProduct({
                   <div className="flex items-center gap-2 2xl:gap-4">
                     <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
                       <Image
-                        src={item.image}
+                        src={item.gallery[0]}
                         alt={item.name}
                         width={200}
                         height={50}
@@ -102,17 +130,17 @@ export function ShoppingCartProduct({
                   <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full ">
                     <div
                       className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
-                      onClick={() => updateQuantity(item.id, -1)}
+                      onClick={() => handleDecrement(item.id)}
                       aria-label="Decrease"
                     >
                       <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
                     </div>
                     <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw] ">
-                      {item.quantity}
+                      {item.productQuantity}
                     </div>
                     <div
                       className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
-                      onClick={() => updateQuantity(item.id, 1)}
+                      onClick={() => handleIncrement(item.id)}
                       aria-label="Increase"
                     >
                       <AiOutlinePlus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
@@ -120,7 +148,7 @@ export function ShoppingCartProduct({
                   </div>
                 );
               case "Subtotal":
-                return `$${(item.price * item.quantity).toFixed(2)}`;
+                return `AED ${(item.price * (item.productQuantity || 1)).toFixed(2)}`;
               case "Action":
                 return (
                   <div className="flex justify-center items-center">
@@ -139,6 +167,7 @@ export function ShoppingCartProduct({
       </div>
       <div className="flex justify-center items-center py-[1rem] border-b border-x border-gray ">
         <Button
+          customeclass=""
           variant="secondary"
           title="Return to Shop"
           heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw]"

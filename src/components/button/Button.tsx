@@ -26,6 +26,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   widthClass?: string; // Tailwind class for width
   heightClass?: string; // Tailwind class for height
   isIconOnly?: boolean; // Flag for icon-only buttons
+  customeclass:string
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -36,6 +37,7 @@ export const Button: React.FC<ButtonProps> = ({
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
   actionIcon: ActionIcon,
+  customeclass='',
   widthClass = "w-auto", // Default width
   heightClass = "h-auto", // Default height
   isIconOnly = false,
@@ -66,7 +68,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`flex items-center justify-center rounded-md  ${widthClass} ${heightClass} ${
+      className={`flex items-center justify-center rounded-md  ${customeclass} ${widthClass} ${heightClass} ${
         isIconOnly ? "p-2" : "2xl:px-[1vw] 2xl:py-[1vw] px-4 py-2"
       } space-x-2 ${variantClasses[variant]} ${
         disabled || isLoading ? "opacity-50 cursor-not-allowed" : ""

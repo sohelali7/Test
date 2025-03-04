@@ -72,7 +72,7 @@ export function ProductTabDetails() {
                 className="rounded-lg w-full h-full"
               />
             </div>
-            <Button />
+            <Button customeclass="" />
           </div>
           <div className="grid grid-cols-1">
             <div className="border rounded-lg flex items-start flex-col xl:flex-row py-4 gap-3 pl-2">

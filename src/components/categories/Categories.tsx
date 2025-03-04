@@ -1,10 +1,7 @@
 "use client";
-import { useState} from "react";
+import { useState } from "react";
 import { SmallChevronDownIcon } from "@/features/icons";
-import {
-  useAllCategoryQuery,
-  useSingleSubCategoryQuery,
-} from "@/services";
+import { useAllCategoryQuery, useSingleSubCategoryQuery } from "@/services";
 
 export function Categories() {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
@@ -31,7 +28,8 @@ export function Categories() {
     refetchSubCategory,
   } = useSingleSubCategoryQuery(selectedCategoryId || "");
 
-  const hasNoData = !fetchedSingleSubCategoryData || fetchedSingleSubCategoryData.length === 0;
+  const hasNoData =
+    !fetchedSingleSubCategoryData || fetchedSingleSubCategoryData.length === 0;
   const shouldRenderFallback =
     isSubCategoryLoading || isSubCategoryError || hasNoData;
 
@@ -51,7 +49,7 @@ export function Categories() {
       {/* Horizontal scroll container */}
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (
-          <div className="flex gap-6 py-2 text-white w-max">
+          <div className="flex gap-6 py-2 text-white lg:w-max flex-wrap">
             {categoryData.map((category) => (
               <div key={category.id} className="relative">
                 {/* Category Button */}

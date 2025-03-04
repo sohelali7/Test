@@ -28,7 +28,7 @@ export function FreshPicks() {
               <h1 className="text-teal-500 font-bold	my-2 text-[32px]">
                 {discount}
               </h1>
-              <Button
+              <Button customeclass=""
                 variant="teal"
                 title="Shop Now"
                 rightIcon={

@@ -107,7 +107,7 @@ export function AccountForm(): JSX.Element {
         </div>
 
         {/* Password Change Fields */}
-        <div className="pt-2" >
+        <div className="pt-2">
           {/* <label className="block text-gray-700 text-[1rem] 2xl:text-[1.3vw] pt-2"></label> */}
           <InputField
             labelStyle="font-semibold"
@@ -157,11 +157,17 @@ export function AccountForm(): JSX.Element {
         {/* Buttons */}
         <div className="flex flex-col md:flex-row justify-center md:justify-end mt-4 2xl:mt-[2vw] 2xl:gap-7 ">
           <Button
+            customeclass=""
             title="Cancel"
             type="button"
             // className="px-4 py-2 text-gray-700 bg-gray-200 rounded-md"
           />
-          <Button title="Save Changes" type="submit" variant="teal" />
+          <Button
+            customeclass=""
+            title="Save Changes"
+            type="submit"
+            variant="teal"
+          />
         </div>
       </form>
     </div>
