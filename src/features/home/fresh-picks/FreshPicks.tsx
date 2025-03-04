@@ -1,13 +1,29 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
+import { useFreshPicksQuery } from "@/services";
 
+/**
+ * FreshPicks Component
+ *
+ * Displays a section showcasing fresh product picks with a featured product
+ * and additional products in a grid layout.
+ */
 export function FreshPicks() {
+  // Fetch fresh picks data using a query hook
+  const { isError, isLoading, data } = useFreshPicksQuery();
+  const hasNoData = !data || data.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, discount, image } = SingleFreshPics;
+
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
@@ -20,12 +36,12 @@ export function FreshPicks() {
         {/* Grid for Featured and Additional Products */}
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 mb-6">
           {/* Featured Product */}
-          <div className="bg-purple-50 relative border text-center  flex flex-col items-center w-full xl:w-[280px] 2xl:w-[20vw] 2xl:h-[24vw] xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] ">
+          <div className="bg-purple-50 relative border text-center flex flex-col items-center w-full xl:w-[280px] 2xl:w-[20vw] 2xl:h-[24vw] xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] ">
             <div className="absolute top-2 inset-0 flex flex-col items-center justify-start">
               <p className="font-semibold text-[1rem] 2xl:text-[1.2vw]">
                 {sale}
               </p>
-              <h1 className="text-teal-500 font-bold	my-2 text-[32px]">
+              <h1 className="text-teal-500 font-bold my-2 text-[32px]">
                 {discount}
               </h1>
               <Button customeclass=""
@@ -44,49 +60,51 @@ export function FreshPicks() {
               />
             </div>
 
+            {/* Featured product image */}
             <Image
               src={image}
               alt="Summer Sale"
               className="w-full h-full rounded-lg object-cover"
             />
           </div>
-          {/* Additional Products */}
+
+          {/* Additional Products Grid */}
           <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 ">
             {FreshPicsData.map((product) => (
-              <>
-                <div
-                  key={product.id}
-                  className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw]  flex justify-between items-center  2xl:p-[1vw]	"
-                >
-                  <div>
-                    {" "}
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      className="w-20 h-15 2xl:w-[5vw] 2xl:h-[5vw] object-cover rounded-lg"
-                    />
-                  </div>
-                  <div>
-                    {" "}
-                    <h3 className=" font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
-                      {product.name}
-                    </h3>
-                    <Rating rating={Math.round(product.rating)} />
-                    <div className="flex items-center gap-4">
-                      <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
-                        {product.price}
-                      </p>
-                      <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500 ">
-                        {product.originalPrice}
-                      </p>
-                    </div>
-                  </div>
+              <div
+                key={product.id}
+                className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
+              >
+                {/* Product Image */}
+                <div>
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    className="w-20 h-15 2xl:w-[5vw] 2xl:h-[5vw] object-cover rounded-lg"
+                  />
+                </div>
 
-                  <div className="rounded-full bg-lightGray p-2">
-                    <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                {/* Product Details */}
+                <div>
+                  <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                    {product.name}
+                  </h3>
+                  <Rating rating={Math.round(product.rating)} />
+                  <div className="flex items-center gap-4">
+                    <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
+                      {product.price}
+                    </p>
+                    <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
+                      {product.originalPrice}
+                    </p>
                   </div>
                 </div>
-              </>
+
+                {/* Shopping Icon */}
+                <div className="rounded-full bg-lightGray p-2">
+                  <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                </div>
+              </div>
             ))}
           </div>
         </div>

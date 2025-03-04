@@ -2,12 +2,8 @@
 
 import { WishList } from "./components";
 
-import { useState } from "react";
-import { initialWishList, WishListItem } from "@/constants";
 
 export function WishListCard() {
-  const [listData, setListData] = useState<WishListItem[]>(initialWishList);
-  console.log("first", setListData);
   return (
     <div className="pb-[15rem] 2xl:pb-[15vw]">
    
@@ -20,7 +16,7 @@ export function WishListCard() {
         </div>
 
         {/* wish List */}
-        <WishList data={listData} />
+        <WishList />
       </div>
     </div>
   );

@@ -38,8 +38,11 @@ export function Header() {
         <div
           className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
-          <div className="w-full px-[2vw]">
-            <select id="countries" className="asrae-input">
+          <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw]">
+            <select
+              id="countries"
+              className="asrae-input 2xl:w-[11vw] 2xl:h-[3vw] text-[1rem] 2xl:text-[1vw]"
+            >
               <option defaultValue={"Dubai"}> Dubai</option>
               <option value="US">United States</option>
               <option value="CA">Canada</option>
@@ -52,7 +55,7 @@ export function Header() {
             <button
               id="dropdown-button"
               data-dropdown-toggle="dropdown"
-              className="flex-shrink-0 z-10 inline-flex items-center py-2 px-4 text-sm font-medium text-center text-gray-900 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 focus:ring-4 focus:outline-none focus:ring-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700 dark:text-white dark:border-gray-600"
+              className="flex-shrink-0 z-10 inline-flex items-center py-2 px-4 text-sm font-medium text-center text-gray-900 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 focus:ring-4 focus:outline-none focus:ring-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700 dark:text-white dark:border-gray-600 text-[1rem] 2xl:text-[1vw]"
               type="button"
             >
               All categories{" "}
@@ -118,7 +121,7 @@ export function Header() {
               <input
                 type="search"
                 id="search-dropdown"
-                className="block p-2.5 w-[25vw] sm:w-[50vw] md:w-[40vw] lg:w-[30vw] xl:w-[25vw] z-20  text-gray-900 bg-gray-50 rounded-e-lg border-s-gray-50 border-s-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-s-gray-700  dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500 focus:outline-none"
+                className="block p-2.5 w-[25vw] sm:w-[50vw] md:w-[40vw] lg:w-[30vw] xl:w-[25vw] z-20 2xl:h-[3vw] 2xl:w-[30vw] text-gray-900 bg-gray-50 rounded-e-lg border-s-gray-50 border-s-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-s-gray-700  dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500 focus:outline-none text-[1rem] 2xl:text-[1vw]"
                 placeholder="Search anything"
                 required
               />
@@ -126,7 +129,7 @@ export function Header() {
                 type="submit"
                 className="absolute top-0 m-1 p-1 end-0 text-white bg-purple-700 rounded border border-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-800 mt-[0.4rem]"
               >
-                <SearchIcon />
+                <SearchIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 <span className="sr-only">Search</span>
               </button>
             </div>
@@ -140,18 +143,22 @@ export function Header() {
           <Button
             customeclass=""
             variant="white-outline"
-            leftIcon={<UserIcon />}
+            leftIcon={
+              <UserIcon customSize="w-[1.8rem] h-[1.5rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
+            }
             isIconOnly={true}
-            widthClass="w-10"
-            heightClass="h-10"
+            // widthClass="w-10"
+            // heightClass="h-10"
           />
           <Button
             customeclass=""
             variant="white-outline"
-            leftIcon={<HeartIcon />}
+            leftIcon={
+              <HeartIcon customSize="w-[5rem] h-[5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+            }
             isIconOnly={true}
-            widthClass="w-10"
-            heightClass="h-10"
+            // widthClass="w-10"
+            // heightClass="h-10"
           />
 
           {/* Action Buttons (User, Wishlist, Cart) */}
@@ -169,9 +176,11 @@ export function Header() {
               customeclass=" relative  "
               variant="teal"
               title="Cart"
-              leftIcon={<UnionIcon />}
-              widthClass="w-25"
-              heightClass="h-10"
+              leftIcon={
+                <UnionIcon customSize="w-[5rem] h-[5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+              }
+              // widthClass="w-25 "
+              // heightClass="h-10"
             />
           </div>
         </div>

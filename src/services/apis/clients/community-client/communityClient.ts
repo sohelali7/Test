@@ -16,9 +16,13 @@ import {
   ISubCategoryResponse,
   IServicesResponse,
   ISingleSubCategoryResponse,
-  IOfferResponse,
   ISubServicesResponse,
   IPackagesResponse,
+  IFreshPicksResponse,
+  IProductListingResponse,
+  IProductDetailsResponse,
+  IProductFilterResponse,
+  IOfferResponse,
   IClothingResponse,
 } from "./types";
 
@@ -26,7 +30,7 @@ import {
   fetchAllCategoryUrl,
   fetchAllSubCategoryUrl,
   fetchAllFeatureProductsUrl,
-  fetchAllOfferUrl,
+  // fetchAllOfferUrl,
   fetchAllNewArrivalsProductsUrl,
   fetchAllTrendingProductsUrl,
   fetchElectronicRangeListUrl,
@@ -42,6 +46,11 @@ import {
   fetchSingleSubCategoryUrl,
   fetchSubServicesUrl,
   fetchPackagesUrl,
+  fetchFreshPicksListUrl,
+  fetchProductListingUrl,
+  fetchProductDetailsUrl,
+  fetchProductFilterUrl,
+  fetchAllOfferUrl,
   fetchClothingListUrl,
 } from "./urls";
 
@@ -224,9 +233,28 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
   /**
-   * This fetches the list of Electronic on the Asrae Marketplace.
+   * Fetches the list of fresh picks.
+   *
+   * @returns {Promise<IFreshPicksResponse['data']['data']>} A promise that resolves to the list of fresh picks.
+   * @throws Will throw an error if the response is unsuccessful.
    */
+  public fetchFreshPicksList = async () => {
+    const response = await this.get<IFreshPicksResponse>(
+      fetchFreshPicksListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
   public fetchElectronicRangeList = async () => {
     const response = await this.get<IElectronicRangeResponse>(
       fetchElectronicRangeListUrl(),
@@ -403,6 +431,23 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+  
+
+  public fetchProductListing = async () => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductListingUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
   /**
    * This fetches the list of Clothing List on the Asrae Marketplace.
    */
@@ -418,7 +463,35 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
- 
+  public fetchProductDetails = async (id: string) => {
+    const response = await this.get<IProductDetailsResponse>(
+      fetchProductDetailsUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchProductFilter = async (id: string) => {
+    const response = await this.get<IProductFilterResponse>(
+      fetchProductFilterUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
 }
 
 /**

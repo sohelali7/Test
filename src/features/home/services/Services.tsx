@@ -14,6 +14,7 @@ export function Services() {
   const hasNoData = !data || data.length <= 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
+
  
 
   const handleServices = (id: string) => {
@@ -37,13 +38,16 @@ export function Services() {
               onClick={() => handleServices(service.id)}
               className="bg-white relative rounded-lg shadow-md overflow-hidden w-full h-[21rem] 2xl:h-[21vw]"
             >
+              {/* {service?.gallery?.length > 0 ? ( */}
               <Image
-                src={service.image}
+                src={service?.image}
+                // src={services[index].image}
                 alt={service.name}
                 width={400}
                 height={200}
                 className="w-full h-full object-cover"
               />
+              {/* ) : null} */}
               <div className="w-full h-[50px] 2xl:h-[2.3vw] absolute bottom-0 flex items-end justify-center bg-black bg-opacity-50 p-2">
                 <h2 className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-white">
                   {service.name}

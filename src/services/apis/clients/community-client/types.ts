@@ -1,6 +1,8 @@
+import { StaticImageData } from "next/image";
+import { ReactNode } from "react";
 // import { StaticImageData } from "next/image";
 
-import { StaticImageData } from "next/image";
+
 
 /**
  * Sample format to be passed to the login form
@@ -11,8 +13,12 @@ export interface ILoginPayload {
 }
 
 export type TCategory = {
+  count: string;
+  label: string;
   id: string;
   name: string;
+  image: string[];
+  href: string;
 };
 /**
  * This API response of all the category on the platform
@@ -92,6 +98,12 @@ export interface INewArrivalResponse {
   data: TNewArrival[];
 }
 
+export interface IFreshPicksResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TNewArrival[];
+}
 export type TElectronic = {
   id: number;
   name: string;
@@ -148,20 +160,49 @@ export interface IOrderHistoryResponse {
   data: TNewArrival[];
 }
 
+export interface IWishListItem {
+  created_at: string;
+  id: string;
+  product: {
+    created_at: string;
+    description: string;
+    discount: number;
+    image: StaticImageData;
+    id: string;
+    isApproved: boolean;
+    isFeatured: boolean;
+    name: string;
+    price: number;
+    quantity: number;
+    status: string;
+    updated_at: string;
+  };
+  updated_at: string;
+}
+
 export interface IWishListResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: IWishListItem[];
 }
 export type TServices = {
-  price: number;
+  priceType: string;
   rating: number;
+
+  slug: ReactNode;
+  created_at: string;
   description: string;
-  title: string;
-  id: string;
-  name: string;
+  discount: number;
   image: StaticImageData;
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
   href: string;
 };
 
@@ -188,6 +229,23 @@ export interface IPackagesResponse {
   data: TServices[];
 }
 
+export type IProductList = {
+  rating: number;
+  originalPrice: number;
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  gallery: string[];
+}
+
+export interface IPackagesResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}
+
 /**
  * This API response of all the category on the platform
  */
@@ -201,9 +259,76 @@ export interface IServicesResponse {
 export type TOfferProduct = {
   title: string;
   id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
   name: string;
-  image: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+  href: string;
 };
+
+export interface IProductListingResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IProductList[];
+}
+
+export type IProductDetails = {
+  rating: number;
+  originalPrice: number;
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  gallery: string[];
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+  href: string;
+};
+
+
+
+export interface IProductDetailsResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IProductDetails;
+}
+
+export type IProductFilter = {
+  rating: number;
+  originalPrice: number;
+  created_at: string;
+  description: string;
+  discount: number;
+  gallery: string[];
+  id: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  updated_at: string;
+
+};
+
+export interface IProductFilterResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IProductFilter;
+}
+
 /**
  *
  * This API response of all the category on the platform
@@ -212,8 +337,10 @@ export interface IOfferResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TOfferProduct[];
+  data: IOfferResponse;
 }
+  
+
 
   export type TClothingProduct = {
     id: string;
