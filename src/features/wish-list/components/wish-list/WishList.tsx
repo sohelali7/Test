@@ -39,7 +39,6 @@ export function WishList() {
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
         data={data || []}
         renderCell={(item, header) => {
-          console.log("->>>>>>>", item);
           switch (header) {
             case "PRODUCTS":
               return (

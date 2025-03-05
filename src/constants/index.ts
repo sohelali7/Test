@@ -33,3 +33,5 @@ export * from "./commercial-service"
 export * from "./shopping-cart";
 export * from "./order-history";
 export * from "./about-us";
+
+export * from "./product-management"

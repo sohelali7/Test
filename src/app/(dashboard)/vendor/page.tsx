@@ -6,6 +6,7 @@ export default function VendorDashboard() {
   return (
     <main>
       <CommonHeader/>
+
     </main>
   );
 }

@@ -12,7 +12,7 @@ export * from "./product";
 export * from "./home-clean-services"
 export * from "./commercial-cleaning-service"
 
-//////////Admin////////////////
+//////////customer////////////////
 
 export * from "./account-from";
 export * from "./order-history";
@@ -22,3 +22,7 @@ export * from "./wish-list"
 export * from "./saved-card"
 export * from "./for-sellers"
 export * from "./email-verification"
+
+
+//////////// vendor////////////////
+export * from "./product-management"

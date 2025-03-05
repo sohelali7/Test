@@ -42,7 +42,7 @@ export function CommonSidebarLayout({
 
   return (
     <div className="w-full flex justify-end gap-8 md:gap-[2vw]">
-      <div className="w-full lg:hidden absolute top-[30%] px-4 md:px-10 left-0 flex justify-end">
+      <div className="w-full lg:hidden absolute top-[2%] px-4 md:px-10 left-0 flex justify-end">
     
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}

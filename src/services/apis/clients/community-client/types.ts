@@ -1,8 +1,5 @@
 import { StaticImageData } from "next/image";
 import { ReactNode } from "react";
-// import { StaticImageData } from "next/image";
-
-
 
 /**
  * Sample format to be passed to the login form
@@ -230,6 +227,7 @@ export interface IPackagesResponse {
 }
 
 export type IProductList = {
+  id:string;
   rating: number;
   originalPrice: number;
   slug: ReactNode;
@@ -237,6 +235,8 @@ export type IProductList = {
   description: string;
   discount: number;
   gallery: string[];
+  price: string;
+  name: string;
 }
 
 export interface IPackagesResponse {
@@ -342,24 +342,24 @@ export interface IOfferResponse {
   
 
 
-  export type TClothingProduct = {
-    id: string;
-    created_at: string;
-    updated_at: string;
-    name: string;
-    description: string;
-    price: number;
-    quantity: number;
-    discount: number;
-    gallery: string[];
-    isApproved: boolean;
-    status: string;
-    isFeatured: boolean;
-    rating: number;
-    popularTags: string[] | null;
-    offer: string | null;
-    productQuantity?:number
-  };
+export type TClothingProduct = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  price: number;
+  quantity: number;
+  discount: number;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string[] | null;
+  offer: string | null;
+  productQuantity?: number;
+};
 /**
  * This API response of all the Clothing on the platform
  */
@@ -369,4 +369,3 @@ export interface IClothingResponse {
   success: true;
   data: TClothingProduct[];
 }
-
