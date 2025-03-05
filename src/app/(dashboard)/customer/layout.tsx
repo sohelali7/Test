@@ -13,11 +13,7 @@ import {
   CommonHero,
 } from "@/components";
 import { Montserrat } from "next/font/google";
-// import { useState } from "react";
-// import { RxCross1 } from "react-icons/rx";
-// import { BiMenuAltRight } from "react-icons/bi";
 import { sidebarLinks } from "@/constants";
-// import { useState } from "react";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -33,25 +29,11 @@ export default function RootAdminLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-
-  // const toggleSidebar = () => {
-  //   setIsSidebarOpen((prev) => !prev);
-  // };
-
-    // State to track active sidebar link
-    // const [activeLink, setActiveLink] = useState(sidebarLinks[0]?.name || "Default Name");
-
-    // // Function to update active sidebar link
-    // const handleSidebarClick = (name: string) => {
-    //   setActiveLink(name);
-    // };
-  
-    // Breadcrumbs update dynamically
-    const breadcrumbs = [
-      { label: "Dashboard", href: "#" },
-      // { label: activeLink }, 
-    ];
+  // Breadcrumbs update dynamically
+  const breadcrumbs = [
+    { label: "Dashboard", href: "#" },
+    // { label: activeLink },
+  ];
 
   return (
     <ReactQueryProvider hasDevTools={false}>
@@ -61,27 +43,6 @@ export default function RootAdminLayout({
         >
           <Header />
           <Categories />
-          {/* <div className="flex flex-row"> */}
-          {/* <div>
-              <button
-                className="md:hidden absolute top-[11rem] left-4 z-50 p-2 bg-gray-800 text-white rounded-md"
-                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              >
-                {isSidebarOpen ? (
-                  <RxCross1
-                    size={24}
-                    className="text-xl flex lg:hidden cursor-pointer"
-                  />
-                ) : (
-                  <BiMenuAltRight
-                    size={24}
-                    className="cursor-pointer flex lg:hidden"
-                    onClick={toggleSidebar}
-                  />
-                )}
-              </button>
-            </div> */}
-
           <CommonHero breadcrumbs={breadcrumbs} />
           <div className=" relative px-2 md:px-10 2xl:px-[6vw]">
             <div className="py-[2vw]">
@@ -92,10 +53,7 @@ export default function RootAdminLayout({
               />
             </div>
             <RoleRedirectWrapper>
-            <SidebarLayout sidebarLinks={sidebarLinks}   
-            // onClick={handleSidebarClick}
-
-            >
+              <SidebarLayout sidebarLinks={sidebarLinks}>
                 {children}
               </SidebarLayout>
             </RoleRedirectWrapper>
