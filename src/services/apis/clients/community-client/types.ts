@@ -230,6 +230,9 @@ export interface IPackagesResponse {
 }
 
 export type IProductList = {
+  price: ReactNode;
+  name: string;
+  id: string;
   rating: number;
   originalPrice: number;
   slug: ReactNode;

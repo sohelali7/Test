@@ -1,6 +1,6 @@
 import "../../globals.css";
 import { ReactQueryProvider } from "@/services/react-query";
-import { CommonSidebarLayout, RoleRedirectWrapper } from "@/components";
+import { CommonHeader, CommonSidebarLayout, RoleRedirectWrapper } from "@/components";
 import { IconRegistry } from "@/constants";
 // import { Montserrat } from "next/font/google";
 import { Metadata } from "next";
@@ -66,9 +66,10 @@ export default function RootVendorLayout({
   return (
     <ReactQueryProvider hasDevTools={false}>
       <html lang="en">
-        <body className='flex justify-between'>
-        <RoleRedirectWrapper >
+        <body className="flex justify-between">
+          <RoleRedirectWrapper>
             <CommonSidebarLayout sidebarLinks={sidebarLinks}>
+              <CommonHeader/>
               {children}
             </CommonSidebarLayout>
           </RoleRedirectWrapper>
