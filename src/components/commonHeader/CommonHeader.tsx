@@ -7,10 +7,10 @@ export const CommonHeader = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
 
   return (
-    <div className="h-20 bg-white shadow-md flex items-center justify-end px-6 gap-2">
+    <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center justify-end px-6 gap-2">
       {/* Left Side - Notification Icon */}
       <div className="flex items-center">
-        <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.5vw]" />
+        <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.7vw]" />
       </div>
 
       {/* Right Side - Profile Section */}
@@ -20,15 +20,15 @@ export const CommonHeader = () => {
           alt="Profile"
           width={40}
           height={40}
-          className="w-10 h-10 rounded-full"
+          className="w-10 h-10 2xl:w-[2.7vw] 2xl:h-[2.7vw] rounded-full"
         />
-        <div className="flex items-center gap-1">
-          <div>
-            <p className="text-gray-700 text-sm">Hello</p>
-            <h1 className="text-gray-900 font-semibold">Vendor</h1>
+        <div className="flex items-center gap-1" onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+          <div >
+            <p className="text-gray-700 text-[0.8rem] md:text-[1rem] 2xl:text-[1vw]">Hello</p>
+            <h1 className="text-gray-900 font-semibold text-[0.9rem] md:text-[1.1rem] 2xl:text-[1.1vw]">Vendor</h1>
           </div>
-          <button onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
-            <IconRegistry.PolygonIcon customSize="w-[0.5rem] 2xl:w-[0.8vw]" />
+          <button className="mb-5" >
+            <IconRegistry.PolygonIcon customSize="w-[0.5rem] 2xl:w-[0.9vw]" />
           </button>
         </div>
 

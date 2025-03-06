@@ -33,7 +33,13 @@ const config: Config = {
         lightMistGray:"#F3F5F7",
         paleBlue:"#C3D4F3",
         darkPurple:"#1D052C",
-        signupbg:"#1D052C"
+        signupbg:"#1D052C",
+        cardGreen:"#1E917A",
+        cardGray:"#F6F6F6",
+        cardViolet:"#774889",
+        lightRed:"#FF7D7D",
+        limeGreen:"#0BB42A",
+        iconGray:"#C2C6CE"
       },
     },
   },
@@ -44,6 +50,9 @@ const config: Config = {
     "bg-pink",
     "bg-lightPurple",
     "bg-cream",
+    "bg-cardGreen",
+    "bg-cardViolet",
+    "bg-cardGray",
   ],
   plugins: [],
 };

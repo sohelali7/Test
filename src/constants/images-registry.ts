@@ -127,6 +127,10 @@ import Ellipse2 from "../../public/images/for-sellers/ellipsef.png";
 import Ellipse3 from "../../public/images/for-sellers/ellipset.png";
 import BgSaller from "../../public/images/for-sellers/bg-saller.png";
 
+////////////////for vendor///////////////////////
+import Ornament from "../../public/images/vendor/dashboard/Ornament.png";
+
+
 
 export const ImageRegistry = {
   Loginscreen,
@@ -252,5 +256,8 @@ export const ImageRegistry = {
   greenchilli1,
   redchilli1,
   banner,
+
+  /////vendor//////
+  Ornament
 };
 

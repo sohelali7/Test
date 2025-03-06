@@ -35,3 +35,5 @@ export * from "./order-history";
 export * from "./about-us";
 
 export * from "./product-management"
+export * from "./vendor-dashboard";
+
