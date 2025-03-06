@@ -14,6 +14,18 @@ export interface IOrder {
 
 export const productData: IOrder[] = [
   {
+    id: "107",
+    customer: "Rohan Kumar",
+    products: "Organic Almonds",
+    category: "Dry Fruits",
+    quantity: 5,
+    orderDate: "24 May 2024",
+    deliveryStatus: "Delivered",
+    total: 50.0,
+    paymentStatus: "Paid",
+    status: "Completed",
+  },
+  {
     id: "101",
     customer: "Rohan Kumar",
     products: "Organic Almonds",

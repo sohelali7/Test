@@ -25,5 +25,3 @@ export * from "./email-verification"
 
 
 //////////// vendor////////////////
-export * from "./product-management"
-export * from "./vendor"
