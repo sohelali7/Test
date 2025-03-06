@@ -3,3 +3,5 @@ export * from "./inventory-management"
 export * from "./my-booking"
 export * from "./order-management"
 export * from "./services"
+export * from "./dashboard-count";
+export * from "./order-details";
