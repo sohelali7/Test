@@ -20,4 +20,6 @@ export { RoleRedirectWrapper } from './role-redirect-wrapper';
 export * from "./common-sidebar"
 export * from "./common-sidebar-layout"
 export * from "./commonHeader"
+export * from "./dashboard-count-card"
+export * from "./vendor-heading-title"
 

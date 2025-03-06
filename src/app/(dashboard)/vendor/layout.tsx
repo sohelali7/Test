@@ -1,10 +1,6 @@
 import "../../globals.css";
 import { ReactQueryProvider } from "@/services/react-query";
-import {
-  CommonHeader,
-  CommonSidebarLayout,
-  RoleRedirectWrapper,
-} from "@/components";
+import { CommonHeader, CommonSidebarLayout, RoleRedirectWrapper } from "@/components";
 import { IconRegistry } from "@/constants";
 // import { Montserrat } from "next/font/google";
 import { Metadata } from "next";

@@ -1,6 +1,9 @@
 import {
   CalendarIcon,
+  CoinsIcons,
+  DashboardCallIcon,
   DashboardIcon,
+  DashboardLocationIcon,
   InventoryIcon,
   Notification,
   OrdersIcon,
@@ -21,5 +24,8 @@ export const IconRegistry = {
   SidebarSettingIcon,
   ServicesIcon,
   Notification,
-  PolygonIcon
+  PolygonIcon,
+  DashboardCallIcon,
+  DashboardLocationIcon,
+  CoinsIcons
 };
