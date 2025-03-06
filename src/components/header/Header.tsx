@@ -140,26 +140,13 @@ export function Header() {
             isVisible ? "flex" : "hidden lg:flex"
           } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
-          <Button
-            customeclass=""
-            variant="white-outline"
-            leftIcon={
-              <UserIcon customSize="w-[1.8rem] h-[1.5rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
-            }
-            isIconOnly={true}
-            // widthClass="w-10"
-            // heightClass="h-10"
-          />
-          <Button
-            customeclass=""
-            variant="white-outline"
-            leftIcon={
-              <HeartIcon customSize="w-[5rem] h-[5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
-            }
-            isIconOnly={true}
-            // widthClass="w-10"
-            // heightClass="h-10"
-          />
+          <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
+            <UserIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+          </div>
+
+          <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
+            <HeartIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+          </div>
 
           {/* Action Buttons (User, Wishlist, Cart) */}
 
@@ -173,7 +160,7 @@ export function Header() {
             <Button
               onClick={handleNavigate}
               value={items?.length}
-              customeclass=" relative  "
+              customeclass="relative 2xl:h-[3vw]"
               variant="teal"
               title="Cart"
               leftIcon={

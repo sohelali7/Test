@@ -1,0 +1,1 @@
+export { Inventorys } from "./Inventorys";

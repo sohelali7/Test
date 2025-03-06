@@ -22,6 +22,10 @@ export * from "./wish-list"
 export * from "./saved-card"
 export * from "./for-sellers"
 export * from "./email-verification"
+export * from "./account-details"
+export * from "./notifications"
+export * from "./supports"
+export * from "./inventorys"
 
 
 //////////// vendor////////////////
