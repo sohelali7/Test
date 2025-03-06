@@ -12,8 +12,8 @@ export function Pagination({ page, setPage, totalPages }: PaginationProps) {
         {page} - {totalPages} of {totalPages} Pages
       </span>
       <div className="w-[14rem] 2xl:w-[16vw] flex flex-row justify-between items-center">
-        <div className="w-[12rem] 2xl:w-[14vw] pl-[3vw] flex flex-row  items-center">
-          <span className="text-textGray" >The page on</span>
+        <div className="w-[12rem] 2xl:w-[14vw] flex flex-row  items-center">
+          <span className="text-textGray pl-[1rem] " >The page on</span>
 
           <select
             value={page}
@@ -35,14 +35,14 @@ export function Pagination({ page, setPage, totalPages }: PaginationProps) {
           <button
             onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
             disabled={page === 1}
-            className="border border-gray-400 p-1 rounded-xl"
+            className="border border-gray-400 p-1 rounded-md"
           >
             <FaAngleLeft />
           </button>
           <button
             onClick={() => setPage((prev) => prev + 1)}
             disabled={page === totalPages}
-            className="border border-gray-400 p-1 rounded-xl"
+            className="border border-gray-400 p-1 rounded-md"
           >
             <FaAngleRight />
           </button>
