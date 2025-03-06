@@ -128,6 +128,9 @@ import Ellipse3 from "../../public/images/for-sellers/ellipset.png";
 import BgSaller from "../../public/images/for-sellers/bg-saller.png";
 
 import profile from "../../public/images/Account/picture.png"
+////////////////for vendor///////////////////////
+import Ornament from "../../public/images/vendor/dashboard/Ornament.png";
+
 
 
 export const ImageRegistry = {
@@ -254,5 +257,8 @@ export const ImageRegistry = {
   redchilli1,
   banner,
   profile,
+
+  /////vendor//////
+  Ornament
 };
 

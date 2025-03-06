@@ -3,7 +3,6 @@ import React, { JSX, useState } from "react";
 import { CommonSidebar } from "@/components";
 import { FiMenu, FiX } from "react-icons/fi";
 
-
 /**
  * Type for individual sidebar link items.
  */
@@ -38,12 +37,9 @@ export function CommonSidebarLayout({
 }: ISidebarLayoutProps): JSX.Element {
   const [isSidebarVisible, setSidebarVisible] = useState<boolean>(false);
 
-
-
   return (
     <div className="w-full flex justify-end gap-8 md:gap-[2vw]">
-      <div className="w-full lg:hidden absolute top-[2%] px-4 md:px-10 left-0 flex justify-end">
-    
+      <div className="w-full lg:hidden absolute top-[15%] px-4 md:px-10 left-0 flex justify-end">
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}
           aria-label="Toggle Sidebar"
@@ -59,8 +55,11 @@ export function CommonSidebarLayout({
         } fixed lg:fixed top-0 left-0 w-[80%] md:w-[50%] lg:w-[26%] xl:w-[20%] h-full bg-[#F9F9F9] z-40 shadow transition-transform duration-300 ease-in-out scrollbar-none`}
       >
         {/* Sidebar toggle button (visible only on smaller screens) */}
-        <CommonSidebar sidebarLinks={sidebarLinks} setSidebarVisible={setSidebarVisible} />
-        </div>
+        <CommonSidebar
+          sidebarLinks={sidebarLinks}
+          setSidebarVisible={setSidebarVisible}
+        />
+      </div>
       {/* Main content area */}
       <div className="w-full lg:w-[75%] xl:w-[80%]">{children}</div>
     </div>

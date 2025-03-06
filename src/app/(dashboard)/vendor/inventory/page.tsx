@@ -1,6 +1,6 @@
-import { Inventorys } from "@/features";
+import { InventoryManagement } from "@/features/vendor";
 
 
-export default function InventoryPage() {
-  return <Inventorys/>
+export default function InventoryManagementPage() {
+  return <InventoryManagement />;
 }

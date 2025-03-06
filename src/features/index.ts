@@ -29,4 +29,3 @@ export * from "./inventorys"
 
 
 //////////// vendor////////////////
-export * from "./product-management"

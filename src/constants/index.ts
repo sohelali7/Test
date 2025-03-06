@@ -36,3 +36,5 @@ export * from "./about-us";
 export * from "./notification"
 
 export * from "./product-management"
+export * from "./vendor-dashboard";
+
