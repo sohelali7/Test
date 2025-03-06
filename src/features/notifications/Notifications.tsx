@@ -1,5 +1,6 @@
 "use client";
 
+import { VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants"; // Importing icon registry for notification icons
 import { notifications } from "@/constants"; // Importing notifications data
 
@@ -15,6 +16,14 @@ export function Notifications() {
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Notification Container */}
+      <VendorHeadingTitle
+                      title="Notifications"
+                      breadcrumbs={[
+                        { label: "Dashboard", href: "#" },
+                        { label: "Notifications" },
+                      
+                      ]}
+                    />
       <div className="bg-white shadow-lg rounded-xl p-[3rem]">
         {/* Heading */}
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">

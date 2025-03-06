@@ -1,6 +1,8 @@
 import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
 import { IOrder } from "@/constants";
+import { MdDeleteOutline } from "react-icons/md";
+import { FiEdit } from "react-icons/fi";
 
 
 // Define Table Props with Product Type
@@ -75,7 +77,11 @@ export function TableComponent({ paginatedProducts }: TableProps) {
               </span>
             );
           case "Action":
-            return <IoEyeOutline className="cursor-pointer text-gray-500" />;
+            return   ( <div className="flex justify-around items-center">
+                          <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
+                          <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                          <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                          </div>)
           default:
             return null;
         }

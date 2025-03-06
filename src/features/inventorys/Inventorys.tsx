@@ -1,17 +1,20 @@
 "use client";
 
-import { Dropdown, InputField } from "@/components";
+import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import React, { useState } from "react";
 
 /**
  * Interface defining the structure of form data.
  */
 interface FormData {
-  fullName: string;
-  email: string;
-  mobile: string;
-  subject: string;
-  message: string;
+  supplier: string;
+  productName: string;
+  category: string;
+  productSubcategory: string;
+  stockQuantity: string;
+  unitPrice: string;
+  totalValue: string;
+  status: string;
 }
 
 /**
@@ -22,22 +25,24 @@ interface FormData {
  */
 export function Inventorys() {
   const [formData, setFormData] = useState<FormData>({
-    fullName: "",
-    email: "",
-    mobile: "",
-    subject: "",
-    message: "",
+    productName: "",
+    category: "",
+    productSubcategory: "",
+    stockQuantity: "",
+    unitPrice: "",
+    totalValue: "",
+    supplier: "",
+    status: "",
   });
 
   /**
    * Handles input field changes and updates the form data state.
    * @param {React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>} e - The input change event.
    */
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (field: string, value: string) => {
+    setFormData({ ...formData, [field]: value });
   };
+  console.log("->>>>>>>>>>>", formData);
 
   /**
    * Handles form submission.
@@ -50,6 +55,13 @@ export function Inventorys() {
 
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa] ">
+      <VendorHeadingTitle
+        title="Add Inventory"
+        breadcrumbs={[
+          { label: "Dashboard", href: "#" },
+          { label: "Add Inventory" },
+        ]}
+      />
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
           General Information
@@ -63,9 +75,9 @@ export function Inventorys() {
             <InputField
               type="text"
               name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+              value={formData.productName}
+              onChange={(e) => handleChange("productName", e.target.value)}
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
               placeholder="Enter product name"
               required
             />
@@ -104,9 +116,9 @@ export function Inventorys() {
               <InputField
                 type="number"
                 name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+                value={formData.stockQuantity}
+                onChange={(e) => handleChange("stockQuantity", e.target.value)}
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
                 placeholder="Enter your stock"
                 required
               />
@@ -118,9 +130,9 @@ export function Inventorys() {
               <InputField
                 type="number"
                 name="mobile"
-                value={formData.mobile}
-                onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+                value={formData.unitPrice}
+                onChange={(e) => handleChange("unitPrice", e.target.value)}
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
                 placeholder="Enter unit price"
                 required
               />
@@ -136,9 +148,9 @@ export function Inventorys() {
               <InputField
                 type="number"
                 name="totalValue"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+                value={formData.totalValue}
+                onChange={(e) => handleChange("totalValue", e.target.value)}
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
                 placeholder="Enter your value"
                 required
               />
@@ -150,10 +162,26 @@ export function Inventorys() {
               <InputField
                 type="text"
                 name="supplier"
-                value={formData.mobile}
-                onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+                value={formData.supplier}
+                onChange={(e) => handleChange("supplier", e.target.value)}
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
                 placeholder="Enter supplier"
+                required
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+                Status
+              </label>
+              <InputField
+                type="status"
+                name="Status"
+                value={formData.status}
+                onChange={(e) => handleChange("status", e.target.value)}
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
+                placeholder="Enter your value"
                 required
               />
             </div>

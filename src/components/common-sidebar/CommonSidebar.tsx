@@ -48,7 +48,7 @@ console.log("sidebarLinks",sidebarLinks)
           const isActive = pathName === link?.path;
           return (
             <li key={index}>
-              <button
+              <div
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
                 className={`w-full flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
                   isActive
@@ -59,8 +59,8 @@ console.log("sidebarLinks",sidebarLinks)
                 <div className="">
                 {link?.grayIcon}
                 </div>
-                <span className="text-[1rem] 2xl:text-[1vw]">{link?.name}</span>
-              </button>
+                <span className="text-[1.2rem] 2xl:text-[1.2vw]">{link?.name}</span>
+              </div>
             </li>
           );
         })}
