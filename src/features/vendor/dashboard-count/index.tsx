@@ -1,2 +1,1 @@
-export { DashboardCount } from "./DashboardCount";
-export { RecentOrdersList } from "./RecentOrdersList";
+export {DashBoard} from "./DashBoard"

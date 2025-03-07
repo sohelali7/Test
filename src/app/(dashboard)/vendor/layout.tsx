@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 const sidebarLinks = [
   {
     name: "Dashboard",
-    path: "/vendor/",
-    grayIcon: <IconRegistry.DashboardIcon customSize="w-[3rem] h-[3rem]" />,
+    path: "/vendor/dashboard",
+    grayIcon: <IconRegistry.DashboardIcon customSize="w-[2rem] h-[2rem] " />,
   },
   {
     name: "Orders",
@@ -49,14 +49,14 @@ const sidebarLinks = [
   },
   {
     name: "Support",
-    path: "/vendor/",
+    path: "/vendor/support",
     grayIcon: (
       <IconRegistry.SidebarSupportIcon customSize="w-[1.5rem] h-[1.5rem]" />
     ),
   },
   {
     name: "Settings",
-    path: "/vendor/",
+    path: "/vendor/account",
     grayIcon: (
       <IconRegistry.SidebarSettingIcon customSize="w-[1.5rem] h-[1.5rem]" />
     ),

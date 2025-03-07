@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { DashboardCountCard } from "@/components";
 import {
   IconRegistry,
@@ -8,10 +9,6 @@ import {
   stats,
 } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
-import Image from "next/image";
-import React from "react";
-import { RecentOrdersList } from "./RecentOrdersList";
-
 export function DashboardCount() {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
@@ -185,9 +182,6 @@ export function DashboardCount() {
           </div>
         </div>
       </div>
-
-    {/* Recent order list */}
-      <RecentOrdersList/>
     </div>
   );
 }

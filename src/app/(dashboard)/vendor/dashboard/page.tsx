@@ -1,5 +1,5 @@
-import {  DashboardCount } from "@/features";
+import { DashBoard } from "@/features/vendor";
 
-export default function DashboardCountPage() {
-  return <DashboardCount />;
+export default function DashboardPage() {
+  return <DashBoard />;
 }
