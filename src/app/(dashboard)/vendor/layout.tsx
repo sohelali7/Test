@@ -23,42 +23,42 @@ const sidebarLinks = [
   {
     name: "Orders",
     path: "/vendor/orders",
-    grayIcon: <IconRegistry.OrdersIcon customSize="w-[1.5rem] h-[1.5rem] " />,
+    grayIcon: <IconRegistry.OrdersIcon customSize="w-[2rem] h-[2rem]" />,
   },
   {
     name: "Booking",
     path: "/vendor/booking",
-    grayIcon: <IconRegistry.CalendarIcon customSize="w-[2rem] h-[2rem] " />,
+    grayIcon: <IconRegistry.CalendarIcon customSize="w-[2rem] h-[2rem]" />,
   },
   {
     name: "Services",
     path: "/vendor/services",
-    grayIcon: <IconRegistry.ServicesIcon customSize="w-[1.5rem] h-[1.5rem] " />,
+    grayIcon: <IconRegistry.ServicesIcon customSize="w-[1.5rem] h-[1.5rem]" />,
   },
   {
     name: "Products",
     path: "/vendor/products",
-    grayIcon: <IconRegistry.ProductIcon customSize="w-[1rem] h-[1rem] " />,
+    grayIcon: <IconRegistry.ProductIcon customSize="w-[1.2rem] h-[1.2rem]" />,
   },
   {
     name: "Inventory",
     path: "/vendor/inventory",
     grayIcon: (
-      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] " />
+      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem]" />
     ),
   },
   {
     name: "Support",
     path: "/vendor/support",
     grayIcon: (
-      <IconRegistry.SidebarSupportIcon customSize="w-[1.5rem] h-[1.5rem] " />
+      <IconRegistry.SidebarSupportIcon customSize="w-[1.5rem] h-[1.5rem]" />
     ),
   },
   {
     name: "Settings",
     path: "/vendor/account",
     grayIcon: (
-      <IconRegistry.SidebarSettingIcon customSize="w-[1.5rem] h-[1.5rem] " />
+      <IconRegistry.SidebarSettingIcon customSize="w-[1.5rem] h-[1.5rem]" />
     ),
   },
 ];
