@@ -1,11 +1,3 @@
-"use client";
-
-
-
 export default function VendorDashboard() {
-  return (
-    <main>
-      
-    </main>
-  );
+  return <main></main>;
 }

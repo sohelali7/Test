@@ -1,4 +1,21 @@
+/**
+ * Pagination Component
+ * 
+ * This component provides pagination controls for navigating through pages.
+ * It allows users to switch pages using next/previous buttons or select a specific page from a dropdown.
+ * 
+ * Props:
+ * - page: Current active page number.
+ * - setPage: Function to update the page number.
+ * - totalPages: Total number of pages available.
+ * 
+ * Functionality:
+ * - Displays the current page and total pages.
+ * - Provides a dropdown to select a page directly.
+ * - Includes previous and next buttons with disabled states when at the first or last page.
+ */
 import { FaAngleRight, FaAngleLeft } from "react-icons/fa6";
+
 interface PaginationProps {
   page: number;
   setPage: React.Dispatch<React.SetStateAction<number>>;
@@ -13,7 +30,7 @@ export function Pagination({ page, setPage, totalPages }: PaginationProps) {
       </span>
       <div className="w-[14rem] 2xl:w-[15vw] flex flex-row justify-between items-center">
         <div className="w-[12rem] 2xl:w-[16vw] pr-5 flex flex-row justify-between items-center">
-          <span className="text-textGray" >The page on</span>
+          <span className="text-textGray">The page on</span>
 
           <select
             value={page}

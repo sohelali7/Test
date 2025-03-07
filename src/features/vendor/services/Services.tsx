@@ -2,7 +2,18 @@
 import { useMemo, useState } from "react";
 import { productData } from "@/constants";
 import { Filters, Pagination, TableComponent } from "./components";
+import { VendorHeadingTitle } from "@/components";
 
+/**
+ * Services Component
+ *
+ * This component manages the inventory data, including filtering, pagination, and exporting data.
+ *
+ * Features:
+ * - Filters products based on search input.
+ * - Paginates the product list.
+ * - Exports filtered products as a JSON file.
+ */
 export function Services() {
   const [filters, setFilters] = useState({
     Orderid: "",
@@ -55,16 +66,14 @@ export function Services() {
   };
 
   return (
-    <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[5vw] ">
-      <div className="my-7">
-        <h2 className=" text-[1.5rem] 2xl:text-[1.5vw] font-bold ">
-        Services
-        </h2>
-        <div className=" flex flex-row  text-[1rem] 2xl:text-[1vw] font-medium ">
-          <span>Dashboard</span> {">"}
-          <span>Services</span>
-        </div>
-      </div>
+    <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
+      <VendorHeadingTitle
+        title="Services"
+        breadcrumbs={[
+          { label: "Dashboard", href: "#" },
+          { label: "Services",  },
+        ]}
+      />
       <div className="bg-white rounded-lg shadow-md p-5">
         <Filters
           filters={filters}
