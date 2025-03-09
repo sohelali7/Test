@@ -7,6 +7,7 @@ import { FiMenu, FiX } from "react-icons/fi";
  * Type for individual sidebar link items.
  */
 interface SidebarLink {
+  id:number;
   path: string;
   name: string;
   icon?: string;

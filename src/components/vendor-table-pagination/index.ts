@@ -1,0 +1,2 @@
+export { VendorTablePagination } from "./VendorTablePagination";
+

@@ -4,17 +4,7 @@ import { productData } from "@/constants";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 
-/**
- * Services Component
- *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
- *
- * Features:
- * - Filters products based on search input.
- * - Paginates the product list.
- * - Exports filtered products as a JSON file.
- */
-export function Services() {
+export function VendorServices() {
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",

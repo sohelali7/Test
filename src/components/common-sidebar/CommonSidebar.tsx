@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {  ImageRegistry } from "@/constants";
 
 interface SidebarLink {
+  id: number;
   path: string;
   name: string;
   grayIcon?: ReactNode;
@@ -43,22 +44,23 @@ console.log("sidebarLinks",sidebarLinks)
         />
       </div>
       <ul className="flex flex-col gap-2 overflow-scroll sidebar-link-container">
-        {sidebarLinks?.map((link, index) => {
+        {sidebarLinks?.map((link) => {
         
           const isActive = pathName === link?.path;
           return (
-            <li key={index}>
+            <li key={link.id}>
               <div
+        
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
-                className={`w-full flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
+                className={` flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
                   isActive
-                    ? "bg-backgroundlinear text-white font-semibold"
+                    ? "bg-customLightPurple rounded-md text-white font-semibold mx-2 "
                     : "text-white"
                 }`}
               >
-                <div className="">
+                <span className=" ">
                 {link?.grayIcon}
-                </div>
+                </span>
                 <span className="text-[1.2rem] 2xl:text-[1.2vw]">{link?.name}</span>
               </div>
             </li>

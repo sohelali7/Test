@@ -23,4 +23,6 @@ export * from "./commonHeader"
 export * from "./dashboard-count-card"
 export * from "./vendor-heading-title"
 export * from "./pagination"
+export * from "./vendor-table-filter-button"
+export * from "./vendor-table-pagination"
 

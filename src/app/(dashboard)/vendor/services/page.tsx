@@ -1,5 +1,5 @@
-import { Services } from "@/features/vendor";
+import { VendorServices } from "@/features";
 
 export default function ServicesPage() {
-  return <Services />;
+  return <VendorServices />;
 }

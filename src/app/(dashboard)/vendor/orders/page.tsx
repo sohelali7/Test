@@ -1,4 +1,4 @@
-import { OrderManagement } from "@/features/vendor";
+import { OrderManagement } from "@/features";
 
 
 export default function OrderManagementPage() {

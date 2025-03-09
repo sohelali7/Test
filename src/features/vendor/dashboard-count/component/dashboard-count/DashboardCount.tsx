@@ -9,6 +9,7 @@ import {
   stats,
 } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
+
 export function DashboardCount() {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
@@ -39,7 +40,7 @@ export function DashboardCount() {
         {/* Ongoing and Total Services */}
         <div className="xl:w-[24%] lg:w-[36%]">
           {" "}
-          <div className="grid xl:grid-cols-1 md:grid-cols-2  gap-4 ">
+          <div className="grid lg:grid-cols-1 md:grid-cols-2  gap-4 ">
             {serviceStats.map((stat, i) => (
               <DashboardCountCard
                 key={i}
@@ -53,7 +54,7 @@ export function DashboardCount() {
           </div>
         </div>
 
-        <div className="bg-white  rounded-lg shadow-md p-5  md:w-[75%]">
+        <div className="bg-white  rounded-lg shadow-md p-5  lg:w-[75%]">
           <div className="flex md:flex-row flex-col justify-between md:items-center">
             <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
               Recent Booking
@@ -97,7 +98,7 @@ export function DashboardCount() {
                   {recentBooking.phone}
                 </p>
                 <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-                  <IconRegistry.DashboardLocationIcon customSize="w-[3rem] 2xl:w-[3vw]" />{" "}
+                  <IconRegistry.DashboardLocationIcon customSize="xl:w-[3rem] w-[2rem] 2xl:w-[3vw]" />{" "}
                   {recentBooking.address}
                 </p>
               </div>
@@ -174,7 +175,6 @@ export function DashboardCount() {
                     {" "}
                     <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
-
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>
                 </button>
               </div>
