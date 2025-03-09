@@ -5,18 +5,25 @@ import Image from "next/image";
 import { IoMailOutline } from "react-icons/io5";
 import { CiLock } from "react-icons/ci";
 
+
 import { InputField } from "../input-field";
 import { ImageRegistry } from "@/constants";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
+import { Emailverification } from "@/features";
 
 export function SignIn() {
-  const router = useRouter();
+  // const router = useRouter();
+    const [showEmailverification, setShowEmailverification] = useState(false);
   const [showPassword, setShowPassword] = useState(false); // New state for showing password
   const handleButtonChange = () => {
     setShowPassword(!showPassword);
   };
   const handleForgotPassword = () => {
-    router.push("./email-verification");
+    setShowEmailverification(true);
+  };
+
+   const handleBackToLogin = () => {
+    setShowEmailverification(false);
   };
   return (
     <div className="flex h-screen w-full">
@@ -36,17 +43,20 @@ export function SignIn() {
             />
           </div>
           <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw]">
-            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold ">
+            <h1 className="text-[1.5rem] md:text-[2rem] xl:text-[3rem] 2xl:text-[4vw] font-bold ">
               Start your
             </h1>
-            <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
+            <h1 className="text-[1.5rem] md:text-[2rem] xl:text-[4rem] 2xl:text-[3.5vw] font-medium mb-6">
               journey with us.
             </h1>
-            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 text-wrap tracking-widest leading-[2rem] ">
+            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 text-wrap tracking-wide  leading-[2rem] ">
               There are many variations of passages of Lorem Ipsum available,
               but the majority have suffered alteration in some form, by
               injected humour.
             </p>
+         <div className="mt-3 w-[27%] bg-gray-700 rounded-full relative 2xl:mt-[1vw]">
+        <div className="h-2 bg-gray-100 rounded-full" style={{ width: '50% ' }}></div>
+      </div>
           </div>
         </div>
       </div>
@@ -66,52 +76,74 @@ export function SignIn() {
             className="w-full h-full"
           />
         </div>
+        {!showEmailverification ? (
+        <>
+          <h2 className="mt-6 text-[1.5rem] 2xl:text-[1.5vw] font-medium">
+            Login Your <span className="font-bold text-[#061551]">Account</span>
+          </h2>
 
-        <h2 className="mt-6 text-[1.5rem] 2xl:text-[1.5vw] font-medium">
-          Login Your <span className="font-bold text-[#061551]">Account</span>
-        </h2>
+          <div className="w-full 2xl:w-[50rem] mt-6">
+            {/* Email Input */}
+            <div className="mb-4">
+              <InputField
+                placeholder="Email"
+                name="email"
+                type="email"
+                customClassName="bg-transparent border-2 border-gray-300 h-[4rem] 2xl:h-[4vw]"
+                lefticon={
+                  <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                }
+              />
+            </div>
 
-        {/* Login Form */}
-        <div className="w-full 2xl:w-[50rem]  mt-6">
-          <div className="mb-4">
-            <InputField
-              placeholder="Email"
-              name="email"
-              type="email" // Toggle password visibility
-              customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
-              // value={formData.email}
-              lefticon={
-                <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw] items-start" />
-              }
-            />
+            {/* Password Input */}
+            <div className="mb-4">
+              <InputField
+                placeholder="Password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                customClassName="bg-transparent border-2 border-gray-300 h-[4rem] 2xl:h-[4vw]"
+                onButtonChange={handleButtonChange}
+                lefticon={
+                  <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                }
+              />
+            </div>
+
+            {/* Forget Password */}
+            <div
+              onClick={handleForgotPassword}
+              className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer"
+            >
+              Forget Password?
+            </div>
+
+            {/* Login Button */}
+            <button
+              type="submit"
+              className="w-full bg-purple-600 text-white p-3 rounded-lg hover:bg-purple-700"
+            >
+              Login
+            </button>
           </div>
+        </>
+      ) : (
+        <div className="w-full 2xl:w-[50rem] ">
+        
 
-          <div className="mb-4">
-            <InputField
-              placeholder="Password"
-              name="password"
-              type={showPassword ? "text" : "password"} // Toggle password visibility
-              customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300"
-              // value={formData.password}
-              onButtonChange={handleButtonChange}
-              lefticon={
-                <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
-              }
-            />
-          </div>
-
-          <div onClick={handleForgotPassword} className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer">
-            Forgot Password?
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-purple-600 text-white p-3 rounded-lg hover:bg-purple-700"
+        <Emailverification />
+         <button
+            onClick={handleBackToLogin}
+            className="mb-4 text-purple-600 font-medium underline cursor-pointer"
           >
-            Login
+            ← Back to Login
           </button>
         </div>
+      ) }
+
       </div>
     </div>
+
   );
+
 }

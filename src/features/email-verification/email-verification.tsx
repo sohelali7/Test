@@ -1,9 +1,11 @@
 "use client";
 
 import { InputField, Button } from "@/components";
-import { IoEyeSharp, IoMailOutline } from "react-icons/io5";
-import { FaEyeSlash } from "react-icons/fa";
+import {  IoMailOutline } from "react-icons/io5";
+// import { FaEyeSlash } from "react-icons/fa";
 import { useState } from "react";
+import { CiLock } from "react-icons/ci";
+// import { CiLock } from "react-icons/ci";
 // import {
 //   IForgetPasswordResponse,
 //   useCreatePasswordMutation,
@@ -17,8 +19,8 @@ export const Emailverification = () => {
   // const router = useRouter();
   const [showOtpView, setShowOtpView] = useState(false);
   const [showComponentPassword] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  // const [showPassword, setShowPassword] = useState(false);
+  // const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [userEmail, setUserEmail] = useState<string>("");
   const [otpValue, setOtpValue] = useState<string>("");
   const [newPassword, setNewPassword] = useState<string>("");
@@ -44,13 +46,13 @@ export const Emailverification = () => {
     // onVerifyOtp(body);
   };
 
-  const togglePasswordVisibility = () => {
-    setShowPassword((prev) => !prev);
-  };
+  // const togglePasswordVisibility = () => {
+  //   setShowPassword((prev) => !prev);
+  // };
 
-  const toggleConfirmPasswordVisibility = () => {
-    setShowConfirmPassword((prev) => !prev);
-  };
+  // const toggleConfirmPasswordVisibility = () => {
+  //   setShowConfirmPassword((prev) => !prev);
+  // };
 
   const handleOnChangeEmail = (value: string) => {
     setUserEmail(value);
@@ -118,9 +120,9 @@ export const Emailverification = () => {
   //   });
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-between gap-[6vw] bg-goldenlite pt-[2vw] relative overflow-hidden">
-      <div className="bg-goldenlite border border-black w-[90%] md:max-w-xl p-6">
-        <div className="flex flex-col items-center justify-center">
+    <div className="w-full 2xl:w-[50rem]">
+      
+        <div className="flex flex-col items-center justify-center w-full 2xl:w-[50rem] mt-6">
           <p className="text-[1rem] 2xl:text-[1vw]">
             {showOtpView
               ? "Please check your email id"
@@ -135,13 +137,14 @@ export const Emailverification = () => {
             onChange={(e) => handleOnChangeEmail(e.target.value)}
             placeholder="Email"
             name="email"
-            customClassName="bg-transparent border-1 border-[#656565]"
+           customClassName="bg-transparent border-2 border-gray-300 h-[4rem] 2xl:h-[4vw]"
             value={userEmail}
             disabled={showOtpView || showComponentPassword}
             lefticon={
               <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw] items-start" />
             }
           />
+        
 
           {showOtpView ? (
             <InputField
@@ -149,31 +152,24 @@ export const Emailverification = () => {
               onChange={(e) => handleInputOtp(e.target.value)}
               placeholder="OTP"
               name="OTP"
-              customClassName="bg-transparent border-1 border-[#656565]"
+             customClassName="bg-transparent border-2 border-gray-300 h-[4rem] 2xl:h-[4vw]"
               // value={formData.email}
             />
           ) : null}
         </div>
         {showComponentPassword ? (
+            
+           
+          
           <div className="mt-4">
             <InputField
               placeholder="Password"
-              name="password"
               onChange={(e) => setNewPassword(e.target.value)}
-              value={newPassword}
-              type={showPassword ? "text" : "password"}
-              customClassName="bg-transparent border-1 border-[#656565]"
-              righticon={
-                <span
-                  onClick={togglePasswordVisibility}
-                  className="cursor-pointer"
-                >
-                  {showPassword ? (
-                    <IoEyeSharp size={24} />
-                  ) : (
-                    <FaEyeSlash size={24} />
-                  )}
-                </span>
+              name="password"
+              // type={showPassword ? "text" : "password"}
+              customClassName="bg-transparent border-2 border-gray-300 h-[4rem] 2xl:h-[4vw]"
+              lefticon={
+                <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
               }
             />
             <InputField
@@ -181,20 +177,23 @@ export const Emailverification = () => {
               onChange={(e) => setConfirmNewPassword(e.target.value)}
               value={confirmNewPassword}
               name="confirmPassword"
-              type={showConfirmPassword ? "text" : "password"}
-              customClassName="bg-transparent border-1 border-[#656565]"
-              righticon={
-                <span
-                  onClick={toggleConfirmPasswordVisibility}
-                  className="cursor-pointer"
-                >
-                  {showConfirmPassword ? (
-                    <IoEyeSharp size={24} />
-                  ) : (
-                    <FaEyeSlash size={24} />
-                  )}
-                </span>
+              // type={showConfirmPassword ? "text" : "password"}
+             customClassName="bg-transparent border-2 border-gray-300 h-[4rem] 2xl:h-[4vw]"
+                 lefticon={
+                <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
               }
+              // righticon={
+              //   <span
+              //     onClick={toggleConfirmPasswordVisibility}
+              //     className="cursor-pointer"
+              //   >
+              //     {showConfirmPassword ? (
+              //       <IoEyeSharp size={24} />
+              //     ) : (
+              //       <FaEyeSlash size={24} />
+              //     )}
+              //   </span>
+              // }
             />
           </div>
         ) : null}
@@ -225,6 +224,6 @@ export const Emailverification = () => {
           </div>
         )}
       </div>
-    </div>
+    
   );
 };

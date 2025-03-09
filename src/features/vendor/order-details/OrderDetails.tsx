@@ -3,7 +3,7 @@ import React from "react";
 
 export const OrderDetails = () => {
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {" "}
       <div>
         {/* heading title */}
