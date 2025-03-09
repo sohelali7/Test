@@ -19,6 +19,7 @@ interface PageHeaderProps {
   breadcrumbs?: BreadcrumbItem[]; // Breadcrumb navigation items
   showButton?: boolean; // Determines whether the button should be displayed
   buttonTitle?: string; // Custom title for the button
+  onClick?: () => void; // Function to handle button click
 }
 
 /**
@@ -35,6 +36,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
   breadcrumbs,
   showButton,
   buttonTitle,
+  onClick,
 }) => {
   return (
     <div className=" flex justify-between items-center">
@@ -72,7 +74,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
       <div>
         {/* Button (only shown if showButton is true) */}
         {showButton && (
-          <Button customeclass="" variant="purple" title={buttonTitle} />
+          <Button customeclass="" variant="purple" title={buttonTitle} onClick={onClick} />
         )}
         
     </div>

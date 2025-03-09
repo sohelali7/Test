@@ -70,8 +70,8 @@ export function OrderManagement() {
       <VendorHeadingTitle
         title="Order Management"
         breadcrumbs={[
-          { label: "Dashboard", href: "#" },
-          { label: "Order Management",  },
+          { label: "Dashboard", href: "/vendor" },
+          { label: "Order Management" },
         ]}
       />
       <div className="bg-white rounded-lg shadow-md p-5">

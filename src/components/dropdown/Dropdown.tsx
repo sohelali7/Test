@@ -19,7 +19,6 @@ interface IDropdownProps {
 }
 
 export const Dropdown: React.FC<IDropdownProps> = ({
-    
   options,
   placeholder = "Select an option",
   onSelect,
@@ -46,7 +45,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
     <div className="relative inline-block w-full">
       {/* Dropdown Button */}
       <button
-        className="w-full px-4 py-2 2xl:py-[0.7vw] text-left border rounded-lg  bg-gray-100 mt-2 flex justify-between items-center text-[1rem] 2xl:text-[1vw]"
+        className="w-full px-4 py-2 2xl:py-[0.7vw] text-left border rounded-lg bg-gray-100 mt-2 flex justify-between items-center text-[1rem] 2xl:text-[1vw]"
         onClick={toggleDropdown}
       >
         <span>{selected || placeholder}</span>
@@ -59,7 +58,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
 
       {/* Dropdown Options */}
       {isOpen && (
-        <ul className="absolute w-full mt-2 bg-goldenlite   rounded-lg shadow-md z-10">
+        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10">
           {options?.map((option, index) => (
             <li
               key={index}

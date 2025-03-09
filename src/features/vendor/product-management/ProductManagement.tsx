@@ -6,9 +6,9 @@ import { VendorHeadingTitle } from "@/components";
 
 /**
  * ProductManagement Component
- * 
+ *
  * This component manages the inventory data, including filtering, pagination, and exporting data.
- * 
+ *
  * Features:
  * - Filters products based on search input.
  * - Paginates the product list.
@@ -68,12 +68,14 @@ export function ProductManagement() {
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       <VendorHeadingTitle
-              title="Product Management"
-              breadcrumbs={[
-                { label: "Dashboard", href: "#" },
-                { label: "Product Management", },
-              ]}
-            />
+        title="Product Management"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/vendor" },
+          { label: "Product Management" },
+        ]}
+        showButton={true}
+        buttonTitle="Add Product"
+      />
       <div className="bg-white rounded-lg shadow-md p-5">
         <Filters
           filters={filters}
