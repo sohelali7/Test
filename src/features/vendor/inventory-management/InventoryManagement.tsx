@@ -63,14 +63,13 @@ export function InventoryManagement() {
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
-        title="Vendor Dashboard"
+        title="Inventory Management"
         breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Vendors", href: "/vendors" },
-          { label: "Dashboard" },
+          { label: "Inventory Management", href: "/vendors" },
+          { label: "Inventory Management",  },
         ]}
         showButton={true}
-        buttonTitle="Add Vendor"
+        buttonTitle="Add Inventory"
       />
 
       <div className="bg-white rounded-lg shadow-md p-5">

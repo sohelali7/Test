@@ -60,9 +60,11 @@ export function VendorServices() {
       <VendorHeadingTitle
         title="Services"
         breadcrumbs={[
-          { label: "Dashboard", href: "#" },
+          { label: "Dashboard", href: "/vendor" },
           { label: "Services",  },
         ]}
+        showButton={true}
+        buttonTitle="Add Services"
       />
       <div className="bg-white rounded-lg shadow-md p-5">
         <Filters
