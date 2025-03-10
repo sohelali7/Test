@@ -1,4 +1,4 @@
-import { ProductManagement } from "@/features/vendor";
+import { ProductManagement } from "@/features";
 
 
 export default function ProductManagementPage() {

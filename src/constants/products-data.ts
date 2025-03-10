@@ -1,6 +1,7 @@
 import { StaticImageData } from "next/image";
 import { ImageRegistry } from "./images-registry";
 
+//interface for product data
 interface ProductInterface {
   id: number;
   slug:string;
@@ -11,9 +12,13 @@ interface ProductInterface {
   image: StaticImageData
   rating: number;
   inStock: boolean;
+  quantity?: number;
+  unitPrice?: number;
+  subtotal?: number;
 
 }
 
+//custom data for product
 export const ProductsData:ProductInterface[] = [
   {
     id: 1,
@@ -25,6 +30,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Patato, // Replace with actual image paths
     rating: 4.5,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 2,
@@ -36,6 +44,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.cabbage,
     rating: 4.8,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 3,
@@ -47,6 +58,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Corn,
     rating: 4.2,
     inStock: false,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 4,
@@ -58,6 +72,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Brinjal,
     rating: 4.0,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 5,
@@ -69,6 +86,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.CauliFlower,
     rating: 4.7,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 6,
@@ -80,6 +100,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.GreenApple,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 7,
@@ -91,6 +114,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Capsicum,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 8, 
@@ -102,6 +128,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.greenchilli1,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 9,
@@ -113,6 +142,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.SpongeGourd,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 10,
@@ -124,6 +156,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Cabage,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 11,
@@ -135,6 +170,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.LeadyFinger,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 12,
@@ -146,6 +184,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.RedCapsicum,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 13,
@@ -157,6 +198,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.redchilli1,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 14,
@@ -168,6 +212,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Tomato,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
   {
     id: 15,
@@ -179,6 +226,9 @@ export const ProductsData:ProductInterface[] = [
     image: ImageRegistry.Mango1,
     rating: 4.3,
     inStock: true,
+    quantity: 2,
+    unitPrice: 75,
+    subtotal: 150,
   },
 ];
 

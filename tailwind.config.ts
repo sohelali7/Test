@@ -39,7 +39,8 @@ const config: Config = {
         cardViolet:"#774889",
         lightRed:"#FF7D7D",
         limeGreen:"#0BB42A",
-        iconGray:"#C2C6CE"
+        iconGray:"#C2C6CE",
+        lightOrange:"#FFA600"
       },
     },
   },

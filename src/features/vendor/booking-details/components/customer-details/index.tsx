@@ -1,0 +1,2 @@
+export { CustomerDetails } from "./CustomerDetails";
+

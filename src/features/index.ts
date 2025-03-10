@@ -29,3 +29,6 @@ export * from "./inventorys"
 
 
 //////////// vendor////////////////
+
+
+export * from "./vendor"
