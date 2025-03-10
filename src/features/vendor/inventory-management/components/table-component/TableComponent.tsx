@@ -1,9 +1,7 @@
-import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
 import { IOrder } from "@/constants";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
-
 
 // Define Table Props with Product Type
 interface TableProps {
@@ -15,14 +13,14 @@ export function TableComponent({ paginatedProducts }: TableProps) {
     <Table
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        "Customer": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
         "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Total": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Total: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Order ID",
@@ -77,11 +75,12 @@ export function TableComponent({ paginatedProducts }: TableProps) {
               </span>
             );
           case "Action":
-            return   ( <div className="flex justify-around items-center">
-                          <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
-                          <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                          <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                          </div>)
+            return (
+              <div className="flex justify-around items-center">
+                <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              </div>
+            );
           default:
             return null;
         }

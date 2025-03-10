@@ -164,7 +164,7 @@ export function Header() {
               variant="teal"
               title="Cart"
               leftIcon={
-                <UnionIcon customSize="w-[5rem] h-[5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                <UnionIcon customSize="w-[3rem] h-[3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
               }
               // widthClass="w-25 "
               // heightClass="h-10"
