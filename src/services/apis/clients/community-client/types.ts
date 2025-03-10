@@ -1,3 +1,4 @@
+// import { IActiveSession } from "@/services/stores";
 import { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 
@@ -368,4 +369,50 @@ export interface IClothingResponse {
   message: string;
   success: true;
   data: TClothingProduct[];
+}
+
+export type ICreateProductCategoryResponseData = {
+  count: string;
+  label: string;
+  id: string;
+  name: string;
+  image: string[];
+  href: string;
+};
+
+export interface ICreateProductCategoryResponse {
+  status: boolean;
+  message: string;
+  data: ICreateProductCategoryResponseData;
+}
+export interface ICreateProductCategoryPayload{
+  name: string
+}
+export type ICreateWishListResponseData = {
+  count: string;
+  label: string;
+  id: string;
+  name: string;
+  image: string[];
+  href: string;
+};
+
+export interface ICreateWishListResponse {
+  status: boolean;
+  message: string;
+  data: ICreateWishListResponseData;
+}
+export interface ICreateWishListPayload{
+  productId : string,
+   action: string
+}
+export interface ILoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface ILoginUserResponse {
+  status: string;
+  access_token:string; 
+  refresh_token:string;
 }

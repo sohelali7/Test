@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/services/stores";
+// import { useAuthStore } from "@/services/stores";
 import { ApiClient } from "../../api-client";
 
 import {
@@ -24,6 +24,11 @@ import {
   IProductFilterResponse,
   IOfferResponse,
   IClothingResponse,
+  ICreateProductCategoryPayload,
+  ICreateProductCategoryResponse,
+  ICreateWishListResponse,
+  ICreateWishListPayload,
+  ILoginUserResponse,
 } from "./types";
 
 import {
@@ -52,7 +57,11 @@ import {
   fetchProductFilterUrl,
   fetchAllOfferUrl,
   fetchClothingListUrl,
+  postAdminProductCategoryUrl,
+  postWishListUrl,
+  loginUrl,
 } from "./urls";
+import { IApiError } from "@/utils";
 
 /**
  * This is provides the API client methods for the application and routes.
@@ -82,27 +91,25 @@ export class CommunityClient extends ApiClient {
    */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   public userLogin = async (payload: ILoginPayload) => {
-    // TODO: Add our own login API
-    const { activeSession } = useAuthStore.getState();
-    return activeSession;
     /**
      * TODO: Check this API call example to call other API's
      */
-    // const response = await this.post<
-    //     ICustomerFeedbackResponse,
-    //     ICustomerFeedbackRequestPayload,
-    //     IServerResponseError
-    //   >(postCustomerFeedbackRequestUrl(), payload, {
-    //     requiresAuth: true,
-    //   });
+    const response = await this.post<
+    ILoginUserResponse, 
+    ILoginPayload,
+    IApiError
+      >(loginUrl(), payload, {
+        requiresAuth: false,
+      });
 
-    //   if (!response?.success) {
-    //     throw response?.errorData;
-    //   }
+      console.log("response",response)
+      if (!response?.success) {
+        throw response?.error;
+      }
 
-    //   return response?.data?.data;
+      return response?.data
   };
-
+  
   /**
    * This fetches the list of category on the Asrae Marketplace.
    */
@@ -120,6 +127,7 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Sub-category on the Asrae Marketplace.
    */
+
   public fetchAllSubCategory = async () => {
     const response = await this.get<ISubCategoryResponse>(
       fetchAllSubCategoryUrl(),
@@ -492,6 +500,51 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+ /**
+   * This fetches all the previously raised user profile.
+   */
+ public postAdminProductCategory = async (
+  payload: ICreateProductCategoryPayload
+) => {
+  const response = await this.post<
+  ICreateProductCategoryResponse,
+    ICreateProductCategoryPayload
+  >(postAdminProductCategoryUrl(), payload, {  
+    requiresAuth: true,
+  });
+
+  if (!response?.success) {
+    throw response?.errorData;
+  }
+
+  // TODO: Remove this comment once the isMock is removed above.
+  return response?.data?.data;
+};
+
+
+ /**
+   * This fetches all the previously raised user profile.
+   */
+ public postAdminWsihList = async (
+  payload: ICreateWishListPayload
+) => {
+  const response = await this.post<
+  ICreateWishListResponse,
+  ICreateWishListPayload
+  >(postWishListUrl(), payload, {  
+    requiresAuth: true,
+  });
+
+  if (!response?.success) {
+    throw response?.errorData;
+  }
+
+  // TODO: Remove this comment once the isMock is removed above.
+  return response?.data?.data;
+};
+
+
 }
 
 /**

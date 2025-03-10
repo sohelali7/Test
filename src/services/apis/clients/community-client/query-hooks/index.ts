@@ -19,3 +19,6 @@ export { useProductListingQuery } from "./useProductListingQuery";
 export { useProductDetailsQuery } from "./useProductDetailsQuery";
 export { useProductFilterQuery } from "./useProductFilterQuery";
 export { useClothingQuery } from "./useClothingQuery";
+export {useCreateWishListMutation} from "./useCreateWishListMutation"
+export {useCreateProductCategoryMutation} from "./useCreateProductCategoryMutation"
+export {useLoginMutation} from "./useLoginMutation"

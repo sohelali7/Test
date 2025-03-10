@@ -41,4 +41,7 @@ export * from "./vendor-dashboard";
 export * from "./vendor-sidebar-links";
 export * from "./vendor-product-data";
 export * from "./vendor-service-data";
+export * from "./product-management-form"
+
+export * from "./login"
 
