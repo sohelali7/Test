@@ -78,7 +78,7 @@ export * from "./MoneyBackIcon";
 export * from "./SetUpFeesIcon";
 export * from "./MonthlySubscriptionIcon";
 
-//vendor sidebar icon
+//vendor icons
 export * from "./DashboardIcon";
 export * from "./OrdersIcon";
 export * from "./CalendarIcon";
@@ -96,3 +96,6 @@ export * from "./DashboardCallIcon"
 export * from "./DashboardLocationIcon"
 export * from "./WhiteCrossIcon"
 export * from "./WhiteSuccessIcon"
+export * from "./InvoiceIcon"
+export * from "./GmailIcon"
+export * from "./CreditCardIcon"

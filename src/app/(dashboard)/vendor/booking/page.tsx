@@ -1,4 +1,4 @@
-import { MyBooking } from "@/features/vendor";
+import { MyBooking } from "@/features";
 
 export default function MyBookingPage() {
   return <MyBooking />;

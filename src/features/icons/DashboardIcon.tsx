@@ -15,7 +15,7 @@ export function DashboardIcon({ customSize = ""}: TIconProps) {
     <svg
       width="" 
       height=""
-      viewBox="0 0 40 40"
+       viewBox="0 0 24 24"
       fill="none"
       className={customSize}
       xmlns="http://www.w3.org/2000/svg"
