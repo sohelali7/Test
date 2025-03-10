@@ -34,7 +34,7 @@ export function Description() {
         </ul>
 
         {/* Final paragraph */}
-        <p className="text-gray-700 text-[1rem] 2xl:text-[1.2vw] text-priceColor leading-relaxed">
+        <p className="text-[1rem] 2xl:text-[1.2vw] text-priceColor leading-relaxed">
           {finalParagraph}
         </p>
       </div>

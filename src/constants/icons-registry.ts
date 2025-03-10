@@ -1,10 +1,13 @@
 import {
   CalendarIcon,
   CoinsIcons,
+  CreditCardIcon,
   DashboardCallIcon,
   DashboardIcon,
   DashboardLocationIcon,
+  GmailIcon,
   InventoryIcon,
+  InvoiceIcon,
   Notification,
   OrdersIcon,
   PolygonIcon,
@@ -27,5 +30,8 @@ export const IconRegistry = {
   PolygonIcon,
   DashboardCallIcon,
   DashboardLocationIcon,
-  CoinsIcons
+  CoinsIcons,
+  GmailIcon,
+  CreditCardIcon,
+  InvoiceIcon
 };

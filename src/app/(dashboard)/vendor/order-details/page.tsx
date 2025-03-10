@@ -1,4 +1,4 @@
-import { OrderDetails } from "@/features/vendor";
+import { OrderDetails } from "@/features";
 
 
 export default function OrderDetailsPage() {

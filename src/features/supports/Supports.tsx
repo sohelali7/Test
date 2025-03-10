@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, InputField } from "@/components";
+import { Button, Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import React, { useState } from "react";
 
 /**
@@ -56,6 +56,10 @@ export function Supports() {
 
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa] ">
+      <VendorHeadingTitle
+        title="Supports"
+        breadcrumbs={[{ label: "Dashboard", href: "#" }, { label: "Supports" }]}
+      />
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
           General Information
@@ -72,7 +76,7 @@ export function Supports() {
               name="fullName"
               value={formData.fullName}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Enter your full name"
               required
             />
@@ -89,7 +93,7 @@ export function Supports() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
                 placeholder="Enter your email"
                 required
               />
@@ -98,13 +102,10 @@ export function Supports() {
               <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
                 Mobile
               </label>
-              <InputField
-                name="mobile"
-                value={formData.mobile}
-                onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
-                placeholder="Enter mobile number"
-                required
+              <Dropdown
+                options={[""]}
+                onSelect={() => console.log()}
+                placeholder="Select category"
               />
             </div>
           </div>
@@ -119,7 +120,7 @@ export function Supports() {
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Enter subject"
               required
             />
@@ -134,7 +135,7 @@ export function Supports() {
               name="message"
               value={formData.message}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Write your message"
               required
             />

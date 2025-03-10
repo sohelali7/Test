@@ -4,13 +4,16 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {  ImageRegistry } from "@/constants";
 
+// interface for sidebar links
 interface SidebarLink {
+  id: number;
   path: string;
   name: string;
   grayIcon?: ReactNode;
   blackIcon?: string;
 }
 
+// interface for sidebar props
 interface SidebarProps {
   sidebarLinks: SidebarLink[];
   setSidebarVisible: (arg0: boolean) => void;
@@ -20,20 +23,32 @@ export function CommonSidebar({
   sidebarLinks,
   setSidebarVisible,
 }: SidebarProps) {
+
+  // Get the current pathname and router from Next.js
   const pathName = usePathname();
   const route = useRouter();
 
+  /**
+   * Handle navigation to the home page when the logo is clicked.
+   * 
+   * This will push the user to the root URL (`/`).
+   */
   const handleNavigation = () => {
     route.push("/");
   };
 
+  /**
+   * Handle navigation to a specific link and hide the sidebar.
+   * 
+   - The path of the link to navigate to.
+   */
   const handleRedirect = (link: string) => {
     route.push(link);
-    setSidebarVisible(false);
+    setSidebarVisible(false); // Close the sidebar after redirecting
   };
-console.log("sidebarLinks",sidebarLinks)
   return (
     <aside className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen  bg-darkPurple ">
+      {/* Logo section */}
       <div className="flex justify-center items-center self-center w-[70%] xl:w-[60%] 2xl:w-[50%]">
         <Image
           src={ImageRegistry.AsraeLogo}
@@ -42,25 +57,27 @@ console.log("sidebarLinks",sidebarLinks)
           onClick={handleNavigation}
         />
       </div>
+       {/* Sidebar links */}
       <ul className="flex flex-col gap-2 overflow-scroll sidebar-link-container">
-        {sidebarLinks?.map((link, index) => {
+        {sidebarLinks?.map((link) => {
         
           const isActive = pathName === link?.path;
           return (
-            <li key={index}>
-              <button
+            <li key={link.id}>
+              <div
+        
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
-                className={`w-full flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
+                className={` flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
                   isActive
-                    ? "bg-backgroundlinear text-white font-semibold"
+                    ? "bg-customLightPurple rounded-md text-white font-semibold mx-2 "
                     : "text-white"
                 }`}
               >
-                <div className="">
+                <span className=" ">
                 {link?.grayIcon}
-                </div>
-                <span className="text-[1rem] 2xl:text-[1vw]">{link?.name}</span>
-              </button>
+                </span>
+                <span className="text-[1.2rem] 2xl:text-[1.2vw]">{link?.name}</span>
+              </div>
             </li>
           );
         })}

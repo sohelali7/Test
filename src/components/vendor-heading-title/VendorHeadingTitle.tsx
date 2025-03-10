@@ -42,7 +42,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
     <div className=" flex justify-between items-center">
       <div className="mb-4">
         {/* Title */}
-        <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold">
+        <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.5vw] font-bold">
           {title}
         </h1>
 
@@ -54,17 +54,17 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="text-[0.7rem] md:text-[1rem] 2xl:text-[1vw] text-customLightPurple hover:underline"
+                    className="text-[0.7rem] md:text-[1rem] 2xl:text-[1.2vw] text-customLightPurple hover:underline"
                   >
                     {item.label}
                   </Link>
                 ) : (
-                  <p className="text-[0.7rem] md:text-[1rem] 2xl:text-[1vw] text-textGray">
+                  <p className="text-[0.7rem] md:text-[1rem] 2xl:text-[1.2vw] text-textGray">
                     {item.label}
                   </p>
                 )}
                 {index < breadcrumbs.length - 1 && (
-                  <GoTriangleRight className="text-iconGray md:text-[1.3rem] text-[1rem]" />
+                  <GoTriangleRight className="text-iconGray md:text-[1.3rem] text-[1rem] 2xl:text-[1.3vw]" />
                 )}
               </div>
             ))}
