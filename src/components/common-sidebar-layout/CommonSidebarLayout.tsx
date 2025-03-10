@@ -1,5 +1,5 @@
 "use client";
-import React, { JSX, useState } from "react";
+import React, { JSX, ReactNode, useState } from "react";
 import { CommonSidebar } from "@/components";
 import { FiMenu, FiX } from "react-icons/fi";
 
@@ -7,11 +7,10 @@ import { FiMenu, FiX } from "react-icons/fi";
  * Type for individual sidebar link items.
  */
 interface SidebarLink {
-  id:number;
-  path: string;
+  id: number;
   name: string;
-  icon?: string;
-  hoverIcon?: string;
+  path: string;
+  grayIcon: ReactNode;
 }
 /**
  * Props for the SidebarLayout component.
@@ -36,11 +35,14 @@ export function CommonSidebarLayout({
   children,
   sidebarLinks,
 }: ISidebarLayoutProps): JSX.Element {
+
+  //state for open and close sidebar
   const [isSidebarVisible, setSidebarVisible] = useState<boolean>(false);
 
   return (
     <div className="w-full flex justify-end gap-8 md:gap-[2vw]">
       <div className="w-full lg:hidden absolute top-[15%] px-4 md:px-10 left-0 flex justify-end">
+        {/* toggle button */}
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}
           aria-label="Toggle Sidebar"

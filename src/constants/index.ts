@@ -35,6 +35,10 @@ export * from "./order-history";
 export * from "./about-us";
 export * from "./notification"
 
+// all constant data for vendor
 export * from "./product-management"
 export * from "./vendor-dashboard";
+export * from "./vendor-sidebar-links";
+export * from "./vendor-product-data";
+export * from "./vendor-service-data";
 
