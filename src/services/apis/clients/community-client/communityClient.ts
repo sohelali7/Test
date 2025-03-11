@@ -29,6 +29,7 @@ import {
   ICreateWishListResponse,
   ICreateWishListPayload,
   ILoginUserResponse,
+  IVendorInventoryResponse,
 } from "./types";
 
 import {
@@ -58,8 +59,9 @@ import {
   fetchAllOfferUrl,
   fetchClothingListUrl,
   postAdminProductCategoryUrl,
-  postWishListUrl,
   loginUrl,
+  postAddRemoveWishListUrl,
+  fetchVendorInventoryUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -95,21 +97,21 @@ export class CommunityClient extends ApiClient {
      * TODO: Check this API call example to call other API's
      */
     const response = await this.post<
-    ILoginUserResponse, 
-    ILoginPayload,
-    IApiError
-      >(loginUrl(), payload, {
-        requiresAuth: false,
-      });
+      ILoginUserResponse,
+      ILoginPayload,
+      IApiError
+    >(loginUrl(), payload, {
+      requiresAuth: false,
+    });
 
-      console.log("response",response)
-      if (!response?.success) {
-        throw response?.error;
-      }
+    console.log("response", response);
+    if (!response?.success) {
+      throw response?.error;
+    }
 
-      return response?.data
+    return response?.data;
   };
-  
+
   /**
    * This fetches the list of category on the Asrae Marketplace.
    */
@@ -440,8 +442,6 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-  
-
   public fetchProductListing = async () => {
     const response = await this.get<IProductListingResponse>(
       fetchProductListingUrl(),
@@ -501,50 +501,57 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
- /**
+  /**
    * This fetches all the previously raised user profile.
    */
- public postAdminProductCategory = async (
-  payload: ICreateProductCategoryPayload
-) => {
-  const response = await this.post<
-  ICreateProductCategoryResponse,
-    ICreateProductCategoryPayload
-  >(postAdminProductCategoryUrl(), payload, {  
-    requiresAuth: true,
-  });
+  public postAdminProductCategory = async (
+    payload: ICreateProductCategoryPayload
+  ) => {
+    const response = await this.post<
+      ICreateProductCategoryResponse,
+      ICreateProductCategoryPayload
+    >(postAdminProductCategoryUrl(), payload, {
+      requiresAuth: true,
+    });
 
-  if (!response?.success) {
-    throw response?.errorData;
-  }
+    if (!response?.success) {
+      throw response?.errorData;
+    }
 
-  // TODO: Remove this comment once the isMock is removed above.
-  return response?.data?.data;
-};
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data?.data;
+  };
 
-
- /**
+  /**
    * This fetches all the previously raised user profile.
    */
- public postAdminWsihList = async (
-  payload: ICreateWishListPayload
-) => {
-  const response = await this.post<
-  ICreateWishListResponse,
-  ICreateWishListPayload
-  >(postWishListUrl(), payload, {  
-    requiresAuth: true,
-  });
+  public postAddRemoveWishList = async (payload: ICreateWishListPayload) => {
+    const response = await this.post<
+      ICreateWishListResponse,
+      ICreateWishListPayload
+    >(postAddRemoveWishListUrl(), payload, {
+      requiresAuth: true,
+    });
 
-  if (!response?.success) {
-    throw response?.errorData;
-  }
+    if (!response?.success) {
+      throw response?.errorData;
+    }
 
-  // TODO: Remove this comment once the isMock is removed above.
-  return response?.data?.data;
-};
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data?.data;
+  };
 
+  public fetchVendorInventoryList = async () => {
+    const response = await this.get<IVendorInventoryResponse>(fetchVendorInventoryUrl(), {
+      requiresAuth: false,
+    });
 
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
 }
 
 /**

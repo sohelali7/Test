@@ -176,10 +176,12 @@ export const postAdminProductCategoryUrl = () => `/admin/categories`;
  * Fetches the URL to add or remove a product from the wishlist.
  * @returns {string} API endpoint for modifying the wishlist.
  */
-export const postWishListUrl = () => `/favorites/addRemoveFavorit`;
+export const postAddRemoveWishListUrl = () => `/favorites/addRemoveFavorite`;
 
 /**
  * Fetches the URL to authenticate and login a user.
  * @returns {string} API endpoint for user login.
  */
 export const loginUrl = () => "/auth/login";
+
+export const fetchVendorInventoryUrl = () => '/vendor/get-inventory';

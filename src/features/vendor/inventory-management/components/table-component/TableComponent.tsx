@@ -1,77 +1,72 @@
 import { Table } from "@/components";
-import { IOrder } from "@/constants";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
+import { TVendorInventoryResponseData } from "@/services";
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: IOrder[];
+  paginatedProducts: TVendorInventoryResponseData[];
 }
 
 export function TableComponent({ paginatedProducts }: TableProps) {
   return (
     <Table
       headerStyles={{
-        "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
-        "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Total: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Category": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Supplier": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
-        "Order ID",
-        "Customer",
-        "Product(S)",
+        "Product ID",
+        "Product Name",
+        "Category",
         "Quantity",
-        "Order Date",
-        "Delivery Status",
-        "Total",
-        "Payment Status",
+        "Unit Price",
+        "Total Value",
+        "Supplier",
+        "Status",
         "Action",
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         switch (header) {
-          case "Order ID":
+          case "Product ID":
             return item.id;
-          case "Customer":
-            return item.customer;
-          case "Product(S)":
-            return item.products;
+          case "Product Name":
+            return item.productName;
+          case "Category":
+            return item.categories;
           case "Quantity":
-            return item.quantity;
-          case "Order Date":
-            return item.orderDate;
-          case "Delivery Status":
+            return item.productName;
+          case "Unit Price":
+            return `$${(+item.unitPrice || 0).toFixed(2)}`;
+          case "Total Value":
+            return `$${(+item.totalValue || 0).toFixed(2)}`;
+          case "Supplier":
+            // If supplier is an object, extract the name or stringify it
+            return typeof item.supplier === "object"
+              ? item.supplier || "-"
+              : item.supplier;
+          case "Status":
             return (
               <span
                 className={
-                  item.deliveryStatus === "Delivered"
+                  item?.status === "IN_STOCK"
                     ? "text-green-500"
-                    : item.deliveryStatus === "Cancelled"
+                    : item.status === "OUT_OF_STOCK"
                     ? "text-red-500"
-                    : "text-yellow-500"
+                    : item.status === "DISCONTINUED"
+                    ? "text-yellow-500"
+                    : ""
                 }
               >
-                {item.deliveryStatus}
-              </span>
-            );
-          case "Total":
-            return `$${item.total}`;
-          case "Payment Status":
-            return (
-              <span
-                className={
-                  item.paymentStatus === "Paid"
-                    ? "text-green-500"
-                    : "text-red-500"
-                }
-              >
-                {item.paymentStatus}
+                {item.status}
               </span>
             );
           case "Action":
@@ -81,8 +76,6 @@ export function TableComponent({ paginatedProducts }: TableProps) {
                 <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
               </div>
             );
-          default:
-            return null;
         }
       }}
     />
