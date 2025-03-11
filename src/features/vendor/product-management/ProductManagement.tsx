@@ -50,11 +50,23 @@ export function ProductManagement() {
       ),
     [serviceData,filters]
   );
+
+   /**
+   * Paginates the filtered product list.
+   * Ensures that only a specific number of products are displayed per page.
+   */
   const paginatedProducts = useMemo(
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
     [filteredProducts, page]
   );
+   // Calculate the total number of pages for pagination
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
+
+  /**
+   * Handles changes in filter inputs and updates the state accordingly.
+   * 
+   * @param {React.ChangeEvent<HTMLInputElement>} e - The event object for input change
+   */
 
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
@@ -62,6 +74,11 @@ export function ProductManagement() {
       [e.target.name]: e.target.value,
     }));
   };
+
+  /**
+   * Exports the filtered product data as a JSON file.
+   * Generates a downloadable JSON file containing the currently filtered products.
+   */
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredProducts, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
@@ -75,6 +92,7 @@ export function ProductManagement() {
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
+       {/* Page Title and Breadcrumbs */}
       <VendorHeadingTitle
               title="Product Management"
               breadcrumbs={[
@@ -82,13 +100,17 @@ export function ProductManagement() {
                 { label: "Product Management", },
               ]}
             />
+              {/* Main Content Section */}
       <div className="bg-white rounded-lg shadow-md p-5">
+         {/* Filter Component */}
         <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
+          {/* Product Table */}
         <TableComponent paginatedProducts={paginatedProducts} />
+          {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

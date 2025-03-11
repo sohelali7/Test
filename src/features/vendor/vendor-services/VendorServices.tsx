@@ -4,14 +4,23 @@ import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorServiceListQuery } from "@/services";
 
+/**
+ * VendorServices Component
+ *
+ * This component fetches and displays a list of vendor services with filtering,
+ * pagination, and export functionality.
+ */
 export function VendorServices() {
+  // Fetch vendor service list data
   const { isError, isLoading, data } = useVendorServiceListQuery();
   
-  const serviceData = data ?? []; // Ensure it's always an array
+  // Ensure data is always an array
+  const serviceData = data ?? [];
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
 
+  // State for managing filters
   const [filters, setFilters] = useState({
     id: "",
     Customer: "",
@@ -21,10 +30,15 @@ export function VendorServices() {
     search: "",
   });
 
+  // State for pagination
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
-  // **Filter products based on search criteria**
+  /**
+   * Filters the service data based on search criteria.
+   *
+   * @returns {Array} Filtered service data
+   */
   const filteredProducts = useMemo(() => {
     return serviceData.filter((product) =>
       filters.search
@@ -36,13 +50,23 @@ export function VendorServices() {
     );
   }, [serviceData, filters]);
 
-  // **Paginate the filtered products**
+  /**
+   * Paginates the filtered products.
+   *
+   * @returns {Array} Paginated service data
+   */
   const paginatedProducts = useMemo(() => {
     return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
 
+  // Calculate total pages
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
+  /**
+   * Handles filter input changes.
+   *
+   * @param {React.ChangeEvent<HTMLInputElement>} e - The filter input event
+   */
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
       ...prev,
@@ -51,6 +75,9 @@ export function VendorServices() {
     setPage(1); // Reset to first page on filter change
   };
 
+  /**
+   * Exports the filtered products as a JSON file.
+   */
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredProducts, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
