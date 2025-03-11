@@ -158,7 +158,7 @@ export interface IOrderHistoryResponse {
   data: TNewArrival[];
 }
 
-export interface IWishListItem {
+export interface IWishListItemData {
   created_at: string;
   id: string;
   product: {
@@ -181,8 +181,7 @@ export interface IWishListItem {
 export interface IWishListResponse {
   status: boolean;
   message: string;
-  success: true;
-  data: IWishListItem[];
+  data: IWishListItemData[];
 }
 export type TServices = {
   priceType: string;
@@ -278,18 +277,26 @@ export interface IProductListingResponse {
 }
 
 export type IProductDetails = {
+  id:string
+  name: string;
+  price: number;
+  oldPrice: number;
+  discount: number;
+  stockStatus: string;
+  sku: string;
   rating: number;
+  review: number;
+  brand: string;
+  images: string[];
+  description: string;
+  categories: string[];
+  tags: string[];
   originalPrice: number;
   slug: ReactNode;
   created_at: string;
-  description: string;
-  discount: number;
-  gallery: string[];
-  id: string;
   isApproved: boolean;
   isFeatured: boolean;
-  name: string;
-  price: number;
+  isFavorite: boolean;
   quantity: number;
   status: string;
   updated_at: string;
@@ -385,9 +392,11 @@ export interface ICreateProductCategoryResponse {
   message: string;
   data: ICreateProductCategoryResponseData;
 }
+
 export interface ICreateProductCategoryPayload{
   name: string
 }
+
 export type ICreateWishListResponseData = {
   count: string;
   label: string;
@@ -406,6 +415,9 @@ export interface ICreateWishListPayload{
   productId : string,
    action: string
 }
+
+
+
 export interface ILoginPayload {
   email: string;
   password: string;
@@ -415,4 +427,39 @@ export interface ILoginUserResponse {
   status: string;
   access_token:string; 
   refresh_token:string;
+}
+  
+export type TVendorInventoryResponseData = {
+  id:string
+  productName: string;
+  price: number;
+  oldPrice: number;
+  discount: number;
+  stockStatus: string;
+  sku: string;
+  rating: number;
+  review: number;
+  brand: string;
+  images: string[];
+  description: string;
+  categories: string;
+  tags: string[];
+  originalPrice: number;
+  slug: ReactNode;
+  created_at: string;
+  isApproved: boolean;
+  isFeatured: boolean;
+  isFavorite: boolean;
+  quantity: number;
+  status: string;
+  updated_at: string;
+  supplier: string
+  unitPrice: number
+  totalValue:number
+};
+export interface IVendorInventoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TVendorInventoryResponseData[];
 }

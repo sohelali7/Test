@@ -1,6 +1,7 @@
 "use client";
 import { Dropdown, InputField } from "@/components";
-import { ProductFormData } from "../../AddServicesForm";
+import { ProductFormData } from "@/constants/services";
+
 
 /**
  * Props interface for AddPackages component.
