@@ -501,6 +501,11 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * Fetches the list of product management items.
+   * @returns {Promise<IProductManagementListResponse>} A promise that resolves to the product management list.
+   * @throws Error if the API response is unsuccessful.
+   */
   public fetchProductManagementList = async () => {
     const response = await this.get<IProductManagementListResponse>(
       fetchProductManagementListUrl(),
@@ -516,6 +521,11 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * Fetches the list of vendor services.
+   * @returns {Promise<IVendorServiceListResponse>} A promise that resolves to the vendor service list.
+   * @throws Error if the API response is unsuccessful.
+   */
   public fetchVendorServiceList = async () => {
     const response = await this.get<IVendorServiceListResponse>(
       fetchVendorServiceListUrl(),
@@ -531,6 +541,12 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * Creates a new vendor service.
+   * @param {ICreateServicesPayload} payload - The data for creating a vendor service.
+   * @returns {Promise<ICreateVendorServicesResponse>} A promise that resolves to the created vendor service response.
+   * @throws Error if the API response is unsuccessful.
+   */
   public postCreateVendorServices = async (payload: ICreateServicesPayload) => {
     const response = await this.post<
       ICreateVendorServicesResponse,
@@ -546,6 +562,12 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
+  /**
+   * Creates a new vendor product.
+   * @param {ICreateVendorProductPayload} payload - The data for creating a vendor product.
+   * @returns {Promise<ICreateVendorProductResponse>} A promise that resolves to the created vendor product response.
+   * @throws Error if the API response is unsuccessful.
+   */
   public postCreateVendorProduct = async (
     payload: ICreateVendorProductPayload
   ) => {

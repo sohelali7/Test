@@ -1,50 +1,59 @@
-import {  ICreateVendorProductResponse, useMutation } from "@/services";
+// Import necessary dependencies and types
+import { ICreateVendorProductResponse, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
 
-/**
- * This is to track the login mutation keys in react query cache.
- */
+// Define a constant key for mutation tracking
 const MUT_CREATE_PRODUCT = "create-product-mutation-key";
 
+// Define the interface for options to be passed to the hook
 interface ICreateProductOptions {
-  onSuccessCallback: (data: ICreateVendorProductResponse) => void;
-  onErrorCallback?: (err: IApiError) => void;
+  onSuccessCallback: (data: ICreateVendorProductResponse) => void; // Function to handle successful API response
+  onErrorCallback?: (err: IApiError) => void; // Optional function to handle errors
 }
 
 /**
- * This register the user or vender to carpet market.
+ * Custom hook to create a vendor product using mutation
+ * Handles API calls, success, and error responses
  */
 export const useCreateVendorProductMutation = ({
   onSuccessCallback,
   onErrorCallback,
 }: ICreateProductOptions) => {
+  // useMutation is used to handle API requests with mutation functionality
   const { mutate, isPending, error } = useMutation({
-    mutationKey: [MUT_CREATE_PRODUCT],
-    networkMode: "always", // Even make calls when offline
-    retry: false, // For login Request, do not retry failed requests.
-    mutationFn: COMMUNITY_CLIENT.postCreateVendorProduct,
+    mutationKey: [MUT_CREATE_PRODUCT], // Unique key for caching and tracking mutation state
+    networkMode: "always", // Ensures API calls are made even when offline
+    retry: false, // Disables automatic retrying of failed requests
+    mutationFn: COMMUNITY_CLIENT.postCreateVendorProduct, // API function to create vendor product
+
+    // Handle successful API response
     onSuccess: (response) => {
-      onSuccessCallback(response);
+      onSuccessCallback(response); // Call the provided success callback function
     },
+
+    // Handle API errors
     onError: (err: IApiError) => {
+      // Log error details to a remote monitoring service
       errorLogToRemoteUtil({
-        error,
-        errorCode: ErrorEventsEnum.ERROR_IN_API_CALL,
-        errorTitle: "Error in useCreateVendorProductMutation",
-        message: error?.message,
+        error, // Error object
+        errorCode: ErrorEventsEnum.ERROR_IN_API_CALL, // Custom error event identifier
+        errorTitle: "Error in useCreateVendorProductMutation", // Error title for tracking
+        message: error?.message, // Error message details
       });
 
+      // Call the optional error callback function if provided
       onErrorCallback?.(err);
 
-      return err;
+      return err; // Return the error object
     },
   });
 
+  // Return mutation-related properties and functions for external use
   return {
-    error,
-    isPending,
-    onCreateVendorProduct: mutate,
+    error, // API error state
+    isPending, // Boolean indicating whether the request is in progress
+    onCreateVendorProduct: mutate, // Function to trigger the API request
   };
 };
