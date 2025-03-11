@@ -227,7 +227,7 @@ export interface IPackagesResponse {
 }
 
 export type IProductList = {
-  id:string;
+  id: string;
   rating: number;
   originalPrice: number;
   slug: ReactNode;
@@ -237,7 +237,7 @@ export type IProductList = {
   gallery: string[];
   price: string;
   name: string;
-}
+};
 
 export interface IPackagesResponse {
   status: boolean;
@@ -295,8 +295,6 @@ export type IProductDetails = {
   href: string;
 };
 
-
-
 export interface IProductDetailsResponse {
   status: boolean;
   message: string;
@@ -319,7 +317,6 @@ export type IProductFilter = {
   quantity: number;
   status: string;
   updated_at: string;
-
 };
 
 export interface IProductFilterResponse {
@@ -339,8 +336,6 @@ export interface IOfferResponse {
   success: true;
   data: IOfferResponse;
 }
-  
-
 
 export type TClothingProduct = {
   id: string;
@@ -368,4 +363,65 @@ export interface IClothingResponse {
   message: string;
   success: true;
   data: TClothingProduct[];
+}
+
+/**
+ * This API response of Vendor Product Management list  on the platform
+ */
+
+export type IProductManagementListResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  category:string
+  description: string;
+  price: number;
+  quantity: number;
+  discount: number;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string[] | null;
+  offer: string | null;
+  productQuantity?: number;
+};
+export interface IProductManagementListResponse {
+  status: boolean;
+  message: string;
+  data: IProductManagementListResponseData[];
+}
+
+export type IVendorServiceListResponseData = {
+  priceType: string;
+  rating: number;
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  image: StaticImageData;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  updated_at: string;
+  category: string;
+  id: string;
+  customer: string;
+  products: string; // Product(s)
+  quantity: number;
+  orderDate: string;
+  deliveryStatus: "Pending" | "Delivered" | "Cancelled";
+  total: number;
+  paymentStatus: "Paid" | "Pending" | "Failed";
+  status: string;
+  action?: string;
+  service?:string
+};
+export interface IVendorServiceListResponse {
+  status: boolean;
+  message: string;
+  data: IVendorServiceListResponseData[];
 }

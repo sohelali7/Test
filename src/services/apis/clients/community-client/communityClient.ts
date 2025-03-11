@@ -24,6 +24,8 @@ import {
   IProductFilterResponse,
   IOfferResponse,
   IClothingResponse,
+  IProductManagementListResponse,
+  IVendorServiceListResponse,
 } from "./types";
 
 import {
@@ -52,6 +54,8 @@ import {
   fetchProductFilterUrl,
   fetchAllOfferUrl,
   fetchClothingListUrl,
+  fetchProductManagementListUrl,
+  fetchVendorServiceListUrl,
 } from "./urls";
 
 /**
@@ -432,8 +436,6 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-  
-
   public fetchProductListing = async () => {
     const response = await this.get<IProductListingResponse>(
       fetchProductListingUrl(),
@@ -481,6 +483,36 @@ export class CommunityClient extends ApiClient {
   public fetchProductFilter = async (id: string) => {
     const response = await this.get<IProductFilterResponse>(
       fetchProductFilterUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchProductManagementList = async () => {
+    const response = await this.get<IProductManagementListResponse>(
+      fetchProductManagementListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchVendorServiceList = async () => {
+    const response = await this.get<IVendorServiceListResponse>(
+      fetchVendorServiceListUrl(),
       {
         requiresAuth: false,
       }

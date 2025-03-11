@@ -1,52 +1,55 @@
 import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
-import { IOrder } from "@/constants";
+// import { IOrder } from "@/constants";
 import { FiEdit } from "react-icons/fi";
+import { IVendorServiceListResponseData } from "@/services";
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: IOrder[];
+  paginatedProducts: IVendorServiceListResponseData[];
 }
 
 export function TableComponent({ paginatedProducts }: TableProps) {
   return (
     <Table
       headerStyles={{
-        "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
-        "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Total: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        "ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Service": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Category": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Sub Services": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Duration": "min-w-[10rem] 2xl:min-w-[15vw]",
+        "Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+         "Cost": "min-w-[10rem] 2xl:min-w-[10vw]",
+       
+        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
-        "Order ID",
-        "Customer",
-        "Product(S)",
-        "Quantity",
-        "Order Date",
-        "Delivery Status",
-        "Total",
-        "Payment Status",
-        "Action",
+        "ID",
+        "Service",
+        "Category",
+        "Sub Services",
+        "Duration",
+        "Status",
+        "Cost",
+       "Action",
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         switch (header) {
-          case "Order ID":
+          case "ID":
             return item.id;
-          case "Customer":
-            return item.customer;
-          case "Product(S)":
-            return item.products;
-          case "Quantity":
+          case "Service":
+            return item.service;
+          case "Category":
+            return item.category;
+          case "Sub Services":
             return item.quantity;
-          case "Order Date":
+          case "Duration":
             return item.orderDate;
-          case "Delivery Status":
+          case " Status":
+             return item.status;
+              case " Cost":
+
             return (
               <span
                 className={
@@ -71,7 +74,7 @@ export function TableComponent({ paginatedProducts }: TableProps) {
                     : "text-red-500"
                 }
               >
-                {item.paymentStatus}
+                {item?.paymentStatus}
               </span>
             );
           case "Action":

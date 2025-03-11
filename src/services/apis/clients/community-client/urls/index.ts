@@ -64,3 +64,9 @@ export const fetchProductDetailsUrl = (id: string) => `/products/${id}/details`;
 
 export const fetchProductFilterUrl = (id: string) =>
   `/products/productFilter?${id}`;
+
+export const fetchProductManagementListUrl = () => "/products/listing";
+
+export const fetchVendorServiceListUrl = () => "/admin/services";
+
+

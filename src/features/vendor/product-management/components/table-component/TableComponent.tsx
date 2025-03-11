@@ -1,20 +1,21 @@
 import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
-import { IOrder } from "@/constants";
+// import { IOrder } from "@/constants";
 import { FiEdit } from "react-icons/fi";
 import { MdDeleteOutline } from "react-icons/md";
+import { IProductManagementListResponseData } from "@/services";
 
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: IOrder[];
+  paginatedProducts: IProductManagementListResponseData[];
 }
 
 export function TableComponent({ paginatedProducts }: TableProps) {
   return (
     <Table
       headerStyles={{
-        "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
         "Customer": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -25,55 +26,59 @@ export function TableComponent({ paginatedProducts }: TableProps) {
         "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
-        "Order ID",
-        "Customer",
-        "Product(S)",
+        "Product ID",
+        "Product Name",
+        "Category",
         "Quantity",
-        "Order Date",
-        "Delivery Status",
-        "Total",
-        "Payment Status",
+        "Price",
+        "Offers",
+        " Date Added",
+        "Status",
         "Action",
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         switch (header) {
-          case "Order ID":
+          case "Product ID":
             return item.id;
-          case "Customer":
-            return item.customer;
-          case "Product(S)":
-            return item.products;
+          case "Product Name":
+            return item.name;
+          case "Category":
+            return item.category;
           case "Quantity":
             return item.quantity;
-          case "Order Date":
-            return item.orderDate;
-          case "Delivery Status":
+          case "Price":
+            return item.price;
+              case "Offers":
+            return item.discount;
+             case "Date Added":
+            return item.created_at;
+            case "Status":
             return (
               <span
                 className={
-                  item.deliveryStatus === "Delivered"
+                  item.status === "Delivered"
                     ? "text-green-500"
-                    : item.deliveryStatus === "Cancelled"
+                    : item.status === "Cancelled"
                     ? "text-red-500"
                     : "text-yellow-500"
                 }
               >
-                {item.deliveryStatus}
+                {item.status}
               </span>
             );
           case "Total":
-            return `$${item.total}`;
+            return `$${item.offer}`;
           case "Payment Status":
             return (
               <span
                 className={
-                  item.paymentStatus === "Paid"
+                  item.offer === "Paid"
                     ? "text-green-500"
                     : "text-red-500"
                 }
               >
-                {item.paymentStatus}
+                {item.discount}
               </span>
             );
           case "Action":

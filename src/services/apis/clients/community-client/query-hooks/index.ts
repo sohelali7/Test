@@ -19,3 +19,5 @@ export { useProductListingQuery } from "./useProductListingQuery";
 export { useProductDetailsQuery } from "./useProductDetailsQuery";
 export { useProductFilterQuery } from "./useProductFilterQuery";
 export { useClothingQuery } from "./useClothingQuery";
+export { useProductManagementListQuery } from "./useProductManagementListQuery";
+export { useVendorServiceListQuery } from "./useVendorServiceListQuery";

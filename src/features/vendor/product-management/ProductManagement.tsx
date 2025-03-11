@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { productData } from "@/constants";
+// import { productData } from "@/constants";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
+import { useProductManagementListQuery } from "@/services";
 
 /**
  * ProductManagement Component
@@ -15,6 +16,13 @@ import { VendorHeadingTitle } from "@/components";
  * - Exports filtered products as a JSON file.
  */
 export function ProductManagement() {
+
+  const { isError, isLoading, data } = useProductManagementListQuery();
+    
+    const serviceData = data ?? []; // Ensure it's always an array
+    const hasNoData = serviceData.length === 0;
+    const shouldRenderFallback = isLoading || isError || hasNoData;
+    console.log(shouldRenderFallback);
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -28,19 +36,19 @@ export function ProductManagement() {
 
   const filteredProducts = useMemo(
     () =>
-      productData.filter((product) =>
+      serviceData.filter((product) =>
         filters.search
-          ? product.customer
+          ? product.id
               .toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            product.category
+            product.name
               ?.toLowerCase()
               .includes(filters.search.toLowerCase()) ||
             product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            product.orderDate.includes(filters.search)
+            product.created_at.includes(filters.search)
           : true
       ),
-    [filters]
+    [serviceData,filters]
   );
   const paginatedProducts = useMemo(
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
