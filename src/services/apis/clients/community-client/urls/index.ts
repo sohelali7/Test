@@ -69,4 +69,7 @@ export const fetchProductManagementListUrl = () => "/products/listing";
 
 export const fetchVendorServiceListUrl = () => "/admin/services";
 
+export const postCreateServicesUrl = () => "/";
+
+export const postCreateVendorProductUrl = () => "/";
 

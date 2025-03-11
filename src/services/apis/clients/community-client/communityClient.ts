@@ -26,6 +26,10 @@ import {
   IClothingResponse,
   IProductManagementListResponse,
   IVendorServiceListResponse,
+  ICreateServicesPayload,
+  ICreateVendorServicesResponse,
+  ICreateVendorProductPayload,
+  ICreateVendorProductResponse,
 } from "./types";
 
 import {
@@ -56,6 +60,8 @@ import {
   fetchClothingListUrl,
   fetchProductManagementListUrl,
   fetchVendorServiceListUrl,
+  postCreateServicesUrl,
+  postCreateVendorProductUrl,
 } from "./urls";
 
 /**
@@ -523,6 +529,38 @@ export class CommunityClient extends ApiClient {
     }
 
     return response?.data?.data;
+  };
+
+  public postCreateVendorServices = async (payload: ICreateServicesPayload) => {
+    const response = await this.post<
+      ICreateVendorServicesResponse,
+      ICreateServicesPayload
+    >(postCreateServicesUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateVendorProduct = async (
+    payload: ICreateVendorProductPayload
+  ) => {
+    const response = await this.post<
+      ICreateVendorProductResponse,
+      ICreateVendorProductPayload
+    >(postCreateVendorProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
   };
 }
 

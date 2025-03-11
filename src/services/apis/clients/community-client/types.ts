@@ -425,3 +425,49 @@ export interface IVendorServiceListResponse {
   message: string;
   data: IVendorServiceListResponseData[];
 }
+ 
+export interface ICreateVendorServicesResponseData {
+  orderNumber: string;
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+  customerId: string;
+}
+
+export interface ICreateVendorServicesResponse {
+  status: string;
+  message: string;
+  data: ICreateVendorServicesResponseData;
+}
+
+export interface ICreateServicesPayload {
+  userType: string;
+  // guestUser?: ICreateProductGuestDetail;
+  customerId?: string;
+  // orderItems: ICreateProductOrderItem[];
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+}
+
+export interface ICreateVendorProductResponseData {
+  orderNumber: string;
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+  customerId: string;
+}
+export interface ICreateVendorProductResponse {
+  status: string;
+  message: string;
+  data: ICreateVendorProductResponseData;
+}
+export interface ICreateVendorProductPayload {
+  userType: string;
+  // guestUser?: ICreateProductGuestDetail;
+  customerId?: string;
+  // orderItems: ICreateProductOrderItem[];
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+}

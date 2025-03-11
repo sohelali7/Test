@@ -21,3 +21,5 @@ export { useProductFilterQuery } from "./useProductFilterQuery";
 export { useClothingQuery } from "./useClothingQuery";
 export { useProductManagementListQuery } from "./useProductManagementListQuery";
 export { useVendorServiceListQuery } from "./useVendorServiceListQuery";
+export { useCreateVendorServicesMutation } from "./useCreateVendorServicesMutation";
+export { useCreateVendorProductMutation } from "./useCreateVendorProductMutation";
