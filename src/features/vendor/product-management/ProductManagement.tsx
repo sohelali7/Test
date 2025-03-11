@@ -7,9 +7,9 @@ import { useProductManagementListQuery } from "@/services";
 
 /**
  * ProductManagement Component
- * 
+ *
  * This component manages the inventory data, including filtering, pagination, and exporting data.
- * 
+ *
  * Features:
  * - Filters products based on search input.
  * - Paginates the product list.

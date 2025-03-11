@@ -97,6 +97,8 @@ export function VendorServices() {
           { label: "Dashboard", href: "#" },
           { label: "Services" },
         ]}
+        showButton={true}
+        buttonTitle="Add Services"
       />
       <div className="bg-white rounded-lg shadow-md p-5">
         <Filters

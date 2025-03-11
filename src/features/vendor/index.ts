@@ -5,4 +5,6 @@ export * from "./order-management"
 export * from "./vendor-services"
 export * from "./dashboard-count";
 export * from "./order-details";
+export * from "./dashboard-count"
+export * from "./product-management-form"
 export * from "./booking-details";
