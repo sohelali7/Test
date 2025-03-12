@@ -13,7 +13,8 @@ export const Icons = [
   { component: InstagramIcon, props: { fill: "black", width: 20, height: 20 } },
 ];
 
-export const product = {
+export const productImageData = {
+  id:2,
   name: "Chinese Cabbage",
   price: 17.28,
   oldPrice: 48.0,

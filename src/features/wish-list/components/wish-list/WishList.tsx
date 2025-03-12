@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { Button, Table } from "@/components";
 import { Icons } from "@/constants";
@@ -8,14 +8,14 @@ import { MdOutlineCancel } from "react-icons/md";
 
 /**
  * WishList Component
- * 
+ *
  * This component fetches and displays a user's wishlist.
  * It renders a table with product details, including:
  * - Product image and name
  * - Price
  * - Stock status
  * - Actions (Add to Cart & Remove from Wishlist)
- * 
+ *
  * Additionally, it includes a section for sharing the wishlist via social media icons.
  */
 export function WishList() {
@@ -24,17 +24,16 @@ export function WishList() {
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
-  console.log("->>>>>>>>>>>>>>>>>>>.", data);
 
   return (
     <div className="space-y-4">
       {/* Table Component displaying wishlist items */}
       <Table
         headerStyles={{
-          PRODUCTS: "min-w-[14rem] 2xl: min-w-[20vw]",
-          PRICE: "min-w-[10rem] 2xl: min-w-[12vw]",
+          "PRODUCTS": "min-w-[14rem] 2xl: min-w-[20vw]",
+          "PRICE": "min-w-[10rem] 2xl: min-w-[12vw]",
           "STOCK STATUS": "min-w-[15rem] 2xl: min-w-[14vw]",
-          Action: "min-w-[12rem] 2xl: min-w-[8vw]",
+          "Action": "min-w-[12rem] 2xl: min-w-[8vw]",
         }}
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
         data={data || []}
@@ -84,7 +83,7 @@ export function WishList() {
           }
         }}
       />
-      
+
       {/* Share Wishlist Section */}
       <div className="flex flex-col md:flex-row gap-2 items-start md:items-center py-4 2xl:py-[1vw]">
         <h2 className="text-lg 2xl:text-[1.5vw] font-semibold">Share :</h2>
