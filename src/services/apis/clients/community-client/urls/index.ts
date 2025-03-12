@@ -1,11 +1,15 @@
-interface ILoginWithEmailAndPasswordUrlOptions {
-  tenantName: string;
-  policyName: string;
-}
-// TODO: replace with our own urls.
 /**
- * Endpoint to be consumed by the user to login with their email and password
- * using the Azure B2C service.
+ * Interface defining the options required to generate the Azure B2C login URL.
+ */
+interface ILoginWithEmailAndPasswordUrlOptions {
+  tenantName: string; // Name of the Azure B2C tenant
+  policyName: string; // Name of the authentication policy
+}
+
+/**
+ * Generates the login URL for Azure B2C authentication using email and password.
+ * @param {ILoginWithEmailAndPasswordUrlOptions} options - Object containing tenantName and policyName.
+ * @returns {string} The complete Azure B2C login URL.
  */
 export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
   tenantName,
@@ -13,54 +17,171 @@ export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
 }: ILoginWithEmailAndPasswordUrlOptions) =>
   `https://${tenantName}.b2clogin.com/${tenantName}.onmicrosoft.com/oauth2/v2.0/token?p=${policyName}`;
 
-
+/**
+ * Fetches the URL to retrieve all product categories.
+ * @returns {string} API endpoint for fetching categories.
+ */
 export const fetchAllCategoryUrl = () => '/admin/categories';
 
-// export const fetchAllSubCategoryUrl = () => `/admin/subcategories`;
-
+/**
+ * Fetches the URL to retrieve all subcategories.
+ * @returns {string} API endpoint for fetching subcategories.
+ */
 export const fetchAllSubCategoryUrl = () => `/admin/subcategories`;
 
+/**
+ * Fetches the URL to retrieve a single subcategory by ID.
+ * @param {string} id - The ID of the subcategory.
+ * @returns {string} API endpoint for fetching a specific subcategory.
+ */
 export const fetchSingleSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`;
 
+/**
+ * Fetches the URL to retrieve featured products.
+ * @returns {string} API endpoint for fetching featured products.
+ */
 export const fetchAllFeatureProductsUrl = () => '/getFeatureProducts';
 
+/**
+ * Fetches the URL to retrieve all offers.
+ * @returns {string} API endpoint for fetching offers.
+ */
 export const fetchAllOfferUrl = () => '/offers';
 
+/**
+ * Fetches the URL to retrieve all services.
+ * @returns {string} API endpoint for fetching services.
+ */
 export const fetchAllServicesUrl = () => "/admin/services";
 
+/**
+ * Fetches the URL to retrieve new arrivals products.
+ * @returns {string} API endpoint for fetching new arrival products.
+ */
 export const fetchAllNewArrivalsProductsUrl = () => '/getNewArrivalsProducts';
 
+/**
+ * Fetches the URL to retrieve trending products.
+ * @returns {string} API endpoint for fetching trending products.
+ */
 export const fetchAllTrendingProductsUrl = () => '/getTrendingProducts';
 
+/**
+ * Fetches the URL to retrieve new arrival product list.
+ * @returns {string} API endpoint for fetching new arrival list.
+ */
 export const fetchNewArrivalListUrl = () => "/products/new-arrivals";
 
-export const fetchElectronicRangeListUrl= () =>'/products/electronics'
+/**
+ * Fetches the URL to retrieve electronic range products.
+ * @returns {string} API endpoint for fetching electronic products.
+ */
+export const fetchElectronicRangeListUrl = () => '/products/electronics';
 
-export const fetchQuickLinkListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve quick links.
+ * @returns {string} API endpoint for fetching quick links.
+ */
+export const fetchQuickLinkListUrl = () => '/';
 
-export const fetchSupportDeskListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve support desk details.
+ * @returns {string} API endpoint for fetching support desk information.
+ */
+export const fetchSupportDeskListUrl = () => '/';
 
-export const fetchInfoHomeListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve home page information.
+ * @returns {string} API endpoint for fetching home info.
+ */
+export const fetchInfoHomeListUrl = () => '/';
 
-export const fetchOrderHistoryListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve order history.
+ * @returns {string} API endpoint for fetching order history.
+ */
+export const fetchOrderHistoryListUrl = () => '/';
 
-export const fetchLimitedEditionListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve limited edition products.
+ * @returns {string} API endpoint for fetching limited edition products.
+ */
+export const fetchLimitedEditionListUrl = () => '/';
 
-export const fetchUltimateFashionListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve ultimate fashion products.
+ * @returns {string} API endpoint for fetching ultimate fashion products.
+ */
+export const fetchUltimateFashionListUrl = () => '/';
 
+/**
+ * Fetches the URL to retrieve wishlist items.
+ * @returns {string} API endpoint for fetching wishlist.
+ */
 export const fetchWishListUrl = () => "/favorites";
 
-export const fetchClothingListUrl = () =>'/products/clothing'
+/**
+ * Fetches the URL to retrieve clothing products.
+ * @returns {string} API endpoint for fetching clothing products.
+ */
+export const fetchClothingListUrl = () => '/products/clothing';
 
+/**
+ * Fetches the URL to retrieve sub-services by ID.
+ * @param {string} id - The ID of the sub-service.
+ * @returns {string} API endpoint for fetching sub-services.
+ */
 export const fetchSubServicesUrl = (id: string) => `/admin/sub-services/${id}`;
 
+/**
+ * Fetches the URL to retrieve packages by ID.
+ * @param {string} id - The ID of the package.
+ * @returns {string} API endpoint for fetching packages.
+ */
 export const fetchPackagesUrl = (id: string) => `/admin/packages/${id}`;
 
-export const fetchFreshPicksListUrl = () =>'/'
+/**
+ * Fetches the URL to retrieve fresh picks.
+ * @returns {string} API endpoint for fetching fresh picks.
+ */
+export const fetchFreshPicksListUrl = () => '/';
 
+/**
+ * Fetches the URL to retrieve the product listing.
+ * @returns {string} API endpoint for fetching product listings.
+ */
 export const fetchProductListingUrl = () => "/products/listing";
 
+/**
+ * Fetches the URL to retrieve product details by ID.
+ * @param {string} id - The ID of the product.
+ * @returns {string} API endpoint for fetching product details.
+ */
 export const fetchProductDetailsUrl = (id: string) => `/products/${id}/details`;
 
-export const fetchProductFilterUrl = (id: string) =>
-  `/products/productFilter?${id}`;
+/**
+ * Fetches the URL to filter products by ID.
+ * @param {string} id - The ID of the product filter.
+ * @returns {string} API endpoint for filtering products.
+ */
+export const fetchProductFilterUrl = (id: string) => `/products/productFilter?${id}`;
+
+/**
+ * Fetches the URL for posting a new admin product category.
+ * @returns {string} API endpoint for creating a new category.
+ */
+export const postAdminProductCategoryUrl = () => `/admin/categories`;
+
+/**
+ * Fetches the URL to add or remove a product from the wishlist.
+ * @returns {string} API endpoint for modifying the wishlist.
+ */
+export const postAddRemoveWishListUrl = () => `/favorites/addRemoveFavorite`;
+
+/**
+ * Fetches the URL to authenticate and login a user.
+ * @returns {string} API endpoint for user login.
+ */
+export const loginUrl = () => "/auth/login";
+
+export const fetchVendorInventoryUrl = () => '/vendor/get-inventory';

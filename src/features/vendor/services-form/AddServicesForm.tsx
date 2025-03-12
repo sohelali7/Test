@@ -2,29 +2,9 @@
 
 import { useState } from "react";
 import { VendorHeadingTitle } from "@/components";
-import {
-  GeneralInformation,
-  AddPackages,
-  ProductImages,
-} from "./components";
+import { AddPackages, GeneralInformation, ProductImages } from "./components";
+import { ProductFormData } from "@/constants/services";
 
-/**x
- * Interface for the product form data
- */
-export interface ProductFormData {
-  productName: string;
-  brand: string;
-  sku: string;
-  description: string;
-  price: string;
-  discount: string;
-  tax: string;
-  finalPrice: string;
-  stockQuantity: string;
-  lowStockAlert: string;
-  weight: string;
-  shippingCharges: string;
-}
 
 /**
  * Main Add Product Form Component
@@ -56,10 +36,10 @@ export function AddServicesForm() {
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
-        title="Add Product"
+        title="Add Service"
         breadcrumbs={[
           { label: "Dashboard", href: "/vendor" },
-          { label: "Add Product" },
+          { label: "Add Service " },
         ]}
         showButton={true}
         buttonTitle="Save"

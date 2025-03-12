@@ -9,30 +9,13 @@ import {
   PricingDiscounts,
   ProductImages,
 } from "./components";
-
-/**x
- * Interface for the product form data
- */
-export interface ProductFormData {
-  productName: string;
-  brand: string;
-  sku: string;
-  description: string;
-  price: string;
-  discount: string;
-  tax: string;
-  finalPrice: string;
-  stockQuantity: string;
-  lowStockAlert: string;
-  weight: string;
-  shippingCharges: string;
-}
+import { IProductFormData } from "@/constants/product-management-form";
 
 /**
  * Main Add Product Form Component
  */
 export function AddProductForm() {
-  const [formData, setFormData] = useState<ProductFormData>({
+  const [formData, setFormData] = useState<IProductFormData>({
     productName: "",
     brand: "",
     sku: "",

@@ -1,11 +1,20 @@
 "use client";
 import { useMemo, useState } from "react";
-import { productData } from "@/constants";
+// import { productData } from "@/constants";
 import { Filters, TableComponent } from "./components";
 import { Pagination, VendorHeadingTitle } from "@/components";
+import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 
 export function InventoryManagement() {
+  const { isError, isLoading, data } = useVendorInventoryQuery();
+  
+  // Ensure data is always an array
+  const serviceData = data ?? [];
+  const hasNoData = serviceData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
   const [filters, setFilters] = useState({
+
     Orderid: "",
     Customer: "",
     category: "",
@@ -19,23 +28,23 @@ export function InventoryManagement() {
 
   // Filtering logic
   const filteredProducts = useMemo(() => {
-    return productData.filter((product) =>
+    return serviceData?.filter((product) =>
       filters.search
-        ? product.customer
+        ? product.productName
             .toLowerCase()
             .includes(filters.search.toLowerCase()) ||
-          product.category
-            ?.toLowerCase()
+          product?.categories
+            ?.toLowerCase() 
             .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product.orderDate.includes(filters.search)
+          product.supplier.includes(filters.search)
         : true
     );
-  }, [filters]);
+  }, [serviceData,filters]);
 
   // Pagination logic
   const paginatedProducts = useMemo(() => {
-    return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
+    return filteredProducts?.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
 
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
