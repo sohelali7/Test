@@ -36,6 +36,10 @@ import {
   ICreateProductCategoryPayload,
   ICreateProductCategoryResponse,
   ILoginUserResponse,
+  ICreateSupportPayload,
+  IVendorSupportListResponse,
+  IVendorBrandListResponse,
+  ICreateSupportResponseData,
 } from "./types";
 
 import {
@@ -72,6 +76,9 @@ import {
   fetchVendorInventoryUrl,
   postAdminProductCategoryUrl,
   loginUrl,
+  postCreateSupportUrl,
+  fetchVendorSupportListUrl,
+  fetchVendorBrandListUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -585,13 +592,14 @@ export class CommunityClient extends ApiClient {
       ICreateVendorProductResponse,
       ICreateVendorProductPayload
     >(postCreateVendorProductUrl(), payload, {
-
-         requiresAuth: false,
+      requiresAuth: false,
     });
 
     if (!response?.success) {
       throw response?.errorData;
-    } return response?.data;}
+    }
+    return response?.data;
+  };
   //  * This fetches all the previously raised user profile.
   //  */
   public postAdminProductCategory = async (
@@ -631,13 +639,61 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
- public fetchVendorInventoryList = async () => {
-    const response = await this.get<IVendorInventoryResponse>(fetchVendorInventoryUrl(), {
-      requiresAuth: false,
-    });
+  public fetchVendorInventoryList = async () => {
+    const response = await this.get<IVendorInventoryResponse>(
+      fetchVendorInventoryUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data?.data;
+  };
+
+  public postCreateSupport = async (payload: ICreateSupportPayload) => {
+    const response = await this.post<
+      ICreateSupportResponseData,
+      ICreateSupportPayload
+    >(postCreateSupportUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetchSupportList = async () => {
+    const response = await this.get<IVendorSupportListResponse>(
+      fetchVendorSupportListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchBrandList = async () => {
+    const response = await this.get<IVendorBrandListResponse>(
+      fetchVendorBrandListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
     return response?.data?.data;
   };
 }

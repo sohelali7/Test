@@ -27,3 +27,6 @@ export {useAddRemoveFavoriteMutation} from "./useAddRemoveFavoriteMutation"
 export {useCreateProductCategoryMutation} from "./useCreateProductCategoryMutation"
 export {useLoginMutation} from "./useLoginMutation"
 export { useVendorInventoryQuery } from "./useVendorInventoryQuery";
+export { useCreateSupportMutation } from "./useCreateSupportMutation";
+export { useVendorSupportQuery } from "./useVendorSupportQuery";
+export { useVendorBrandQuery } from "./useVendorBrandQuery";

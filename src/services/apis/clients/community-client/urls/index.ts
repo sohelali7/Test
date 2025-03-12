@@ -196,3 +196,9 @@ export const postAddRemoveWishListUrl = () => `/favorites/addRemoveFavorite`;
 export const loginUrl = () => "/auth/login";
 
 export const fetchVendorInventoryUrl = () => '/vendor/get-inventory';
+
+export const postCreateSupportUrl = () => "/support";
+
+export const fetchVendorSupportListUrl = () => "/support";
+
+export const fetchVendorBrandListUrl = () => "/vendor/brand";

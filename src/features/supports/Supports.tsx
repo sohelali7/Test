@@ -1,6 +1,8 @@
 "use client";
 
-import { Button, Dropdown, InputField, VendorHeadingTitle } from "@/components";
+import {Button, Dropdown, InputField, VendorHeadingTitle } from "@/components";
+import { ICreateSupportPayload, ICreateSupportResponseData, useCreateSupportMutation } from "@/services";
+import { IApiError } from "@/utils";
 import React, { useState } from "react";
 
 /**
@@ -23,14 +25,32 @@ interface FormData {
  *
  * @returns {JSX.Element} The rendered Support form component.
  */
-export function Supports() {
-  // State to manage form data
-  const [formData, setFormData] = useState<FormData>({
+
+const initialFormValues= {
     fullName: "",
     email: "",
     mobile: "",
     subject: "",
     message: "",
+  }
+export function Supports() {
+
+  
+  // State to manage form data
+  const [formData, setFormData] = useState<FormData>(initialFormValues);
+
+  const handleCreateSupportSuccessCallback=(data:ICreateSupportResponseData)=>{
+    console.log(data)
+    setFormData(initialFormValues)
+  }
+
+  const handleCreateSupportErrorCallback=(error:IApiError)=>{
+    console.log(error)
+  }
+
+  const {  isPending, onCreateSupport } = useCreateSupportMutation({
+    onSuccessCallback:handleCreateSupportSuccessCallback,
+    onErrorCallback:handleCreateSupportErrorCallback
   });
 
   /**
@@ -49,9 +69,16 @@ export function Supports() {
    *
    * @param {React.FormEvent<HTMLFormElement>} e - The form submission event.
    */
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Form Data Submitted:", formData);
+  const handleSubmit = () => {  
+     const body:ICreateSupportPayload ={
+      fullName:formData.fullName,
+      email:formData.email,
+      mobile:formData.mobile,
+      subject:formData.subject,
+      message:formData.message
+           }
+    console.log("Form Data Submitted:", body);
+    onCreateSupport(body);
   };
 
   return (
@@ -59,6 +86,7 @@ export function Supports() {
       <VendorHeadingTitle
         title="Supports"
         breadcrumbs={[{ label: "Dashboard", href: "#" }, { label: "Supports" }]}
+        
       />
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
@@ -102,11 +130,12 @@ export function Supports() {
               <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
                 Mobile
               </label>
-              <Dropdown
-                options={[""]}
-                onSelect={() => console.log()}
-                placeholder="Select category"
-              />
+             <Dropdown
+  options={["Option 1", "Option 2"]}
+  onSelect={(selected) => setFormData({ ...formData, mobile: selected })}
+  placeholder="Select category"
+/>
+
             </div>
           </div>
 
@@ -146,6 +175,8 @@ export function Supports() {
             <Button
               customeclass=""
               variant="purple"
+              onClick={handleSubmit}
+              disabled={isPending}
               title="send"
               heightClass="h-[3rem] 2xl:h-[3vw]"
               widthClass="w-[8rem] 2xl:w-[9vw]"

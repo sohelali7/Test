@@ -20,6 +20,7 @@ interface PageHeaderProps {
   showButton?: boolean; // Determines whether the button should be displayed
   buttonTitle?: string; // Custom title for the button
   onClick?: () => void; // Function to handle button click
+  disabled?:boolean
 }
 
 /**
@@ -37,6 +38,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
   showButton,
   buttonTitle,
   onClick,
+  disabled=false
 }) => {
   return (
     <div className=" flex justify-between items-center">
@@ -74,7 +76,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
       <div>
         {/* Button (only shown if showButton is true) */}
         {showButton && (
-          <Button customeclass="" variant="purple" title={buttonTitle} onClick={onClick} />
+          <Button disabled={disabled}  customeclass="" variant="purple" title={buttonTitle} onClick={onClick} />
         )}
         
     </div>

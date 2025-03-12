@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useProductManagementListQuery } from "@/services";
+import { useRouter } from "next/navigation";
 
 /**
  * ProductManagement Component
@@ -16,7 +17,7 @@ import { useProductManagementListQuery } from "@/services";
  * - Exports filtered products as a JSON file.
  */
 export function ProductManagement() {
-
+  const route = useRouter()
   const { isError, isLoading, data } = useProductManagementListQuery();
     
     const serviceData = data ?? []; // Ensure it's always an array
@@ -89,7 +90,8 @@ export function ProductManagement() {
     a.click();
     URL.revokeObjectURL(url);
   };
-
+ const handleNavigate=()=>{
+ route.push("/vendor/add-product")}
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
        {/* Page Title and Breadcrumbs */}
@@ -99,6 +101,9 @@ export function ProductManagement() {
                 { label: "Dashboard", href: "#" },
                 { label: "Product Management", },
               ]}
+               showButton={true}
+              buttonTitle="Add Product"
+              onClick={handleNavigate}
             />
               {/* Main Content Section */}
       <div className="bg-white rounded-lg shadow-md p-5">

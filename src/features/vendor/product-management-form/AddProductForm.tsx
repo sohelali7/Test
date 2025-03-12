@@ -10,11 +10,13 @@ import {
   ProductImages,
 } from "./components";
 import { IProductFormData } from "@/constants/product-management-form";
+import { useVendorBrandQuery } from "@/services";
+
 
 /**
  * Main Add Product Form Component
  */
-export function AddProductForm() {
+export function AddProductForm() {   
   const [formData, setFormData] = useState<IProductFormData>({
     productName: "",
     brand: "",
@@ -37,6 +39,26 @@ export function AddProductForm() {
   const handleSave = () => {
     console.log("Saving Product:", formData);
   };
+    /* Fetching categories */
+      const {
+        isError,
+        isLoading,
+        data,
+      } = useVendorBrandQuery();
+    
+      const hasNoData = !data || data.length === 0;
+      const categoryShouldRenderFallback =
+        isLoading || isError || hasNoData;
+      console.log(categoryShouldRenderFallback);
+  
+      const handleSelectBrand = (value: string) => {
+      const findBrandId = data?.find((item) => item.name === value);
+      if (findBrandId) {
+        const categoryId = findBrandId?.id;
+        setFormData((prevState) => ({ ...prevState, category: categoryId }));
+      }
+    };
+     const brandfilterData = data?.map((item) => item.name);
 
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
@@ -60,7 +82,7 @@ export function AddProductForm() {
 
         <div className="my-2">
           {/* General Information */}
-          <GeneralInformation formData={formData} handleChange={handleChange} />
+          <GeneralInformation description={formData.description} productName={formData.productName}   brandData={brandfilterData||[]} handleSelectBrand={handleSelectBrand}  handleChange={handleChange} />
         </div>
         <div className="my-2">
           {/* Pricing & Discounts */}

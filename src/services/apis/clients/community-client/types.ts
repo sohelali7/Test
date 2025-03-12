@@ -564,3 +564,59 @@ export interface IVendorInventoryResponse {
   success: true;
   data: TVendorInventoryResponseData[];
 }
+
+export type ICreateSupportResponseData = {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface IGetSupportResponse {
+  status: boolean;
+  message: string;
+  data: ICreateSupportResponseData[];
+}
+export interface ICreateSupportResponse {
+  status: boolean;
+  message: string;
+  data: ICreateSupportResponseData;
+}
+export interface ICreateSupportPayload {
+  fullName: string,
+  email: string,
+  mobile: string,
+  subject: string,
+  message: string
+}
+
+export type ISupportListResponseData = {
+  id: string;
+  fullName:string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+ 
+};
+export interface IVendorSupportListResponse {
+  status: boolean;
+  message: string;
+  data: ISupportListResponseData[];
+}
+
+export type IVendorBrandListResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  logo: string;
+  
+};
+
+export interface IVendorBrandListResponse {
+  status: boolean;
+  message: string;
+  data: IVendorBrandListResponseData[];
+}
