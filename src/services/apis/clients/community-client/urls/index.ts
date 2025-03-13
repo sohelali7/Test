@@ -202,3 +202,13 @@ export const postCreateSupportUrl = () => "/support";
 export const fetchVendorSupportListUrl = () => "/support";
 
 export const fetchVendorBrandListUrl = () => "/vendor/brand";
+
+export const fetchVendorGetOrderListUrl = () => "/";
+
+export const fetchMyBookingListUrl = () => "/";
+
+export const postCreateAccountUrl = () => "/";
+
+export const postCreateServiceUrl = () => "/";
+
+export const postCreateProductUrl = () => "/";

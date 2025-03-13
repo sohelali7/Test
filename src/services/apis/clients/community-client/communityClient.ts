@@ -40,6 +40,14 @@ import {
   IVendorSupportListResponse,
   IVendorBrandListResponse,
   ICreateSupportResponseData,
+  IVendorGetOrderListResponse,
+  IMyBookingListResponse,
+  ICreateAccountPayload,
+  TCreateAccountResponseData,
+  ICreateServicePayload,
+  TCreateServiceResponseData,
+  ICreateProductPayload,
+  TCreateProductResponseData,
 } from "./types";
 
 import {
@@ -79,6 +87,11 @@ import {
   postCreateSupportUrl,
   fetchVendorSupportListUrl,
   fetchVendorBrandListUrl,
+  fetchVendorGetOrderListUrl,
+  fetchMyBookingListUrl,
+  postCreateAccountUrl,
+  postCreateServiceUrl,
+  postCreateProductUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -372,13 +385,12 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IInfoHomeResponse>(fetchInfoHomeListUrl(), {
       requiresAuth: false,
     });
-
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
+
   /**
    * This fetches the list of Order History on the Asrae Marketplace.
    */
@@ -389,11 +401,9 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
@@ -437,13 +447,12 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
+
   /**
    * This fetches the list of Packages List on the Asrae Marketplace.
    */
@@ -455,7 +464,6 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
@@ -473,6 +481,7 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
   /**
    * This fetches the list of Clothing List on the Asrae Marketplace.
    */
@@ -600,6 +609,7 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data;
   };
+
   //  * This fetches all the previously raised user profile.
   //  */
   public postAdminProductCategory = async (
@@ -695,6 +705,81 @@ export class CommunityClient extends ApiClient {
     }
 
     return response?.data?.data;
+  };
+
+  public fetchGetOrderList = async () => {
+    const response = await this.get<IVendorGetOrderListResponse>(
+      fetchVendorGetOrderListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchMyBookingList = async () => {
+    const response = await this.get<IMyBookingListResponse>(
+      fetchMyBookingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postCreateAccount = async (payload: ICreateAccountPayload) => {
+    const response = await this.post<
+      TCreateAccountResponseData,
+      ICreateAccountPayload
+    >(postCreateAccountUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateService = async (payload: ICreateServicePayload) => {
+    const response = await this.post<
+      TCreateServiceResponseData,
+      ICreateServicePayload
+    >(postCreateServiceUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateProduct = async (payload: ICreateProductPayload) => {
+    const response = await this.post<
+      TCreateProductResponseData,
+      ICreateProductPayload
+    >(postCreateProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
   };
 }
 

@@ -36,22 +36,50 @@ const initialFormValues= {
 export function Supports() {
 
   
-  // State to manage form data
-  const [formData, setFormData] = useState<FormData>(initialFormValues);
+ 
+  /**
+ * State to manage form data, initialized with default values.
+ */
+const [formData, setFormData] = useState<FormData>(initialFormValues);
 
-  const handleCreateSupportSuccessCallback=(data:ICreateSupportResponseData)=>{
-    console.log(data)
-    setFormData(initialFormValues)
-  }
+/**
+ * Callback function to handle successful support creation.
+ * 
+ * @param {ICreateSupportResponseData} data - The response data received after successfully creating support.
+ */
+const handleCreateSupportSuccessCallback = (data: ICreateSupportResponseData) => {
+  console.log(data);
+  
+  // Reset the form data to initial values after a successful operation
+  setFormData(initialFormValues);
+};
 
-  const handleCreateSupportErrorCallback=(error:IApiError)=>{
-    console.log(error)
-  }
 
-  const {  isPending, onCreateSupport } = useCreateSupportMutation({
-    onSuccessCallback:handleCreateSupportSuccessCallback,
-    onErrorCallback:handleCreateSupportErrorCallback
-  });
+  /**
+ * Callback function to handle errors during the support creation process.
+ * @param {IApiError} error - The error object returned from the API.
+ */
+const handleCreateSupportErrorCallback = (error: IApiError) => {
+    console.log(error);
+};
+
+/**
+ * Custom hook to create support using mutation.
+ * - `isPending`: Indicates whether the request is in progress.
+ * - `onCreateSupport`: Function to trigger the support creation process.
+ */
+const { isPending, onCreateSupport } = useCreateSupportMutation({
+    /**
+     * Callback function to execute upon a successful API response.
+     */
+    onSuccessCallback: handleCreateSupportSuccessCallback,
+
+    /**
+     * Callback function to execute upon an API error response.
+     */
+    onErrorCallback: handleCreateSupportErrorCallback
+});
+
 
   /**
    * Handles input changes and updates the form data state.
