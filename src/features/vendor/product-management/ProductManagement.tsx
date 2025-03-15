@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { productData } from "@/constants";
-import { Filters, Pagination, TableComponent } from "./components";
-import { VendorHeadingTitle } from "@/components";
+import {Filters, TableComponent } from "./components";
+import { Pagination, VendorHeadingTitle, } from "@/components";
 
 /**
  * ProductManagement Component
@@ -82,7 +82,7 @@ export function ProductManagement() {
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-        <TableComponent paginatedProducts={paginatedProducts} />
+        <TableComponent paginatedProducts={paginatedProducts}/>
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

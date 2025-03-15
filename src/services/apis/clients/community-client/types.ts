@@ -227,7 +227,7 @@ export interface IPackagesResponse {
 }
 
 export type IProductList = {
-  id:string;
+  id: string;
   rating: number;
   originalPrice: number;
   slug: ReactNode;
@@ -237,7 +237,7 @@ export type IProductList = {
   gallery: string[];
   price: string;
   name: string;
-}
+};
 
 export interface IPackagesResponse {
   status: boolean;
@@ -277,7 +277,7 @@ export interface IProductListingResponse {
 }
 
 export type IProductDetails = {
-  id:string
+  id: string;
   name: string;
   price: number;
   oldPrice: number;
@@ -303,8 +303,6 @@ export type IProductDetails = {
   href: string;
 };
 
-
-
 export interface IProductDetailsResponse {
   status: boolean;
   message: string;
@@ -327,7 +325,6 @@ export type IProductFilter = {
   quantity: number;
   status: string;
   updated_at: string;
-
 };
 
 export interface IProductFilterResponse {
@@ -347,8 +344,6 @@ export interface IOfferResponse {
   success: true;
   data: IOfferResponse;
 }
-  
-
 
 export type TClothingProduct = {
   id: string;
@@ -384,7 +379,6 @@ export type ICreateProductCategoryResponseData = {
   id: string;
   name: string;
   image: string[];
-  href: string;
 };
 
 export interface ICreateProductCategoryResponse {
@@ -393,8 +387,8 @@ export interface ICreateProductCategoryResponse {
   data: ICreateProductCategoryResponseData;
 }
 
-export interface ICreateProductCategoryPayload{
-  name: string
+export interface ICreateProductCategoryPayload {
+  name: string;
 }
 
 export type ICreateWishListResponseData = {
@@ -411,12 +405,10 @@ export interface ICreateWishListResponse {
   message: string;
   data: ICreateWishListResponseData;
 }
-export interface ICreateWishListPayload{
-  productId : string,
-   action: string
+export interface ICreateWishListPayload {
+  productId: string;
+  action: string;
 }
-
-
 
 export interface ILoginPayload {
   email: string;
@@ -425,41 +417,51 @@ export interface ILoginPayload {
 
 export interface ILoginUserResponse {
   status: string;
-  access_token:string; 
-  refresh_token:string;
+  access_token: string;
+  refresh_token: string;
 }
-  
+
 export type TVendorInventoryResponseData = {
-  id:string
+  id: string;
   productName: string;
-  price: number;
-  oldPrice: number;
-  discount: number;
-  stockStatus: string;
-  sku: string;
-  rating: number;
-  review: number;
-  brand: string;
-  images: string[];
-  description: string;
-  categories: string;
-  tags: string[];
-  originalPrice: number;
-  slug: ReactNode;
-  created_at: string;
-  isApproved: boolean;
-  isFeatured: boolean;
-  isFavorite: boolean;
-  quantity: number;
+  categoryId: string;
+  subcategoryId: string;
+  stockQuantity: number;
+  unitPrice: number;
+  totalValue: number;
+  supplier: string;
   status: string;
-  updated_at: string;
-  supplier: string
-  unitPrice: number
-  totalValue:number
 };
 export interface IVendorInventoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: TVendorInventoryResponseData[];
+}
+
+export interface IAddVendorInventoryResponse {
+  status: string;
+  message: string;
+  data: TVendorInventoryResponseData;
+}
+
+export interface IVendorInventoryResponsePayload {
+  productName: string;
+  categoryId: string;
+  category: string;
+  subcategoryId: string;
+  stockQuantity: number;
+  unitPrice: number;
+  totalValue: number;
+  supplier: string;
+  status: string;
+}
+
+export interface IUpdateInventoryResponsePayload {
+  id: string;
+  payload: IVendorInventoryResponsePayload;
+}
+
+export interface IDeleteProductResponse {
+  status: string;
+  message: string;
 }

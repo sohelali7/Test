@@ -30,6 +30,10 @@ import {
   ICreateWishListPayload,
   ILoginUserResponse,
   IVendorInventoryResponse,
+  IVendorInventoryResponsePayload,
+  IAddVendorInventoryResponse,
+  IDeleteProductResponse,
+  IUpdateInventoryResponsePayload,
 } from "./types";
 
 import {
@@ -62,6 +66,10 @@ import {
   loginUrl,
   postAddRemoveWishListUrl,
   fetchVendorInventoryUrl,
+  postVendorInventoryUrl,
+  deleteVendorInventoryUrl,
+  putVendorInventoryUrl,
+  fetchVendorInventoryDetailsbyIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -532,7 +540,7 @@ export class CommunityClient extends ApiClient {
     >(postAddRemoveWishListUrl(), payload, {
       requiresAuth: true,
     });
-
+    console.log("response::::", response);
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -542,14 +550,84 @@ export class CommunityClient extends ApiClient {
   };
 
   public fetchVendorInventoryList = async () => {
-    const response = await this.get<IVendorInventoryResponse>(fetchVendorInventoryUrl(), {
-      requiresAuth: false,
+    const response = await this.get<IVendorInventoryResponse>(
+      fetchVendorInventoryUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+/**
+   * This fetches all the previously raised inventory.
+   */
+
+  public fetchVendorInventoryDetailsbyIdList = async (id: string) => {
+    const response = await this.get<IAddVendorInventoryResponse>(
+      fetchVendorInventoryDetailsbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  }
+  /**
+   * This fetches all the previously raised inventory.
+   */
+  public postVendorInventory = async (
+    payload: IVendorInventoryResponsePayload
+  ) => {
+    const response = await this.post<
+      IAddVendorInventoryResponse,
+      IVendorInventoryResponsePayload
+    >(postVendorInventoryUrl(), payload, {
+      requiresAuth: true,
     });
 
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data.data;
+  };
 
+  public putVendorInventorybyId = async ({
+    id,
+    payload,
+  }: IUpdateInventoryResponsePayload) => {
+    const response = await this.put<
+      IAddVendorInventoryResponse,
+      IVendorInventoryResponsePayload
+    >(putVendorInventoryUrl(id), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  public deleteInventoryById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteVendorInventoryUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    // @ts-expect-error eslint-disable-line @typescript-eslint/ban-ts-comment
     return response?.data?.data;
   };
 }

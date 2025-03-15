@@ -1,10 +1,20 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
-import React, { useState } from "react";
+import {
+  IVendorInventoryResponsePayload,
+  TVendorInventoryResponseData,
+  useAllCategoryQuery,
+  useCreateInventoryMutation,
+  useSingleSubCategoryQuery,
+  useUpdateInventoryMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
 
 /**
- * Interface defining the structure of form data.
+ * Interface representing the form data for inventory.
  */
 interface FormData {
   supplier: string;
@@ -18,174 +28,237 @@ interface FormData {
 }
 
 /**
- * Inventorys Component - A form to collect inventory details.
+ * Inventorys component for creating and updating vendor inventory details.
  *
- * This component allows users to enter product details such as name, category, stock quantity,
- * unit price, total value, supplier, and status.
+ * @component
+ * @param {Object} props - The component props.
+ * @param {TVendorInventoryResponseData} [props.editData] - Data to pre-fill the form for editing.
+ * @returns {JSX.Element} The form component for managing inventory data.
  */
-export function Inventorys() {
-  const [formData, setFormData] = useState<FormData>({
-    productName: "",
-    category: "",
-    productSubcategory: "",
-    stockQuantity: "",
-    unitPrice: "",
-    totalValue: "",
-    supplier: "",
-    status: "",
-  });
+export function Inventorys({ editData }: { editData?: TVendorInventoryResponseData }) {
+  console.log("editData", editData);
+
+  // Initialize react-hook-form
+  const { register, handleSubmit, setValue, reset } = useForm<FormData>();
+
+  // State to hold selected category ID
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
+
+  // Fetch all categories
+  const { data: categoryData } = useAllCategoryQuery();
+  const categoryOptions = categoryData?.map((item) => item.name) || [];
+
+  // Fetch subcategories based on selected category
+  const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
+    selectedCategoryId || ""
+  );
+  const subCategoryOptions =
+    fetchedSingleSubCategoryData?.map((item) => item.name) || [];
 
   /**
-   * Handles input field changes and updates the form data state.
-   * @param {React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>} e - The input change event.
+   * Handle successful inventory creation.
+   *
+   * @param {TVendorInventoryResponseData} data - The response data after successful creation.
    */
-  const handleChange = (field: string, value: string) => {
-    setFormData({ ...formData, [field]: value });
+  const handleCreateSuccess = (data: TVendorInventoryResponseData) => {
+    console.log(data);
+    reset(); // Reset form after success
   };
-  console.log("->>>>>>>>>>>", formData);
 
   /**
-   * Handles form submission.
-   * @param {React.FormEvent<HTMLFormElement>} e - The form submit event.
+   * Handle inventory creation error.
+   *
+   * @param {IApiError} error - The error response from the API.
    */
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Form Data Submitted:", formData);
+  const handleCreateError = (error: IApiError) => {
+    console.error(error);
+  };
+
+  // Create inventory mutation
+  const { isPending: isCreating, onCreateInventory } =
+    useCreateInventoryMutation({
+      onSuccessCallback: handleCreateSuccess,
+      onErrorCallback: handleCreateError,
+    });
+
+  /**
+   * Handle successful inventory update.
+   *
+   * @param {TVendorInventoryResponseData} data - The response data after successful update.
+   */
+  const handleUpdateSuccess = (data: TVendorInventoryResponseData) => {
+    console.log(data);
+  };
+
+  /**
+   * Handle inventory update error.
+   *
+   * @param {IApiError} error - The error response from the API.
+   */
+  const handleUpdateError = (error: IApiError) => {
+    console.error(error);
+  };
+
+  // Update inventory mutation
+  const { isPending: isUpdating, onUpdateInventory } =
+    useUpdateInventoryMutation({
+      onSuccessCallback: handleUpdateSuccess,
+      onErrorCallback: handleUpdateError,
+    });
+
+  /**
+   * Set default values for the form when editing existing data.
+   */
+  useEffect(() => {
+    if (editData) {
+      Object.keys(editData).forEach((key) => {
+        setValue(key as keyof FormData, editData[key as keyof FormData]);
+      });
+      setSelectedCategoryId(editData.categoryId);
+    }
+  }, [editData, setValue]);
+
+  /**
+   * Handle form submission.
+   *
+   * @param {FormData} data - The form data submitted by the user.
+   */
+  const onSubmit = (data: FormData) => {
+    const payload: IVendorInventoryResponsePayload = {
+      productName: data.productName,
+      categoryId: data.category,
+      subcategoryId: data.productSubcategory,
+      stockQuantity: Number(data.stockQuantity),
+      unitPrice: Number(data.unitPrice),
+      totalValue: Number(data.totalValue),
+      supplier: data.supplier,
+      status: data.status,
+    };
+
+    if (editData) {
+      // Update existing inventory
+      onUpdateInventory({ id: editData.id, payload });
+    } else {
+      // Create new inventory
+      onCreateInventory(payload);
+    }
+  };
+
+  /**
+   * Handle category selection.
+   *
+   * @param {string} value - The selected category value.
+   */
+  const handleSelectCategory = (value: string) => {
+    const selectedCategory = categoryData?.find((item) => item.name === value);
+    if (selectedCategory) {
+      setSelectedCategoryId(selectedCategory.id);
+      setValue("category", selectedCategory.id);
+    }
+  };
+
+  /**
+   * Handle subcategory selection.
+   *
+   * @param {string} value - The selected subcategory value.
+   */
+  const handleSelectSubCategory = (value: string) => {
+    const selectedSubCategory = fetchedSingleSubCategoryData?.find(
+      (item) => item.name === value
+    );
+    if (selectedSubCategory) {
+      setValue("productSubcategory", selectedSubCategory.id);
+    }
+  };
+
+  /**
+   * Handle stock status selection.
+   *
+   * @param {string} value - The selected stock status value.
+   */
+  const handleSelectStock = (value: string) => {
+    let stockValue = "";
+    if (value === "In Stock") stockValue = "IN_STOCK";
+    if (value === "Out of stock") stockValue = "OUT_OF_STOCK";
+    if (value === "Discontinued") stockValue = "DISCONTINUED";
+    setValue("status", stockValue);
   };
 
   return (
-    <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa] ">
+    <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle
-        title="Add Inventory"
+        title={editData ? "Edit Inventory" : "Add Inventory"}
         breadcrumbs={[
           { label: "Dashboard", href: "#" },
-          { label: "Add Inventory" },
+          { label: editData ? "Edit Inventory" : "Add Inventory" },
         ]}
+        showButton
+        buttonTitle={editData ? "Update" : "Save"}
+        disabled={isCreating || isUpdating}
+        onClick={handleSubmit(onSubmit)}
       />
+
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
-        <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
-          General Information
-        </h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Product Name Input */}
-          <div>
-            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-              Product Name
-            </label>
+        <h2 className="text-[1.3rem] font-semibold mb-4">General Information</h2>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          {/* Product Name */}
+          <InputField
+            {...register("productName")}
+            placeholder="Enter product name"
+            required
+          />
+
+          {/* Category and Subcategory */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Dropdown
+              options={categoryOptions}
+              onSelect={handleSelectCategory}
+              placeholder="Select category"
+            />
+            <Dropdown
+              options={subCategoryOptions}
+              onSelect={handleSelectSubCategory}
+              placeholder="Select subcategory"
+            />
+          </div>
+
+          {/* Stock Quantity and Unit Price */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <InputField
-              type="text"
-              name="fullName"
-              value={formData.productName}
-              onChange={(e) => handleChange("productName", e.target.value)}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
-              placeholder="Enter product name"
+              {...register("stockQuantity")}
+              type="number"
+              placeholder="Enter stock quantity"
+              required
+            />
+            <InputField
+              {...register("unitPrice")}
+              type="number"
+              placeholder="Enter unit price"
               required
             />
           </div>
 
-          {/* Category and Sub-Category Dropdowns */}
+          {/* Total Value and Supplier */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Category
-              </label>
-              <Dropdown
-                options={["category"]}
-                onSelect={() => console.log()}
-                placeholder="Select category"
-              />
-            </div>
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Product Sub Category
-              </label>
-              <Dropdown
-                options={["Sub category"]}
-                onSelect={() => console.log()}
-                placeholder="Select sub category"
-              />
-            </div>
+            <InputField
+              {...register("totalValue")}
+              type="number"
+              placeholder="Enter total value"
+              required
+            />
+            <InputField
+              {...register("supplier")}
+              placeholder="Enter supplier"
+              required
+            />
           </div>
 
-          {/* Stock Quantity and Unit Price Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Stock Quantity
-              </label>
-              <InputField
-                type="number"
-                name="email"
-                value={formData.stockQuantity}
-                onChange={(e) => handleChange("stockQuantity", e.target.value)}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
-                placeholder="Enter your stock"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Unit Price
-              </label>
-              <InputField
-                type="number"
-                name="mobile"
-                value={formData.unitPrice}
-                onChange={(e) => handleChange("unitPrice", e.target.value)}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
-                placeholder="Enter unit price"
-                required
-              />
-            </div>
-          </div>
-
-          {/* Total Value and Supplier Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Total Value
-              </label>
-              <InputField
-                type="number"
-                name="totalValue"
-                value={formData.totalValue}
-                onChange={(e) => handleChange("totalValue", e.target.value)}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
-                placeholder="Enter your value"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Supplier
-              </label>
-              <InputField
-                type="text"
-                name="supplier"
-                value={formData.supplier}
-                onChange={(e) => handleChange("supplier", e.target.value)}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
-                placeholder="Enter supplier"
-                required
-              />
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Status
-              </label>
-              <InputField
-                type="status"
-                name="Status"
-                value={formData.status}
-                onChange={(e) => handleChange("status", e.target.value)}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black 2xl:text-[1vw]"
-                placeholder="Enter your value"
-                required
-              />
-            </div>
-          </div>
+          {/* Status */}
+          <Dropdown
+            options={["In Stock", "Out of stock", "Discontinued"]}
+            onSelect={handleSelectStock}
+            placeholder="Select status"
+          />
         </form>
       </div>
     </div>

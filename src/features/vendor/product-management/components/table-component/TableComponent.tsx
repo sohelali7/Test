@@ -45,7 +45,7 @@ export function TableComponent({ paginatedProducts }: TableProps) {
           case "Product(S)":
             return item.products;
           case "Quantity":
-            return item.quantity;
+            return item.stockQuantity;
           case "Order Date":
             return item.orderDate;
           case "Delivery Status":
