@@ -56,26 +56,18 @@ export function ProductDetailsHero() {
     }));
   };
 
-  const toggleFavorite = async (id: string) => {
+  const toggleFavorite = async () => {
     // if (!activeSession?.user) {
     //   router.push("/sign-in");
     //   return;
     // }
     setIsFavorite((prev) => !prev);
-
     const action = isFavorite ? "remove" : "add";
     const body: ICreateWishListPayload = {
       productId: id,
-      action,
+      action:action,
     };
-
-    try {
-      await onCreateWishList(body);
-    } catch (error) {
-      console.error("Error updating favorite:", error);
-
-      setIsFavorite((prev) => !prev);
-    }
+    onCreateWishList(body);
   };
 
   const handleFavouriteSuccessCallback = (
@@ -250,7 +242,7 @@ export function ProductDetailsHero() {
 
             {/* Wishlist Button */}
             <button
-              onClick={() => toggleFavorite(product?.id || '')}
+              onClick={toggleFavorite}
               className="bg-[#e4f7f7] cursor-pointer rounded-full p-[0.8rem] 2xl:p-[1vw]"
               disabled={isPending}
             >

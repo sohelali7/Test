@@ -3,7 +3,7 @@ export interface IOrder {
   id: string;
   customer: string;
   products: string; // Product(s)
-  quantity: number;
+  stockQuantity: number;
   orderDate: string;
   deliveryStatus: "Pending" | "Delivered" | "Cancelled";
   total: number;
@@ -18,7 +18,7 @@ export const productData: IOrder[] = [
     customer: "Rohan Kumar",
     products: "Organic Almonds",
     category: "Dry Fruits",
-    quantity: 5,
+    stockQuantity: 5,
     orderDate: "24 May 2024",
     deliveryStatus: "Delivered",
     total: 50.0,
@@ -30,7 +30,7 @@ export const productData: IOrder[] = [
     customer: "Rohan Kumar",
     products: "Organic Almonds",
     category: "Dry Fruits",
-    quantity: 5,
+    stockQuantity: 5,
     orderDate: "24 May 2024",
     deliveryStatus: "Delivered",
     total: 50.0,
@@ -42,7 +42,7 @@ export const productData: IOrder[] = [
     customer: "Neha Sharma",
     products: "Green Tea",
     category: "Beverages",
-    quantity: 7,
+    stockQuantity: 7,
     orderDate: "24 May 2024",
     deliveryStatus: "Pending",
     total: 50.0,
@@ -54,7 +54,7 @@ export const productData: IOrder[] = [
     customer: "Amit Verma",
     products: "Chocolate Bars",
     category: "Snacks",
-    quantity: 8,
+    stockQuantity: 8,
     orderDate: "24 May 2024",
     deliveryStatus: "Cancelled",
     total: 50.0,
@@ -66,7 +66,7 @@ export const productData: IOrder[] = [
     customer: "Sanya Mehta",
     products: "Tomatoes",
     category: "Vegetables",
-    quantity: 5,
+    stockQuantity: 5,
     orderDate: "24 May 2024",
     deliveryStatus: "Delivered",
     total: 50.0,
@@ -78,7 +78,7 @@ export const productData: IOrder[] = [
     customer: "Rahul Singh",
     products: "Potato",
     category: "Vegetables",
-    quantity: 5,
+    stockQuantity: 5,
     orderDate: "24 May 2024",
     deliveryStatus: "Pending",
     total: 50.0,

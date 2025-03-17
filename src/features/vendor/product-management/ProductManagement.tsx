@@ -1,8 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-// import { productData } from "@/constants";
-import { Filters, Pagination, TableComponent } from "./components";
-import { VendorHeadingTitle } from "@/components";
+import {Filters, TableComponent } from "./components";
+import { Pagination, VendorHeadingTitle, } from "@/components";
 import { useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 

@@ -33,6 +33,10 @@ import {
   ICreateWishListResponse,
   ICreateWishListPayload,
   IVendorInventoryResponse,
+  IVendorInventoryResponsePayload,
+  IAddVendorInventoryResponse,
+  IDeleteProductResponse,
+  IUpdateInventoryResponsePayload,
   ICreateProductCategoryPayload,
   ICreateProductCategoryResponse,
   ILoginUserResponse,
@@ -82,6 +86,10 @@ import {
   postCreateVendorProductUrl,
   postAddRemoveWishListUrl,
   fetchVendorInventoryUrl,
+  postVendorInventoryUrl,
+  deleteVendorInventoryUrl,
+  putVendorInventoryUrl,
+  fetchVendorInventoryDetailsbyIdUrl,
   postAdminProductCategoryUrl,
   loginUrl,
   postCreateSupportUrl,
@@ -640,7 +648,7 @@ export class CommunityClient extends ApiClient {
     >(postAddRemoveWishListUrl(), payload, {
       requiresAuth: true,
     });
-
+    console.log("response::::", response);
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -662,6 +670,40 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * This fetches all the previously raised inventory.
+   */
+
+  public fetchVendorInventoryDetailsbyIdList = async (id: string) => {
+    const response = await this.get<IAddVendorInventoryResponse>(
+      fetchVendorInventoryDetailsbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+  /**
+   * This fetches all the previously raised inventory.
+   */
+  public postVendorInventory = async (
+    payload: IVendorInventoryResponsePayload
+  ) => {
+    const response = await this.post<
+      IAddVendorInventoryResponse,
+      IVendorInventoryResponsePayload
+    >(postVendorInventoryUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
   public postCreateSupport = async (payload: ICreateSupportPayload) => {
     const response = await this.post<
       ICreateSupportResponseData,
@@ -673,7 +715,36 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data;
+  };
 
+  public putVendorInventorybyId = async ({
+    id,
+    payload,
+  }: IUpdateInventoryResponsePayload) => {
+    const response = await this.put<
+      IAddVendorInventoryResponse,
+      IVendorInventoryResponsePayload
+    >(putVendorInventoryUrl(id), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  public deleteInventoryById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteVendorInventoryUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
     return response?.data;
   };
 
@@ -688,7 +759,6 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 

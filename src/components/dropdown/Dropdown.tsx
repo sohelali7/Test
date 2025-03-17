@@ -58,11 +58,11 @@ export const Dropdown: React.FC<IDropdownProps> = ({
 
       {/* Dropdown Options */}
       {isOpen && (
-        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10">
+        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10 h-[10rem] overflow-y-scroll scroll-smooth ">
           {options?.map((option, index) => (
             <li
               key={index}
-              className="px-4 py-2 cursor-pointer"
+              className="px-4 py-2 cursor-pointer bg-white"
               onClick={() => handleSelect(option)}
             >
               {option}

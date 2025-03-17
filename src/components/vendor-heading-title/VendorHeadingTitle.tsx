@@ -19,7 +19,7 @@ interface PageHeaderProps {
   breadcrumbs?: BreadcrumbItem[]; // Breadcrumb navigation items
   showButton?: boolean; // Determines whether the button should be displayed
   buttonTitle?: string; // Custom title for the button
-  onClick?: () => void; // Function to handle button click
+  onClick?:()=>void; // Function to handle button click
   disabled?:boolean
 }
 
@@ -76,7 +76,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
       <div>
         {/* Button (only shown if showButton is true) */}
         {showButton && (
-          <Button disabled={disabled}  customeclass="" variant="purple" title={buttonTitle} onClick={onClick} />
+          <Button disabled={disabled} customeclass="" variant="purple" title={buttonTitle} onClick={onClick} />
         )}
         
     </div>

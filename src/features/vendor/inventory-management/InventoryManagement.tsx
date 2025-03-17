@@ -4,17 +4,20 @@ import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
 import { Pagination, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
+import { useRouter } from "next/navigation";
 
 export function InventoryManagement() {
-  const { isError, isLoading, data } = useVendorInventoryQuery();
-  
+  const route = useRouter();
+  const { isError, isLoading, data, VendorInventoryRefetch } =
+    useVendorInventoryQuery();
+
   // Ensure data is always an array
   const serviceData = data ?? [];
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
-  const [filters, setFilters] = useState({
 
+  const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
     category: "",
@@ -33,14 +36,14 @@ export function InventoryManagement() {
         ? product.productName
             .toLowerCase()
             .includes(filters.search.toLowerCase()) ||
-          product?.categories
-            ?.toLowerCase() 
+          product?.categoryId
+            ?.toLowerCase()
             .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
           product.supplier.includes(filters.search)
         : true
     );
-  }, [serviceData,filters]);
+  }, [serviceData, filters]);
 
   // Pagination logic
   const paginatedProducts = useMemo(() => {
@@ -69,16 +72,21 @@ export function InventoryManagement() {
     URL.revokeObjectURL(url);
   };
 
+  const handleNavigate = () => {
+    route.push("/vendor/add-inventory");
+  };
+
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
         title="Inventory Management"
         breadcrumbs={[
           { label: "Inventory Management", href: "/vendors" },
-          { label: "Inventory Management",  },
+          { label: "Inventory Management" },
         ]}
         showButton={true}
         buttonTitle="Add Inventory"
+        onClick={handleNavigate}
       />
 
       <div className="bg-white rounded-lg shadow-md p-5">
@@ -90,7 +98,10 @@ export function InventoryManagement() {
         />
 
         {/* Table Component */}
-        <TableComponent paginatedProducts={paginatedProducts} />
+        <TableComponent
+          paginatedProducts={paginatedProducts}
+          VendorInventoryRefetch={VendorInventoryRefetch}
+        />
 
         {/* Reusable Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
