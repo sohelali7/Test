@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { productData } from "@/constants";
 import {Filters, TableComponent } from "./components";
 import { Pagination, VendorHeadingTitle, } from "@/components";
+import { useProductManagementListQuery } from "@/services";
+import { useRouter } from "next/navigation";
 
 /**
  * ProductManagement Component
@@ -15,6 +16,13 @@ import { Pagination, VendorHeadingTitle, } from "@/components";
  * - Exports filtered products as a JSON file.
  */
 export function ProductManagement() {
+  const route = useRouter()
+  const { isError, isLoading, data } = useProductManagementListQuery();
+    
+    const serviceData = data ?? []; // Ensure it's always an array
+    const hasNoData = serviceData.length === 0;
+    const shouldRenderFallback = isLoading || isError || hasNoData;
+    console.log(shouldRenderFallback);
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -28,25 +36,37 @@ export function ProductManagement() {
 
   const filteredProducts = useMemo(
     () =>
-      productData.filter((product) =>
+      serviceData.filter((product) =>
         filters.search
-          ? product.customer
+          ? product.id
               .toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            product.category
+            product.name
               ?.toLowerCase()
               .includes(filters.search.toLowerCase()) ||
             product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            product.orderDate.includes(filters.search)
+            product.created_at.includes(filters.search)
           : true
       ),
-    [filters]
+    [serviceData,filters]
   );
+
+   /**
+   * Paginates the filtered product list.
+   * Ensures that only a specific number of products are displayed per page.
+   */
   const paginatedProducts = useMemo(
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
     [filteredProducts, page]
   );
+   // Calculate the total number of pages for pagination
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
+
+  /**
+   * Handles changes in filter inputs and updates the state accordingly.
+   * 
+   * @param {React.ChangeEvent<HTMLInputElement>} e - The event object for input change
+   */
 
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
@@ -54,6 +74,11 @@ export function ProductManagement() {
       [e.target.name]: e.target.value,
     }));
   };
+
+  /**
+   * Exports the filtered product data as a JSON file.
+   * Generates a downloadable JSON file containing the currently filtered products.
+   */
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredProducts, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
@@ -64,25 +89,32 @@ export function ProductManagement() {
     a.click();
     URL.revokeObjectURL(url);
   };
-
+ const handleNavigate=()=>{
+ route.push("/vendor/add-product")}
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
+       {/* Page Title and Breadcrumbs */}
       <VendorHeadingTitle
-        title="Product Management"
-        breadcrumbs={[
-          { label: "Dashboard", href: "/vendor" },
-          { label: "Product Management" },
-        ]}
-        showButton={true}
-        buttonTitle="Add Product"
-      />
+              title="Product Management"
+              breadcrumbs={[
+                { label: "Dashboard", href: "#" },
+                { label: "Product Management", },
+              ]}
+               showButton={true}
+              buttonTitle="Add Product"
+              onClick={handleNavigate}
+            />
+              {/* Main Content Section */}
       <div className="bg-white rounded-lg shadow-md p-5">
+         {/* Filter Component */}
         <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-        <TableComponent paginatedProducts={paginatedProducts}/>
+          {/* Product Table */}
+        <TableComponent paginatedProducts={paginatedProducts} />
+          {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

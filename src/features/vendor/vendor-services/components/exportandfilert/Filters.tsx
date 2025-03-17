@@ -6,7 +6,7 @@ import { Button, InputField } from "@/components";
 
 interface FiltersProps {
   filters: {
-    Orderid: string;
+    id: string;
     Customer: string;
     category: string;
     products: string;

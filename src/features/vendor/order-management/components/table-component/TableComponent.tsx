@@ -47,15 +47,18 @@ export function TableComponent({ paginatedProducts }: TableProps) {
             return item.orderDate;
           case "Delivery Status":
             return (
-              <span
-                className={
-                  item.deliveryStatus === "Delivered"
-                    ? "text-green-500"
-                    : item.deliveryStatus === "Cancelled"
-                    ? "text-red-500"
-                    : "text-yellow-500"
-                }
-              >
+              
+             <span
+      className={
+        item.deliveryStatus === "Delivered"
+          ? "text-green-500"
+          : item.deliveryStatus === "Cancelled"
+          ? "text-red-500"
+          : item.deliveryStatus === "Pending"
+          ? "text-yellow-500"
+          : "text-blue-500" // New status color
+      }
+    >
                 {item.deliveryStatus}
               </span>
             );

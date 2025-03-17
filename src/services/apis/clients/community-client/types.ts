@@ -373,6 +373,111 @@ export interface IClothingResponse {
   data: TClothingProduct[];
 }
 
+/**
+ * This API response of Vendor Product Management list  on the platform
+ */
+export type IProductManagementListResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  category: string;
+  description: string;
+  price: number;
+  quantity: number;
+  discount: number;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string[] | null;
+  offer: string | null;
+  productQuantity?: number;
+};
+
+export interface IProductManagementListResponse {
+  status: boolean;
+  message: string;
+  data: IProductManagementListResponseData[];
+}
+
+export type IVendorServiceListResponseData = {
+  priceType: string;
+  rating: number;
+  slug: ReactNode;
+  created_at: string;
+  description: string;
+  discount: number;
+  image: StaticImageData;
+  isApproved: boolean;
+  isFeatured: boolean;
+  name: string;
+  price: number;
+  updated_at: string;
+  category: string;
+  id: string;
+  customer: string;
+  products: string; // Product(s)
+  quantity: number;
+  orderDate: string;
+  deliveryStatus: "Pending" | "Delivered" | "Cancelled";
+  total: number;
+  paymentStatus: "Paid" | "Pending" | "Failed";
+  status: string;
+  action?: string;
+  service?: string;
+};
+
+export interface IVendorServiceListResponse {
+  status: boolean;
+  message: string;
+  data: IVendorServiceListResponseData[];
+}
+
+export interface ICreateVendorServicesResponseData {
+  orderNumber: string;
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+  customerId: string;
+}
+
+export interface ICreateVendorServicesResponse {
+  status: string;
+  message: string;
+  data: ICreateVendorServicesResponseData;
+}
+
+export interface ICreateServicesPayload {
+  userType: string;
+  customerId?: string;
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+}
+
+export interface ICreateVendorProductResponseData {
+  orderNumber: string;
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+  customerId: string;
+}
+export interface ICreateVendorProductResponse {
+  status: string;
+  message: string;
+  data: ICreateVendorProductResponseData;
+}
+
+export interface ICreateVendorProductPayload {
+  userType: string;
+  customerId?: string;
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryMethod: string;
+}
+
 export type ICreateProductCategoryResponseData = {
   count: string;
   label: string;
@@ -427,10 +532,11 @@ export type TVendorInventoryResponseData = {
   categoryId: string;
   subcategoryId: string;
   stockQuantity: number;
+  status: string;
+  updated_at: string;
+  supplier: string;
   unitPrice: number;
   totalValue: number;
-  supplier: string;
-  status: string;
 };
 export interface IVendorInventoryResponse {
   status: string;
@@ -464,4 +570,157 @@ export interface IUpdateInventoryResponsePayload {
 export interface IDeleteProductResponse {
   status: string;
   message: string;
+}
+export type ICreateSupportResponseData = {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface IGetSupportResponse {
+  status: boolean;
+  message: string;
+  data: ICreateSupportResponseData[];
+}
+
+export interface ICreateSupportResponse {
+  status: boolean;
+  message: string;
+  data: ICreateSupportResponseData;
+}
+
+export interface ICreateSupportPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+export type ISupportListResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface IVendorSupportListResponse {
+  status: boolean;
+  message: string;
+  data: ISupportListResponseData[];
+}
+
+export type IVendorBrandListResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  logo: string;
+};
+
+export interface IVendorBrandListResponse {
+  status: boolean;
+  message: string;
+  data: IVendorBrandListResponseData[];
+}
+
+export type TVendorGetOrderListResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  logo: string;
+};
+
+export interface IVendorGetOrderListResponse {
+  status: boolean;
+  message: string;
+  data: TVendorGetOrderListResponseData[];
+}
+
+export type TMyBookingListResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  logo: string;
+};
+
+export interface IMyBookingListResponse {
+  status: boolean;
+  message: string;
+  data: TMyBookingListResponseData[];
+}
+
+export interface ICreateAccountPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+export type TCreateAccountResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface ICreateAccountResponse {
+  status: boolean;
+  message: string;
+  data: TCreateAccountResponseData[];
+}
+
+export interface ICreateServicePayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+export type TCreateServiceResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface ICreateServiceResponse {
+  status: boolean;
+  message: string;
+  data: TCreateAccountResponseData[];
+}
+
+export interface ICreateProductPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+export type TCreateProductResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface ICreateProductResponse {
+  status: boolean;
+  message: string;
+  data: TCreateProductResponseData[];
 }
