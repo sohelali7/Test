@@ -24,12 +24,30 @@ import {
   IProductFilterResponse,
   IOfferResponse,
   IClothingResponse,
-  ICreateProductCategoryPayload,
-  ICreateProductCategoryResponse,
+  IProductManagementListResponse,
+  IVendorServiceListResponse,
+  ICreateServicesPayload,
+  ICreateVendorServicesResponse,
+  ICreateVendorProductPayload,
+  ICreateVendorProductResponse,
   ICreateWishListResponse,
   ICreateWishListPayload,
-  ILoginUserResponse,
   IVendorInventoryResponse,
+  ICreateProductCategoryPayload,
+  ICreateProductCategoryResponse,
+  ILoginUserResponse,
+  ICreateSupportPayload,
+  IVendorSupportListResponse,
+  IVendorBrandListResponse,
+  ICreateSupportResponseData,
+  IVendorGetOrderListResponse,
+  IMyBookingListResponse,
+  ICreateAccountPayload,
+  TCreateAccountResponseData,
+  ICreateServicePayload,
+  TCreateServiceResponseData,
+  ICreateProductPayload,
+  TCreateProductResponseData,
 } from "./types";
 
 import {
@@ -58,10 +76,22 @@ import {
   fetchProductFilterUrl,
   fetchAllOfferUrl,
   fetchClothingListUrl,
-  postAdminProductCategoryUrl,
-  loginUrl,
+  fetchProductManagementListUrl,
+  fetchVendorServiceListUrl,
+  postCreateServicesUrl,
+  postCreateVendorProductUrl,
   postAddRemoveWishListUrl,
   fetchVendorInventoryUrl,
+  postAdminProductCategoryUrl,
+  loginUrl,
+  postCreateSupportUrl,
+  fetchVendorSupportListUrl,
+  fetchVendorBrandListUrl,
+  fetchVendorGetOrderListUrl,
+  fetchMyBookingListUrl,
+  postCreateAccountUrl,
+  postCreateServiceUrl,
+  postCreateProductUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -355,13 +385,12 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IInfoHomeResponse>(fetchInfoHomeListUrl(), {
       requiresAuth: false,
     });
-
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
+
   /**
    * This fetches the list of Order History on the Asrae Marketplace.
    */
@@ -372,11 +401,9 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
@@ -420,13 +447,12 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
+
   /**
    * This fetches the list of Packages List on the Asrae Marketplace.
    */
@@ -438,7 +464,6 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
@@ -456,6 +481,7 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
   /**
    * This fetches the list of Clothing List on the Asrae Marketplace.
    */
@@ -502,8 +528,90 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches all the previously raised user profile.
+   * Fetches the list of product management items.
+   * @returns {Promise<IProductManagementListResponse>} A promise that resolves to the product management list.
+   * @throws Error if the API response is unsuccessful.
    */
+  public fetchProductManagementList = async () => {
+    const response = await this.get<IProductManagementListResponse>(
+      fetchProductManagementListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of vendor services.
+   * @returns {Promise<IVendorServiceListResponse>} A promise that resolves to the vendor service list.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public fetchVendorServiceList = async () => {
+    const response = await this.get<IVendorServiceListResponse>(
+      fetchVendorServiceListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Creates a new vendor service.
+   * @param {ICreateServicesPayload} payload - The data for creating a vendor service.
+   * @returns {Promise<ICreateVendorServicesResponse>} A promise that resolves to the created vendor service response.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public postCreateVendorServices = async (payload: ICreateServicesPayload) => {
+    const response = await this.post<
+      ICreateVendorServicesResponse,
+      ICreateServicesPayload
+    >(postCreateServicesUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * Creates a new vendor product.
+   * @param {ICreateVendorProductPayload} payload - The data for creating a vendor product.
+   * @returns {Promise<ICreateVendorProductResponse>} A promise that resolves to the created vendor product response.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public postCreateVendorProduct = async (
+    payload: ICreateVendorProductPayload
+  ) => {
+    const response = await this.post<
+      ICreateVendorProductResponse,
+      ICreateVendorProductPayload
+    >(postCreateVendorProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  //  * This fetches all the previously raised user profile.
+  //  */
   public postAdminProductCategory = async (
     payload: ICreateProductCategoryPayload
   ) => {
@@ -542,7 +650,23 @@ export class CommunityClient extends ApiClient {
   };
 
   public fetchVendorInventoryList = async () => {
-    const response = await this.get<IVendorInventoryResponse>(fetchVendorInventoryUrl(), {
+    const response = await this.get<IVendorInventoryResponse>(
+      fetchVendorInventoryUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public postCreateSupport = async (payload: ICreateSupportPayload) => {
+    const response = await this.post<
+      ICreateSupportResponseData,
+      ICreateSupportPayload
+    >(postCreateSupportUrl(), payload, {
       requiresAuth: false,
     });
 
@@ -550,7 +674,112 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
 
+    return response?.data;
+  };
+
+  public fetchSupportList = async () => {
+    const response = await this.get<IVendorSupportListResponse>(
+      fetchVendorSupportListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
     return response?.data?.data;
+  };
+
+  public fetchBrandList = async () => {
+    const response = await this.get<IVendorBrandListResponse>(
+      fetchVendorBrandListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchGetOrderList = async () => {
+    const response = await this.get<IVendorGetOrderListResponse>(
+      fetchVendorGetOrderListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchMyBookingList = async () => {
+    const response = await this.get<IMyBookingListResponse>(
+      fetchMyBookingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postCreateAccount = async (payload: ICreateAccountPayload) => {
+    const response = await this.post<
+      TCreateAccountResponseData,
+      ICreateAccountPayload
+    >(postCreateAccountUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateService = async (payload: ICreateServicePayload) => {
+    const response = await this.post<
+      TCreateServiceResponseData,
+      ICreateServicePayload
+    >(postCreateServiceUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateProduct = async (payload: ICreateProductPayload) => {
+    const response = await this.post<
+      TCreateProductResponseData,
+      ICreateProductPayload
+    >(postCreateProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
   };
 }
 

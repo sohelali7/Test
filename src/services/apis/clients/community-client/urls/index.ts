@@ -159,6 +159,17 @@ export const fetchProductListingUrl = () => "/products/listing";
  */
 export const fetchProductDetailsUrl = (id: string) => `/products/${id}/details`;
 
+// export const fetchProductFilterUrl = (id: string) =>
+//   `/products/productFilter?${id}`;
+
+export const fetchProductManagementListUrl = () => "/products/listing";
+
+export const fetchVendorServiceListUrl = () => "/admin/services";
+
+export const postCreateServicesUrl = () => "/";
+
+export const postCreateVendorProductUrl = () => "/";
+
 /**
  * Fetches the URL to filter products by ID.
  * @param {string} id - The ID of the product filter.
@@ -185,3 +196,19 @@ export const postAddRemoveWishListUrl = () => `/favorites/addRemoveFavorite`;
 export const loginUrl = () => "/auth/login";
 
 export const fetchVendorInventoryUrl = () => '/vendor/get-inventory';
+
+export const postCreateSupportUrl = () => "/support";
+
+export const fetchVendorSupportListUrl = () => "/support";
+
+export const fetchVendorBrandListUrl = () => "/vendor/brand";
+
+export const fetchVendorGetOrderListUrl = () => "/";
+
+export const fetchMyBookingListUrl = () => "/";
+
+export const postCreateAccountUrl = () => "/";
+
+export const postCreateServiceUrl = () => "/";
+
+export const postCreateProductUrl = () => "/";

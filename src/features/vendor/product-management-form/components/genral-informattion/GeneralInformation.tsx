@@ -1,15 +1,17 @@
 import React from "react";
 import { InputField, Dropdown } from "@/components";
-import { ProductFormData } from "@/constants/services";
 
 /**
  * Props interface for GeneralInformation component.
  */
 interface GeneralInformationProps {
   /** Form data containing product information */
-  formData?: ProductFormData;
+  brandData: string[];
   /** Function to handle input field changes */
   handleChange: (field: string, value: string) => void;
+  handleSelectBrand: (value: string) => void;
+  description:string
+  productName:string
 }
 
 /**
@@ -23,8 +25,11 @@ interface GeneralInformationProps {
  * @returns {JSX.Element} The rendered component.
  */
 export const GeneralInformation: React.FC<GeneralInformationProps> = ({
-  formData,
+  brandData,
   handleChange,
+  handleSelectBrand,
+  description,
+  productName
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
@@ -35,7 +40,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
         label="Product Name"
         type="text"
         name="productName"
-        value={formData?.productName}
+        value={productName}
         onChange={(e) => handleChange("productName", e.target.value)}
         required
       />
@@ -71,8 +76,8 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             Brand
           </label>
           <Dropdown
-            options={["Brand"]}
-            onSelect={() => console.log()}
+            options={brandData}
+            onSelect={handleSelectBrand}
             placeholder="Select"
           />
         </div>
@@ -95,7 +100,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
         </label>
         <textarea
           name="Details"
-          value={formData?.description}
+          value={description}
           onChange={(e) => handleChange("Details", e.target.value)}
           className="w-full p-2 border rounded"
           placeholder="Write your message"
