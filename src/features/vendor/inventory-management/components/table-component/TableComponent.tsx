@@ -1,26 +1,60 @@
 import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
-import { TVendorInventoryResponseData } from "@/services";
+import {
+  IDeleteProductResponse,
+  TVendorInventoryResponseData,
+  useDeleteInventoryMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
+import { useRouter } from "next/navigation";
 
 // Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: TVendorInventoryResponseData[];
+  VendorInventoryRefetch: () => void;
 }
 
-export function TableComponent({ paginatedProducts }: TableProps) {
+export function TableComponent({
+  paginatedProducts,
+  VendorInventoryRefetch,
+}: TableProps) {
+ const route =useRouter()
+
+  const handleDeleteProduct = (id: string) => {
+    onDeleteInventory(id);
+  };
+  const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
+    console.log(data);
+    VendorInventoryRefetch();
+    // router.push("/vendor/product-management");
+  };
+
+  const handleDeleteErrorCallback = (error: IApiError) => {
+    console.log("Error:Register>>", error);
+  };
+
+  const { isPending: productDelete, onDeleteInventory } =
+    useDeleteInventoryMutation({
+      onSuccessCallback: handleDeleteSuccessCallback,
+      onErrorCallback: handleDeleteErrorCallback,
+    });
+    const handleEditForm=(id: string)=>{
+      route.push(`/vendor/add-inventory/${id}`)
+    }
+
   return (
     <Table
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Category": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Category: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Supplier": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Product ID",
@@ -41,9 +75,9 @@ export function TableComponent({ paginatedProducts }: TableProps) {
           case "Product Name":
             return item.productName;
           case "Category":
-            return item.categories;
+            return item.categoryId;
           case "Quantity":
-            return item.productName;
+            return item.stockQuantity;
           case "Unit Price":
             return `$${(+item.unitPrice || 0).toFixed(2)}`;
           case "Total Value":
@@ -71,9 +105,19 @@ export function TableComponent({ paginatedProducts }: TableProps) {
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">
-                <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              <div className="flex justify-around items-center">                
+                <button
+               onClick={() => handleEditForm(item?.id)}
+                >
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                </button>
+
+                <button
+                  disabled={productDelete}
+                  onClick={() => handleDeleteProduct(item?.id)}
+                >
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                </button>
               </div>
             );
         }

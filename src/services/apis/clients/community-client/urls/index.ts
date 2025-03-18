@@ -21,7 +21,7 @@ export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
  * Fetches the URL to retrieve all product categories.
  * @returns {string} API endpoint for fetching categories.
  */
-export const fetchAllCategoryUrl = () => '/admin/categories';
+export const fetchAllCategoryUrl = () => "/admin/categories";
 
 /**
  * Fetches the URL to retrieve all subcategories.
@@ -34,19 +34,20 @@ export const fetchAllSubCategoryUrl = () => `/admin/subcategories`;
  * @param {string} id - The ID of the subcategory.
  * @returns {string} API endpoint for fetching a specific subcategory.
  */
-export const fetchSingleSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`;
+export const fetchSingleSubCategoryUrl = (id: string) =>
+  `/admin/subcategories/${id}`;
 
 /**
  * Fetches the URL to retrieve featured products.
  * @returns {string} API endpoint for fetching featured products.
  */
-export const fetchAllFeatureProductsUrl = () => '/getFeatureProducts';
+export const fetchAllFeatureProductsUrl = () => "/getFeatureProducts";
 
 /**
  * Fetches the URL to retrieve all offers.
  * @returns {string} API endpoint for fetching offers.
  */
-export const fetchAllOfferUrl = () => '/offers';
+export const fetchAllOfferUrl = () => "/offers";
 
 /**
  * Fetches the URL to retrieve all services.
@@ -58,13 +59,13 @@ export const fetchAllServicesUrl = () => "/admin/services";
  * Fetches the URL to retrieve new arrivals products.
  * @returns {string} API endpoint for fetching new arrival products.
  */
-export const fetchAllNewArrivalsProductsUrl = () => '/getNewArrivalsProducts';
+export const fetchAllNewArrivalsProductsUrl = () => "/getNewArrivalsProducts";
 
 /**
  * Fetches the URL to retrieve trending products.
  * @returns {string} API endpoint for fetching trending products.
  */
-export const fetchAllTrendingProductsUrl = () => '/getTrendingProducts';
+export const fetchAllTrendingProductsUrl = () => "/getTrendingProducts";
 
 /**
  * Fetches the URL to retrieve new arrival product list.
@@ -76,43 +77,43 @@ export const fetchNewArrivalListUrl = () => "/products/new-arrivals";
  * Fetches the URL to retrieve electronic range products.
  * @returns {string} API endpoint for fetching electronic products.
  */
-export const fetchElectronicRangeListUrl = () => '/products/electronics';
+export const fetchElectronicRangeListUrl = () => "/products/electronics";
 
 /**
  * Fetches the URL to retrieve quick links.
  * @returns {string} API endpoint for fetching quick links.
  */
-export const fetchQuickLinkListUrl = () => '/';
+export const fetchQuickLinkListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve support desk details.
  * @returns {string} API endpoint for fetching support desk information.
  */
-export const fetchSupportDeskListUrl = () => '/';
+export const fetchSupportDeskListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve home page information.
  * @returns {string} API endpoint for fetching home info.
  */
-export const fetchInfoHomeListUrl = () => '/';
+export const fetchInfoHomeListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve order history.
  * @returns {string} API endpoint for fetching order history.
  */
-export const fetchOrderHistoryListUrl = () => '/';
+export const fetchOrderHistoryListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve limited edition products.
  * @returns {string} API endpoint for fetching limited edition products.
  */
-export const fetchLimitedEditionListUrl = () => '/';
+export const fetchLimitedEditionListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve ultimate fashion products.
  * @returns {string} API endpoint for fetching ultimate fashion products.
  */
-export const fetchUltimateFashionListUrl = () => '/';
+export const fetchUltimateFashionListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve wishlist items.
@@ -124,7 +125,7 @@ export const fetchWishListUrl = () => "/favorites";
  * Fetches the URL to retrieve clothing products.
  * @returns {string} API endpoint for fetching clothing products.
  */
-export const fetchClothingListUrl = () => '/products/clothing';
+export const fetchClothingListUrl = () => "/products/clothing";
 
 /**
  * Fetches the URL to retrieve sub-services by ID.
@@ -144,7 +145,7 @@ export const fetchPackagesUrl = (id: string) => `/admin/packages/${id}`;
  * Fetches the URL to retrieve fresh picks.
  * @returns {string} API endpoint for fetching fresh picks.
  */
-export const fetchFreshPicksListUrl = () => '/';
+export const fetchFreshPicksListUrl = () => "/";
 
 /**
  * Fetches the URL to retrieve the product listing.
@@ -175,7 +176,8 @@ export const postCreateVendorProductUrl = () => "/";
  * @param {string} id - The ID of the product filter.
  * @returns {string} API endpoint for filtering products.
  */
-export const fetchProductFilterUrl = (id: string) => `/products/productFilter?${id}`;
+export const fetchProductFilterUrl = (id: string) =>
+  `/products/productFilter?${id}`;
 
 /**
  * Fetches the URL for posting a new admin product category.
@@ -187,7 +189,7 @@ export const postAdminProductCategoryUrl = () => `/admin/categories`;
  * Fetches the URL to add or remove a product from the wishlist.
  * @returns {string} API endpoint for modifying the wishlist.
  */
-export const postAddRemoveWishListUrl = () => `/favorites/addRemoveFavorite`;
+export const postAddRemoveWishListUrl = () => "/favorites/addRemoveFavorite";
 
 /**
  * Fetches the URL to authenticate and login a user.
@@ -195,7 +197,13 @@ export const postAddRemoveWishListUrl = () => `/favorites/addRemoveFavorite`;
  */
 export const loginUrl = () => "/auth/login";
 
-export const fetchVendorInventoryUrl = () => '/vendor/get-inventory';
+
+export const postVendorInventoryUrl = () => "/vendor/add-inventory";
+export const fetchVendorInventoryUrl = () => "/vendor/get-inventory";
+export const fetchVendorInventoryDetailsbyIdUrl = (id: string) => `/vendor/get-inventory/${id}`;
+export const putVendorInventoryUrl = (id: string) =>`/vendor/update-inventory/${id}`;
+export const deleteVendorInventoryUrl = (id: string) =>`/vendor/delete-inventory/${id}`;
+
 
 export const postCreateSupportUrl = () => "/support";
 

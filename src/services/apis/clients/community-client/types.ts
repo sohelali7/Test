@@ -484,7 +484,6 @@ export type ICreateProductCategoryResponseData = {
   id: string;
   name: string;
   image: string[];
-  href: string;
 };
 
 export interface ICreateProductCategoryResponse {
@@ -530,25 +529,9 @@ export interface ILoginUserResponse {
 export type TVendorInventoryResponseData = {
   id: string;
   productName: string;
-  price: number;
-  oldPrice: number;
-  discount: number;
-  stockStatus: string;
-  sku: string;
-  rating: number;
-  review: number;
-  brand: string;
-  images: string[];
-  description: string;
-  categories: string;
-  tags: string[];
-  originalPrice: number;
-  slug: ReactNode;
-  created_at: string;
-  isApproved: boolean;
-  isFeatured: boolean;
-  isFavorite: boolean;
-  quantity: number;
+  categoryId: string;
+  subcategoryId: string;
+  stockQuantity: number;
   status: string;
   updated_at: string;
   supplier: string;
@@ -556,12 +539,38 @@ export type TVendorInventoryResponseData = {
   totalValue: number;
 };
 export interface IVendorInventoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: TVendorInventoryResponseData[];
 }
 
+export interface IAddVendorInventoryResponse {
+  status: string;
+  message: string;
+  data: TVendorInventoryResponseData;
+}
+
+export interface IVendorInventoryResponsePayload {
+  productName: string;
+  categoryId: string;
+  category: string;
+  subcategoryId: string;
+  stockQuantity: number;
+  unitPrice: number;
+  totalValue: number;
+  supplier: string;
+  status: string;
+}
+
+export interface IUpdateInventoryResponsePayload {
+  id: string;
+  payload: IVendorInventoryResponsePayload;
+}
+
+export interface IDeleteProductResponse {
+  status: string;
+  message: string;
+}
 export type ICreateSupportResponseData = {
   fullName: string;
   email: string;
