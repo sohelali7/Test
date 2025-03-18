@@ -544,7 +544,7 @@ export interface IVendorInventoryResponse {
   data: TVendorInventoryResponseData[];
 }
 
-export interface IAddVendorInventoryResponse {
+export interface IAddVendorInventoryResponse{
   status: string;
   message: string;
   data: TVendorInventoryResponseData;
@@ -686,8 +686,24 @@ export interface ICreateServicePayload {
   subject: string;
   message: string;
 }
+export interface IUpdateServicePayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
 
 export type TCreateServiceResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+export interface IUpdateServiceResponseData {
   id: string;
   fullName: string;
   email: string;
@@ -724,3 +740,57 @@ export interface ICreateProductResponse {
   message: string;
   data: TCreateProductResponseData[];
 }
+
+
+
+// ************* Booking Details ***********//
+
+/**
+ * This API response of get Booking Details Data on the platform
+ */
+export type TGetBookingDetailsResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  logo: string;
+};
+
+
+export interface IGetBookingDetailsResponse {
+  status: boolean;
+  message: string;
+  data: TGetBookingDetailsResponseData[];
+}
+
+export interface IGetBookingDetailsResponseData {
+  status: boolean;
+  message: string;
+  data: TGetBookingDetailsResponseData;
+}
+export interface IPostBookingDetailsResponsePayload {
+  status: boolean;
+  message: string;
+  data: TGetBookingDetailsResponseData;
+}
+
+export type ICreateAccountResponseData = {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface IGetAccountResponse {
+  status: boolean;
+  message: string;
+  data: ICreateAccountResponseData[];
+}
+
+export interface IUpdateAccountResponse{
+  status: boolean;
+  message: string;
+  data: ICreateAccountResponseData;
+}
+

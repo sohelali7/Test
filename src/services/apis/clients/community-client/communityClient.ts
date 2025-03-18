@@ -52,6 +52,9 @@ import {
   TCreateServiceResponseData,
   ICreateProductPayload,
   TCreateProductResponseData,
+  IGetBookingDetailsResponse,
+  IUpdateServicePayload,
+  IUpdateServiceResponseData,
 } from "./types";
 
 import {
@@ -97,9 +100,11 @@ import {
   fetchVendorBrandListUrl,
   fetchVendorGetOrderListUrl,
   fetchMyBookingListUrl,
-  postCreateAccountUrl,
   postCreateServiceUrl,
   postCreateProductUrl,
+  fetchBookingDetailsUrl,
+  updateBookingDetailsUrl,
+  postCreateAccountsUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -807,21 +812,6 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-  public postCreateAccount = async (payload: ICreateAccountPayload) => {
-    const response = await this.post<
-      TCreateAccountResponseData,
-      ICreateAccountPayload
-    >(postCreateAccountUrl(), payload, {
-      requiresAuth: false,
-    });
-
-    if (!response?.success) {
-      throw response?.errorData;
-    }
-
-    return response?.data;
-  };
-
   public postCreateService = async (payload: ICreateServicePayload) => {
     const response = await this.post<
       TCreateServiceResponseData,
@@ -842,6 +832,49 @@ export class CommunityClient extends ApiClient {
       TCreateProductResponseData,
       ICreateProductPayload
     >(postCreateProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetctBookingDetails = async () => {
+    const response = await this.get<IGetBookingDetailsResponse>(
+      fetchBookingDetailsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  public updateServices = async (payload: IUpdateServicePayload) => {
+    const response = await this.post<
+      IUpdateServiceResponseData,
+      IUpdateServicePayload
+    >(updateBookingDetailsUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateAccount = async (payload: ICreateAccountPayload) => {
+    const response = await this.post<
+      TCreateAccountResponseData,
+      ICreateAccountPayload
+    >(postCreateAccountsUrl(), payload, {
       requiresAuth: false,
     });
 
