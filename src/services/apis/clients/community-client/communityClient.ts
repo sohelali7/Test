@@ -42,12 +42,22 @@ import {
   ICreateSupportResponseData,
   IVendorGetOrderListResponse,
   IMyBookingListResponse,
-  ICreateAccountPayload,
-  TCreateAccountResponseData,
-  ICreateServicePayload,
+ ICreateServicePayload,
   TCreateServiceResponseData,
   ICreateProductPayload,
   TCreateProductResponseData,
+  IOrderDetailsListResponse,
+  IGetAddressListResponse,
+  ISavedCardListResponse,
+  ICreateVendorAccountPayload,
+  TCreateVendorAccountResponseData,
+  ICustomerCreateAccountPayload,
+  TCustomerCreateAccountResponseData,
+  ICustomerGetOrderHistoryListResponse,
+  ICustomerCreateAddressPayload,
+  TCustomerCreateAddressResponseData,
+  TCustomerCreateSavedCardResponseData,
+  ICustomerCreateSavedCardPayload,
 } from "./types";
 
 import {
@@ -89,9 +99,16 @@ import {
   fetchVendorBrandListUrl,
   fetchVendorGetOrderListUrl,
   fetchMyBookingListUrl,
-  postCreateAccountUrl,
   postCreateServiceUrl,
   postCreateProductUrl,
+  fetchOrderDetailsListUrl,
+  fetchGetAddressListUrl,
+  fetchSavedCardListUrl,
+  postVendorCreateAccountUrl,
+  fetchCustomerGetOrderHistoryListUrl,
+  postCreateCustomerAccountUrl,
+  postCreateCustomerAddressUrl,
+  postCreateCustomerSavedCardUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -737,11 +754,13 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-  public postCreateAccount = async (payload: ICreateAccountPayload) => {
+  public postVendorCreateAccount = async (
+    payload: ICreateVendorAccountPayload
+  ) => {
     const response = await this.post<
-      TCreateAccountResponseData,
-      ICreateAccountPayload
-    >(postCreateAccountUrl(), payload, {
+      TCreateVendorAccountResponseData,
+      ICreateVendorAccountPayload
+    >(postVendorCreateAccountUrl(), payload, {
       requiresAuth: false,
     });
 
@@ -772,6 +791,117 @@ export class CommunityClient extends ApiClient {
       TCreateProductResponseData,
       ICreateProductPayload
     >(postCreateProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetchOrderDetailsList = async () => {
+    const response = await this.get<IOrderDetailsListResponse>(
+      fetchOrderDetailsListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchGetAddressList = async () => {
+    const response = await this.get<IGetAddressListResponse>(
+      fetchGetAddressListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchSavedCardList = async () => {
+    const response = await this.get<ISavedCardListResponse>(
+      fetchSavedCardListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postCreateCustomerAccount = async (
+    payload: ICustomerCreateAccountPayload
+  ) => {
+    const response = await this.post<
+      TCustomerCreateAccountResponseData,
+      ICustomerCreateAccountPayload
+    >(postCreateCustomerAccountUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetchCustomerGetOrderHistoryList = async () => {
+    const response = await this.get<ICustomerGetOrderHistoryListResponse>(
+      fetchCustomerGetOrderHistoryListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postAddCustomerAddress = async (
+    payload: ICustomerCreateAddressPayload
+  ) => {
+    const response = await this.post<
+      TCustomerCreateAddressResponseData,
+      ICustomerCreateAddressPayload
+    >(postCreateCustomerAddressUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateCustomerSavedCard = async (
+    payload: ICustomerCreateSavedCardPayload
+  ) => {
+    const response = await this.post<
+      TCustomerCreateSavedCardResponseData,
+      ICustomerCreateSavedCardPayload
+    >(postCreateCustomerSavedCardUrl(), payload, {
       requiresAuth: false,
     });
 

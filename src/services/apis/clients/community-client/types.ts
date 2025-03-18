@@ -647,7 +647,7 @@ export interface IMyBookingListResponse {
   data: TMyBookingListResponseData[];
 }
 
-export interface ICreateAccountPayload {
+export interface ICreateVendorAccountPayload {
   fullName: string;
   email: string;
   mobile: string;
@@ -655,7 +655,7 @@ export interface ICreateAccountPayload {
   message: string;
 }
 
-export type TCreateAccountResponseData = {
+export type TCreateVendorAccountResponseData = {
   id: string;
   fullName: string;
   email: string;
@@ -664,10 +664,10 @@ export type TCreateAccountResponseData = {
   message: string;
 };
 
-export interface ICreateAccountResponse {
+export interface ICreateVendorAccountResponse {
   status: boolean;
   message: string;
-  data: TCreateAccountResponseData[];
+  data: TCreateVendorAccountResponseData[];
 }
 
 export interface ICreateServicePayload {
@@ -690,7 +690,7 @@ export type TCreateServiceResponseData = {
 export interface ICreateServiceResponse {
   status: boolean;
   message: string;
-  data: TCreateAccountResponseData[];
+  data: TCreateServiceResponseData[];
 }
 
 export interface ICreateProductPayload {
@@ -714,4 +714,112 @@ export interface ICreateProductResponse {
   status: boolean;
   message: string;
   data: TCreateProductResponseData[];
+}
+
+export type TOrderDetailsListResponseData = {
+  id: string;
+  name: string;
+ 
+};
+
+export interface IOrderDetailsListResponse {
+  status: boolean;
+  message: string;
+  data: TOrderDetailsListResponseData[];
+}
+
+export type TGetAddressListResponseData = {
+  id: string;
+  name: string;
+ };
+
+ export interface IGetAddressListResponse {
+  status: boolean;
+  message: string;
+  data: TGetAddressListResponseData[];
+}
+
+export type TISavedCardListResponseData = {
+  id: string;
+  name: string;
+};
+
+export interface ISavedCardListResponse {
+  status: boolean;
+  message: string;
+  data: TISavedCardListResponseData[];
+}
+
+export interface ICustomerCreateAccountPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+export type TCustomerCreateAccountResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+export interface ICustomerCreateAccountResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateAccountResponseData[];
+}
+
+export type ICustomerGetOrderHistoryListResponseData = {
+  id: string;
+  name: string;
+};
+
+export interface ICustomerGetOrderHistoryListResponse {
+  status: boolean;
+  message: string;
+  data: ICustomerGetOrderHistoryListResponseData[];
+}
+
+export interface ICustomerCreateAddressPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+ 
+}
+
+export type TCustomerCreateAddressResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+ 
+};
+
+export interface ICustomerCreateAddressResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateAddressResponseData[];
+}
+
+export interface ICustomerCreateSavedCardPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+}
+
+export type TCustomerCreateSavedCardResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+};
+
+export interface ICustomerCreateSavedCardResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateSavedCardResponseData[];
 }

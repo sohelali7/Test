@@ -207,8 +207,22 @@ export const fetchVendorGetOrderListUrl = () => "/";
 
 export const fetchMyBookingListUrl = () => "/";
 
-export const postCreateAccountUrl = () => "/";
+export const postVendorCreateAccountUrl = () => "/";
 
 export const postCreateServiceUrl = () => "/";
 
 export const postCreateProductUrl = () => "/";
+
+export const fetchOrderDetailsListUrl = () => "/";
+
+export const fetchGetAddressListUrl = () => "/";
+
+export const fetchSavedCardListUrl = () => "/";
+
+export const fetchCustomerGetOrderHistoryListUrl = () => "/";
+
+export const postCreateCustomerAccountUrl = () => "/";
+
+export const postCreateCustomerAddressUrl = () => "/";
+
+export const postCreateCustomerSavedCardUrl = () => "/";
