@@ -56,7 +56,7 @@ export function Clothing() {
     }
   };
   console.log(quantities);
-  console.log("quantities",data);
+
 
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {

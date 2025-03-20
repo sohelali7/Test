@@ -32,12 +32,7 @@ interface ITag{
 export function ProductFilterSidebar({
   setIsSidebarOpen,
 }: IProductFilterSidebarProps) {
-  const { isError, isLoading, data } = useAllCategoryQuery();
-
-  const hasNoData = !data || data.length <= 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
-
+ 
   //state for set min price and max price for range slider
   const [minPrice, setMinPrice] = useState(50);
   const [maxPrice, setMaxPrice] = useState(1500);
@@ -61,16 +56,6 @@ export function ProductFilterSidebar({
     const value = Math.max(Number(e.target.value), minPrice + 1);
     setMaxPrice(value);
   };
-
-  //function for popular tags select
-  // const handleTagClick = (id: string) => {
-  //   setSelectedTags(
-  //     (prev) =>
-  //       prev.includes(id)
-  //         ? prev.filter((tagId) => tagId !== id) // Remove if already selected
-  //         : [...prev, id] // Add if not selected
-  //   );
-  // };
 
   const { data: allProductFilter, ProductFilterRefetch } =
     useProductFilterQuery(filterProducts);
@@ -100,6 +85,13 @@ export function ProductFilterSidebar({
      setSelectedTags((prevState) => [...prevState, tag.id]); // Add tag
    }
   };
+  const { isError, isLoading, data } = useAllCategoryQuery();
+
+  const hasNoData = !data || data.length <= 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
 
   return (
     <div>

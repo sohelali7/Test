@@ -55,6 +55,8 @@ import {
   IGetBookingDetailsResponse,
   IUpdateServicePayload,
   IUpdateServiceResponseData,
+  IVendorRecentOrderListResponse,
+  IgetOrderDetailResponse,
 } from "./types";
 
 import {
@@ -105,6 +107,8 @@ import {
   fetchBookingDetailsUrl,
   updateBookingDetailsUrl,
   postCreateAccountsUrl,
+  fetchVendorRecentOrderListUrl,
+  fetchVendorOrderDetailsbyIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -146,8 +150,6 @@ export class CommunityClient extends ApiClient {
     >(loginUrl(), payload, {
       requiresAuth: false,
     });
-
-    console.log("response", response);
     if (!response?.success) {
       throw response?.error;
     }
@@ -407,9 +409,9 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Order History on the Asrae Marketplace.
    */
-  public fetchOrderHistoryList = async () => {
+  public fetchOrderHistoryList = async (id: string) => {
     const response = await this.get<IOrderHistoryResponse>(
-      fetchOrderHistoryListUrl(),
+      fetchOrderHistoryListUrl(id),
       {
         requiresAuth: false,
       }
@@ -455,7 +457,7 @@ export class CommunityClient extends ApiClient {
    */
   public fetchSubServicesList = async (id: string) => {
     const response = await this.get<ISubServicesResponse>(
-      fetchSubServicesUrl(id),
+      fetchSubServicesUrl(id), 
       {
         requiresAuth: false,
       }
@@ -653,7 +655,6 @@ export class CommunityClient extends ApiClient {
     >(postAddRemoveWishListUrl(), payload, {
       requiresAuth: true,
     });
-    console.log("response::::", response);
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -786,7 +787,7 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IVendorGetOrderListResponse>(
       fetchVendorGetOrderListUrl(),
       {
-        requiresAuth: false,
+        requiresAuth: true,
       }
     );
 
@@ -884,6 +885,41 @@ export class CommunityClient extends ApiClient {
 
     return response?.data;
   };
+
+  public fetchRecentOrderList = async () => {
+    
+    const response = await this.get<IVendorRecentOrderListResponse>(
+      fetchVendorRecentOrderListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success)
+       {
+      
+      throw response?.errorData;
+    }
+  
+    return response?.data?.data;
+  };
+/**
+   * This fetches all the previously raised inventory.
+   */
+
+public fetchVendorOrderDetailsbyId = async (id: string) => {
+  const response = await this.get<IgetOrderDetailResponse>(
+    fetchVendorOrderDetailsbyIdUrl(id),
+    {
+      requiresAuth: false,
+    }
+  );
+  if (!response?.success) {
+    throw response?.errorData;
+  }
+  return response?.data?.data;
+};
+
+
 }
 
 /**

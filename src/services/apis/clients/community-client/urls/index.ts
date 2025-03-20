@@ -101,7 +101,7 @@ export const fetchInfoHomeListUrl = () => "/";
  * Fetches the URL to retrieve order history.
  * @returns {string} API endpoint for fetching order history.
  */
-export const fetchOrderHistoryListUrl = () => "/";
+export const fetchOrderHistoryListUrl = (id: string)  => `/orders/customer/${id}`;
 
 /**
  * Fetches the URL to retrieve limited edition products.
@@ -212,7 +212,7 @@ export const fetchVendorInventoryUrl = () => "/vendor/get-inventory";
  * @returns {string} API endpoint for modifying the wishlist.
  */
 export const fetchVendorInventoryDetailsbyIdUrl = (id: string) =>
-  `/vendor/get-inventory/${id}`;
+  `vendor/get-inventory/${id}`;
 /**
  * Fetches the URL to add or remove a product from the wishlist.
  * @returns {string} API endpoint for modifying the wishlist.
@@ -244,7 +244,7 @@ export const fetchVendorBrandListUrl = () => "/vendor/brand";
  * Fetches the URL to get product from the Vendor Get Order List.
  * @returns {string} API endpoint for modifying the Vendor Get Order List.
  */
-export const fetchVendorGetOrderListUrl = () => "/";
+export const fetchVendorGetOrderListUrl = () => "/orders/admin/all";
 /**
  * Fetches the URL to get a product from the Booking List.
  * @returns {string} API endpoint for modifying the Booking List.
@@ -281,3 +281,13 @@ export const updateBookingDetailsUrl = () => "/";
  * @returns {string} API endpoint for modifying the Booking Details.
  */
 export const postCreateAccountsUrl = () => "/";
+/**
+ * Fetches the URL to get a Booking product from the Recent Order.
+ * @returns {string} API endpoint for modifying the Recent Order.
+ */
+export const fetchVendorRecentOrderListUrl = () => "/orders/recent-orders";
+/**
+ * Fetches the URL to get a Booking product from the Recent Order.
+ * @returns {string} API endpoint for modifying the Recent Order.
+ */
+export const fetchVendorOrderDetailsbyIdUrl = (id: string) =>`/orders/${id}`;

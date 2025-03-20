@@ -12,7 +12,7 @@ export * from "./product";
 export * from "./home-clean-services"
 export * from "./commercial-cleaning-service"
 export * from "./cleaning-services-model" 
-export * from "./Property"
+export * from "./property"
 export * from "./services-date"
 
 

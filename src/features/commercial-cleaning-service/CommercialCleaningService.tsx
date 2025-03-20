@@ -8,14 +8,11 @@ import { usePackagesQuery } from "@/services";
 import { useSearchParams } from "next/navigation";
 import { service } from "@/constants";
 
-// import { useState } from "react";
-
 /**
  * CommercialCleaningService Component
  * Fetches and displays commercial cleaning service packages dynamically.
  */
 export function CommercialCleaningService() {
-  // const [selectedService, setSelectedService] = useState<string | null>(null);
   const searchParams = useSearchParams();
   const id = searchParams.get("id") as string;
 
@@ -23,11 +20,10 @@ export function CommercialCleaningService() {
   const { isError, isLoading, data } = usePackagesQuery(id);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("object",shouldRenderFallback)
-
-  // if (shouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
+  
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
 
   return (
     <div className="bg-gray-100 px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
@@ -42,7 +38,7 @@ export function CommercialCleaningService() {
 
       {/* Service Packages Grid */}
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {/* {data.map((service) => ( */}
+       
         {service.map((items) => (
           <div
             key={items.id}
@@ -77,7 +73,7 @@ export function CommercialCleaningService() {
                     </p>
                     <p className="text-purple-600 text-[1rem] 2xl:text-[0.9vw] mt-2">
                       {items.price} 
-                      {/* <span>{items.price}</span> */}
+                   
                     </p>
                   </div>
                 </div>
