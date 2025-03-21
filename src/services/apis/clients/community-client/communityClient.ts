@@ -1005,7 +1005,7 @@ public fetchGetAddressList = async () => {
       throw response?.errorData;
     }
 
-    return response?.data?.data;
+    return response?.data
   };
 
   public updateServices = async (payload: IUpdateServicePayload) => {
