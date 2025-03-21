@@ -33,7 +33,7 @@ export function InventoryManagement() {
   const filteredProducts = useMemo(() => {
     return serviceData?.filter((product) =>
       filters.search
-        ? product.productName
+        ? product.productName  
             .toLowerCase()
             .includes(filters.search.toLowerCase()) ||
           product?.categoryId

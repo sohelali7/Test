@@ -5,16 +5,25 @@ import { Table } from "@/components";
 import { ordersHistoryData, Order } from "@/constants";
 import { Pagination } from "./conponents";
 import { useRouter } from "next/navigation";
+// import { IOrderHistory, useOrderHistoryQuery } from "@/services";
 
 /**
  * OrderHistoryView component renders the order history table with pagination.
  *
- * @returns JSX element for the order history table.
+ * @returns JSX element for the order history table.useOrderHistoryQuery
  */
 export function OrderHistoryView() {
+
   const router = useRouter();
   const entriesPerPage: number = 5; // Maximum number of entries per page
   const [currentPage, setCurrentPage] = useState<number>(1);
+
+
+  
+// const { isError, isLoading, data } = useOrderHistoryQuery(id);
+// const hasNoData = !data || data.length === 0;
+// const shouldRenderFallback = isLoading || isError || hasNoData;
+// console.log(shouldRenderFallback)
 
   /**
    * Function to handle the color class based on order status.
@@ -22,6 +31,7 @@ export function OrderHistoryView() {
    * @param status The status of the order.
    * @returns The color class for the status.
    */
+
   const handleStatusColor = (
     status: "Pending" | "In Progress" | "Completed" | "Cancelled"
   ): string => {
@@ -45,11 +55,11 @@ export function OrderHistoryView() {
   );
 
   // Get data for the current page
-  const currentData: Order[] = ordersHistoryData.slice(
+  const currentData: Order[]  = ordersHistoryData ?.slice (
     (currentPage - 1) * entriesPerPage,
     currentPage * entriesPerPage
   );
-
+ 
   const handleNavigate = () => {
     // Navigate to the next page
     router.push("./order-history-details");

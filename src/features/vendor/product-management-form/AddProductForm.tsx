@@ -122,8 +122,10 @@ export function AddProductForm() {
    */
   const hasNoData = !data || data.length === 0;
   const categoryShouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(categoryShouldRenderFallback);
-
+  
+  if (categoryShouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   /**
    * Handles brand selection and updates the form data with the selected brand ID.
    * @param {string} value - The selected brand name.

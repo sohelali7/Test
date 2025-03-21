@@ -39,7 +39,9 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
   console.log("editData", editData);
 
   // Initialize react-hook-form
-  const { register, handleSubmit, setValue, reset } = useForm<FormData>();
+  const { register, handleSubmit, setValue, reset } = useForm<FormData>(
+    
+  );
 
   // State to hold selected category ID
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");

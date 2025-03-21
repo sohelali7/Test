@@ -13,6 +13,9 @@ export * from "./home-clean-services"
 export * from "./commercial-cleaning-service"
 export * from "./property-maintenance"
 export * from "./select-frequency"
+export * from "./cleaning-services-model" 
+export * from "./services-date"
+
 
 //////////customer////////////////
 
