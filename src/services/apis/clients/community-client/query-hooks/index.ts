@@ -43,3 +43,8 @@ export { useCustomerGetAddressQuery } from "./useCustomerGetAddressQuery";
 export { useCustomerCreateAccountMutation } from "./useCustomerCreateAccountMutation";
 export { useCustomerAddAddressMutation } from "./useCustomerAddAddressMutation";
 export { useCustomerCreateSavedCardQuery } from "./useCustomerCreateSavedCardQuery";
+export { useUpdateVendorAccountMutation } from "./useUpdateVendorAccountMutation";
+export { useVendorDeleteProductMutation } from "./useVendorDeleteProductMutation";
+export { useVendorGetAccountQuery } from "./useVendorGetAccountQuery";
+export { useUpdateCustomerAccountMutation } from "./useUpdateCustomerAccountMutation";
+export { useUpdateVendorProductListMutation } from "./useUpdateVendorProductListMutation";

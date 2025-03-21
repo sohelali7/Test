@@ -113,7 +113,9 @@ export function ProductManagement() {
           handleExport={handleExport}
         />
           {/* Product Table */}
-        <TableComponent paginatedProducts={paginatedProducts} />
+        <TableComponent paginatedProducts={paginatedProducts} VendorProductRefetch={function (): void {
+          throw new Error("Function not implemented.");
+        } }  />
           {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>

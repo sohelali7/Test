@@ -219,7 +219,7 @@ export const postVendorCreateAccountUrl = () => "/";
 
 export const postCreateServiceUrl = () => "/";
 
-export const postCreateProductUrl = () => "/";
+export const postCreateProductUrl = () => "/products/create";
 
 export const fetchOrderDetailsListUrl = () => "/";
 
@@ -234,3 +234,15 @@ export const postCreateCustomerAccountUrl = () => "/";
 export const postCreateCustomerAddressUrl = () => "/";
 
 export const postCreateCustomerSavedCardUrl = () => "/";
+
+export const putVendorAccountUrl = () => "/updateProfile";
+
+export const deleteVendorProductUrl = (id: string) => `/products/${id}`;
+
+export const fetchGetVendorAccountUrl = () => "/getProfile";
+
+export const putCustomerAccountUrl = () => "/updateProfile";
+
+export const putVendorProductListUrl = () => "/";
+
+

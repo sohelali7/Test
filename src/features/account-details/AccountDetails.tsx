@@ -1,119 +1,111 @@
-'use client'
-
-/**
- * AccountDetails Component
- *
- * This component renders a user account details form, including fields for profile image,
- * full name, email, mobile number, subject, and address.
- * It includes styling for responsiveness and accessibility.
- */
+'use client';
 
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
+import {
+  
+  
+  useVendorGetAccountQuery,
+} from "@/services";
+import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { FaCamera } from "react-icons/fa";
 
-/**
- * Renders the Account Details form
- * @returns {JSX.Element} The account details form component
- */
 export function AccountDetails() {
+  // const { activeSession } = useAuthStore();
+  const { isError, isLoading, data } = useVendorGetAccountQuery();
+  const { isPending, onUpdateAccount } = useUpdateVendorAccountMutation({
+    onSuccessCallback: (data) => {
+      console.log("Account updated successfully:", data);
+      alert("Account updated successfully!");
+    },
+    onErrorCallback: (error) => {
+      console.error("Account update failed:", error);
+      alert("Failed to update account.");
+    },
+  });
+
+  // State variables
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [profileImage, setProfileImage] = useState(ImageRegistry.profile);
+
+  // Populate form fields with fetched data
+  useEffect(() => {
+    if (data) {
+      setName(data.name || "");
+      setEmail(data.email || "");
+      setAddress(data.address || "");
+    setProfileImage(data?.profileImage?.[0] || ImageRegistry.profile);
+
+    }
+  }, [data]);
+
+  const handleImageChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const imageUrl = URL.createObjectURL(file);
+      setProfileImage(imageUrl);
+    }
+  };
+
+  const handleUpdateClick = () => {
+    if (!name || !email || !address) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
+    const body = { name, email, address, profileImage };
+    onUpdateAccount(body);
+  };
+
+  if (isLoading) return <p>Loading account details...</p>;
+  if (isError) return <p>Error fetching account details.</p>;
+
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
-      {/* Container for the form */}
       <VendorHeadingTitle
         title="Account"
         breadcrumbs={[{ label: "Dashboard", href: "#" }, { label: "Account" }]}
+        showButton
+        onClick={handleUpdateClick}
+        buttonTitle="Save"
+        disabled={isPending}
       />
       <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[2vw]">
-        <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
-          General Information
-        </h2>
+        <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">General Information</h2>
 
-        {/* Profile Picture Section */}
         <div className="flex flex-col items-center mb-4 relative">
-          <div className="w-[6rem] 2xl:w-[10vw] 2xl:h-[10vw] h-[6rem] border-dashed border border-gray-400 2xl:p-[1vw] p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
-            <Image
-              src={ImageRegistry.profile}
-              alt="Profile"
-              width={100}
-              height={100}
-              className="w-full h-full object-contain rounded-full"
-            />
-            {/* Camera icon for profile picture update */}
-            <FaCamera
-              size={25}
-              className="absolute bottom-0  right-0 2xl:right-[2vw] bg-white p-1 rounded-full text-purple-500 text-lg w-[1.8rem] h-[1.8rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-            />
+          <div className="w-[6rem] h-[6rem] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
+            <Image src={profileImage} alt="Profile" width={100} height={100} className="w-full h-full object-contain rounded-full" />
+            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer">
+              <FaCamera size={25} className="text-purple-500" />
+              <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
+            </label>
           </div>
         </div>
 
-        {/* Full Name Input Field */}
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-            Full Name
-          </label>
-          <InputField
-            type="text"
-            labelStyle="2xl:text-[1vw]"
-            name="fullName"
-            className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
-            placeholder="Enter your full name"
-            required
-          />
+          <label className="block text-gray-600">Full Name</label>
+          <InputField type="text" value={name} onChange={(e) => setName(e.target.value)} name="fullName" className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Enter your full name" required />
         </div>
 
-        {/* Email and Mobile Number Input Fields */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-              Email
-            </label>
-            <InputField
-              type="email"
-              name="email"
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
-              placeholder="Enter your email"
-              required
-            />
+            <label className="block text-gray-600">Email</label>
+            <InputField type="email" value={email} onChange={(e) => setEmail(e.target.value)} name="email" className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Enter your email" required />
           </div>
           <div>
-            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-              Mobile
-            </label>
-            <Dropdown
-              options={[""]}
-              onSelect={() => console.log()}
-              placeholder="Select category"
-            />
+            <label className="block text-gray-600">Mobile</label>
+            <Dropdown options={["+1", "+44", "+91", "+81"]} onSelect={(value) => console.log(value)} placeholder="Select country code" />
           </div>
         </div>
 
-        {/* Subject Input Field */}
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-            Subject
-          </label>
-          <InputField
-            type="text"
-            name="subject"
-            className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
-            placeholder="Enter subject"
-            required
-          />
-        </div>
-
-        {/* Address Textarea */}
-        <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-            Address
-          </label>
-          <textarea
-            name="Address"
-            className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
-            placeholder="Write your message"
-            required
-          />
+          <label className="block text-gray-600">Address</label>
+          <textarea name="Address" value={address} onChange={(e) => setAddress(e.target.value)} className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Enter your address" required />
         </div>
       </div>
     </div>
