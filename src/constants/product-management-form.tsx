@@ -11,6 +11,8 @@ export interface IProductFormData {
   lowStockAlert: string;
   weight: string;
   shippingCharges: string;
+  category:string;
+  subCategory:string;
 }
 
 export interface IProductImageUploaderProps {

@@ -48,7 +48,7 @@ import {
   IMyBookingListResponse,
  ICreateServicePayload,
   TCreateServiceResponseData,
-  ICreateProductPayload,
+  
   TCreateProductResponseData,
   IOrderDetailsListResponse,
   IGetAddressListResponse,
@@ -62,6 +62,16 @@ import {
   TCustomerCreateAddressResponseData,
   TCustomerCreateSavedCardResponseData,
   ICustomerCreateSavedCardPayload,
+  IAddVendorAccountResponse,
+  IUpdateAccountResponsePayload,
+  IVendorDeleteProductResponse,
+  IVendorAccountResponse,
+  ICreateProductFormPayload,
+  IUpdateCustomerAccountResponsePayload,
+  IAddCustomerAccountResponse,
+  IUpdateVendorProductListResponsePayload,
+  IAddVendorProductListResponse,
+  
 } from "./types";
 
 import {
@@ -117,6 +127,12 @@ import {
   postCreateCustomerAccountUrl,
   postCreateCustomerAddressUrl,
   postCreateCustomerSavedCardUrl,
+  putVendorAccountUrl,
+  deleteVendorProductUrl,
+  fetchGetVendorAccountUrl,
+  putCustomerAccountUrl,
+  putVendorProductListUrl,
+  // putVendorAccountUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -765,6 +781,12 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
+  /**
+   * Fetches the list of vendor support items from the backend.
+   *
+   * @returns {Promise<IVendorSupportListResponse>} A promise resolving to the vendor support list data.
+   * @throws {any} Throws an error if the request fails or the response is not successful.
+   */
   public fetchSupportList = async () => {
     const response = await this.get<IVendorSupportListResponse>(
       fetchVendorSupportListUrl(),
@@ -776,9 +798,16 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
+
     return response?.data?.data;
   };
 
+  /**
+   * Fetches the list of vendor brands from the backend.
+   *
+   * @returns {Promise<IVendorBrandListResponse>} A promise resolving to the vendor brand list data.
+   * @throws {any}
+   */
   public fetchBrandList = async () => {
     const response = await this.get<IVendorBrandListResponse>(
       fetchVendorBrandListUrl(),
@@ -856,10 +885,10 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public postCreateProduct = async (payload: ICreateProductPayload) => {
+  public postCreateProduct = async (payload: ICreateProductFormPayload) => {
     const response = await this.post<
       TCreateProductResponseData,
-      ICreateProductPayload
+      ICreateProductFormPayload
     >(postCreateProductUrl(), payload, {
       requiresAuth: false,
     });
@@ -886,7 +915,12 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
-  public fetchGetAddressList = async () => {
+  /**
+   * Fetches the list of customer addresses.
+   * @returns {Promise<IGetAddressListResponse>} A promise that resolves to the list of saved addresses.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+public fetchGetAddressList = async () => {
     const response = await this.get<IGetAddressListResponse>(
       fetchGetAddressListUrl(),
       {
@@ -900,6 +934,12 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+  /**
+   * Fetches the list of saved customer cards.
+   * @returns {Promise<ISavedCardListResponse>} A promise that resolves to the saved card list data.
+   * @throws {Error} Throws an error if the API request fails.
+   */
 
   public fetchSavedCardList = async () => {
     const response = await this.get<ISavedCardListResponse>(
@@ -915,6 +955,13 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+  /**
+   * Creates a new customer account with the provided payload.
+   * @param {ICustomerCreateAccountPayload} payload - The data required to create a new customer account.
+   * @returns {Promise<TCustomerCreateAccountResponseData>} A promise that resolves to the response data of the created account.
+   * @throws {Error} Throws an error if the API request fails.
+   */
 
   public postCreateCustomerAccount = async (
     payload: ICustomerCreateAccountPayload
@@ -933,6 +980,12 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
+  /**
+   * Fetches the order history list for a customer.
+   * @returns {Promise<ICustomerGetOrderHistoryListResponse>} A promise that resolves to the customer's order history list.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
   public fetchCustomerGetOrderHistoryList = async () => {
     const response = await this.get<ICustomerGetOrderHistoryListResponse>(
       fetchCustomerGetOrderHistoryListUrl(),
@@ -947,6 +1000,13 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
+
+  /**
+   * Adds a new customer address with the provided payload.
+   * @param {ICustomerCreateAddressPayload} payload - The data required to create a new customer address.
+   * @returns {Promise<TCustomerCreateAddressResponseData>} A promise that resolves to the response data of the added address.
+   * @throws {Error} Throws an error if the API request fails.
+   */
 
   public postAddCustomerAddress = async (
     payload: ICustomerCreateAddressPayload
@@ -965,6 +1025,13 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
+  /**
+   * Creates and saves a customer's card with the provided payload.
+   * @param {ICustomerCreateSavedCardPayload} payload - The data required to create and save the customer's card.
+   * @returns {Promise<TCustomerCreateSavedCardResponseData>} A promise that resolves to the response data of the saved card.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
   public postCreateCustomerSavedCard = async (
     payload: ICustomerCreateSavedCardPayload
   ) => {
@@ -980,6 +1047,113 @@ export class CommunityClient extends ApiClient {
     }
 
     return response?.data;
+  };
+
+  /**
+   * Updates a vendor account with the provided payload.
+   * @param {IUpdateAccountResponsePayload} payload - The data to update the vendor account.
+   * @returns {Promise<IAddVendorAccountResponse>} A promise that resolves to the updated vendor account response.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public putVendorAccount = async (payload: IUpdateAccountResponsePayload) => {
+    const response = await this.put<
+      IAddVendorAccountResponse,
+      IUpdateAccountResponsePayload
+    >(putVendorAccountUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
+  /**
+   * This function delete product by Id
+   * @param id Type of string
+   * @returns Successfully message
+   */
+  public deleteProductById = async (id: string) => {
+    const response = await this.del<IVendorDeleteProductResponse>(
+      deleteVendorProductUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  /**
+   * This function fetches the list of vendor accounts.
+   * @returns {Promise<IVendorAccount[]>} A promise that resolves to the list of vendor accounts.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public fetchGetAccountList = async () => {
+    const response = await this.get<IVendorAccountResponse>(
+      fetchGetVendorAccountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This function updates a customer account with the provided payload.
+   * @param {IUpdateCustomerAccountResponsePayload} payload - The data to update the customer account.
+   * @returns {Promise<IAddCustomerAccountResponse>} A promise that resolves to the updated customer account response.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public putCustomerAccount = async (
+    payload: IUpdateCustomerAccountResponsePayload
+  ) => {
+    const response = await this.put<
+      IAddCustomerAccountResponse,
+      IUpdateCustomerAccountResponsePayload
+    >(putCustomerAccountUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  /**
+   * This function updates the vendor product list with the provided payload.
+   * @param {IUpdateVendorProductListResponsePayload} payload - The data to update the vendor product list.
+   * @returns {Promise<IAddVendorProductListResponse>} A promise that resolves to the updated vendor product list response.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public putVendorProductList = async (
+    payload: IUpdateVendorProductListResponsePayload
+  ) => {
+    const response = await this.put<
+      IAddVendorProductListResponse,
+      IUpdateVendorProductListResponsePayload
+    >(putVendorProductListUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
   };
 }
 
