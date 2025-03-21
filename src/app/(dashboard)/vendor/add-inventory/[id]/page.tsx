@@ -24,8 +24,9 @@ export default function FormInventoryPage() {
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log("->>>>>>>>>>>>>>>>", shouldRenderFallback);
-
+  if (shouldRenderFallback) {
+    return <div className="text-center py-4">Loading Product...</div>;
+  }
   /**
    * Renders the Inventorys component with the fetched data.
    * If loading or error occurs, fallback rendering is handled by Inventorys.

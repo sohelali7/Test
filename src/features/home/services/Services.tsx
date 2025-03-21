@@ -17,8 +17,12 @@ export function Services() {
 
  
 
-  const handleServices = (id: string) => {
-    route.push(`/cleaning-service?id=${id}`);
+  const handleServices = () => {
+    // route.push(`/cleaning-service?id=${id}`);
+    route.push(`/commercial-service`);
+    // route.push(`/commercial-service?id=${id}`);
+    
+    
   };
 
   return (
@@ -35,8 +39,9 @@ export function Services() {
           {data?.map((service) => (
             <div
               key={service.id}
-              onClick={() => handleServices(service.id)}
-              className="bg-white relative rounded-lg shadow-md overflow-hidden w-full h-[21rem] 2xl:h-[21vw]"
+              // onClick={() => handleServices(service.id)}
+              onClick={() => handleServices()}
+              className="bg-white relative cursor-pointer rounded-lg shadow-md overflow-hidden w-full h-[21rem] 2xl:h-[21vw]"
             >
               {/* {service?.gallery?.length > 0 ? ( */}
               <Image

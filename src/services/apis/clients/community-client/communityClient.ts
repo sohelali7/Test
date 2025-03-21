@@ -52,6 +52,11 @@ import {
   TCreateServiceResponseData,
   ICreateProductPayload,
   TCreateProductResponseData,
+  IGetBookingDetailsResponse,
+  IUpdateServicePayload,
+  IUpdateServiceResponseData,
+  IVendorRecentOrderListResponse,
+  IgetOrderDetailResponse,
 } from "./types";
 
 import {
@@ -97,9 +102,13 @@ import {
   fetchVendorBrandListUrl,
   fetchVendorGetOrderListUrl,
   fetchMyBookingListUrl,
-  postCreateAccountUrl,
   postCreateServiceUrl,
   postCreateProductUrl,
+  fetchBookingDetailsUrl,
+  updateBookingDetailsUrl,
+  postCreateAccountsUrl,
+  fetchVendorRecentOrderListUrl,
+  fetchVendorOrderDetailsbyIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -141,8 +150,6 @@ export class CommunityClient extends ApiClient {
     >(loginUrl(), payload, {
       requiresAuth: false,
     });
-
-    console.log("response", response);
     if (!response?.success) {
       throw response?.error;
     }
@@ -402,9 +409,9 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Order History on the Asrae Marketplace.
    */
-  public fetchOrderHistoryList = async () => {
+  public fetchOrderHistoryList = async (id: string) => {
     const response = await this.get<IOrderHistoryResponse>(
-      fetchOrderHistoryListUrl(),
+      fetchOrderHistoryListUrl(id),
       {
         requiresAuth: false,
       }
@@ -450,7 +457,7 @@ export class CommunityClient extends ApiClient {
    */
   public fetchSubServicesList = async (id: string) => {
     const response = await this.get<ISubServicesResponse>(
-      fetchSubServicesUrl(id),
+      fetchSubServicesUrl(id), 
       {
         requiresAuth: false,
       }
@@ -648,7 +655,6 @@ export class CommunityClient extends ApiClient {
     >(postAddRemoveWishListUrl(), payload, {
       requiresAuth: true,
     });
-    console.log("response::::", response);
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -781,7 +787,7 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IVendorGetOrderListResponse>(
       fetchVendorGetOrderListUrl(),
       {
-        requiresAuth: false,
+        requiresAuth: true,
       }
     );
 
@@ -805,21 +811,6 @@ export class CommunityClient extends ApiClient {
     }
 
     return response?.data?.data;
-  };
-
-  public postCreateAccount = async (payload: ICreateAccountPayload) => {
-    const response = await this.post<
-      TCreateAccountResponseData,
-      ICreateAccountPayload
-    >(postCreateAccountUrl(), payload, {
-      requiresAuth: false,
-    });
-
-    if (!response?.success) {
-      throw response?.errorData;
-    }
-
-    return response?.data;
   };
 
   public postCreateService = async (payload: ICreateServicePayload) => {
@@ -851,6 +842,84 @@ export class CommunityClient extends ApiClient {
 
     return response?.data;
   };
+
+  public fetctBookingDetails = async () => {
+    const response = await this.get<IGetBookingDetailsResponse>(
+      fetchBookingDetailsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  public updateServices = async (payload: IUpdateServicePayload) => {
+    const response = await this.post<
+      IUpdateServiceResponseData,
+      IUpdateServicePayload
+    >(updateBookingDetailsUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateAccount = async (payload: ICreateAccountPayload) => {
+    const response = await this.post<
+      TCreateAccountResponseData,
+      ICreateAccountPayload
+    >(postCreateAccountsUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetchRecentOrderList = async () => {
+    
+    const response = await this.get<IVendorRecentOrderListResponse>(
+      fetchVendorRecentOrderListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success)
+       {
+      
+      throw response?.errorData;
+    }
+  
+    return response?.data?.data;
+  };
+/**
+   * This fetches all the previously raised inventory.
+   */
+
+public fetchVendorOrderDetailsbyId = async (id: string) => {
+  const response = await this.get<IgetOrderDetailResponse>(
+    fetchVendorOrderDetailsbyIdUrl(id),
+    {
+      requiresAuth: false,
+    }
+  );
+  if (!response?.success) {
+    throw response?.errorData;
+  }
+  return response?.data?.data;
+};
+
+
 }
 
 /**

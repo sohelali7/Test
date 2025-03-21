@@ -1,14 +1,28 @@
 "use client"
 import { useMemo, useState } from "react";
 import { Table, TableFilterButton, VendorTablePagination } from "@/components";
-import { productData } from "@/constants";
+// import { productData } from "@/constants";
 import { IoEyeOutline } from 'react-icons/io5';
 import { FiEdit } from 'react-icons/fi';
+import { useVendorGetRecentOrderQuery } from "@/services";
+import { formatDate } from "@/utils";
 
-export const RecentOrdersList = () => {
 
+export const RecentOrdersList = () => {   
+
+  const { isError, isLoading, data,
+    //  RefetchGetOrder
+     } =
+     useVendorGetRecentOrderQuery();
+
+  console.log("data>>>>>>>",data);
+  const productData = data ?? [];
+  const hasNoData = productData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback)
    const [filters, setFilters] = useState({
       Orderid: "",
+      name:"",
       Customer: "",
       category: "",
       products: "",
@@ -22,17 +36,17 @@ export const RecentOrdersList = () => {
       () =>
         productData.filter((product) =>
           filters.search
-            ? product.customer
+            ? product?.customerId?.name
                 .toLowerCase()
                 .includes(filters.search.toLowerCase()) ||
               product.category
                 ?.toLowerCase()
                 .includes(filters.search.toLowerCase()) ||
               product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-              product.orderDate.includes(filters.search)
+              product.created_at.includes(filters.search)
             : true
         ),
-      [filters]
+      [productData,filters]
     );
     const paginatedProducts = useMemo(
       () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
@@ -93,29 +107,29 @@ export const RecentOrdersList = () => {
                   case "Order ID":
                     return item.id;
                   case "Customer":
-                    return item.customer;
+                    return item?.customerId?.name;
                   case "Product(S)":
                     return item.products;
                   case "Quantity":
-                    return item.quantity;
+                    return item.Quantity;
                   case "Order Date":
-                    return item.orderDate;
+                  return formatDate(item.created_at);
                   case "Delivery Status":
                     return (
                       <span
                         className={
-                          item.deliveryStatus === "Delivered"
+                          item.deliveryMethod === "Delivered"
                             ? "text-green-500"
-                            : item.deliveryStatus === "Cancelled"
+                            : item.deliveryMethod === "Cancelled"
                             ? "text-red-500"
                             : "text-yellow-500"
                         }
                       >
-                        {item.deliveryStatus}
+                        {item.deliveryMethod}
                       </span>
                     );
                   case "Total":
-                    return `$${item.total}`;
+                    return `$${item.totalAmount}`;
                   case "Payment Status":
                     return (
                       <span

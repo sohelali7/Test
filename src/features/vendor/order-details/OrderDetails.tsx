@@ -1,8 +1,18 @@
 import React from 'react'
 import { CustomerDetails, PaymentDetails, ProductDetails } from './components'
 import { VendorHeadingTitle } from '@/components'
+import { useVendorOrderDetailsQuery } from '@/services';
 
-export function OrderDetails() {
+export function OrderDetails(id:string) {
+  // Fetch inventory details using the ID
+  const { isError, isLoading, data, } = useVendorOrderDetailsQuery(id);
+
+  // Ensure data is always an array  
+  const hasNoData = data;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+
+
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {" "}

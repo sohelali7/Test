@@ -15,37 +15,37 @@ export interface ISidebarLayoutProps {
 
 export const sidebarLinks = [
   {
-    path: "/admin/account",
+    path: "/customer/account",
     name: "Account",
     blueIcon: <UserIcon stroke="#0000"/>,
     hoverIcon: <UserIcon stroke="#0000"/>,
   },
   {
-    path: "/admin/order-history",
+    path: "/customer/order-history",
     name: "Order History",
     blueIcon: <UserIcon />,
     hoverIcon: <UserIcon />,
   },
   {
-    path: "/admin/wishlist",
+    path: "/customer/wishlist",
     name: "Wishlist",
     blueIcon: <HeartIcon />,
     hoverIcon: <HeartIcon />,
   },
   {
-    path: "/admin/address",
+    path: "/customer/address",
     name: "Address",
     blueIcon: <UserIcon />,
     hoverIcon: <UserIcon />,
   },
   {
-    path: "/admin/saved-card",
+    path: "/customer/saved-card",
     name: "Saved Card",
     blueIcon: <UserIcon />,
-    hoverIcon: <UserIcon />,
+    hoverIcon: <UserIcon />, 
   },
   {
-    path: "/admin/logout",
+    path: "/customer/logout",
     name: "Log-out",
     blueIcon: <UserIcon />,
     hoverIcon: <UserIcon />,

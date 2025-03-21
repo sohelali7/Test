@@ -95,8 +95,6 @@ export function TableComponent({
                     ? "text-green-500"
                     : item.status === "OUT_OF_STOCK"
                     ? "text-red-500"
-                    : item.status === "DISCONTINUED"
-                    ? "text-yellow-500"
                     : ""
                 }
               >

@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import { productData } from "@/constants";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
+import { useVendorGetOrderQuery } from "@/services";
 
 /**
  * OrderManagement Component
@@ -15,8 +15,20 @@ import { VendorHeadingTitle } from "@/components";
  * - Exports filtered products as a JSON file.
  */
 export function OrderManagement() {
+  const { isError, isLoading, data,
+    //  RefetchGetOrder
+     } =
+  useVendorGetOrderQuery();
+  const productData = data ?? [];
+  const hasNoData = productData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+ 
+
+
   const [filters, setFilters] = useState({
     Orderid: "",
+    orderNumber:"",
     Customer: "",
     category: "",
     products: "",
@@ -28,19 +40,18 @@ export function OrderManagement() {
 
   const filteredProducts = useMemo(
     () =>
-      productData.filter((product) =>
+      productData.filter((items) =>
         filters.search
-          ? product.customer
+          ? items.orderNumber
               .toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            product.category
+            items.products
               ?.toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            product.orderDate.includes(filters.search)
+            items.category?.toLowerCase().includes(filters.search.toLowerCase())
           : true
       ),
-    [filters]
+    [productData,filters]
   );
   const paginatedProducts = useMemo(
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
@@ -80,7 +91,9 @@ export function OrderManagement() {
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-        <TableComponent paginatedProducts={paginatedProducts} />
+        <TableComponent paginatedProducts={paginatedProducts} 
+        //  VendorRefetchGetOrder={VendorRefetchGetOrder}
+         />
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

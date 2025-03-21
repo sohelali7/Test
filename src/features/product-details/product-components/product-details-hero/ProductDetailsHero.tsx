@@ -35,7 +35,7 @@ export function ProductDetailsHero() {
   const hasNoData = !product;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log("->>>>>>>>>>>>>>>>", shouldRenderFallback);
+  console.log(shouldRenderFallback);
 
   // State to manage selected image
   const [selectedImage, setSelectedImage] = useState(product?.images[0] || "");

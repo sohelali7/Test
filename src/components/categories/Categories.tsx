@@ -71,9 +71,7 @@ export function Categories() {
                       <li
                         key={subcategory.id}
                         className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
-                        onClick={() =>
-                          console.log(`Selected: ${subcategory.name}`)
-                        }
+                       
                       >
                         {subcategory.name}
                       </li>

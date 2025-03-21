@@ -37,7 +37,6 @@ export const interceptAxiosRequestConfigCallback = async (
 
   const { activeSession, removeSession } = useAuthStore.getState();
   const token = accessToken || activeSession?.access_token;
-
   if (requiresAuth && !token) {
     removeSession();
 
@@ -66,6 +65,7 @@ export const interceptAxiosRequestConfigCallback = async (
       ...config.headers,
     },
   };
+
 
   return { type: 'PASSED', config: requestConfig };
 };
