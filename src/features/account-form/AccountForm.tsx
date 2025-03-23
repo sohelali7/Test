@@ -1,20 +1,14 @@
 "use client";
 
 import { Button, InputField } from "@/components";
-import { useForm } from "react-hook-form";
+import {
+  TAddCustomerAccountResponseData,
+  useAuthStore,
+  useUpdateCustomerAccountMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
+import { useEffect, useState } from "react";
 
-/**
- * Type definition for form fields.
- */
-type FormValues = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  address: string;
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-};
 
 /**
  * AccountForm Component
@@ -25,151 +19,117 @@ type FormValues = {
  * @returns {JSX.Element} The rendered AccountForm component.
  */
 export function AccountForm(): JSX.Element {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<FormValues>();
+  const [userName, setUserName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
 
-  /**
-   * Handles form submission.
-   *
-   * @param {FormValues} data - The submitted form data.
-   */
-  const onSubmit = (data: FormValues): void => {
-    console.log("Form Data:", data);
+  const { activeSession } = useAuthStore();
+
+  useEffect(() => {
+    if (activeSession?.user) {
+      const currentUser = activeSession.user;
+      setUserName(currentUser.name || "");
+      setLastName(currentUser.name || "");
+      setEmail(currentUser.email || "");
+      setAddress(currentUser.address || "");
+    
+    }
+      console.log("Current User Data ----------->:", activeSession);
+  }, [activeSession]);
+
+  const handleSave = async () => {
+    const body = {
+      fullName: userName,
+      lastName: lastName,
+      email: email,
+      address: address,
+    };
+
+    console.log("Form Data Submitted:", body);
+    onUpdateAccount(body);
   };
 
+  const handleUpdateSuccess = (data: TAddCustomerAccountResponseData) => {
+    console.log("Update Successful:", data);
+  };
+
+  const handleUpdateError = (error: IApiError) => {
+    console.error("Update Error:", error);
+  };
+
+  // Update mutation hook
+  const { isPending: isUpdating, onUpdateAccount } =
+    useUpdateCustomerAccountMutation({
+      onSuccessCallback: handleUpdateSuccess,
+      onErrorCallback: handleUpdateError,
+    });
+
   return (
-    <div className="bg-white px-[1rem] md:px-[4rem] py-[2rem] md:py-[4rem] rounded-lg shadow-md">
-      <h2 className="text-[1rem] 2xl:text-[1.5vw] font-semibold text-purple-700 mb-4">
+    <div className="bg-white px-4 md:px-16 py-8 md:py-16 rounded-lg shadow-md">
+      <h2 className="text-lg 2xl:text-2xl font-semibold text-purple-700 mb-4">
         Edit Your Profile
       </h2>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        {/* First Name & Last Name */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
-          <div>
-            <InputField
-              labelStyle="font-semibold"
-              label="First Name"
-              {...register("firstName", {
-                required: "First name is required",
-              })}
-              placeholder="John"
-            />
-            {errors.firstName && (
-              <p className="text-red-500 text-sm">{errors.firstName.message}</p>
-            )}
-          </div>
-          <div>
-            <InputField
-              labelStyle="font-semibold"
-              label=" Last Name"
-              {...register("lastName", { required: "Last name is required" })}
-              placeholder="Doe"
-            />
-            {errors.lastName && (
-              <p className="text-red-500 text-sm">{errors.lastName.message}</p>
-            )}
-          </div>
-        </div>
 
-        {/* Email & Address */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 pt-2 ">
-          <div>
-            <InputField
-              labelStyle="font-semibold"
-              label="Email"
-              {...register("email", {
-                required: "Email is required",
-                pattern: {
-                  value: /^\S+@\S+$/i,
-                  message: "Invalid email format",
-                },
-              })}
-              placeholder="example@gmail.com"
-            />
-            {errors.email && (
-              <p className="text-red-500 text-sm">{errors.email.message}</p>
-            )}
-          </div>
-          <div>
-            <InputField
-              labelStyle="font-semibold"
-              label="Address"
-              {...register("address", { required: "Address is required" })}
-              placeholder="123 Main St, City"
-            />
-            {errors.address && (
-              <p className="text-red-500 text-sm">{errors.address.message}</p>
-            )}
-          </div>
-        </div>
-
-        {/* Password Change Fields */}
-        <div className="pt-2">
-          {/* <label className="block text-gray-700 text-[1rem] 2xl:text-[1.3vw] pt-2"></label> */}
+      {/* First Name & Last Name */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
           <InputField
+            label="First Name"
+            name="firstName"
+            value={userName}
+            onChange={(event) => setUserName(event.target.value)}
+            placeholder="John"
             labelStyle="font-semibold"
-            label="Current Password"
-            {...register("currentPassword", {
-              required: "Current password is required",
-            })}
-            type="password"
           />
-          {errors.currentPassword && (
-            <p className="text-red-500 text-sm">
-              {errors.currentPassword.message}
-            </p>
-          )}
         </div>
-
-        <div className="pt-2">
+        <div>
           <InputField
+            label="Last Name"
+            name="lastName"
+            value={lastName}
+            onChange={(event) => setLastName(event.target.value)}
+            placeholder="Doe"
             labelStyle="font-semibold"
-            label="New Password"
-            {...register("newPassword", {
-              required: "New password is required",
-            })}
-            type="password"
           />
-          {errors.newPassword && (
-            <p className="text-red-500 text-sm">{errors.newPassword.message}</p>
-          )}
         </div>
+      </div>
 
-        <div className="pt-2">
+      {/* Email & Address */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+        <div>
           <InputField
+            label="Email"
+            name="email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="example@gmail.com"
             labelStyle="font-semibold"
-            label=" Confirm New Password"
-            {...register("confirmPassword", {
-              required: "Confirm your new password",
-            })}
-            type="password"
           />
-          {errors.confirmPassword && (
-            <p className="text-red-500 text-sm">
-              {errors.confirmPassword.message}
-            </p>
-          )}
         </div>
+        <div>
+          <InputField
+            label="Address"
+            name="address"
+            value={address}
+            onChange={(event) => setAddress(event.target.value)}
+            placeholder="123 Main St, City"
+            labelStyle="font-semibold"
+          />
+        </div>
+      </div>
 
-        {/* Buttons */}
-        <div className="flex flex-col md:flex-row justify-center md:justify-end mt-4 2xl:mt-[2vw] 2xl:gap-7 ">
-          <Button
-            customeclass=""
-            title="Cancel"
-            type="button"
-            // className="px-4 py-2 text-gray-700 bg-gray-200 rounded-md"
-          />
-          <Button
-            customeclass=""
-            title="Save Changes"
-            type="submit"
-            variant="teal"
-          />
-        </div>
-      </form>
+      {/* Buttons */}
+      <div className="flex flex-col md:flex-row justify-center md:justify-end mt-6 gap-4">
+        <Button title="Cancel" type="button" customeclass={""} />
+        <Button
+          title="Save Changes"
+          disabled={isUpdating}
+          type="button"
+          variant="teal"
+          onClick={handleSave} customeclass={""}        />
+      </div>
     </div>
   );
 }

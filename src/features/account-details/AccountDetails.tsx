@@ -8,9 +8,19 @@ import {
   useVendorGetAccountQuery,
 } from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import { FaCamera } from "react-icons/fa";
+
+
+/**
+ * AccountDetails Component
+ * 
+ * This component displays and allows the user to update their account details.
+ * It fetches account information using `useVendorGetAccountQuery` and updates it using `useUpdateVendorAccountMutation`.
+ *
+ * @returns {JSX.Element} The rendered AccountDetails component.
+ */
 
 export function AccountDetails() {
   // const { activeSession } = useAuthStore();
@@ -30,7 +40,7 @@ export function AccountDetails() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
-  const [profileImage, setProfileImage] = useState(ImageRegistry.profile);
+  const [profileImage, setProfileImage] = useState<string | StaticImageData>("");
 
   // Populate form fields with fetched data
   useEffect(() => {
@@ -43,13 +53,14 @@ export function AccountDetails() {
     }
   }, [data]);
 
-  const handleImageChange = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setProfileImage(imageUrl);
-    }
-  };
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const file = event.target.files?.[0];
+  if (file) {
+    const imageUrl = URL.createObjectURL(file);
+    setProfileImage(imageUrl);
+  }
+};
+
 
   const handleUpdateClick = () => {
     if (!name || !email || !address) {

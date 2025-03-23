@@ -30,9 +30,9 @@ interface GeneralInformationProps {
  * @returns {JSX.Element} The rendered component.
  */
 export const GeneralInformation: React.FC<GeneralInformationProps> = ({
-  brandData,
+  // brandData,
   handleChange,
-  handleSelectBrand,
+  // handleSelectBrand,
   description,
   // sku,
   productName,
@@ -85,11 +85,14 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Brand
           </label>
-          <Dropdown
-            options={brandData}
-            onSelect={handleSelectBrand}
-            placeholder="Select"
-          />
+         <InputField
+        label="Brand"
+        type="text"
+        name="brand"
+        value={productName}
+        onChange={(e) => handleChange("brand", e.target.value)}
+        required
+      />
         </div>
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">

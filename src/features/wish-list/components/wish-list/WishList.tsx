@@ -61,8 +61,8 @@ export function WishList() {
                 <div
                   className={`text-[1.2rem] 2xl:text-[1.5vw] px-2 py-1 rounded-lg w-[9rem] 2xl:w-[11vw] ${
                     item?.product?.status
-                      ? "text-green-600" // Green for in-stock items
-                      : "text-red-500" // Red for out-of-stock items
+                      ? "text-green-600" 
+                      : "text-red-500" 
                   }`}
                 >
                   {item?.product?.status ? "In Stock" : "Out of Stock"}

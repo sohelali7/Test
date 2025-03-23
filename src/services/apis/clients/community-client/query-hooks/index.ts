@@ -52,3 +52,4 @@ export { useBookingDetailsQuery } from "./useBookingDetailsQuery";
 export { useUpdateVendorServicesMutation } from "./useUpdateVendorServicesMutation";
 export {useVendorGetRecentOrderQuery} from "./useVendorGetRecentOrderQuery"
 export {useVendorOrderDetailsQuery} from "./useVendorOrderDetailsQuery"
+export { useUserProfileQuery } from "./useUserProfileQuery";

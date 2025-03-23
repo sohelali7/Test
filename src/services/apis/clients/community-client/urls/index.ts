@@ -319,3 +319,5 @@ export const fetchVendorRecentOrderListUrl = () => "/orders/recent-orders";
  * @returns {string} API endpoint for modifying the Recent Order.
  */
 export const fetchVendorOrderDetailsbyIdUrl = (id: string) => `/orders/${id}`;
+
+export const fetchUserProfileUrl = () => "/getProfile";

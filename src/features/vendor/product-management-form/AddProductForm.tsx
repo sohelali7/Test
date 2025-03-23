@@ -10,7 +10,14 @@ import {
   ProductImages,
 } from "./components";
 // import { IProductFormData } from "@/constants/product-management-form";
-import { ICreateProductFormPayload,TCreateProductResponseData, useAllCategoryQuery, useSingleSubCategoryQuery, useVendorBrandQuery, useVendorCreateProductMutation} from "@/services";
+import {
+  ICreateProductFormPayload,
+  TCreateProductResponseData,
+  useAllCategoryQuery,
+  useSingleSubCategoryQuery,
+  useVendorBrandQuery,
+  useVendorCreateProductMutation,
+} from "@/services";
 import { IApiError } from "@/utils";
 // import { useForm } from "react-hook-form";
 
@@ -21,43 +28,43 @@ import { IApiError } from "@/utils";
  */
 
 interface FormData {
-  productName: string,
-    brand: string,
-    sku: string
-    description: string
-    price: string
-    discount: string
-    tax: string
-    finalPrice: string
-    stockQuantity: string
-    lowStockAlert: string
-    weight: string
-    shippingCharges: string
-    category:string
-    subCategory:string
+  productName: string;
+  brand: string;
+  sku: string;
+  description: string;
+  price: string;
+  discount: string;
+  tax: string;
+  finalPrice: string;
+  stockQuantity: string;
+  lowStockAlert: string;
+  weight: string;
+  shippingCharges: string;
+  category: string;
+  subCategory: string;
 }
-const initialFormValues= {
-    productName: "",
-    brand: "",
-    sku: "",
-    description: "",
-    price: "",
-    discount: "",
-    tax: "",
-    finalPrice: "",
-    stockQuantity: "",
-    lowStockAlert: "",
-    weight: "",
-    shippingCharges: "",
-    category:"",
-    subCategory:"",
-  }
-export function AddProductForm() {   
+const initialFormValues = {
+  productName: "",
+  brand: "",
+  sku: "",
+  description: "",
+  price: "",
+  discount: "",
+  tax: "",
+  finalPrice: "",
+  stockQuantity: "",
+  lowStockAlert: "",
+  weight: "",
+  shippingCharges: "",
+  category: "",
+  subCategory: "",
+};
+export function AddProductForm() {
   /**
    * State to manage form data for product details.
    */
   // const [formData, setFormData] = useState<IProductFormData>({
-    
+
   // });
 
   const [formData, setFormData] = useState<FormData>(initialFormValues);
@@ -75,44 +82,43 @@ export function AddProductForm() {
    * Currently logs the form data to the console.
    */
   const handleSave = () => {
-      const body:ICreateProductFormPayload ={
-        productName: formData.productName,
-        brand: formData.brand,
-        sku: formData.sku,
-        description: formData.description,
-        price: formData.price,
-        discount: formData.discount,
-        tax: formData.tax,
-        finalPrice: formData.finalPrice,
-        stockQuantity: formData.stockQuantity,
-        lowStockAlert: formData.lowStockAlert,
-        weight: formData.weight,
-        shippingCharges: formData.shippingCharges,
-        category: formData.category,
-        subCategory: formData.subCategory,
-        manageStock: ""
-      }
-        console.log("Form Data Submitted:", body);
-        onCreateProduct(body);
-    
+    const body: ICreateProductFormPayload = {
+      productName: formData.productName,
+      brand: formData.brand,
+      sku: formData.sku,
+      description: formData.description,
+      price: formData.price,
+      discount: formData.discount,
+      tax: formData.tax,
+      finalPrice: formData.finalPrice,
+      stockQuantity: formData.stockQuantity,
+      lowStockAlert: formData.lowStockAlert,
+      weight: formData.weight,
+      shippingCharges: formData.shippingCharges,
+      category: formData.category,
+      subCategory: formData.subCategory,
+      manageStock: "",
+    };
+    console.log("Form Data Submitted:", body);
+    onCreateProduct(body);
   };
-  
+
   /**
    * Fetches vendor brand data from the API.
    */
   const { isError, isLoading, data } = useVendorBrandQuery();
   //  const category = selectedCategoryId || ""
- 
-   // State to hold selected category ID
+
+  // State to hold selected category ID
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
   //  const { setValue } = useForm<FormData>();
 
   // Fetch  categories
-    const { data: categoryData } = useAllCategoryQuery();
-    const categoryOptions = categoryData?.map((item) => item.name) || [];
-  
-    // Fetch subcategories based on selected category
-    const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
+  const { data: categoryData } = useAllCategoryQuery();
+  const categoryOptions = categoryData?.map((item) => item.name) || [];
+
+  // Fetch subcategories based on selected category
+  const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
     selectedCategoryId || ""
   );
   const subCategoryOptions =
@@ -122,7 +128,7 @@ export function AddProductForm() {
    */
   const hasNoData = !data || data.length === 0;
   const categoryShouldRenderFallback = isLoading || isError || hasNoData;
-  
+
   if (categoryShouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
@@ -137,7 +143,7 @@ export function AddProductForm() {
       setFormData((prevState) => ({ ...prevState, category: categoryId }));
     }
   };
- /**
+  /**
    * Handle category selection.
    *
    * @param {string} value - The selected category value.
@@ -168,39 +174,27 @@ export function AddProductForm() {
    */
   const brandfilterData = data?.map((item) => item.name);
 
-
-
-  const handleCreateSupportSuccessCallback = (data: TCreateProductResponseData) => {
+  const handleCreateSupportSuccessCallback = (
+    data: TCreateProductResponseData
+  ) => {
     console.log(data);
-    
+
     // Reset the form data to initial values after a successful operation
     setFormData(initialFormValues);
   };
-  
-  
-    /**
+
+  /**
    * Callback function to handle errors during the support creation process.
    * @param {IApiError} error - The error object returned from the API.
    */
   const handleCreateSupportErrorCallback = (error: IApiError) => {
-      console.log(error);
+    console.log(error);
   };
-  
-  /**
-   * Custom hook to create support using mutation.
-   * - `isPending`: Indicates whether the request is in progress.
-   * - `onCreateSupport`: Function to trigger the support creation process.
-   */
+
   const { isPending, onCreateProduct } = useVendorCreateProductMutation({
-      /**
-       * Callback function to execute upon a successful API response.
-       */
-      onSuccessCallback: handleCreateSupportSuccessCallback,
-  
-      /**
-       * Callback function to execute upon an API error response.
-       */
-      onErrorCallback: handleCreateSupportErrorCallback
+    onSuccessCallback: handleCreateSupportSuccessCallback,
+
+    onErrorCallback: handleCreateSupportErrorCallback,
   });
 
   return (
@@ -227,14 +221,12 @@ export function AddProductForm() {
 
         <div className="my-2">
           {/* General Information Section */}
-          <GeneralInformation 
-            description={formData.description} 
-            productName={formData.productName} 
-           
-           
-            brandData={brandfilterData || []} 
-            handleSelectBrand={handleSelectBrand}  
-            handleChange={handleChange} 
+          <GeneralInformation
+            description={formData.description}
+            productName={formData.productName}
+            brandData={brandfilterData || []}
+            handleSelectBrand={handleSelectBrand}
+            handleChange={handleChange}
             handleSelectCategory={handleSelectCategory}
             handleSelectSubCategory={handleSelectSubCategory}
             categoryOptions={categoryOptions}
@@ -245,17 +237,21 @@ export function AddProductForm() {
         <div className="my-2">
           {/* Pricing & Discounts Section */}
           <PricingDiscounts
-            price={formData.price} 
+            price={formData.price}
             tax={formData.tax}
             discount={formData.discount}
             finalPrice={formData.finalPrice}
-            
-             handleChange={handleChange} />
+            handleChange={handleChange}
+          />
         </div>
 
         <div className="my-2">
           {/* Inventory & Stock Section */}
-          <InventoryStock stockQuantity={formData.stockQuantity} lowStockAlert={formData.lowStockAlert}  handleChange={handleChange} />
+          <InventoryStock
+            stockQuantity={formData.stockQuantity}
+            lowStockAlert={formData.lowStockAlert}
+            handleChange={handleChange}
+          />
         </div>
 
         <div className="my-2">
