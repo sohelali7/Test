@@ -13,9 +13,7 @@ export function InventoryManagement() {
 
   // Ensure data is always an array
   const serviceData = data ?? [];
-  const hasNoData = serviceData.length === 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
+  
 
   const [filters, setFilters] = useState({
     Orderid: "",
@@ -75,6 +73,12 @@ export function InventoryManagement() {
   const handleNavigate = () => {
     route.push("/vendor/add-inventory");
   };
+  const hasNoData = serviceData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+ 
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">

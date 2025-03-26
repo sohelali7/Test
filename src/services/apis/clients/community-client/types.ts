@@ -151,7 +151,6 @@ export interface IInfoHomeResponse {
   data: TNewArrival[];
 }
 
-
 export interface IOrderHistory {
   id: string;
   orderId: string;
@@ -428,7 +427,7 @@ export type IVendorServiceListResponseData = {
   category: string;
   id: string;
   customer: string;
-  products: string; // Product(s)
+  products: string;
   quantity: number;
   orderDate: string;
   deliveryStatus: "Pending" | "Delivered" | "Cancelled";
@@ -482,7 +481,7 @@ export interface ICreateVendorProductResponse {
 
 export interface ICreateVendorProductPayload {
   userType: string;
-  customerId?: string;
+  vendorId?: string;
   totalAmount: number;
   paymentMethod: string;
   deliveryMethod: string;
@@ -535,8 +534,17 @@ export interface ILoginUserResponse {
   access_token: string;
   refresh_token: string;
 }
+export interface ILoginUserResponseData {
+  data: ILoginUserResponse;
+   profileData: TUserProfileResponseData;
+ 
+}
 
 export type TVendorInventoryResponseData = {
+  profileImage: string;
+  address: string;
+  email: string;
+  name: string;
   id: string;
   productName: string;
   categoryId: string;
@@ -554,7 +562,7 @@ export interface IVendorInventoryResponse {
   data: TVendorInventoryResponseData[];
 }
 
-export interface IAddVendorInventoryResponse{
+export interface IAddVendorInventoryResponse {
   status: string;
   message: string;
   data: TVendorInventoryResponseData;
@@ -640,10 +648,10 @@ export interface IVendorBrandListResponse {
 
 export type TVendorOrderListResponseData = {
   id: string;
-  orderNumber:string
+  orderNumber: string;
   category: string;
   customerId: string;
-  name:string;
+  name: string;
   products: string; // Product(s)
   Quantity: number;
   created_at: string;
@@ -659,7 +667,7 @@ export interface IVendorGetOrderListResponse {
   data: TVendorOrderListResponseData[];
 }
 
-export interface IAddVendorOrderResponse{
+export interface IAddVendorOrderResponse {
   status: string;
   message: string;
   data: TVendorOrderListResponseData;
@@ -696,7 +704,7 @@ export interface IMyBookingListResponse {
   data: TMyBookingListResponseData[];
 }
 
-export interface ICreateAccountPayload {
+export interface ICreateVendorAccountPayload {
   fullName: string;
   email: string;
   mobile: string;
@@ -704,7 +712,7 @@ export interface ICreateAccountPayload {
   message: string;
 }
 
-export type TCreateAccountResponseData = {
+export type TCreateVendorAccountResponseData = {
   id: string;
   fullName: string;
   email: string;
@@ -713,10 +721,10 @@ export type TCreateAccountResponseData = {
   message: string;
 };
 
-export interface ICreateAccountResponse {
+export interface ICreateVendorAccountResponse {
   status: boolean;
   message: string;
-  data: TCreateAccountResponseData[];
+  data: TCreateVendorAccountResponseData[];
 }
 
 export interface ICreateServicePayload {
@@ -748,6 +756,31 @@ export type TCreateServiceResponseData = {
   subject: string;
   message: string;
 };
+
+export interface ICreateServiceResponse {
+  status: boolean;
+  message: string;
+  data: TCreateServiceResponseData[];
+}
+
+export interface ICreateProductFormPayload {
+  productName: string;
+  brand: string;
+  sku: string;
+  description: string;
+  price: string;
+  discount: string;
+  tax: string;
+  finalPrice: string;
+  stockQuantity: string;
+  lowStockAlert: string;
+  weight: string;
+  shippingCharges: string;
+  category: string;
+  subCategory: string;
+  manageStock: string;
+}
+
 /**
  * This API response of Update Service Response Data on the platform
  */
@@ -758,7 +791,7 @@ export interface IUpdateServiceResponseData {
   mobile: string;
   subject: string;
   message: string;
-};
+}
 
 /**
  * This API response of Create Service Response on the platform
@@ -766,7 +799,7 @@ export interface IUpdateServiceResponseData {
 export interface ICreateServiceResponse {
   status: boolean;
   message: string;
-  data: TCreateAccountResponseData[];
+  data: IUpdateServiceResponseData[];
 }
 /**
  * This API response of Create Product Payload on the platform
@@ -798,7 +831,60 @@ export interface ICreateProductResponse {
   data: TCreateProductResponseData[];
 }
 
+export type TOrderDetailsListResponseData = {
+  id: string;
+  name: string;
+};
 
+export interface IOrderDetailsListResponse {
+  status: boolean;
+  message: string;
+  data: TOrderDetailsListResponseData[];
+}
+
+export type TGetAddressListResponseData = {
+  id: string;
+  name: string;
+};
+
+export interface IGetAddressListResponse {
+  status: boolean;
+  message: string;
+  data: TGetAddressListResponseData[];
+}
+
+export type TISavedCardListResponseData = {
+  id: string;
+  name: string;
+};
+
+export interface ISavedCardListResponse {
+  status: boolean;
+  message: string;
+  data: TISavedCardListResponseData[];
+}
+
+export interface ICustomerCreateAccountPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+export type TCustomerCreateAccountResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+export interface ICustomerCreateAccountResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateAccountResponseData[];
+}
 
 // ************* Booking Details ***********//
 
@@ -847,6 +933,228 @@ export type ICreateAccountResponseData = {
   subject: string;
   message: string;
 };
+
+export interface ICustomerCreateAccountResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateAccountResponseData[];
+}
+
+export type ICustomerGetOrderHistoryListResponseData = {
+  id: string;
+  name: string;
+};
+
+export interface ICustomerGetOrderHistoryListResponse {
+  status: boolean;
+  message: string;
+  data: ICustomerGetOrderHistoryListResponseData[];
+}
+
+export interface ICustomerCreateAddressPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+}
+
+export type TCustomerCreateAddressResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+};
+
+export interface ICustomerCreateAddressResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateAddressResponseData[];
+}
+
+export interface ICustomerCreateSavedCardPayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+}
+
+export type TCustomerCreateSavedCardResponseData = {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+};
+
+export interface ICustomerCreateSavedCardResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerCreateSavedCardResponseData[];
+}
+export interface IAddVendorAccountResponse {
+  status: string;
+  message: string;
+  data: TVendorInventoryResponseData;
+}
+
+export interface IUpdateAccountResponsePayload {
+  name: string;
+
+  email: string;
+  address: string;
+}
+
+export interface IVendorDeleteProductResponse {
+  status: string;
+  message: string;
+}
+
+/**
+ * Interface representing the payload for a vendor account response.
+ */
+export interface IVendorAccountResponsePayload {
+  payload: IVendorAccountResponsePayload;
+}
+
+export type TVendorAccountResponseData = {
+  profileImage: any;
+  id: number;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: false;
+  provider: null;
+  providerId: null;
+  authToken: null;
+  refreshToken: null;
+  isSocialLogin: false;
+  otp: null;
+  otpExpiresAt: null;
+  isOtpVerified: false;
+};
+
+export interface IVendorAccountResponse {
+  status: boolean;
+  message: string;
+  data: TVendorAccountResponseData;
+}
+
+/**
+ * Interface representing the payload for updating a customer account.
+ */
+export interface IUpdateCustomerAccountResponsePayload {
+  fullName:string,
+  email:string,
+  address:string
+  lastName:string
+
+
+}
+
+/**
+ * Type representing the response data structure for adding a customer account.
+ */
+export type TAddCustomerAccountResponseData = {
+  profileImage: string;
+  id: number;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: false;
+  provider: null;
+  providerId: null;
+  authToken: null;
+  refreshToken: null;
+  isSocialLogin: false;
+  otp: null;
+  otpExpiresAt: null;
+  isOtpVerified: false;
+};
+
+/**
+ * Interface representing the API response structure when adding a customer account.
+ */
+export interface IAddCustomerAccountResponse {
+  status: boolean;
+  message: string;
+  data: TAddCustomerAccountResponseData;
+}
+
+/**
+ * Interface representing the payload for updating a vendor's product list.
+ */
+export interface IUpdateVendorProductListResponsePayload {
+  payload: IUpdateVendorProductListResponsePayload;
+}
+
+/**
+ * Type representing the response data structure for adding a vendor product list.
+ */
+export type TAddVendorProductListResponseData = {
+  profileImage: string;
+  id: number;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: false;
+  provider: null;
+  providerId: null;
+  authToken: null;
+  refreshToken: null;
+  isSocialLogin: false;
+  otp: null;
+  otpExpiresAt: null;
+  isOtpVerified: false;
+};
+
+/**
+ * Interface representing the API response structure when adding a vendor product list.
+ */
+export interface IAddVendorProductListResponse {
+  status: boolean;
+  message: string;
+  data: TAddVendorProductListResponseData;
+}
+
 /**
  * This API response of all the Get Account Response on the platform
  */
@@ -858,7 +1166,7 @@ export interface IGetAccountResponse {
 /**
  * This API response of all the Update Account Response on the platform
  */
-export interface IUpdateAccountResponse{
+export interface IUpdateAccountResponse {
   status: boolean;
   message: string;
   data: ICreateAccountResponseData;
@@ -869,10 +1177,10 @@ export interface IUpdateAccountResponse{
 
 export type TVendorRecentOrderListResponseData = {
   id: string;
-  orderNumber:string
+  orderNumber: string;
   category: string;
   customerId: string;
-  name:string;
+  name: string;
   products: string; // Product(s)
   Quantity: number;
   created_at: string;
@@ -896,7 +1204,16 @@ export interface IVendorRecentOrderListResponse {
  * This API response of all the recent order on the platform
  */
 export type TVendorgetOrderDetailResponseData = {
-  customer: { customerName?: string | undefined; email?: string | undefined; phone?: string | undefined; address?: string | undefined; bookingDate?: string | undefined; amount?: string | undefined; } | undefined;
+  customer:
+    | {
+        customerName?: string | undefined;
+        email?: string | undefined;
+        phone?: string | undefined;
+        address?: string | undefined;
+        bookingDate?: string | undefined;
+        amount?: string | undefined;
+      }
+    | undefined;
   id: string;
   productName: string;
   categoryId: string;
@@ -912,8 +1229,44 @@ export type TVendorgetOrderDetailResponseData = {
 /**
  * This API response of all the get Order Detail Response on the platform
  */
-export interface IgetOrderDetailResponse{
+export interface IgetOrderDetailResponse {
   status: string;
   message: string;
   data: TVendorgetOrderDetailResponseData;
+}
+
+export type TUserProfileResponseData = {
+  id: string;
+  name: string;
+   created_at: string,
+        updated_at: string,
+        lastName: string,
+        fullName: string,
+        email: string,
+        phoneNumber: string,
+        businessType: string,
+        userType: string,
+        city: string,
+        country: string,
+        address: string,
+        registrationId: string,
+        businessLicense: string,
+        username: string,
+        role: string,
+        photo: string,
+        isVendorApproved: string,
+        provider: string,
+        providerId: string,
+        authToken: string,
+        refreshToken: string,
+        isSocialLogin: string,
+        otp: string,
+        otpExpiresAt: string,
+        isOtpVerified: string
+};
+
+export interface IUserProfileResponse {
+  status: boolean;
+  message: string;
+  data: TUserProfileResponseData;
 }

@@ -1,16 +1,21 @@
 "use client";
 
 import { InputField } from "@/components";
-import { ProductFormData } from "@/constants/services";
+// import { ICreateProductFormPayload } from "@/services";
+// import { ProductFormData } from "@/constants/services";
 
 /**
  * Props interface for PricingDiscounts component.
  */
 interface PricingDiscountsProps {
   /** Form data containing product pricing details */
-  formData?: ProductFormData;
+  // formData?: ICreateProductFormPayload;
   /** Function to handle input field changes */
   handleChange: (field: string, value: string) => void;
+   price:string
+  tax:string
+  discount:string
+  finalPrice:string
 }
 
 /**
@@ -25,6 +30,10 @@ interface PricingDiscountsProps {
  */
 export const PricingDiscounts: React.FC<PricingDiscountsProps> = ({
   handleChange,
+  price,
+   tax,
+  discount,
+  finalPrice
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
@@ -34,15 +43,18 @@ export const PricingDiscounts: React.FC<PricingDiscountsProps> = ({
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputField
           name="price"
+          value={price}
           label="Price"
           type="number"
           placeholder="AED0"
+          
           onChange={(e) => handleChange("price", e.target.value)}
         />
         <InputField
           name="discount"
           label="Discount (%)"
           type="number"
+             value={discount}
           placeholder="0"
           onChange={(e) => handleChange("discount", e.target.value)}
         />
@@ -53,6 +65,7 @@ export const PricingDiscounts: React.FC<PricingDiscountsProps> = ({
         <InputField
           name="tax"
           label="Tax (%)"
+            value={tax}
           type="number"
           placeholder="%"
           onChange={(e) => handleChange("tax", e.target.value)}
@@ -60,6 +73,7 @@ export const PricingDiscounts: React.FC<PricingDiscountsProps> = ({
         <InputField
           name="finalPrice"
           label="Final Price"
+            value={finalPrice}
           type="number"
           placeholder="AED0"
           onChange={(e) => handleChange("finalPrice", e.target.value)}

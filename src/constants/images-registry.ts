@@ -48,8 +48,8 @@ import GiftCard from "../../public/images/home/offer-category/gift-card.png";
 import HotDeals from "../../public/images/home/offer-category/hot-deals.png";
 import NewArrivals from "../../public/images/home/offer-category/new-arrivals.png";
 import VegetablesTrolley from "../../public/images/home/offer-category/vegetables-trolley.png";
-import banner from "../../public/images/home/bannar.png"
-import Loginscreen from "../../public/images/login/backgroundAsraeImage.png"
+import banner from "../../public/images/home/bannar.png";
+import Loginscreen from "../../public/images/login/backgroundAsraeImage.png";
 
 /*checkout and shopping images  */
 import RedChilli from "../../public/images/home/checkout/red-chilli.png";
@@ -57,7 +57,7 @@ import GreenChilli from "../../public/images/home/checkout/green-chilli.png";
 import Capsicum from "../../public/images/home/fresh-Pics/capsicum.png";
 import RedCapsicum from "../../public/images/home/fresh-Pics/red-capsicum.png";
 import SpongeGourd from "../../public/images/home/fresh-Pics/sponge-gourd.png";
-import greenchilli1 from "../../public/images/home/fresh-Pics/green-chilli1.png"
+import greenchilli1 from "../../public/images/home/fresh-Pics/green-chilli1.png";
 
 ///// Shopping Cart ///////
 import FoodStore from "../../public/images/about-us/food-store.png";
@@ -85,35 +85,32 @@ import Testimonialprofile1 from "../../public/images/about-us/testimonial/profil
 import Testimonialprofile2 from "../../public/images/about-us/testimonial/profile-image-2.png";
 
 /////////////brands//////////////////
-import Steps from "../../public/images/about-us/brands/steps.png"
-import Mango from "../../public/images/about-us/brands/mango-1.png"
-import Mango1 from "../../public/images/home/fresh-Pics/mango.png"
+import Steps from "../../public/images/about-us/brands/steps.png";
+import Mango from "../../public/images/about-us/brands/mango-1.png";
+import Mango1 from "../../public/images/home/fresh-Pics/mango.png";
 
-import Foodnetwork from "../../public/images/about-us/brands/foodnetwork.png"
-import FoodCoUk from "../../public/images/about-us/brands/foodCoUk.png"
-import Bookoff from "../../public/images/about-us/brands/bookoff-corporation-logo.png"
-import Gseries from "../../public/images/about-us/brands/Gseries.png"
-
+import Foodnetwork from "../../public/images/about-us/brands/foodnetwork.png";
+import FoodCoUk from "../../public/images/about-us/brands/foodCoUk.png";
+import Bookoff from "../../public/images/about-us/brands/bookoff-corporation-logo.png";
+import Gseries from "../../public/images/about-us/brands/Gseries.png";
 
 ///////////Home clean service////////////////
-import homeimg from "../../public/images/home-clean-service/home-clean-image.png"
+import homeimg from "../../public/images/home-clean-service/home-clean-image.png";
 import homeimg1 from "../../public/images/home-clean-service/home-clean-image1.png";
 import homeimg2 from "../../public/images/home-clean-service/home-clean-image2.png";
 import homeimg3 from "../../public/images/home-clean-service/home-clean-image3.png";
 import homeimg4 from "../../public/images/home-clean-service/home-clean-image4.png";
-import floorcleanimg from "../../public/images/home-clean-service/floor-clean-image.png"
+import floorcleanimg from "../../public/images/home-clean-service/floor-clean-image.png";
 
 ////////commercial cleaning///////
-import floorcare from "../../public/images/commercial-service/floor-care.png"
+import floorcare from "../../public/images/commercial-service/floor-care.png";
 import windowclean from "../../public/images/commercial-service/window-cleaning.png";
 import carpetclean from "../../public/images/commercial-service/carpet-cleaning.png";
 import disinfection from "../../public/images/commercial-service/disinfection.png";
 import parking from "../../public/images/commercial-service/parking-lot.png";
 import ceilingclean from "../../public/images/commercial-service/ceiling-cleaning.png";
 
-import redchilli1 from "../../public/images/home/fresh-Pics/red-chilli1.png"
-
-
+import redchilli1 from "../../public/images/home/fresh-Pics/red-chilli1.png";
 
 ///////////////////////for saller////////////////////
 import SmileyWoman from "../../public/images/for-sellers/medium-shot-smiley-woman.png";
@@ -127,11 +124,19 @@ import Ellipse2 from "../../public/images/for-sellers/ellipsef.png";
 import Ellipse3 from "../../public/images/for-sellers/ellipset.png";
 import BgSaller from "../../public/images/for-sellers/bg-saller.png";
 
-import profile from "../../public/images/Account/picture.png"
+import profile from "../../public/images/Account/picture.png";
 ////////////////for vendor///////////////////////
 import Ornament from "../../public/images/vendor/dashboard/Ornament.png";
 
-
+///////////////for property///////////////////
+import Electrical from "../../public/images/property/electrical.png";
+import Plumbing from "../../public/images/property/plumbing.png";
+import Ac from "../../public/images/property/air-conditioner.png";
+import Carpentry from "../../public/images/property/carpentry.png";
+import Painting from "../../public/images/property/painting.png";
+import Appliance from "../../public/images/property/appliance.png";
+import Renovation from "../../public/images/property/renovation.png";
+import Handyman from "../../public/images/property/handyman.png";
 
 export const ImageRegistry = {
   Loginscreen,
@@ -259,6 +264,14 @@ export const ImageRegistry = {
   profile,
 
   /////vendor//////
-  Ornament
+  Ornament,
+/////////////////Property
+  Electrical,
+  Plumbing,
+  Ac,
+  Carpentry,
+  Painting,
+  Appliance,
+  Renovation,
+  Handyman,
 };
-

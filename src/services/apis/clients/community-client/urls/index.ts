@@ -101,7 +101,8 @@ export const fetchInfoHomeListUrl = () => "/";
  * Fetches the URL to retrieve order history.
  * @returns {string} API endpoint for fetching order history.
  */
-export const fetchOrderHistoryListUrl = (id: string)  => `/orders/customer/${id}`;
+export const fetchOrderHistoryListUrl = (id: string) =>
+  `/orders/customer/${id}`;
 
 /**
  * Fetches the URL to retrieve limited edition products.
@@ -250,6 +251,33 @@ export const fetchVendorGetOrderListUrl = () => "/orders/admin/all";
  * @returns {string} API endpoint for modifying the Booking List.
  */
 export const fetchMyBookingListUrl = () => "/";
+
+export const postVendorCreateAccountUrl = () => "/";
+
+export const fetchOrderDetailsListUrl = () => "/";
+
+export const fetchGetAddressListUrl = () => "/";
+
+export const fetchSavedCardListUrl = () => "/";
+
+export const fetchCustomerGetOrderHistoryListUrl = () => "/";
+
+export const postCreateCustomerAccountUrl = () => "/";
+
+export const postCreateCustomerAddressUrl = () => "/";
+
+export const postCreateCustomerSavedCardUrl = () => "/";
+
+export const putVendorAccountUrl = () => "/updateProfile";
+
+export const deleteVendorProductUrl = (id: string) => `/products/${id}`;
+
+export const fetchGetVendorAccountUrl = () => "/getProfile";
+
+export const putCustomerAccountUrl = () => "/updateProfile";
+
+export const putVendorProductListUrl = () => "/";
+
 /**
  * Fetches the URL to add a product from the Create Account.
  * @returns {string} API endpoint for modifying the Create Account.
@@ -290,4 +318,6 @@ export const fetchVendorRecentOrderListUrl = () => "/orders/recent-orders";
  * Fetches the URL to get a Booking product from the Recent Order.
  * @returns {string} API endpoint for modifying the Recent Order.
  */
-export const fetchVendorOrderDetailsbyIdUrl = (id: string) =>`/orders/${id}`;
+export const fetchVendorOrderDetailsbyIdUrl = (id: string) => `/orders/${id}`;
+
+export const fetchUserProfileUrl = () => "/getProfile";

@@ -1,14 +1,18 @@
 import { InputField } from "@/components";
-import { ProductFormData } from "@/constants/services";
+// import { ProductFormData } from "@/constants/services";
 
 /**
  * Props interface for InventoryStock component.
  */
 interface InventoryStockProps {
   /** Form data containing product inventory details */
-  formData?: ProductFormData;
+  // formData?: ProductFormData;
   /** Function to handle input field changes */
   handleChange: (field: string, value: string) => void;
+    stockQuantity:string
+  lowStockAlert:string
+  // manageStock:string
+  
 }
 
 /**
@@ -23,6 +27,10 @@ interface InventoryStockProps {
  */
 export const InventoryStock: React.FC<InventoryStockProps> = ({
   handleChange,
+  stockQuantity,
+  lowStockAlert,
+  // manageStock,
+
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
@@ -34,12 +42,14 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
           name="stockQuantity"
           label="Stock Quantity"
           type="number"
+          value={stockQuantity}
           placeholder="0"
           onChange={(e) => handleChange("stockQuantity", e.target.value)}
         />
         <InputField
           name="lowStockAlert"
           label="Low Stock Alert"
+          value={lowStockAlert}
           type="number"
           placeholder="AED0"
           onChange={(e) => handleChange("lowStockAlert", e.target.value)}
@@ -51,6 +61,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
         <InputField
           name="manageStock"
           label="Manage Stock"
+          // value={manageStock}
           type="number"
           placeholder="0"
           onChange={(e) => handleChange("manageStock", e.target.value)}
