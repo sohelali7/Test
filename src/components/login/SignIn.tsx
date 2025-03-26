@@ -8,7 +8,7 @@ import { CiLock } from "react-icons/ci";
 import { InputField } from "../input-field";
 import { ImageRegistry } from "@/constants";
 import { useRouter,} from "next/navigation";
-import { ILoginUserResponse,useAuthStore, useLoginMutation } from "@/services";
+import { ILoginUserResponseData,useAuthStore, useLoginMutation } from "@/services";
 import { IApiError } from "@/utils";
 import { Button } from "../button";
 import { FormData } from "@/constants/login";
@@ -67,15 +67,15 @@ export function SignIn() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSuccessCallback = (data: ILoginUserResponse) => {
+  const handleSuccessCallback = (data: ILoginUserResponseData) => {
     if (!hasRefetch) {
       // refetchUserProfile();
       setHasRefetch(true);
     }
     addNewSession({
-      user: null,
-      access_token: data?.access_token || "",
-      refresh_token: data?.refresh_token ||"",
+      user: data.profileData,
+      access_token: data?.data.access_token || "",
+      refresh_token: data?.data.refresh_token ||"",
     });
     // setModalType("success");
     // setModalMessage("Login successful!");
@@ -115,8 +115,8 @@ export function SignIn() {
   //       router.push("/vendor/dashboard");
   //     } else if (user.role == "admin") {
   //       router.push("/admin/dashboard");
-  //     } else {
-  //       router.push("/");
+      // } else {
+        router.push("/");
   //     }
   //   }
   //   // eslint-disable-next-line react-hooks/exhaustive-deps

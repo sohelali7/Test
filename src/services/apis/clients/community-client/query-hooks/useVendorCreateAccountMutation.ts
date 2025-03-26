@@ -1,4 +1,4 @@
-import { TCreateAccountResponseData, useMutation } from "@/services";
+import {  TCustomerCreateAccountResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -10,7 +10,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 const MUT_ACCOUNT_CREATE = "create-account-mutation-key";
 
 interface ICreateAccountOptions {
-  onSuccessCallback: (data: TCreateAccountResponseData) => void;
+  onSuccessCallback: (data: TCustomerCreateAccountResponseData) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 
@@ -23,7 +23,7 @@ export const useVendorCreateAccountMutation = ({
     mutationKey: [MUT_ACCOUNT_CREATE],
     networkMode: "always", // Even make calls when offline
     retry: false, // For login Request, do not retry failed requests.
-    mutationFn: COMMUNITY_CLIENT.postCreateAccount,
+    mutationFn: COMMUNITY_CLIENT.postVendorCreateAccount,
     onSuccess: (response) => {
       onSuccessCallback(response);
     },
@@ -44,6 +44,6 @@ export const useVendorCreateAccountMutation = ({
   return {
     error,
     isPending,
-    onCreateAccount: mutate,
+    onVendorCreateAccount: mutate,
   };
 };

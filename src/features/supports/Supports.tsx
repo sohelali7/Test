@@ -46,7 +46,7 @@ const [formData, setFormData] = useState<FormData>(initialFormValues);
  * Callback function to handle successful support creation.
  * 
  * @param {ICreateSupportResponseData} data - The response data received after successfully creating support.
- */
+ */ 
 const handleCreateSupportSuccessCallback = (data: ICreateSupportResponseData) => {
   console.log(data);
   

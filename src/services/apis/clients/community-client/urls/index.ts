@@ -250,6 +250,33 @@ export const fetchVendorGetOrderListUrl = () => "/orders/admin/all";
  * @returns {string} API endpoint for modifying the Booking List.
  */
 export const fetchMyBookingListUrl = () => "/";
+
+export const postVendorCreateAccountUrl = () => "/";
+
+export const fetchOrderDetailsListUrl = () => "/";
+
+export const fetchGetAddressListUrl = () => "/";
+
+export const fetchSavedCardListUrl = () => "/";
+
+export const fetchCustomerGetOrderHistoryListUrl = () => "/";
+
+export const postCreateCustomerAccountUrl = () => "/";
+
+export const postCreateCustomerAddressUrl = () => "/";
+
+export const postCreateCustomerSavedCardUrl = () => "/";
+
+export const putVendorAccountUrl = () => "/updateProfile";
+
+export const deleteVendorProductUrl = (id: string) => `/products/${id}`;
+
+export const fetchGetVendorAccountUrl = () => "/getProfile";
+
+export const putCustomerAccountUrl = () => "/updateProfile";
+
+export const putVendorProductListUrl = () => "/";
+
 /**
  * Fetches the URL to add a product from the Create Account.
  * @returns {string} API endpoint for modifying the Create Account.
@@ -315,3 +342,5 @@ export const deleteCustomerSaveCardUrl = (id: string) =>  `/cards/${id}`
  * @returns {string} API endpoint for modifying the save card.
  */
 export const postCreateSaveCardUrl = () => "/cards/save";
+
+export const fetchUserProfileUrl = () => "/getProfile";

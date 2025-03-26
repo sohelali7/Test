@@ -4,10 +4,11 @@
  */
 export interface IUser {
   id: string;
-  businessName: string;
+  name: string;
   created_at: string;
   updated_at: string;
-  name: string;
+  lastName: string;
+  fullName: string;
   email: string;
   phoneNumber: string;
   businessType: string;
@@ -20,12 +21,15 @@ export interface IUser {
   username: string;
   role: string;
   photo: string;
-  isVendorApproved: boolean;
+  isVendorApproved: string;
   provider: string;
   providerId: string;
   authToken: string;
   refreshToken: string;
-  isSocialLogin: boolean;
+  isSocialLogin: string;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: string;
 }
 
 export interface IUserRegister {

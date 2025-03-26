@@ -12,6 +12,11 @@ interface GeneralInformationProps {
   handleSelectBrand: (value: string) => void;
   description:string
   productName:string
+  handleSelectCategory:(value:string)=>void
+  handleSelectSubCategory:(value:string)=>void
+  categoryOptions:string[]
+  subCategoryOptions:string[]
+
 }
 
 /**
@@ -25,11 +30,16 @@ interface GeneralInformationProps {
  * @returns {JSX.Element} The rendered component.
  */
 export const GeneralInformation: React.FC<GeneralInformationProps> = ({
-  brandData,
+  // brandData,
   handleChange,
-  handleSelectBrand,
+  // handleSelectBrand,
   description,
-  productName
+  // sku,
+  productName,
+  handleSelectCategory,
+  handleSelectSubCategory,
+  categoryOptions,
+  subCategoryOptions
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
@@ -51,21 +61,21 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Category
           </label>
-          <Dropdown
-            options={["Category"]}
-            onSelect={() => console.log()}
-            placeholder="Select"
-          />
+        <Dropdown
+              options={categoryOptions}
+              onSelect={handleSelectCategory}
+              placeholder="Select category"
+            />
         </div>
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Sub Category
           </label>
-          <Dropdown
-            options={["Sub Category"]}
-            onSelect={() => console.log()}
-            placeholder="Sub category"
-          />
+           <Dropdown
+              options={subCategoryOptions}
+              onSelect={handleSelectSubCategory}
+              placeholder="Select subcategory"
+            />
         </div>
       </div>
 
@@ -75,11 +85,14 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Brand
           </label>
-          <Dropdown
-            options={brandData}
-            onSelect={handleSelectBrand}
-            placeholder="Select"
-          />
+         <InputField
+        label="Brand"
+        type="text"
+        name="brand"
+        value={productName}
+        onChange={(e) => handleChange("brand", e.target.value)}
+        required
+      />
         </div>
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">

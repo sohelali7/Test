@@ -6,7 +6,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 /**
  * This is to track the Account Create mutation keys in react query cache.
  */
-const MUT_PRODUCT_CREATE = "create-service-mutation-key";
+const MUT_PRODUCT_CREATE = "create-product-mutation-key";
 
 interface ICreateProductOptions {
   onSuccessCallback: (data: TCreateProductResponseData) => void;
