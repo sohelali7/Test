@@ -1,4 +1,5 @@
 // import { IActiveSession } from "@/services/stores";
+import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 
@@ -151,7 +152,6 @@ export interface IInfoHomeResponse {
   data: TNewArrival[];
 }
 
-
 export interface IOrderHistory {
   id: string;
   orderId: string;
@@ -159,6 +159,19 @@ export interface IOrderHistory {
   total: number;
   status: "Pending" | "In Progress" | "Completed" | "Cancelled";
   action: string;
+  created_at: string;
+  updated_at: string;
+  orderNumber: string;
+  totalAmount: number;
+  orderStatus: "Pending" | "In Progress" | "Completed" | "Cancelled";
+  paymentMethod: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  orderDate: string;
+  deliveredAt: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
 }
 
 export interface IOrderHistoryResponse {
@@ -369,8 +382,8 @@ export type TClothingProduct = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[] | null;
-  offer: string | null;
+  popularTags: string[];
+  offer: string;
   productQuantity?: number;
 };
 /**
@@ -401,8 +414,8 @@ export type IProductManagementListResponseData = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[] | null;
-  offer: string | null;
+  popularTags: string[];
+  offer: string;
   productQuantity?: number;
 };
 
@@ -554,10 +567,10 @@ export interface IVendorInventoryResponse {
   data: TVendorInventoryResponseData[];
 }
 
-export interface IAddVendorInventoryResponse{
+export interface IAddVendorInventoryResponse {
   status: string;
   message: string;
-  data: TVendorInventoryResponseData;
+  data: TVendorInventoryResponseData[];
 }
 
 export interface IVendorInventoryResponsePayload {
@@ -637,29 +650,112 @@ export interface IVendorBrandListResponse {
   message: string;
   data: IVendorBrandListResponseData[];
 }
-
-export type TVendorOrderListResponseData = {
+/**
+ * This API response of all the IUserdetails on the platform
+ */
+export interface IUserdetails {
   id: string;
-  orderNumber:string
-  category: string;
-  customerId: string;
-  name:string;
-  products: string; // Product(s)
-  Quantity: number;
   created_at: string;
-  deliveryMethod: "Pending" | "Delivered" | "Cancelled";
-  totalAmount: number;
-  paymentStatus: "Paid" | "Pending" | "Failed";
+  updated_at: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: boolean;
+  provider: string;
+  providerId: string;
+  authToken: string;
+  refreshToken: string;
+  isSocialLogin: boolean;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: boolean;
+}
+
+/**
+ * This API response of all the IProduct on the platform
+ */
+export interface IProduct {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  sku: string;
+  price: number;
+  discount: number;
+  tax: number;
+  finalPrice: number;
+  weightDimension: string;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  weight: number;
+  length: number;
+  width: number;
+  height: number;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+  gallery: string | StaticImport;
+  isApproved: boolean;
   status: string;
-  action?: string;
-};
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string;
+  isFavorite: boolean;
+}
+/**
+ * This API response of all the IOrderItem on the platform
+ */
+export interface IOrderItem {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  quantity: number;
+  price: number;
+  vendorId: IUserdetails;
+  productId: IProduct;
+}
+/**
+ * This API response of all the interface in use  TVendorOrderListResponseData on the platform
+ */
+export interface TVendorOrderListResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  orderNumber: string;
+  totalAmount: number;
+  orderStatus: string;
+  paymentMethod: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  orderDate: string;
+  deliveredAt: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
+}
+
 export interface IVendorGetOrderListResponse {
   status: string;
   message: string;
   data: TVendorOrderListResponseData[];
 }
 
-export interface IAddVendorOrderResponse{
+export interface IAddVendorOrderResponse {
   status: string;
   message: string;
   data: TVendorOrderListResponseData;
@@ -758,7 +854,7 @@ export interface IUpdateServiceResponseData {
   mobile: string;
   subject: string;
   message: string;
-};
+}
 
 /**
  * This API response of Create Service Response on the platform
@@ -797,8 +893,6 @@ export interface ICreateProductResponse {
   message: string;
   data: TCreateProductResponseData[];
 }
-
-
 
 // ************* Booking Details ***********//
 
@@ -858,7 +952,7 @@ export interface IGetAccountResponse {
 /**
  * This API response of all the Update Account Response on the platform
  */
-export interface IUpdateAccountResponse{
+export interface IUpdateAccountResponse {
   status: boolean;
   message: string;
   data: ICreateAccountResponseData;
@@ -869,10 +963,10 @@ export interface IUpdateAccountResponse{
 
 export type TVendorRecentOrderListResponseData = {
   id: string;
-  orderNumber:string
+  orderNumber: string;
   category: string;
   customerId: string;
-  name:string;
+  name: string;
   products: string; // Product(s)
   Quantity: number;
   created_at: string;
@@ -896,24 +990,93 @@ export interface IVendorRecentOrderListResponse {
  * This API response of all the recent order on the platform
  */
 export type TVendorgetOrderDetailResponseData = {
-  customer: { customerName?: string | undefined; email?: string | undefined; phone?: string | undefined; address?: string | undefined; bookingDate?: string | undefined; amount?: string | undefined; } | undefined;
   id: string;
-  productName: string;
-  categoryId: string;
-  subcategoryId: string;
-  stockQuantity: number;
-  status: string;
+  created_at: string;
   updated_at: string;
-  supplier: string;
-  unitPrice: number;
-  totalValue: number;
+  orderNumber: string;
+  totalAmount: number;
+  orderStatus: string;
+  paymentMethod: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  orderDate: string;
+  deliveredAt: string;
+  customerId: IUserdetails[];
+  orderItems: IOrderItem[];
 };
 
 /**
  * This API response of all the get Order Detail Response on the platform
  */
-export interface IgetOrderDetailResponse{
+export interface IgetOrderDetailResponse {
   status: string;
   message: string;
   data: TVendorgetOrderDetailResponseData;
+}
+
+/**
+ * This API response of all the recent order on the platform
+ */
+export type TVendorgetOrderHistroyDetailResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  orderNumber: string;
+  totalAmount: number;
+  orderStatus: string;
+  paymentMethod: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  orderDate: string;
+  deliveredAt: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
+};
+
+/**
+ * This API response of all the get Order history Detail Response on the platform
+ */
+export interface IgetOrderhistoryDetailResponse {
+  status: string;
+  message: string;
+  data: TVendorgetOrderDetailResponseData;
+}
+/**
+ * This API response of all the delete save card on the platform
+ */
+export interface IDeleteSaveCardResponse {
+  status: string;
+  message: string;
+}
+
+export type TCustomerSaveCardResponseData = {
+  id:string
+  cardHolderName: string;
+  cardNumber: string;
+  expiryDate:string
+  cardType:string
+}
+/**
+ * This API response of all the get Customer Save Card Response on the platform
+ */
+export interface ICustomerSaveCardResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerSaveCardResponseData[];
+}
+
+/**
+ * This API response of  Data on the platform
+ */
+export interface ICustomerSaveCardResponseData {
+  status: boolean;
+  message: string;
+  data: TCustomerSaveCardResponseData;
+}
+export interface IPostCustomerSaveCardResponsePayload {
+  status: boolean;
+  message: string;
+  data: TCustomerSaveCardResponseData;
 }
