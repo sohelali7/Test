@@ -1,6 +1,5 @@
 "use client";
 import { useMemo, useState } from "react";
-// import { productData } from "@/constants";
 import { Filters, TableComponent } from "./components";
 import { Pagination, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
@@ -12,8 +11,9 @@ export function InventoryManagement() {
     useVendorInventoryQuery();
 
   // Ensure data is always an array
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const serviceData = data ?? [];
-  
+   
 
   const [filters, setFilters] = useState({
     Orderid: "",
@@ -80,6 +80,9 @@ export function InventoryManagement() {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle

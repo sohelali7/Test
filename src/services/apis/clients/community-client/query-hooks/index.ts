@@ -52,4 +52,8 @@ export { useBookingDetailsQuery } from "./useBookingDetailsQuery";
 export { useUpdateVendorServicesMutation } from "./useUpdateVendorServicesMutation";
 export {useVendorGetRecentOrderQuery} from "./useVendorGetRecentOrderQuery"
 export {useVendorOrderDetailsQuery} from "./useVendorOrderDetailsQuery"
+export {useVendorOrderHistoryDetailsQuery} from "./useVendorOrderHistoryDetailsQuery"
+export {useDeleteSaveItemMutation} from "./useDeleteSaveItemMutation"
+export {useCustomerSaveCardQuery} from "./useCustomerSaveCardQuery"
+export {useCreateSaveCardMutation} from "./useCreateSaveCardMutation"
 export { useUserProfileQuery } from "./useUserProfileQuery";

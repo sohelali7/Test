@@ -75,8 +75,12 @@ import {
   IUpdateServiceResponseData,
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
+  IgetOrderhistoryDetailResponse,
+  IDeleteSaveCardResponse,
+  ICustomerSaveCardResponse,
+  IPostCustomerSaveCardResponsePayload,
+  TCustomerSaveCardResponseData,
   IUserProfileResponse,
-  ILoginUserResponseData,
   ILoginUserResponse,
 } from "./types";
 
@@ -144,6 +148,9 @@ import {
   postCreateAccountsUrl,
   fetchVendorRecentOrderListUrl,
   fetchVendorOrderDetailsbyIdUrl,
+  deleteCustomerSaveCardUrl,
+  fetchCustomerSaveCardListUrl,
+  postCreateSaveCardUrl,
   fetchUserProfileUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
@@ -462,9 +469,9 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Order History on the Asrae Marketplace.
    */
-  public fetchOrderHistoryList = async (id: string) => {
+  public fetchOrderHistoryList = async () => {
     const response = await this.get<IOrderHistoryResponse>(
-      fetchOrderHistoryListUrl(id),
+      fetchOrderHistoryListUrl(),
       {
         requiresAuth: false,
       }
@@ -761,7 +768,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data;
+    return response?.data?.data;
   };
 
   public postCreateSupport = async (payload: ICreateSupportPayload) => {
@@ -854,7 +861,7 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IVendorGetOrderListResponse>(
       fetchVendorGetOrderListUrl(),
       {
-        requiresAuth: true,
+        requiresAuth: false,
       }
     );
 
@@ -1193,7 +1200,6 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -1262,6 +1268,71 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
     return response?.data?.data;
+  };
+
+  /**
+   * This fetches all the previously raised for Vendor Order History Details by Id.
+   */
+
+  public fetchVendorOrderHistoryDetailsbyId = async (id: string) => {
+    const response = await this.get<IgetOrderhistoryDetailResponse>(
+      deleteCustomerSaveCardUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+  /**
+   * This delete all the previously raised for customer save Card .
+   */
+  public deleteSaveCardById = async (id: string) => {
+    const response = await this.del<IDeleteSaveCardResponse>(
+      deleteCustomerSaveCardUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+  /**
+   * This fetches the list of Clothing List on the Asrae Marketplace.
+   */
+  public fetchSaveCardList = async () => {
+    const response = await this.get<ICustomerSaveCardResponse>(
+      fetchCustomerSaveCardListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
+  public postCreateSaveCard = async (
+    payload: IPostCustomerSaveCardResponsePayload
+  ) => {
+    const response = await this.post<
+      TCustomerSaveCardResponseData,
+      IPostCustomerSaveCardResponsePayload
+    >(postCreateSaveCardUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
   };
 }
 
