@@ -57,6 +57,13 @@ import {
   IUpdateServiceResponseData,
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
+  ICustomerAddressResponse,
+  IDeleteAddressResponse,
+  ICreateAddressPayload,
+  ICreateAddressResponseData,
+  IUpdateAddressResponseData,
+  IUpdateAddressPayload,
+  IDashboardCountResponse,
 } from "./types";
 
 import {
@@ -109,6 +116,11 @@ import {
   postCreateAccountsUrl,
   fetchVendorRecentOrderListUrl,
   fetchVendorOrderDetailsbyIdUrl,
+  fetchAddressListUrl,
+  deleteAddressUrl,
+  postCreateAddressUrl,
+  updateAddressUrl,
+  fetchDashboardCountUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -918,6 +930,95 @@ public fetchVendorOrderDetailsbyId = async (id: string) => {
   }
   return response?.data?.data;
 };
+
+
+  /**
+   * This fetches the list of Address List on the Asrae Marketplace.
+   */
+  
+  public fetchAddressList = async () => {
+    const response = await this.get<ICustomerAddressResponse>(
+      fetchAddressListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+   /**
+   * delete customer address api url
+   */
+  public deleteCustomerAddressById = async (id: string) => {
+    const response = await this.del<IDeleteAddressResponse>(
+      deleteAddressUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+
+     /**
+   * add customer address api url
+   */
+  public postCreateAddress = async (payload: ICreateAddressPayload) => {
+    const response = await this.post<
+    ICreateAddressResponseData,
+      ICreateAddressPayload
+    >(postCreateAddressUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+     /**
+   * update customer address api url
+   */
+     public updateAddress = async (id: string, payload: IUpdateAddressPayload) => {
+      const response = await this.put<IUpdateAddressResponseData, IUpdateAddressPayload>(
+        updateAddressUrl(id), // `id` is correctly passed
+        payload,
+        {
+          requiresAuth: false
+        }
+      );
+    
+      if (!response?.success) {
+        throw response?.errorData;
+      }
+    
+      return response?.data;
+    };
+
+      /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+  
+  public fetchDashboardCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      fetchDashboardCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
 
 
 }

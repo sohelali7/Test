@@ -23,7 +23,7 @@ export function WishList() {
   const { isError, isLoading, data } = useWishListQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
+  console.log(shouldRenderFallback,"gggg");
 
   return (
     <div className="space-y-4">

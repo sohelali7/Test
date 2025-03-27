@@ -1,1 +1,2 @@
-export {Property} from "./Property"
+// export { Property } from "./Property";
+

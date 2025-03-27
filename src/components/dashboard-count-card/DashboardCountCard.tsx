@@ -5,7 +5,7 @@ interface IDataProps {
   id: number;
   icon: ReactNode;
   label: string;
-  value: string;
+  value: number | string;
   color?: string;
 }
 
