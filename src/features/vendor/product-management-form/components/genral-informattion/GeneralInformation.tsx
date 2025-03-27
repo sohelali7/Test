@@ -43,7 +43,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className="text-lg font-semibold mb-4">General Information</h2>
+      <h2 className=" text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">General Information</h2>
 
       {/* Product Name Input */}
       <InputField
@@ -78,13 +78,35 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             />
         </div>
       </div>
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+        <div>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            Tags
+          </label>
+        <Dropdown
+              options={categoryOptions}
+              onSelect={console.log}
+              placeholder="tags"
+            />
+        </div>
+        <div>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            Types
+          </label>
+           <Dropdown
+              options={subCategoryOptions}
+              onSelect={handleSelectSubCategory}
+              placeholder="type"
+            />
+        </div>
+      </div>
 
       {/* Brand and SKU Dropdowns */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+          {/* <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Brand
-          </label>
+          </label> */}
          <InputField
         label="Brand"
         type="text"

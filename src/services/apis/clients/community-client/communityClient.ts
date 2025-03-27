@@ -76,7 +76,6 @@ import {
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
   IUserProfileResponse,
-  ILoginUserResponseData,
   ILoginUserResponse,
 } from "./types";
 

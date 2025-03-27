@@ -37,7 +37,7 @@ export const PricingDiscounts: React.FC<PricingDiscountsProps> = ({
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className="text-lg font-semibold mb-4">Pricing & Discounts</h2>
+      <h2 className=" text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">Pricing & Discounts</h2>
 
       {/* Price & Discount */}
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">

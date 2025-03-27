@@ -1014,7 +1014,7 @@ export interface IVendorAccountResponsePayload {
 }
 
 export type TVendorAccountResponseData = {
-  profileImage: any;
+  profileImage: string;
   id: number;
   created_at: string;
   updated_at: string;
