@@ -1,3 +1,5 @@
+"use client";
+
 import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
 import { TVendorOrderListResponseData } from "@/services";
@@ -14,20 +16,20 @@ export function TableComponent({ paginatedProducts }: TableProps) {
   const router = useRouter();
 
   const handleNavigate = (id: string) => {
-    router.push(`./booking-details?id=${id}`);
+    router.push(`/vendor/orders/${id}`);
   };
   return (
     <Table
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Customer": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Total: "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Total": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Order ID",
@@ -48,9 +50,9 @@ export function TableComponent({ paginatedProducts }: TableProps) {
           case "Customer":
             return item?.customerId?.name;
           case "Product(S)":
-            return item.products;
+            return item?.orderItems[0]?.productId?.name;
           case "Quantity":
-            return item.Quantity;
+            return item?.orderItems[0]?.quantity;
           case "Order Date":
             return formatDate(item.created_at);
           case "Delivery Status":

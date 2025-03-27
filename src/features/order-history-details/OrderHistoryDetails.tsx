@@ -1,38 +1,44 @@
 "use client";
 import { useState } from "react";
-import { initialProducts, Product } from "@/constants";
+import { IOrderItem, TVendorgetOrderDetailResponseData } from "@/services";
 import {
   AddressCard,
   OrderDetails,
   OrderTotalPayment,
   ProgressBar,
 } from "./components";
-import { addressDataArray } from "@/constants/order-history-details";
 
-interface AddressData {
-  title: string;
-  name: string;
-  address: string;
-  email: string;
-  phone: string;
+
+
+interface CustomerDetailsProps {
+  data: {
+    orders: TVendorgetOrderDetailResponseData[];
+    orderItems: IOrderItem[];
+  };
 }
 
-export function OrderHistoryDetails() {
+    
+
+
+export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
   // State to manage products in the cart
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products,] =
+    useState<TVendorgetOrderDetailResponseData[]>(data.orders);
+    const [orderItems, setOrderItems] = useState<IOrderItem[]>(data.orderItems);
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
   console.log("first", setDiscount);
 
   // Calculate subtotal price
-  const subtotal: number = products.reduce(
-    (sum, p) => sum + p.price * p.quantity,
+  const subtotal: number = products?.reduce(
+    (sum, p) => sum + p.orderItems[0].price * p.orderItems[0].quantity,
     0
   );
 
   // Calculate total price after discount
   const total: number = subtotal - subtotal * discount;
 
+  if (!data) return <div>No customer details available</div>;
   return (
     <div className="pb-[15rem] 2xl:pb-[15vw]">
       <div className="w-full bg-white p-4 md:p-6 rounded-lg shadow-lg">
@@ -48,21 +54,30 @@ export function OrderHistoryDetails() {
         <div className="py-2 2xl:py-[0.5vw]">
           <ProgressBar />
         </div>
-        <OrderDetails products={products} setProducts={setProducts} />
-       <div className="flex flex-col xl:flex-row justify-start lg:justify-between  items-start xl:items-center py-[4rem]">
-        <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
-          {addressDataArray.map((item: AddressData, index: number) => (
-            <AddressCard key={index} {...item} />
-          ))}
+        <OrderDetails orderItems={orderItems} setOrderItems={setOrderItems} />
+        <div className="flex flex-col xl:flex-row justify-start lg:justify-between  items-start xl:items-center py-[4rem]">
+          <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
+            {products?.map((item, index) =>{
+              console.log("item",item)
+              return (
+              <AddressCard
+                key={index}
+                name={item.customerId[0].name}
+                address={item.customerId[0].address}
+                email={item.customerId[0].email}
+                phone={item.customerId[0].phone}
+              />
+              
+            )})}
+          </div>
+          <div className="gap-2 2xl:gap-[1vw]">
+            <OrderTotalPayment
+              subtotal={subtotal}
+              discount={discount}
+              total={total}
+            />
+          </div>
         </div>
-        <div className="gap-2 2xl:gap-[1vw]">
-          <OrderTotalPayment
-            subtotal={subtotal}
-            discount={discount}
-            total={total}
-          />
-        </div>
-       </div>
       </div>
     </div>
   );

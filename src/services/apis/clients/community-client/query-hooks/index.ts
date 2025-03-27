@@ -11,7 +11,7 @@ export { useLimitedEditionQuery } from "./useLimitedEditionQuery";
 export { useSupportDeskQuery } from "./useSupportDeskQuery";
 export { useQuickLinkQuery } from "./useQuickLinkQuery";
 export { useInfoHomeQuery } from "./useInfoHomeQuery";
-export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
+export { useVendorGetOrderQuery } from "./useVendorGetOrderQuery";
 export { useWishListQuery } from "./useWishListQuery";
 export { usePackagesQuery } from "./usePackagesQuery";
 export { useFreshPicksQuery } from "./useFreshPicksQuery";
@@ -34,11 +34,20 @@ export { useVendorInventorydetailsbyIdQuery } from "./useVendorInventorydetailsb
 export { useCreateSupportMutation } from "./useCreateSupportMutation";
 export { useVendorSupportQuery } from "./useVendorSupportQuery";
 export { useVendorBrandQuery } from "./useVendorBrandQuery";
-export { useVendorGetOrderQuery } from "./useVendorGetOrderQuery";
 export { useVendorMyBookingQuery } from "./useVendorMyBookingQuery";
 export { useVendorCreateAccountMutation } from "./useVendorCreateAccountMutation";
 export { useVendorCreateServiceMutation } from "./useVendorCreateServiceMutation";
 export { useVendorCreateProductMutation } from "./useVendorCreateProductMutation";
+export { useCustomerGetOrderDetailsQuery } from "./useCustomerGetOrderDetailsQuery";
+export { useCustomerGetAddressQuery } from "./useCustomerGetAddressQuery";
+export { useCustomerCreateAccountMutation } from "./useCustomerCreateAccountMutation";
+export { useCustomerAddAddressMutation } from "./useCustomerAddAddressMutation";
+export { useCustomerCreateSavedCardQuery } from "./useCustomerCreateSavedCardQuery";
+export { useUpdateVendorAccountMutation } from "./useUpdateVendorAccountMutation";
+export { useVendorDeleteProductMutation } from "./useVendorDeleteProductMutation";
+export { useVendorGetAccountQuery } from "./useVendorGetAccountQuery";
+export { useUpdateCustomerAccountMutation } from "./useUpdateCustomerAccountMutation";
+export { useUpdateVendorProductListMutation } from "./useUpdateVendorProductListMutation";
 export { useBookingDetailsQuery } from "./useBookingDetailsQuery";
 export { useUpdateVendorServicesMutation } from "./useUpdateVendorServicesMutation";
 export {useVendorGetRecentOrderQuery} from "./useVendorGetRecentOrderQuery"
@@ -49,3 +58,8 @@ export {useAddAddressMutation } from "./useAddAddressMutation"
 export {useUpdateAddressMutation } from "./useUpdateAddressMutation"
 export {useDashboardCountQuery } from "./useDashboardCountQuery"
 
+export {useVendorOrderHistoryDetailsQuery} from "./useVendorOrderHistoryDetailsQuery"
+export {useDeleteSaveItemMutation} from "./useDeleteSaveItemMutation"
+export {useCustomerSaveCardQuery} from "./useCustomerSaveCardQuery"
+export {useCreateSaveCardMutation} from "./useCreateSaveCardMutation"
+export { useUserProfileQuery } from "./useUserProfileQuery";

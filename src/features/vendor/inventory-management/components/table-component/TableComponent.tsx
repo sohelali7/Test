@@ -27,7 +27,7 @@ export function TableComponent({
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     console.log(data);
     VendorInventoryRefetch();
-    // router.push("/vendor/product-management");
+   
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
@@ -48,13 +48,13 @@ export function TableComponent({
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Category: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Category": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Supplier": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Product ID",

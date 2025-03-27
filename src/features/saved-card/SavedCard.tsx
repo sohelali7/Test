@@ -1,21 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { SaveCardList } from "./components/save-cardlist-cards.tsx";
+import { AddCardModal, SaveCardList } from "./components";
 import { Button } from "@/components";
-import { cardListData } from "@/constants";
+import { useCustomerSaveCardQuery } from "@/services";
+
 
 export function SavedCard() {
-  const [cardData, setCardData] = useState(cardListData);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Function to delete an address
-  const deleteAddress = (index: number) => {
-    if (confirm("Are you sure you want to delete this address?")) {
-      const updatedAddresses = cardData.filter((_, i) => i !== index);
-      setCardData(updatedAddresses);
-    }
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => setIsModalOpen(false);
+
+  const handleSaveCard = (cardData: {
+    cardNumber: string;
+    nameOnCard: string;
+    expiryDate: string;
+    cvv: string; 
+  }) => {
+    console.log("Saved Card Data:", cardData);
+    setIsModalOpen(false);
+  };
+  const { isError, isLoading, data, refetchSaveCard } =
+    useCustomerSaveCardQuery();
+  const hasNoData = !data;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  if (shouldRenderFallback) {
+    return (
+      <p className="text-center py-10 text-[1rem] 2xl:text-[1.2vw]">
+        Loading or no data available...
+      </p>
+    );
+  }
+  const handleRefetchSaveCard = () => {
+    refetchSaveCard();
   };
 
+  
   return (
     <div className="flex flex-col items-center  pb-[15rem] 2xl:pb-[15vw]">
       <div className="w-full bg-white p-4 rounded-lg shadow-lg">
@@ -24,12 +46,23 @@ export function SavedCard() {
           <h2 className="text-lg 2xl:text-[1.5vw] font-semibold text-purple-600">
             Saved Card
           </h2>
-          <Button customeclass="" title=" Add Card" variant="teal" />
+          <Button
+            customeclass=""
+            title=" Add Card"
+            variant="teal"
+            onClick={handleOpenModal}
+          />
         </div>
 
         {/* SaveCard List */}
-        <SaveCardList cardData={cardData} onDelete={deleteAddress} />
+        <SaveCardList cardData={data} refetchSaveCard={handleRefetchSaveCard} />
       </div>
+      {/* Modal */}
+      <AddCardModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSave={handleSaveCard}
+      />
     </div>
   );
 }
