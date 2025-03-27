@@ -5,13 +5,19 @@ import * as Yup from "yup";
 import { IUpdateAddressPayload, IUpdateAddressResponseData, useAddAddressMutation, useUpdateAddressMutation } from "@/services";
 import { IApiError } from "@/utils";
 
+/**
+ * Props interface for the AddAddress component.
+ */
 interface AddAddressModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  addressListRefetch:() => void; 
-  address?: IUpdateAddressPayload | null; // Pass existing address for edit
+  isOpen: boolean; // Determines if the modal is open
+  onClose: () => void; // Callback function to close the modal
+  addressListRefetch: () => void; // Function to refetch the address list after changes
+  address?: IUpdateAddressPayload | null; // Existing address data for editing
 }
 
+/**
+ * Form values structure for the address form.
+ */
 interface AddressFormValues {
   firstName: string;
   lastName: string;
@@ -24,8 +30,16 @@ interface AddressFormValues {
   addressType: "Home" | "Office";
 }
 
+/**
+ * AddAddress Component: Allows users to add or edit an address.
+ */
 export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: AddAddressModalProps) {
   const isEditMode = address?.id ? true : false; // Check if editing or adding new
+
+
+  /**
+   * Formik initialization for handling form state and validation.
+   */
   const formik = useFormik<AddressFormValues>({
     initialValues: {
       firstName: address?.name || "",
@@ -67,6 +81,9 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
     },
   });
 
+  /**
+   * Mutation to handle adding a new address.
+   */
   const { onCreateAddress } = useAddAddressMutation({
     onSuccessCallback: (data) =>
       {
@@ -79,6 +96,9 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
       console.error("Error saving address", error),
   });
 
+  /**
+   * Mutation to handle updating an existing address.
+   */
   const { onUpdateAddress } = useUpdateAddressMutation({
     onSuccessCallback: (data: IUpdateAddressResponseData) => {
       alert(data.message);
