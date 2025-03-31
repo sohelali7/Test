@@ -164,7 +164,7 @@ export interface IOrderHistory {
   orderNumber: string;
   totalAmount: number;
   orderStatus: "Pending" | "In Progress" | "Completed" | "Cancelled";
-  paymentMethod: string;
+  paymentMethod: "Pending" | "In Progress" | "Completed" | "Cancelled";
   deliveryMethod: string;
   paymentStatus: string;
   message: string;
@@ -182,8 +182,9 @@ export interface IOrderHistoryResponse {
 }
 
 export interface IWishListItemData {
-  created_at: string;
   id: string;
+  created_at: string;
+  updated_at: string;
   product: {
     created_at: string;
     description: string;
@@ -198,7 +199,6 @@ export interface IWishListItemData {
     status: string;
     updated_at: string;
   };
-  updated_at: string;
 }
 
 export interface IWishListResponse {
@@ -550,8 +550,7 @@ export interface ILoginUserResponse {
 }
 export interface ILoginUserResponseData {
   data: ILoginUserResponse;
-   profileData: TUserProfileResponseData;
- 
+  profileData: TUserProfileResponseData;
 }
 
 export type TVendorInventoryResponseData = {
@@ -561,12 +560,22 @@ export type TVendorInventoryResponseData = {
   name: string;
   id: string;
   productName: string;
-  categoryId: string;
-  subcategoryId: string;
-  stockQuantity: number;
+  category: {
+    id: string;
+    created_at:string;
+    updated_at:string;
+    name: string;
+  };
+  subcategory:{
+    id: string;
+    created_at:string;
+    updated_at:string;
+    name: string;
+  };
   status: string;
   updated_at: string;
   supplier: string;
+  stockQuantity: number;
   unitPrice: number;
   totalValue: number;
 };
@@ -581,11 +590,20 @@ export interface IAddVendorInventoryResponse {
   message: string;
   data: TVendorInventoryResponseData[];
 }
+export interface IUpdateVendorInventoryResponse {
+  status: string;
+  message: string;
+  data: TVendorInventoryResponseData;
+}
+
+export interface IUpdateInventoryResponsePayload {
+  id: string;
+  payload: IVendorInventoryResponsePayload;
+}
 
 export interface IVendorInventoryResponsePayload {
   productName: string;
   categoryId: string;
-  category: string;
   subcategoryId: string;
   stockQuantity: number;
   unitPrice: number;
@@ -594,15 +612,11 @@ export interface IVendorInventoryResponsePayload {
   status: string;
 }
 
-export interface IUpdateInventoryResponsePayload {
-  id: string;
-  payload: IVendorInventoryResponsePayload;
-}
-
 export interface IDeleteProductResponse {
   status: string;
   message: string;
 }
+
 export type ICreateSupportResponseData = {
   fullName: string;
   email: string;
@@ -1156,12 +1170,10 @@ export interface IVendorAccountResponse {
  * Interface representing the payload for updating a customer account.
  */
 export interface IUpdateCustomerAccountResponsePayload {
-  fullName:string,
-  email:string,
-  address:string
-  lastName:string
-
-
+  fullName: string;
+  email: string;
+  address: string;
+  lastName: string;
 }
 
 /**
@@ -1305,17 +1317,7 @@ export interface IVendorRecentOrderListResponse {
 /**
  * This API response of all the recent order on the platform
  */
-export type TVendorgetOrderDetailResponseData = {
-  customer:
-    | {
-        customerName?: string;
-        email?: string 
-        phone?: string 
-        address?: string 
-        bookingDate?: string 
-        amount?: string 
-      }
-    
+export type TgetOrderDetailResponseData = {
   id: string;
   created_at: string;
   updated_at: string;
@@ -1328,7 +1330,7 @@ export type TVendorgetOrderDetailResponseData = {
   message: string;
   orderDate: string;
   deliveredAt: string;
-  customerId: IUserdetails[];
+  customerId: IUserdetails;
   orderItems: IOrderItem[];
 };
 
@@ -1338,7 +1340,7 @@ export type TVendorgetOrderDetailResponseData = {
 export interface IgetOrderDetailResponse {
   status: string;
   message: string;
-  data: TVendorgetOrderDetailResponseData;
+  data: TgetOrderDetailResponseData;
 }
 
 /**
@@ -1367,7 +1369,7 @@ export type TVendorgetOrderHistroyDetailResponseData = {
 export interface IgetOrderhistoryDetailResponse {
   status: string;
   message: string;
-  data: TVendorgetOrderDetailResponseData;
+  data: TgetOrderDetailResponseData;
 }
 /**
  * This API response of all the delete save card on the platform
@@ -1378,12 +1380,13 @@ export interface IDeleteSaveCardResponse {
 }
 
 export type TCustomerSaveCardResponseData = {
-  id:string
+  id: string;
   cardHolderName: string;
   cardNumber: string;
-  expiryDate:string
-  cardType:string
-}
+  expiryDate: string;
+  cardType: string;
+  cvv: string;
+};
 /**
  * This API response of all the get Customer Save Card Response on the platform
  */
@@ -1402,38 +1405,40 @@ export interface ICustomerSaveCardResponseData {
   data: TCustomerSaveCardResponseData;
 }
 export interface IPostCustomerSaveCardResponsePayload {
-  status: boolean;
-  message: string;
-  data: TCustomerSaveCardResponseData;
+  cardHolderName: string;
+  cardNumber: string;
+  expiryDate: string;
+  cvv: string;
+  cardType: string;
 }
 export type TUserProfileResponseData = {
   id: string;
   name: string;
-   created_at: string,
-        updated_at: string,
-        lastName: string,
-        fullName: string,
-        email: string,
-        phoneNumber: string,
-        businessType: string,
-        userType: string,
-        city: string,
-        country: string,
-        address: string,
-        registrationId: string,
-        businessLicense: string,
-        username: string,
-        role: string,
-        photo: string,
-        isVendorApproved: string,
-        provider: string,
-        providerId: string,
-        authToken: string,
-        refreshToken: string,
-        isSocialLogin: string,
-        otp: string,
-        otpExpiresAt: string,
-        isOtpVerified: string
+  created_at: string;
+  updated_at: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: string;
+  provider: string;
+  providerId: string;
+  authToken: string;
+  refreshToken: string;
+  isSocialLogin: string;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: string;
 };
 
 export interface IUserProfileResponse {

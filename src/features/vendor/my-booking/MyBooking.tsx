@@ -6,17 +6,15 @@ import { VendorHeadingTitle } from "@/components";
 
 /**
  * MyBooking Component
- * 
+ *
  * This component manages the inventory data, including filtering, pagination, and exporting data.
- * 
+ *
  * Features:
  * - Filters products based on search input.
  * - Paginates the product list.
  * - Exports filtered products as a JSON file.
  */
 export function MyBooking() {
-
-  
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -69,13 +67,13 @@ export function MyBooking() {
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
-          <VendorHeadingTitle
-                    title="My Booking"
-                    breadcrumbs={[
-                      { label: "Dashboard", href: "#" },
-                      { label: "My Booking", },
-                    ]}
-                  />
+      <VendorHeadingTitle
+        title="My Booking"
+        breadcrumbs={[
+          { label: "Dashboard", href: "#" },
+          { label: "My Booking" },
+        ]}
+      />
       <div className="bg-white rounded-lg shadow-md p-5">
         <Filters
           filters={filters}

@@ -1,31 +1,44 @@
 import { Button, InputField } from "@/components";
 import {
-  TCustomerSaveCardResponseData,
+  IPostCustomerSaveCardResponsePayload,
   useCreateSaveCardMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useState } from "react";
 
 interface CardFormProps {
-  onSave: (cardData: {
-    cardNumber: string;
-    nameOnCard: string;
-    expiryDate: string;
-    cvv: string;
-  }) => void;
   onCancel: () => void;
+  refetchSaveCard: () => void;
 }
 
-export function CardForm({ onSave, onCancel }: CardFormProps) {
-  const [cardNumber, setCardNumber] = useState("");
+export function CardForm({ onCancel,refetchSaveCard}: CardFormProps) {
   const [nameOnCard, setNameOnCard] = useState("");
+  const [cardNumber, setCardNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
   const [cvv, setCvv] = useState("");
 
   const handleSave = () => {
-    if (onCreateSaveCard()) {
-      onSave({ cardNumber, nameOnCard, expiryDate, cvv });
-    }
+    // Remove spaces from card number
+    const formattedCardNumber = cardNumber.replace(/\s+/g, "");
+
+    // Convert expiry date from "YYYY-MM" to "MM/YY"
+    const formattedExpiryDate = expiryDate
+      ? expiryDate.split("-")[1] + "/" + expiryDate.split("-")[0].slice(-2)
+      : "";
+
+    const payload: IPostCustomerSaveCardResponsePayload = {
+      cardHolderName: nameOnCard,
+      cardNumber: formattedCardNumber,
+      expiryDate: formattedExpiryDate,
+      cvv: cvv,
+      cardType: "paytm",
+    };
+
+    onCreateSaveCard(payload);
+    onCancel()
+    console.log("refetchSaveCard()")
+
+
   };
 
   /**
@@ -33,9 +46,8 @@ export function CardForm({ onSave, onCancel }: CardFormProps) {
    *
    * @param {TVendorInventoryResponseData} data - The response data after successful creation.
    */
-  const handleCreateSuccess = (data: TCustomerSaveCardResponseData) => {
-    
-    console.log(data);
+  const handleCreateSuccess = () => {
+    refetchSaveCard()
   };
 
   /**
@@ -44,7 +56,7 @@ export function CardForm({ onSave, onCancel }: CardFormProps) {
    * @param {IApiError} error - The error response from the API.
    */
   const handleCreateError = (error: IApiError) => {
-    console.error(error);
+    alert(error);
   };
 
   // Create inventory mutation
@@ -52,6 +64,18 @@ export function CardForm({ onSave, onCancel }: CardFormProps) {
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
   });
+  const formatCardNumber = (input: string) => {
+    return input
+      .replace(/\D/g, "") // Remove non-numeric characters
+      .replace(/(\d{4})/g, "$1 ") // Add space after every 4 digits
+      .trim(); // Remove trailing space
+  };
+  // Handle input change
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formattedValue = formatCardNumber(e.target.value);
+    console.log(formattedValue);
+    setCardNumber(formattedValue);
+  };
 
   return (
     <div className="space-y-4">
@@ -62,7 +86,7 @@ export function CardForm({ onSave, onCancel }: CardFormProps) {
         placeholder="0000 0000 0000 0000"
         maxLength={19}
         value={cardNumber}
-        onChange={(e) => setCardNumber(e.target.value)}
+        onChange={handleChange}
       />
       <InputField
         name=""
@@ -76,12 +100,12 @@ export function CardForm({ onSave, onCancel }: CardFormProps) {
         <InputField
           name=""
           label="Expiry Date"
-          type="text"
+          type="month"
           placeholder="mm/yy"
           maxLength={5}
           value={expiryDate}
           onChange={(e) => setExpiryDate(e.target.value)}
-          customClassName="lg:w-[13rem] xl:w-[2.2rem] 2xl:w-[25vw] mr-5 "
+          customClassName="lg:w-[13rem] xl:w-[20rem] 2xl:w-[25vw] mr-5 "
         />
         <InputField
           name=""
@@ -95,7 +119,7 @@ export function CardForm({ onSave, onCancel }: CardFormProps) {
         />
       </div>
 
-      <div className="flex justify-between mt-4 w-">
+      <div className="flex justify-between mt-4 ">
         <Button
           customeclass=""
           title="Cancel"

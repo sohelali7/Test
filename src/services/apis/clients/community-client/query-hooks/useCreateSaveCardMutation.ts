@@ -1,5 +1,5 @@
 // Import necessary dependencies and types
-import { TCustomerSaveCardResponseData, useMutation } from "@/services";
+import { ICustomerSaveCardResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -9,7 +9,7 @@ const MUT_CREATE_SAVE_CARD = "create-save-card-mutation-key";
 
 // Define the interface for options to be passed to the hook
 interface ICreateAccountOptions {
-  onSuccessCallback: (data: TCustomerSaveCardResponseData) => void; // Function to handle successful API response
+  onSuccessCallback: (data: ICustomerSaveCardResponseData) => void; // Function to handle successful API response
   onErrorCallback?: (err: IApiError) => void; // Optional function to handle errors
 }
 

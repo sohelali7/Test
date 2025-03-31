@@ -1,5 +1,4 @@
 import {
-  IDeleteSaveCardResponse,
   TCustomerSaveCardResponseData,
   useDeleteSaveItemMutation,
 } from "@/services";
@@ -23,8 +22,7 @@ export const SaveCardList = ({
   };
 
   // Callback function on successful delete
-  const handleDeleteSuccessCallback = (data: IDeleteSaveCardResponse) => {
-    alert(data.message);
+  const handleDeleteSuccessCallback = () => {
     refetchSaveCard(); // Refresh the saved card list after deletion
   };
 

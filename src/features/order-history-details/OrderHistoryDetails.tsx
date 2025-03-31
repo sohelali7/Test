@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { IOrderItem, TVendorgetOrderDetailResponseData } from "@/services";
+import { IOrderItem,TgetOrderDetailResponseData,} from "@/services";
 import {
   AddressCard,
   OrderDetails,
@@ -8,30 +8,22 @@ import {
   ProgressBar,
 } from "./components";
 
-
-
 interface CustomerDetailsProps {
-  data: {
-    orders: TVendorgetOrderDetailResponseData[];
-    orderItems: IOrderItem[];
-  };
+  data: TgetOrderDetailResponseData
 }
 
-    
-
-
 export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
+  console.log("data:", data);
+
   // State to manage products in the cart
-  const [products,] =
-    useState<TVendorgetOrderDetailResponseData[]>(data.orders);
-    const [orderItems, setOrderItems] = useState<IOrderItem[]>(data.orderItems);
+  const [orderItem, setOrderItem] = useState<IOrderItem[]>(data.orderItems ?? []);
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
   console.log("first", setDiscount);
 
   // Calculate subtotal price
-  const subtotal: number = products?.reduce(
-    (sum, p) => sum + p.orderItems[0].price * p.orderItems[0].quantity,
+  const subtotal: number = orderItem?.reduce(
+    (sum, p) => sum + p.price * p.quantity,
     0
   );
 
@@ -54,21 +46,26 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
         <div className="py-2 2xl:py-[0.5vw]">
           <ProgressBar />
         </div>
-        <OrderDetails orderItems={orderItems} setOrderItems={setOrderItems} />
+        <OrderDetails orderItems={orderItem} setOrderItems={setOrderItem} />
         <div className="flex flex-col xl:flex-row justify-start lg:justify-between  items-start xl:items-center py-[4rem]">
           <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
-            {products?.map((item, index) =>{
-              console.log("item",item)
-              return (
-              <AddressCard
-                key={index}
-                name={item.customerId[0].name}
-                address={item.customerId[0].address}
-                email={item.customerId[0].email}
-                phone={item.customerId[0].phone}
-              />
+          
+                <AddressCard
+                 title={'Billing Address' }
+                  name={data?.customerId?.name}
+                  address={data.customerId.address}
+                  email={data.customerId.email}
+                  phone={data.customerId.phoneNumber}
+                />
+                <AddressCard
+                 title={'Shipping Address'}
+                  name={data?.customerId?.name}
+                  address={data.customerId.address}
+                  email={data.customerId.email}
+                  phone={data.customerId.phoneNumber}
+                />
               
-            )})}
+           
           </div>
           <div className="gap-2 2xl:gap-[1vw]">
             <OrderTotalPayment

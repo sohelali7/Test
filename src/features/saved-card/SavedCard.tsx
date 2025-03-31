@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AddCardModal, SaveCardList } from "./components";
 import { Button } from "@/components";
 import { useCustomerSaveCardQuery } from "@/services";
+import { AddCardModal, SaveCardList } from "./components";
 
 
 export function SavedCard() {
@@ -12,15 +12,7 @@ export function SavedCard() {
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
-  const handleSaveCard = (cardData: {
-    cardNumber: string;
-    nameOnCard: string;
-    expiryDate: string;
-    cvv: string; 
-  }) => {
-    console.log("Saved Card Data:", cardData);
-    setIsModalOpen(false);
-  };
+  
   const { isError, isLoading, data, refetchSaveCard } =
     useCustomerSaveCardQuery();
   const hasNoData = !data;
@@ -61,7 +53,7 @@ export function SavedCard() {
       <AddCardModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        onSave={handleSaveCard}
+        refetchSaveCard={handleRefetchSaveCard}
       />
     </div>
   );

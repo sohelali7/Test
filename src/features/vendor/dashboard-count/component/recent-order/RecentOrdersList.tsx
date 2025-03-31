@@ -14,12 +14,11 @@ export const RecentOrdersList = () => {
     //  RefetchGetOrder
      } =
      useVendorGetRecentOrderQuery();
-
-  console.log("data>>>>>>>",data);
   const productData = data ?? [];
   const hasNoData = productData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback)
+
+ 
    const [filters, setFilters] = useState({
       Orderid: "",
       name:"",
@@ -36,7 +35,7 @@ export const RecentOrdersList = () => {
       () =>
         productData.filter((product) =>
           filters.search
-            ? product?.customerId?.name
+            ? product?.name
                 .toLowerCase()
                 .includes(filters.search.toLowerCase()) ||
               product.category
@@ -70,6 +69,9 @@ export const RecentOrdersList = () => {
       a.click();
       URL.revokeObjectURL(url);
     };
+    if (shouldRenderFallback) {
+      return <p className="text-center py-10">Loading or no data available...</p>;
+    }
   return (
     <div className='bg-white  rounded-lg shadow-md p-5 mt-5'>
         <h3 className='font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]'>Recent Orders</h3>
@@ -107,7 +109,7 @@ export const RecentOrdersList = () => {
                   case "Order ID":
                     return item.id;
                   case "Customer":
-                    return item?.customerId?.name;
+                    return item?.name;
                   case "Product(S)":
                     return item.products;
                   case "Quantity":

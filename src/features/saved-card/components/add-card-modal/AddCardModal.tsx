@@ -1,32 +1,43 @@
+import { Button } from "@/components";
+import { RxCross2 } from "react-icons/rx";
 import { CardForm } from "../card-form";
 
-interface AddCardModalProps {
-  isOpen: boolean; // Controls whether the modal is visible
+interface ModalProps {
+  isOpen: boolean; // Modal open state
   onClose: () => void; // Function to close the modal
-  onSave: (cardData: {
-    cardNumber: string;
-    nameOnCard: string;
-    expiryDate: string;
-    cvv: string;
-  }) => void; // Function to handle card saving
+  refetchSaveCard: () => void; // Function to close the modal
+  children?: React.ReactNode; // Modal content (optional)
 }
 
-export function AddCardModal({ isOpen, onClose, onSave }: AddCardModalProps) {
-  // If modal is not open, do not render anything
+export function AddCardModal({ isOpen, onClose, refetchSaveCard }: ModalProps) {
   if (!isOpen) return null;
 
-  return (
-    // Overlay background with blur effect to highlight modal
-    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 absolute z-50">
-      {/* Modal container */}
-      <div className="bg-white p-3 lg:p-6 2xl:p-[2vw] rounded-lg shadow-lg w-[18rem] lg:w-[32rem] xl:w-[45rem] 2xl:w-[45vw]">
-        {/* Modal Title */}
-        <h2 className="text-[1rem] 2xl:text-[1.2vw] font-semibold mb-4">
-          Add Card
-        </h2>
+  const handleRefetchCards = () => {
+    console.log("mkmkmkmkmkm:::")
+    refetchSaveCard();
+  };
 
-        {/* Card Form Component to handle input fields */}
-        <CardForm onSave={onSave} onCancel={onClose} />
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 z-50">
+      <div className="bg-white p-4 lg:p-6 rounded-lg shadow-xl w-[90%] max-w-lg">
+        {/* Header with Title & Close Button */}
+        <div className="flex justify-between items-center mb-4">
+          <Button
+            customeclass=""
+            onClick={onClose}
+            className="text-gray-500 hover:text-black text-2xl"
+            leftIcon={
+              <RxCross2
+                size={20}
+                fill="#ffff"
+                className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+              />
+            }
+          />
+        </div>
+
+        {/* Card Form Component */}
+        <CardForm onCancel={onClose} refetchSaveCard={handleRefetchCards} />
       </div>
     </div>
   );

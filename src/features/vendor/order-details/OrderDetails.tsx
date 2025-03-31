@@ -14,7 +14,7 @@ type OrderDetailsProps = {
    * Order details data fetched from API.
    * This data includes customer, product, and payment details.
    */
-  data?: TVendorgetOrderDetailResponseData;
+  data: TVendorgetOrderDetailResponseData;
 };
 
 /**
@@ -70,7 +70,7 @@ export function OrderDetails({ data }: OrderDetailsProps) {
         <CustomerDetails customerdata={data} />
 
         {/* Product details section */}
-        <ProductDetails />
+        <ProductDetails customerdata={data}/>
 
         {/* Payment details section */}
         <PaymentDetails />

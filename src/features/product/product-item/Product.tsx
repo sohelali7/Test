@@ -25,8 +25,8 @@ export function Product() {
   const { isError, isLoading, data } = useProductListingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
-
+  
+ 
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
@@ -42,7 +42,9 @@ export function Product() {
     { label: "Categories", href: "#" },
     { label: "Vegetables" },
   ];
-
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   return (
     <div>
       {/* Hero section with breadcrumbs */}

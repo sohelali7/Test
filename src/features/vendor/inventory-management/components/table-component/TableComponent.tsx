@@ -39,7 +39,7 @@ export function TableComponent({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
-    const handleEditForm=(id: string)=>{
+    const handleUpdateForm=(id: string)=>{
       route.push(`/vendor/add-inventory/${id}`)
     }
 
@@ -75,13 +75,13 @@ export function TableComponent({
           case "Product Name":
             return item.productName;
           case "Category":
-            return item.categoryId;
+            return item.category?.name;
           case "Quantity":
             return item.stockQuantity;
           case "Unit Price":
-            return `$${(+item.unitPrice || 0).toFixed(2)}`;
+            return `AED ${(+item.unitPrice || 0).toFixed(2)}`;
           case "Total Value":
-            return `$${(+item.totalValue || 0).toFixed(2)}`;
+            return `AED ${(+item.totalValue || 0).toFixed(2)}`;
           case "Supplier":
             // If supplier is an object, extract the name or stringify it
             return typeof item.supplier === "object"
@@ -105,7 +105,7 @@ export function TableComponent({
             return (
               <div className="flex justify-around items-center">                
                 <button
-               onClick={() => handleEditForm(item?.id)}
+               onClick={() => handleUpdateForm(item?.id)}
                 >
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>

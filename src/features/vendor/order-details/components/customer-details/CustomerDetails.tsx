@@ -1,21 +1,21 @@
 import { IconRegistry } from "@/constants";
 import { WhiteSuccessIcon } from "@/features/icons";
-import { TVendorgetOrderDetailResponseData } from "@/services";
+import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 import { formatDate } from "@/utils";
 import { RxCross2 } from "react-icons/rx";
 
 interface CustomerDetailsProps {
-  customerdata: TVendorgetOrderDetailResponseData;
+  customerdata: TVendorgetOrderHistroyDetailResponseData;
 }
 
 // Customer details component
 export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
-  // if (customerdata) return <div>No customer details available</div>;
+  if (!customerdata) return <div>No customer details available</div>;
 
   return (
     <section>
       {/* Order details */}
-      <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] 2xl:gap-[2vw] items-baseline">
+      <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] xl:gap-[10rem] 2xl:gap-[10vw] items-baseline">
         {/* Customer info */}
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
@@ -25,7 +25,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             </span>
           </h2>
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
-            <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
+            <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]"/>
             {customerdata?.orderItems[0].vendorId.email || "N/A"}
           </p>
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
@@ -48,7 +48,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             </span>
           </h2>
           <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">
-            {customerdata?.orderItems[0].price || "N/A"}
+            AED {customerdata?.orderItems[0].price || "N/A"}
           </p>
           <p className="font-light text-[1rem] 2xl:text-[1.1vw]">
             Total Amount

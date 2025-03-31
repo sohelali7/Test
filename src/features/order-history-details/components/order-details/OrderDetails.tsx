@@ -26,6 +26,7 @@ export function OrderDetails({ orderItems, setOrderItems }: OrderDetailsProps) {
           "Subtotal": "min-w-[12rem]2xl: min-w-[12vw]",
           "Action": "min-w-[10rem] 2xl: min-w-[8vw]",
         }}
+        
         headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
         data={orderItems}
         renderCell={(item, header) => {

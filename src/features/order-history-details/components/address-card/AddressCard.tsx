@@ -1,21 +1,20 @@
 // components/AddressCard.tsx
 
-import { addressDataArray } from "@/constants/order-history-details";
-
 interface AddressCardProps {
+  title: string;
   name: string;
   address: string;
   email: string;
   phone: string;
 }
 
-export function AddressCard({ name, address, email, phone }: AddressCardProps) {
+export function AddressCard({title, name, address, email, phone }: AddressCardProps) {
   return (
     <div className="w-full md:border-r pr-4">
       <h2 className="text-[1.1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-semibold mb-2 border-b">
-        {addressDataArray.map((item, index) => (
-          <span key={index}>{item.title}</span>
-        ))}
+       
+          <span>{title}</span>
+       
       </h2>
       <p className=" text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]font-semibold">
         {name}

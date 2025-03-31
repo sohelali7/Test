@@ -20,8 +20,8 @@ interface FormData {
   supplier: string;
   productName: string;
   category: string;
-  productSubcategory: string;
-  stockQuantity: string;
+  subcategory: string;
+  stockQuantity: number;
   unitPrice: string;
   totalValue: string;
   status: string;
@@ -35,7 +35,7 @@ interface FormData {
  * @param {TVendorInventoryResponseData} [props.editData] - Data to pre-fill the form for editing.
  * @returns {JSX.Element} The form component for managing inventory data.
  */
-export function Inventorys({ editData }: { editData?: TVendorInventoryResponseData }) {
+export function Inventorys({ editData }: { editData: TVendorInventoryResponseData }) {
   console.log("editData", editData);
 
   // Initialize react-hook-form
@@ -113,10 +113,16 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
    */
   useEffect(() => {
     if (editData) {
+      console.log(editData,"editData:::")
       Object.keys(editData).forEach((key) => {
-        setValue(key as keyof FormData, editData[key as keyof FormData]);
+        const value = editData[key as keyof FormData];
+        if (typeof value === "object" && value !== null && "name" in value) {
+          setValue(key as keyof FormData, value.name);
+        } else {
+          setValue(key as keyof FormData, value);
+        }
       });
-      setSelectedCategoryId(editData.categoryId);
+      setSelectedCategoryId(editData.category.id);
     }
   }, [editData, setValue]);
 
@@ -129,7 +135,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
     const payload: IVendorInventoryResponsePayload = {
       productName: data.productName,
       categoryId: data.category,
-      subcategoryId: data.productSubcategory,
+      subcategoryId: data.subcategory,
       stockQuantity: Number(data.stockQuantity),
       unitPrice: Number(data.unitPrice),
       totalValue: Number(data.totalValue),
@@ -169,7 +175,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
       (item) => item.name === value
     );
     if (selectedSubCategory) {
-      setValue("productSubcategory", selectedSubCategory.id);
+      setValue("subcategory", selectedSubCategory.id);
     }
   };
 
@@ -215,12 +221,12 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
             <Dropdown
               options={categoryOptions}
               onSelect={handleSelectCategory}
-              placeholder="Select category"
+              placeholder={editData ? editData.category.name : "Select category"}
             />
             <Dropdown
               options={subCategoryOptions}
               onSelect={handleSelectSubCategory}
-              placeholder="Select subcategory"
+              placeholder={editData ? editData.subcategory.name : "Select subcategory"}
             />
           </div>
 
@@ -259,7 +265,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
           <Dropdown
             options={["In Stock", "Out of stock", "Discontinued"]}
             onSelect={handleSelectStock}
-            placeholder="Select status"
+            placeholder={editData ? editData.status : "Select status"}
           />
         </form>
       </div>
