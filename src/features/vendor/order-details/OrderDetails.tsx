@@ -1,10 +1,10 @@
 "use client";
 
-import { TVendorgetOrderDetailResponseData } from "@/services";
 import { CustomerDetails, PaymentDetails, ProductDetails } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { BiChevronDown } from "react-icons/bi";
 import { IconRegistry } from "@/constants";
+import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 
 /**
  * Props type definition for OrderDetails component.
@@ -14,7 +14,7 @@ type OrderDetailsProps = {
    * Order details data fetched from API.
    * This data includes customer, product, and payment details.
    */
-  data: TVendorgetOrderDetailResponseData;
+  data: TVendorgetOrderHistroyDetailResponseData;
 };
 
 /**

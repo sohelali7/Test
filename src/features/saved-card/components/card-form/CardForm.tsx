@@ -11,7 +11,7 @@ interface CardFormProps {
   refetchSaveCard: () => void;
 }
 
-export function CardForm({ onCancel,refetchSaveCard}: CardFormProps) {
+export function CardForm({ onCancel, refetchSaveCard }: CardFormProps) {
   const [nameOnCard, setNameOnCard] = useState("");
   const [cardNumber, setCardNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
@@ -35,10 +35,7 @@ export function CardForm({ onCancel,refetchSaveCard}: CardFormProps) {
     };
 
     onCreateSaveCard(payload);
-    onCancel()
-    console.log("refetchSaveCard()")
-
-
+    onCancel();
   };
 
   /**
@@ -47,7 +44,7 @@ export function CardForm({ onCancel,refetchSaveCard}: CardFormProps) {
    * @param {TVendorInventoryResponseData} data - The response data after successful creation.
    */
   const handleCreateSuccess = () => {
-    refetchSaveCard()
+    refetchSaveCard();
   };
 
   /**
@@ -73,7 +70,6 @@ export function CardForm({ onCancel,refetchSaveCard}: CardFormProps) {
   // Handle input change
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formattedValue = formatCardNumber(e.target.value);
-    console.log(formattedValue);
     setCardNumber(formattedValue);
   };
 

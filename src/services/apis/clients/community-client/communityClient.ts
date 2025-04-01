@@ -78,11 +78,11 @@ import {
   IDeleteSaveCardResponse,
   ICustomerSaveCardResponse,
   IPostCustomerSaveCardResponsePayload,
-  IUserProfileResponse,
   ILoginUserResponse,
   ICustomerSaveCardResponseData,
   TVendorInventoryResponseData,
   IUpdateVendorInventoryResponse,
+  ILoginUserResponseData,
 } from "./types";
 
 import {
@@ -181,7 +181,7 @@ export class CommunityClient extends ApiClient {
   };
 
   public fetchUserProfileList = async (token:string) => {
-    const response = await this.get<IUserProfileResponse>(
+    const response = await this.get<ILoginUserResponseData>(
       fetchUserProfileUrl(),
       {
         accessToken:token,
@@ -190,7 +190,7 @@ export class CommunityClient extends ApiClient {
     );
     if (!response?.success) {
       throw response?.errorData;
-    }
+    }   
 
     return response?.data?.data;
   };

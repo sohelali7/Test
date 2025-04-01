@@ -1,23 +1,28 @@
 "use client";
 
-import { ChangeEvent,useState } from "react";
+import { ChangeEvent, useState } from "react";
 import Image from "next/image";
 import { IoMailOutline } from "react-icons/io5";
 import { CiLock } from "react-icons/ci";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import { InputField } from "../input-field";
 import { ImageRegistry } from "@/constants";
-import { useRouter,} from "next/navigation";
-import { ILoginUserResponseData,useAuthStore, useLoginMutation } from "@/services";
+import { useRouter } from "next/navigation";
+import {
+  ILoginUserResponseData,
+  useAuthStore,
+  useLoginMutation,
+} from "@/services";
 import { IApiError } from "@/utils";
 import { Button } from "../button";
 import { FormData } from "@/constants/login";
 
-
 type Errors = Partial<Record<keyof FormData, string>>;
 export function SignIn() {
   const router = useRouter();
-  const { addNewSession,} = useAuthStore();
+  const { addNewSession } = useAuthStore();
   // const searchParams = useSearchParams();
 
   // const userRole = searchParams && (searchParams.get("userRole") as string);
@@ -37,13 +42,13 @@ export function SignIn() {
   // const [modalMessage, setModalMessage] = useState("");
 
   const [showPassword, setShowPassword] = useState(false); // New state for showing password
-
+ // Handles input change and clears previous errors
   const handleInputChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: "" })); // Clear field-specific errors on input change
     setLoginError(null); // Clear login error on any input change
   };
-
+// Validates and submits the login form
   const handleSubmit = (): void => {
     if (validateForm()) {
       submitLogin({
@@ -52,11 +57,11 @@ export function SignIn() {
       });
     }
   };
-
+// Toggles password visibility
   const handleButtonChange = () => {
     setShowPassword(!showPassword);
   };
-
+  // Form validation function
   const validateForm = (): boolean => {
     const newErrors: Errors = {};
 
@@ -66,7 +71,7 @@ export function SignIn() {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
+// Callback function for successful login
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
     if (!hasRefetch) {
       // refetchUserProfile();
@@ -75,25 +80,27 @@ export function SignIn() {
     addNewSession({
       user: data.profileData,
       access_token: data?.data.access_token || "",
-      refresh_token: data?.data.refresh_token ||"",
+      refresh_token: data?.data.refresh_token || "",
     });
-    // setModalType("success");
-    // setModalMessage("Login successful!");
-    // setIsModalOpen(true);
+    toast.success("Login successful !", {
+      position: "top-right",
+    });
   };
 
+  // Callback function for login failure
   const handleErrorCallback = (error: IApiError) => {
     setLoginApiError(error);
-    // setModalType("error");
-    // if (error) {
-    //   setModalMessage(error?.message || "Invalid email or password");
-    // }
-    // setIsModalOpen(true);
+    if (error) {
+      toast.error(error?.message, {
+        position: "top-right",
+      });
+    }
   };
 
   const {
     // isPending,
-     submitLogin } = useLoginMutation({
+    submitLogin,
+  } = useLoginMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
@@ -115,18 +122,20 @@ export function SignIn() {
   //       router.push("/vendor/dashboard");
   //     } else if (user.role == "admin") {
   //       router.push("/admin/dashboard");
-      // } else {
-        // router.push("/");
+  // } else {
+  // router.push("/");
   //     }
   //   }
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [data]);
+
+  // Handles forgotten password redirection
   const handleForgotPassword = () => {
     router.push("./email-verification");
   };
   return (
     <div className="flex h-screen w-full">
-      {/* Left Side */}
+      {/* Left Side - Image and marketing text */}
       <div
         className="hidden relative md:flex flex-col justify-center items-start 
       w-1/2 bg-signupbg text-white p-8"
@@ -179,9 +188,9 @@ export function SignIn() {
 
         {/* Login Form */}
         <div className="w-full 2xl:w-[50rem]  mt-6">
-        {loginError && (
-          <p className="text-red-500 text-center mt-4">{loginError}</p>
-        )}
+          {loginError && (
+            <p className="text-red-500 text-center mt-4">{loginError}</p>
+          )}
           <div className="mb-4">
             <InputField
               placeholder="Email"
@@ -217,10 +226,10 @@ export function SignIn() {
             />
           </div>
           {loginApiError?.error ? (
-          <div className="mx-4 text text-[20px] text-red-700">
-            {loginApiError.description}
-          </div>
-        ) : null}
+            <div className="mx-4 text text-[20px] text-red-700">
+              {loginApiError.description}
+            </div>
+          ) : null}
 
           <div
             onClick={handleForgotPassword}
@@ -230,7 +239,7 @@ export function SignIn() {
           </div>
 
           <Button
-          customeclass=""
+            customeclass=""
             // disabled={isPending || isLoading}
             title="Login"
             onClick={handleSubmit}

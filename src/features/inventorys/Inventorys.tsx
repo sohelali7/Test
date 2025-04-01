@@ -12,6 +12,8 @@ import {
   useUpdateInventoryMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 /**
  * Interface representing the form data for inventory.
@@ -35,13 +37,13 @@ interface FormData {
  * @param {TVendorInventoryResponseData} [props.editData] - Data to pre-fill the form for editing.
  * @returns {JSX.Element} The form component for managing inventory data.
  */
-export function Inventorys({ editData }: { editData: TVendorInventoryResponseData }) {
-  console.log("editData", editData);
-
+export function Inventorys({
+  editData,
+}: {
+  editData: TVendorInventoryResponseData;
+}) {
   // Initialize react-hook-form
-  const { register, handleSubmit, setValue, reset } = useForm<FormData>(
-    
-  );
+  const { register, handleSubmit, setValue, reset } = useForm<FormData>();
 
   // State to hold selected category ID
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
@@ -63,7 +65,7 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
    * @param {TVendorInventoryResponseData} data - The response data after successful creation.
    */
   const handleCreateSuccess = (data: TVendorInventoryResponseData) => {
-    console.log(data);
+    toast.success(data.message);
     reset(); // Reset form after success
   };
 
@@ -73,7 +75,7 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
    * @param {IApiError} error - The error response from the API.
    */
   const handleCreateError = (error: IApiError) => {
-    console.error(error);
+    toast.error(error.message);
   };
 
   // Create inventory mutation
@@ -89,7 +91,9 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
    * @param {TVendorInventoryResponseData} data - The response data after successful update.
    */
   const handleUpdateSuccess = (data: TVendorInventoryResponseData) => {
-    console.log(data);
+    toast.success(data.message, {
+      position: "top-right",
+    });
   };
 
   /**
@@ -98,7 +102,7 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
    * @param {IApiError} error - The error response from the API.
    */
   const handleUpdateError = (error: IApiError) => {
-    console.error(error);
+    toast.error(error.message);
   };
 
   // Update inventory mutation
@@ -113,7 +117,6 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
    */
   useEffect(() => {
     if (editData) {
-      console.log(editData,"editData:::")
       Object.keys(editData).forEach((key) => {
         const value = editData[key as keyof FormData];
         if (typeof value === "object" && value !== null && "name" in value) {
@@ -207,7 +210,9 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
       />
 
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
-        <h2 className="text-[1.3rem] font-semibold mb-4">General Information</h2>
+        <h2 className="text-[1.3rem] font-semibold mb-4">
+          General Information
+        </h2>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Product Name */}
           <InputField
@@ -221,12 +226,16 @@ export function Inventorys({ editData }: { editData: TVendorInventoryResponseDat
             <Dropdown
               options={categoryOptions}
               onSelect={handleSelectCategory}
-              placeholder={editData ? editData.category.name : "Select category"}
+              placeholder={
+                editData ? editData.category.name : "Select category"
+              }
             />
             <Dropdown
               options={subCategoryOptions}
               onSelect={handleSelectSubCategory}
-              placeholder={editData ? editData.subcategory.name : "Select subcategory"}
+              placeholder={
+                editData ? editData.subcategory.name : "Select subcategory"
+              }
             />
           </div>
 

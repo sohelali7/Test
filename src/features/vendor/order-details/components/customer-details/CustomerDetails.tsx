@@ -1,7 +1,7 @@
 import { IconRegistry } from "@/constants";
 import { WhiteSuccessIcon } from "@/features/icons";
 import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
-import { formatDate } from "@/utils";
+import { formatDateTime } from "@/utils";
 import { RxCross2 } from "react-icons/rx";
 
 interface CustomerDetailsProps {
@@ -44,7 +44,8 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             Order Date:{" "}
             <span className="font-semibold">
               Placed on:{" "}
-              {formatDate(customerdata?.orderItems[0].vendorId.created_at) || "N/A"}
+              {formatDateTime(customerdata?.orderItems[0].vendorId.created_at, "date") || "N/A"}
+              
             </span>
           </h2>
           <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">

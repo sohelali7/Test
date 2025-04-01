@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Table } from "@/components";
 import { Pagination } from "./components";
 import { useRouter } from "next/navigation";
-import { IOrderHistory,  } from "@/services";
-import { formatDate } from "@/utils";
+import { IOrderHistory } from "@/services";
 import { useOrderHistoryQuery } from "@/services/apis/clients/community-client/query-hooks/useOrderHistoryQuery";
+import { formatDateTime } from "@/utils";
 
 /**
  * OrderHistoryView component renders the order history table with pagination.
@@ -22,7 +22,7 @@ export function OrderHistoryView() {
   const ordersHistoryData = data ?? [];
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
- 
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
@@ -55,11 +55,11 @@ export function OrderHistoryView() {
            * Header styles for table columns.
            */
           headerStyles={{
-            "orderId": "min-w-[14rem] 2xl:min-w-[14vw]",
-            "Date": "min-w-[10rem] 2xl:min-w-[10vw]",
-            "Total": "min-w-[8rem] 2xl:min-w-[8vw]",
-            "Status": "min-w-[12rem] 2xl:min-w-[12vw]",
-            "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+            orderId: "min-w-[14rem] 2xl:min-w-[14vw]",
+            Date: "min-w-[8rem] 2xl:min-w-[10vw]",
+            Total: "min-w-[8rem] 2xl:min-w-[8vw]",
+            Status: "min-w-[8rem] 2xl:min-w-[12vw]",
+            Action: "min-w-[5rem] 2xl:min-w-[8vw]",
           }}
           /**
            * Headers for the table.
@@ -80,9 +80,10 @@ export function OrderHistoryView() {
               case "Order ID":
                 return item.orderNumber;
               case "Date":
-                return formatDate(item.created_at);
+                return formatDateTime(item.created_at, "date");
+
               case "Total":
-                return `$${(+item.total || 0).toFixed(2)}`;
+                return `AED${(+item.totalAmount || 0).toFixed(2)}`;
               case "Status":
                 return (
                   <span

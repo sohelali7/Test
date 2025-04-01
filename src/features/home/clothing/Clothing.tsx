@@ -23,6 +23,7 @@ import { useCartStore } from "@/services";
 export function Clothing() {
 
   const { addItem, items, updateItemQuantity } = useCartStore();
+  
   const [quantities, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(

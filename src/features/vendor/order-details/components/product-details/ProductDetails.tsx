@@ -1,9 +1,9 @@
 "use client";
 import { Table } from "@/components";
 // import { vendorProductData } from "@/constants";
-import { TVendorgetOrderDetailResponseData } from "@/services";
+import { TgetOrderDetailResponseData } from "@/services";
 interface CustomerDetailsProps {
-  customerdata: TVendorgetOrderDetailResponseData;
+  customerdata: TgetOrderDetailResponseData;
 }
 //product details component
 export function ProductDetails({ customerdata }: CustomerDetailsProps) {
@@ -15,10 +15,9 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
 
   console.log("vendorProductData", vendorProductData);
   const totalSubtotal = vendorProductData.reduce(
-    (sum, item) => sum + (item.price * item.quantity),
+    (sum, item) => sum + item.price * item.quantity,
     0
   );
-
 
   return (
     <section>
@@ -31,8 +30,8 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
         <Table
           headerStyles={{
             "Product Name": "min-w-[8rem] 2xl:min-w-[8vw]",
-            SKU: "min-w-[15rem] 2xl:min-w-[15vw]",
-            Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
+            "SKU": "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
             "Unit Price": "min-w-[10rem] 2xl:min-w-[15vw]",
             "Sub Total": "min-w-[15rem] 2xl:min-w-[15vw]",
           }}

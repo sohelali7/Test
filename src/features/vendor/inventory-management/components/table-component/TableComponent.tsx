@@ -8,6 +8,7 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 // Define Table Props with Product Type
 interface TableProps {
@@ -25,13 +26,13 @@ export function TableComponent({
     onDeleteInventory(id);
   };
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    console.log(data);
+    toast.success(data.message);
     VendorInventoryRefetch();
    
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
-    console.log("Error:Register>>", error);
+    toast.error(error.message);
   };
 
   const { isPending: productDelete, onDeleteInventory } =

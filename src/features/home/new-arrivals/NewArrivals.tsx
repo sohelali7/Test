@@ -15,7 +15,7 @@ import { NewArrivalsData } from "@/constants/new-arrivals-data";
  * - Displays a "New" badge on each product.
  * - Shows discount percentage.
  * - Uses `HeadingTitle` for section heading.
- * - Renders a horizontally scrollable list of products.
+ * - Renders a horizontally scrollable list of products.    
  */
 export function NewArrivals() {
   const { isError, isLoading, data } = useNewArrivalQuery();
@@ -25,6 +25,8 @@ export function NewArrivals() {
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;
   }
+
+  //  const { addItem, items, updateItemQuantity } = useCartStore();
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
@@ -39,7 +41,7 @@ export function NewArrivals() {
         {data?.map((product) => (
           <div
             key={product.id}
-            className="border rounded-lg shadow-sm p-2 flex flex-col items-center relative "
+            className="border rounded-lg shadow-sm p-2 flex flex-col items-center relative group "
           >
             <div className="pb-[1.5rem] absolute left-[1.5rem]">
               <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
@@ -49,7 +51,7 @@ export function NewArrivals() {
                 {product.discount} %
               </span>
             </div>
-            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[20rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white">
+            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[20rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
               <Image
                 src={NewArrivalsData[0].image}
                 alt={product.name}

@@ -548,6 +548,9 @@ export interface ILoginUserResponse {
   access_token: string;
   refresh_token: string;
 }
+/**
+ * This LoginUser API response of all the IProduct on the platform
+ */
 export interface ILoginUserResponseData {
   data: ILoginUserResponse;
   profileData: TUserProfileResponseData;
@@ -562,22 +565,23 @@ export type TVendorInventoryResponseData = {
   productName: string;
   category: {
     id: string;
-    created_at:string;
-    updated_at:string;
+    created_at: string;
+    updated_at: string;
     name: string;
   };
-  subcategory:{
+  subcategory: {
     id: string;
-    created_at:string;
-    updated_at:string;
+    created_at: string;
+    updated_at: string;
     name: string;
   };
-  status: string;
   updated_at: string;
   supplier: string;
   stockQuantity: number;
   unitPrice: number;
   totalValue: number;
+  status: string;
+  message: string;
 };
 export interface IVendorInventoryResponse {
   status: string;
@@ -750,6 +754,7 @@ export interface IProduct {
  */
 export interface IOrderItem {
   id: string;
+  orderDate: string;
   created_at: string;
   updated_at: string;
   quantity: number;
@@ -1404,6 +1409,9 @@ export interface ICustomerSaveCardResponseData {
   message: string;
   data: TCustomerSaveCardResponseData;
 }
+/**
+ * This API response Payload of  Data on the platform
+ */
 export interface IPostCustomerSaveCardResponsePayload {
   cardHolderName: string;
   cardNumber: string;
@@ -1411,6 +1419,9 @@ export interface IPostCustomerSaveCardResponsePayload {
   cvv: string;
   cardType: string;
 }
+/**
+ * This API response of  Data on the platform
+ */
 export type TUserProfileResponseData = {
   id: string;
   name: string;
@@ -1440,7 +1451,9 @@ export type TUserProfileResponseData = {
   otpExpiresAt: string;
   isOtpVerified: string;
 };
-
+/**
+ * This API response of  Data on the platform
+ */
 export interface IUserProfileResponse {
   status: boolean;
   message: string;
