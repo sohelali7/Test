@@ -14,7 +14,7 @@ const USER_PROFILE_QUERY_KEY = "user-profile-query-key";
 export const useUserProfileQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
     queryKey: [USER_PROFILE_QUERY_KEY],
-    queryFn: COMMUNITY_CLIENT.fetchUserProfileList,
+    queryFn: ()=> COMMUNITY_CLIENT.fetchUserProfileList,
     networkMode: "always",
   });
 

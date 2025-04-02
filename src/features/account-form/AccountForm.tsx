@@ -35,7 +35,6 @@ export function AccountForm(): JSX.Element {
       setAddress(currentUser.address || "");
     
     }
-      console.log("Current User Data ----------->:", activeSession);
   }, [activeSession]);
 
   const handleSave = async () => {

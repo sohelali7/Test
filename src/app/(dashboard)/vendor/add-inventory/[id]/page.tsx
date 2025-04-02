@@ -2,7 +2,7 @@
 
 import { Inventorys } from "@/features";
 import { useVendorInventorydetailsbyIdQuery } from "@/services";
-import { useParams } from "next/navigation";
+import { useParams} from "next/navigation";
 
 /**
  * FormInventoryPage component for displaying and editing inventory details.
@@ -11,14 +11,14 @@ import { useParams } from "next/navigation";
  * @returns {JSX.Element} The Inventorys component with fetched data.
  */
 export default function FormInventoryPage() {
-  // Get the inventoryId from URL params
-  const { inventoryId } = useParams();
-
-  // Directly assign since it's already a string
-  const id = inventoryId as string;
-
+  const { id } = useParams();
+ 
+   // Directly assign since it's already a string
+   const inventoryId = id as string;
+  
+console.log("inventoryId",id)
   // Fetch inventory details using the ID
-  const { isError, isLoading, data } = useVendorInventorydetailsbyIdQuery(id);
+  const { isError, isLoading, data } = useVendorInventorydetailsbyIdQuery(inventoryId);
 
   // Determine if fallback content should be rendered
   const hasNoData = !data;

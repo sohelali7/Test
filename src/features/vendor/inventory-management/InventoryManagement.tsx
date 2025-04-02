@@ -34,9 +34,6 @@ export function InventoryManagement() {
         ? product.productName  
             .toLowerCase()
             .includes(filters.search.toLowerCase()) ||
-          product?.categoryId
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
           product.supplier.includes(filters.search)
         : true

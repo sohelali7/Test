@@ -5,6 +5,7 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { FaTrash } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 interface SaveCardListProps {
   cardData: TCustomerSaveCardResponseData[]; // Made optional to handle undefined case
@@ -24,14 +25,13 @@ export const SaveCardList = ({
 
   // Callback function on successful delete
   const handleDeleteSuccessCallback = (data: IDeleteSaveCardResponse) => {
-    alert(data.message);
+    toast.success(data?.message);
     refetchSaveCard(); // Refresh the saved card list after deletion
   };
 
   // Callback function on delete error
   const handleDeleteErrorCallback = (error: IApiError) => {
-    console.warn("Error:Register>>", error);
-    alert(error.message);
+    toast.error(error?.message);
   };
 
   // Mutation hook for deleting a saved card
