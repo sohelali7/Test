@@ -16,6 +16,7 @@ export * from "./select-frequency"
 export * from "./cleaning-services-model" 
 // export * from "./Property"
 export * from "./services-date"
+export * from "./service-category"
 
 
 //////////customer////////////////

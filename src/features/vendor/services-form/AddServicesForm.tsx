@@ -59,7 +59,7 @@ export function AddServicesForm() {
         </div>
         <div className="my-2">
           {/* Pricing & Discounts */}
-          <AddPackages formData={formData} handleChange={handleChange} />
+          <AddPackages />
         </div>
       </div>
     </div>

@@ -122,8 +122,8 @@ export function SignIn() {
   //       router.push("/vendor/dashboard");
   //     } else if (user.role == "admin") {
   //       router.push("/admin/dashboard");
-  // } else {
-  // router.push("/");
+      // } else {
+        // router.push("/");
   //     }
   //   }
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
