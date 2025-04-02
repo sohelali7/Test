@@ -34,7 +34,6 @@ import {
   ICreateWishListPayload,
   IVendorInventoryResponse,
   IVendorInventoryResponsePayload,
-  IAddVendorInventoryResponse,
   IDeleteProductResponse,
   IUpdateInventoryResponsePayload,
   ICreateProductCategoryPayload,
@@ -75,8 +74,22 @@ import {
   IUpdateServiceResponseData,
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
-  IUserProfileResponse,
+  ICustomerAddressResponse,
+  IDeleteAddressResponse,
+  ICreateAddressPayload,
+  ICreateAddressResponseData,
+  IUpdateAddressResponseData,
+  IUpdateAddressPayload,
+  IDashboardCountResponse,
+  IgetOrderhistoryDetailResponse,
+  IDeleteSaveCardResponse,
+  ICustomerSaveCardResponse,
+  IPostCustomerSaveCardResponsePayload,
   ILoginUserResponse,
+  ICustomerSaveCardResponseData,
+  TVendorInventoryResponseData,
+  IUpdateVendorInventoryResponse,
+  ILoginUserResponseData,
 } from "./types";
 
 import {
@@ -143,7 +156,16 @@ import {
   postCreateAccountsUrl,
   fetchVendorRecentOrderListUrl,
   fetchVendorOrderDetailsbyIdUrl,
+  fetchAddressListUrl,
+  deleteAddressUrl,
+  postCreateAddressUrl,
+  updateAddressUrl,
+  fetchDashboardCountUrl,
+  deleteCustomerSaveCardUrl,
+  fetchCustomerSaveCardListUrl,
+  postCreateSaveCardUrl,
   fetchUserProfileUrl,
+  fetchVendorOrderHistoryDetailsbyIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -170,16 +192,17 @@ export class CommunityClient extends ApiClient {
     return this.classInstance;
   };
 
-  public fetchUserProfileList = async () => {
-    const response = await this.get<IUserProfileResponse>(
+  public fetchUserProfileList = async (token:string) => {
+    const response = await this.get<ILoginUserResponseData>(
       fetchUserProfileUrl(),
       {
+        accessToken:token,
         requiresAuth: false,
       }
     );
     if (!response?.success) {
       throw response?.errorData;
-    }
+    }   
 
     return response?.data?.data;
   };
@@ -203,7 +226,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.error;
     }
-     const profileData = await this.fetchUserProfileList();
+     const profileData = await this.fetchUserProfileList(response.data.access_token);
 
      return {data:response?.data,profileData}
     
@@ -461,9 +484,9 @@ export class CommunityClient extends ApiClient {
   /**
    * This fetches the list of Order History on the Asrae Marketplace.
    */
-  public fetchOrderHistoryList = async (id: string) => {
+  public fetchOrderHistoryList = async () => {
     const response = await this.get<IOrderHistoryResponse>(
-      fetchOrderHistoryListUrl(id),
+      fetchOrderHistoryListUrl(),
       {
         requiresAuth: false,
       }
@@ -734,7 +757,7 @@ export class CommunityClient extends ApiClient {
    */
 
   public fetchVendorInventoryDetailsbyIdList = async (id: string) => {
-    const response = await this.get<IAddVendorInventoryResponse>(
+    const response = await this.get<IAddVendorAccountResponse>(
       fetchVendorInventoryDetailsbyIdUrl(id),
       {
         requiresAuth: false,
@@ -752,7 +775,7 @@ export class CommunityClient extends ApiClient {
     payload: IVendorInventoryResponsePayload
   ) => {
     const response = await this.post<
-      IAddVendorInventoryResponse,
+    TVendorInventoryResponseData,
       IVendorInventoryResponsePayload
     >(postVendorInventoryUrl(), payload, {
       requiresAuth: true,
@@ -782,16 +805,16 @@ export class CommunityClient extends ApiClient {
     payload,
   }: IUpdateInventoryResponsePayload) => {
     const response = await this.put<
-      IAddVendorInventoryResponse,
-      IVendorInventoryResponsePayload
+    IUpdateVendorInventoryResponse,
+    IVendorInventoryResponsePayload
     >(putVendorInventoryUrl(id), payload, {
-      requiresAuth: true,
+      requiresAuth: false,
     });
 
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data.data;
+    return response?.data?.data;
   };
 
   public deleteInventoryById = async (id: string) => {
@@ -853,7 +876,7 @@ export class CommunityClient extends ApiClient {
     const response = await this.get<IVendorGetOrderListResponse>(
       fetchVendorGetOrderListUrl(),
       {
-        requiresAuth: true,
+        requiresAuth: false,
       }
     );
 
@@ -1192,7 +1215,6 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -1262,6 +1284,162 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data?.data;
   };
+
+  /**
+   * This fetches all the previously raised for Vendor Order History Details by Id.
+   */
+
+  public fetchVendorOrderHistoryDetailsbyId = async (id: string) => {
+    const response = await this.get<IgetOrderhistoryDetailResponse>(
+      fetchVendorOrderHistoryDetailsbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success)
+      {
+      throw response?.errorData;
+  }
+  return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Address List on the Asrae Marketplace.
+   */
+  
+  public fetchAddressList = async () => {
+    const response = await this.get<ICustomerAddressResponse>(
+      fetchAddressListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * delete customer address api url
+   */
+  public deleteCustomerAddressById = async (id: string) => {
+    const response = await this.del<IDeleteAddressResponse>(
+      deleteAddressUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+  }
+  /**
+   * This delete all the previously raised for customer save Card .
+   */
+  public deleteSaveCardById = async (id: string) => {
+    const response = await this.del<IDeleteSaveCardResponse>(
+      deleteCustomerSaveCardUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+  /**
+   * This fetches the list of Clothing List on the Asrae Marketplace.
+   */
+  public fetchSaveCardList = async () => {
+    const response = await this.get<ICustomerSaveCardResponse>(
+      fetchCustomerSaveCardListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
+
+       /**
+   * add customer address api url
+   */
+       public postCreateAddress = async (payload: ICreateAddressPayload) => {
+        const response = await this.post<
+        ICreateAddressResponseData,
+          ICreateAddressPayload
+        >(postCreateAddressUrl(), payload, {
+          requiresAuth: false,
+        });
+    
+        if (!response?.success) {
+          throw response?.errorData;
+        }
+        return response?.data;
+      };
+
+      
+  public postCreateSaveCard = async (
+    payload: IPostCustomerSaveCardResponsePayload
+  ) => {
+    const response = await this.post<
+    ICustomerSaveCardResponseData,
+      IPostCustomerSaveCardResponsePayload
+    >(postCreateSaveCardUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+     /**
+   * update customer address api url
+   */
+     public updateAddress = async (id: string, payload: IUpdateAddressPayload) => {
+      const response = await this.put<IUpdateAddressResponseData, IUpdateAddressPayload>(
+        updateAddressUrl(id), // `id` is correctly passed
+        payload,
+        {
+          requiresAuth: false
+        }
+      );
+    
+      if (!response?.success) {
+        throw response?.errorData;
+      }
+    
+      return response?.data;
+    };
+
+      /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+  
+  public fetchDashboardCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      fetchDashboardCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+
 }
 
 /**

@@ -64,10 +64,7 @@ export function AddProductForm() {
   /**
    * State to manage form data for product details.
    */
-  // const [formData, setFormData] = useState<IProductFormData>({
-
-  // });
-
+  
   const [formData, setFormData] = useState<FormData>(initialFormValues);
   /**
    * Handles changes in input fields and updates the state accordingly.
@@ -100,7 +97,6 @@ export function AddProductForm() {
       subCategory: formData.subCategory,
       manageStock: "",
     };
-    console.log("Form Data Submitted:", body);
     onCreateProduct(body);
   };
 
@@ -108,11 +104,9 @@ export function AddProductForm() {
    * Fetches vendor brand data from the API.
    */
   const { isError, isLoading, data } = useVendorBrandQuery();
-  //  const category = selectedCategoryId || ""
 
   // State to hold selected category ID
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
-  //  const { setValue } = useForm<FormData>();
 
   // Fetch  categories
   const { data: categoryData } = useAllCategoryQuery();

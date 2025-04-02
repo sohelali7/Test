@@ -19,7 +19,7 @@ interface ICreateAccountOptions {
  */
 export const useCreateAccountMutation = ({
   onSuccessCallback,
-  onErrorCallback,
+  onErrorCallback, 
 }: ICreateAccountOptions) => {
   // useMutation is used to handle API requests with mutation functionality
   const { mutate, isPending, error } = useMutation({

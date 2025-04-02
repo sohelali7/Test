@@ -2,7 +2,7 @@ import { useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
-import { TVendorInventoryResponseData } from "../types";
+import { TVendorInventoryResponseData} from "../types";
 
 /**
  * This is to track the login mutation keys in react query cache.

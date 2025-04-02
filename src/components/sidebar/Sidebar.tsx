@@ -1,7 +1,5 @@
 "use client";
-
 import { usePathname, useRouter } from "next/navigation";
-
 import { UserIcon } from "@/features";
 import { SidebarLink } from "@/constants";
 

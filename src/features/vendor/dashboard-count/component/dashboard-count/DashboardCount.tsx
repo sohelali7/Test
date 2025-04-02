@@ -1,16 +1,73 @@
 "use client";
 import Image from "next/image";
+import { CoinsIcons, OngoingIcon, OrdersIcon, TotalIcons } from "@/features";
 import { DashboardCountCard } from "@/components";
-import {
-  IconRegistry,
-  ImageRegistry,
-  recentBooking,
-  serviceStats,
-  stats,
-} from "@/constants";
+import { ReactNode } from "react";
+import { IconRegistry, ImageRegistry, recentBooking } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
+import { useDashboardCountQuery } from "@/services";
 
+//interface for dashboard count data
+interface IStat {
+  label: string;
+  value: number | string;
+  color?: string;
+  icon: ReactNode;
+}
 export function DashboardCount() {
+  // Fetch dashboard count
+  const { data } = useDashboardCountQuery();
+
+  //data for dashboard count
+  const stats: IStat[] = [
+    {
+      label: "Total Earning",
+      value: `$${data?.totalEarnings ?? 0}`,
+      color: "cardGreen",
+      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+    {
+      label: "Total Product",
+      value: data?.totalProducts ?? 0,
+      color: "cardGreen",
+      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+    {
+      label: "Total Order",
+      value: data?.totalOrders ?? 0,
+      color: "cardGreen",
+      icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+    {
+      label: "Total Sales",
+      value: data?.totalSales ?? 0,
+      color: "cardGreen",
+      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+  ];
+
+  //data for dashboard count
+  const serviceStats: IStat[] = [
+    {
+      label: "Ongoing Services",
+      value: data?.ongoingServices ?? 0,
+      color: "cardViolet",
+      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+    {
+      label: "Total Services",
+      value: data?.totalServices ?? 0,
+      color: "cardViolet",
+      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+    {
+      label: "Total Booking",
+      value: data?.totalBookings ?? 0,
+      color: "cardViolet",
+      icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+    },
+  ];
+
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {/* heading title  */}

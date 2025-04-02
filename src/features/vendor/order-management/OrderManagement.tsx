@@ -22,15 +22,15 @@ export function OrderManagement() {
   const productData = data ?? [];
   const hasNoData = productData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
- 
 
+  
 
   const [filters, setFilters] = useState({
     Orderid: "",
     orderNumber:"",
     Customer: "",
     category: "",
+    quantity:'',
     products: "",
     status: "",
     search: "",
@@ -45,10 +45,10 @@ export function OrderManagement() {
           ? items.orderNumber
               .toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            items.products
-              ?.toLowerCase()
+              items?.orderItems[0]?.productId?.name
+              ?.toLowerCase() 
               .includes(filters.search.toLowerCase()) ||
-            items.category?.toLowerCase().includes(filters.search.toLowerCase())
+              items?.customerId?.name?.toLowerCase().includes(filters.search.toLowerCase())
           : true
       ),
     [productData,filters]
@@ -75,6 +75,10 @@ export function OrderManagement() {
     a.click();
     URL.revokeObjectURL(url);
   };
+  
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">

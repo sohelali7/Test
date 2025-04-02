@@ -101,8 +101,7 @@ export const fetchInfoHomeListUrl = () => "/";
  * Fetches the URL to retrieve order history.
  * @returns {string} API endpoint for fetching order history.
  */
-export const fetchOrderHistoryListUrl = (id: string) =>
-  `/orders/customer/${id}`;
+export const fetchOrderHistoryListUrl = () => `orders/customerOrders`;
 
 /**
  * Fetches the URL to retrieve limited edition products.
@@ -213,7 +212,7 @@ export const fetchVendorInventoryUrl = () => "/vendor/get-inventory";
  * @returns {string} API endpoint for modifying the wishlist.
  */
 export const fetchVendorInventoryDetailsbyIdUrl = (id: string) =>
-  `vendor/get-inventory/${id}`;
+  `/vendor/get-inventory/${id}`;
 /**
  * Fetches the URL to add or remove a product from the wishlist.
  * @returns {string} API endpoint for modifying the wishlist.
@@ -221,8 +220,8 @@ export const fetchVendorInventoryDetailsbyIdUrl = (id: string) =>
 export const putVendorInventoryUrl = (id: string) =>
   `/vendor/update-inventory/${id}`;
 /**
- * Fetches the URL to add or remove a product from the wishlist.
- * @returns {string} API endpoint for modifying the wishlist.
+ * Fetches the URL to  remove a product from the Vendor Inventory.
+ * @returns {string} API endpoint for modifying the Vendor Inventory.
  */
 export const deleteVendorInventoryUrl = (id: string) =>
   `/vendor/delete-inventory/${id}`;
@@ -318,6 +317,58 @@ export const fetchVendorRecentOrderListUrl = () => "/orders/recent-orders";
  * Fetches the URL to get a Booking product from the Recent Order.
  * @returns {string} API endpoint for modifying the Recent Order.
  */
-export const fetchVendorOrderDetailsbyIdUrl = (id: string) => `/orders/${id}`;
+export const fetchVendorOrderDetailsbyIdUrl = (id: string) =>`/orders/${id}`;
+
+
+/**
+ * Fetches the URL to retrieve address .
+ * @returns {string} API endpoint for fetching address.
+ */
+export const fetchAddressListUrl = (): string => "/addresses";
+
+
+/**
+ * Fetches the URL to  remove a address from the address list.
+ * @returns {string} API endpoint for modifying the address list.
+ */
+export const deleteAddressUrl = (id: string): string =>
+  `/addresses/${id}`;
+
+//add address api endpoint
+export const postCreateAddressUrl = () => "/addresses/add";
+
+//update address api endpoint
+export const updateAddressUrl = (id: string): string =>
+  `/addresses/${id}`;
+
+/**
+ * Fetches the URL to retrieve dashboard count .
+ */
+export const fetchDashboardCountUrl = (): string => "/vendor/dashboard-counts";
+
+/**
+ * Fetches the URL to get a Booking product from the Recent Order.
+ * @returns {string} API endpoint for modifying the Recent Order.
+ */
+export const fetchVendorOrderHistoryDetailsbyIdUrl = (id: string) =>
+  `/orders/${id}`;
+
+/**
+ * Fetches the URL to get the Customer Save Card list.
+ * @returns {string} API endpoint for fetching Customer Save Card.
+ */
+
+export const fetchCustomerSaveCardListUrl = () => "/cards";
+/**
+ * Fetches the URL to remove a card from the Customer Save Card list.
+ * @returns {string} API endpoint for modifying the Customer Save Card list.
+ */
+export const deleteCustomerSaveCardUrl = (id: string) =>  `/cards/${id}`
+
+/**
+ * Fetches the URL to add Credit card  from the save card.
+ * @returns {string} API endpoint for modifying the save card.
+ */
+export const postCreateSaveCardUrl = () => "/cards/save";
 
 export const fetchUserProfileUrl = () => "/getProfile";

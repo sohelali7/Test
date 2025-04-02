@@ -1,5 +1,7 @@
 "use client";
 
+import { TgetOrderDetailResponseData } from "@/services";
+
 // Interface defining the props for the CartSummary component.
 interface CartSummaryProps {
   /** The subtotal amount of all products in the cart. */
@@ -8,6 +10,7 @@ interface CartSummaryProps {
   discount: number;
   /** The total amount after applying the discount. */
   total: number;
+ data: TgetOrderDetailResponseData;
 }
 
 /**
@@ -20,6 +23,7 @@ interface CartSummaryProps {
 
  */
 export function OrderTotalPayment({
+  data,
   subtotal,
   discount,
   total,
@@ -35,7 +39,7 @@ export function OrderTotalPayment({
       <div className="mt-4 flex justify-between border-b pb-4">
         <div className="pr-2 py-4">
           <p className="text-gray-400 font-medium text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">ORDER ID:</p>
-          <p className=" font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">#4152</p>
+          <p className=" font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">#{data.orderNumber}</p>
         </div>
         <div className="border-r" />
         <div className="pl-2 py-4">
@@ -50,7 +54,7 @@ export function OrderTotalPayment({
           Subtotal:
         </span>
         <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw] font-semibold">
-          ${subtotal.toFixed(2)}
+          AED{subtotal.toFixed(2)}
         </span>
       </p>
 
@@ -71,7 +75,7 @@ export function OrderTotalPayment({
             Discount:
           </span>
           <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[3vw] font-semibold ">
-            - ${(subtotal * discount).toFixed(2)}
+            - AED{(subtotal * discount).toFixed(2)}
           </span>
         </p>
       )}
@@ -81,8 +85,8 @@ export function OrderTotalPayment({
         <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw]">
           Total:
         </span>
-        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold ">
-          ${total.toFixed(2)}
+        <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold text-customLightPurple ">
+          AED{total.toFixed(2)}
         </span>
       </p>
     </div>

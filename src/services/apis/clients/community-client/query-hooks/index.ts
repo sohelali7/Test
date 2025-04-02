@@ -52,4 +52,15 @@ export { useBookingDetailsQuery } from "./useBookingDetailsQuery";
 export { useUpdateVendorServicesMutation } from "./useUpdateVendorServicesMutation";
 export {useVendorGetRecentOrderQuery} from "./useVendorGetRecentOrderQuery"
 export {useVendorOrderDetailsQuery} from "./useVendorOrderDetailsQuery"
+export {useCustomerAddressListQuery} from "./useCustomerAddress"
+export {useDeleteCustomerAddressMutation } from "./useDeleteCustomerAddressMutation"
+export {useAddAddressMutation } from "./useAddAddressMutation"
+export {useUpdateAddressMutation } from "./useUpdateAddressMutation"
+export {useDashboardCountQuery } from "./useDashboardCountQuery"
+
+export {useVendorOrderHistoryDetailsQuery} from "./useVendorOrderHistoryDetailsQuery"
+export {useDeleteSaveItemMutation} from "./useDeleteSaveItemMutation"
+export {useCustomerSaveCardQuery} from "./useCustomerSaveCardQuery"
+export {useCreateSaveCardMutation} from "./useCreateSaveCardMutation"
 export { useUserProfileQuery } from "./useUserProfileQuery";
+export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
