@@ -1348,6 +1348,89 @@ export interface IgetOrderDetailResponse {
   data: TgetOrderDetailResponseData;
 }
 
+
+/**
+ * This API response of address get api Response 
+ */
+export type TCustomerAddressResponseData = {
+  id: string;
+  name: string;
+  address: string;
+  phoneNumber: string;
+  cityName: string;
+  pincode: string;
+  
+};
+
+//interface for fetch address data
+export interface ICustomerAddressResponse {
+  length: number;
+  status: string;
+  message: string;
+  data: TCustomerAddressResponseData[];
+}
+
+//interface for delete address data
+export interface IDeleteAddressResponse {
+  status: string;
+  message: string;
+}
+
+//interface for add address payload
+export interface ICreateAddressPayload {
+  name: string;
+  address: string;
+  phoneNumber: string;
+  cityName: string;
+  pincode: string;
+}
+
+//interface for add address api response
+export type ICreateAddressResponseData = {
+  status: string;
+  message: string;
+  data: ICreateAddressPayload;
+};
+
+//interface for update address payload
+export interface IUpdateAddressPayload {
+  id?: string;
+  name: string;
+  address: string;
+  phoneNumber: string;
+  cityName: string;
+  pincode: string;
+}
+
+
+//interface for update address api response
+export type IUpdateAddressResponseData = {
+  status: string;
+  message: string;
+  data: IUpdateServicePayload;
+};
+
+/**
+ * This API response of dashboard count get api Response 
+ */
+export type TDashboardCountResponseData = {
+  totalEarnings: number,
+  totalProducts: number,
+  totalOrders: number,
+  totalSales: string,
+  ongoingServices: number,
+  totalServices: number,
+  totalBookings: number
+  
+};
+
+//interface for fetch dashboard count
+export interface IDashboardCountResponse {
+  length: number;
+  status: string;
+  message: string;
+  data: TDashboardCountResponseData;
+}
 /**
  * This API response of all the recent order on the platform
  */

@@ -1,40 +1,76 @@
 "use client";
-
-import { useState } from "react";
-import { AddressList } from "./address-components";
-import { addressData, Address } from "@/constants/account-part";
+import { AddAddress, AddressList } from "./address-components";
 import { Button } from "@/components";
+import {
+  IDeleteAddressResponse,
+  useCustomerAddressListQuery,
+  useDeleteCustomerAddressMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
+import { useState } from "react";
 
 export function AddressCurd() {
-  const [addresses, setAddresses] = useState<Address[]>(addressData);
+  //state for add address model open and close
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Function to add a new address
-  // const addAddress = () => {
-  //   const newAddress: Address = {
-  //     name: "New User",
-  //     street: "New Street",
-  //     city: "New City",
-  //     state: "New State",
-  //     zip: "00000",
-  //     phone: "+1 (555) 000-0000",
-  //   };
-  //   setAddresses([...addresses, newAddress]);
-  // };
+  //state for edit address data store
+  const [selectedAddress, setSelectedAddress] = useState(null);
 
-  // Function to edit an address
-  const editAddress = (index: number) => {
-    const updatedAddresses = [...addresses];
-    updatedAddresses[index].name =
-      prompt("Enter new name:", updatedAddresses[index].name) ||
-      updatedAddresses[index].name;
-    setAddresses(updatedAddresses);
+  //functions for add address model open and close
+  // Open Modal (for Add/Edit)
+  const handleOpenModal = (addressData = null) => {
+    setSelectedAddress(addressData);
+    setIsModalOpen(true);
+  };
+  // Close Modal
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedAddress(null); // Reset selected address
+  };
+  // Fetch wishlist data using the custom hook
+  const { isError, isLoading, data, addressListRefetch } =
+    useCustomerAddressListQuery();
+  // Ensure data is always an array
+  const customerAddressData = data ?? [];
+  const hasNoData = customerAddressData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+ // Function to edit an address
+ const editAddress = (addressData ) => {
+  handleOpenModal(addressData); // Open modal with existing address data
+};
+
+  // Handle Delete Success
+  const handleDeleteSuccessCallback = (data: IDeleteAddressResponse) => {
+    alert(data.message); // Show API success message in alert
+    addressListRefetch(); // Refresh address list
   };
 
-  // Function to delete an address
-  const deleteAddress = (index: number) => {
-    if (confirm("Are you sure you want to delete this address?")) {
-      const updatedAddresses = addresses.filter((_, i) => i !== index);
-      setAddresses(updatedAddresses);
+  // Handle Delete Error
+  const handleDeleteErrorCallback = (error: IApiError) => {
+    alert("Failed to delete address: " + error.message); // Show API error message in alert
+  };
+
+  // Delete mutation hook
+  const { onDeleteCustomerAddress } = useDeleteCustomerAddressMutation({
+    onSuccessCallback: handleDeleteSuccessCallback,
+    onErrorCallback: handleDeleteErrorCallback,
+  });
+
+  //if data is not coming then show
+  if (shouldRenderFallback) {
+    return (
+      <p className="text-center mr-[10rem]">Loading or no data available...</p>
+    );
+  }
+
+  // Function to delete an address with confirmation
+  const handleDeleteAddress = (id: string) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this address?"
+    );
+    if (confirmDelete) {
+      onDeleteCustomerAddress(id);
     }
   };
 
@@ -47,21 +83,29 @@ export function AddressCurd() {
             Address
           </h2>
           <Button
-          customeclass=""
+            customeclass=""
             title="Add Address"
             variant="teal"
-            // onClick={addAddress}
+            onClick={()=>handleOpenModal()}
             heightClass="h-[3.2rem] w-[7rem] 2xl:h-[3vw] 2xl:w-[9vw] 2xl:pl-[1vw]"
           />
         </div>
 
         {/* Address List */}
         <AddressList
-          data={addresses}
+          data={customerAddressData}
           onEdit={editAddress}
-          onDelete={deleteAddress}
+          onDelete={handleDeleteAddress}
         />
       </div>
+      {/* Modal */}
+      <AddAddress
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        // onSave={handleSaveCard}
+        addressListRefetch={addressListRefetch}
+        address={selectedAddress} // Pass selected address for editing
+      />
     </div>
   );
 }

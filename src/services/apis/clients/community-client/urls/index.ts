@@ -317,7 +317,35 @@ export const fetchVendorRecentOrderListUrl = () => "/orders/recent-orders";
  * Fetches the URL to get a Booking product from the Recent Order.
  * @returns {string} API endpoint for modifying the Recent Order.
  */
-export const fetchVendorOrderDetailsbyIdUrl = (id: string) => `/orders/${id}`;
+export const fetchVendorOrderDetailsbyIdUrl = (id: string) =>`/orders/${id}`;
+
+
+/**
+ * Fetches the URL to retrieve address .
+ * @returns {string} API endpoint for fetching address.
+ */
+export const fetchAddressListUrl = (): string => "/addresses";
+
+
+/**
+ * Fetches the URL to  remove a address from the address list.
+ * @returns {string} API endpoint for modifying the address list.
+ */
+export const deleteAddressUrl = (id: string): string =>
+  `/addresses/${id}`;
+
+//add address api endpoint
+export const postCreateAddressUrl = () => "/addresses/add";
+
+//update address api endpoint
+export const updateAddressUrl = (id: string): string =>
+  `/addresses/${id}`;
+
+/**
+ * Fetches the URL to retrieve dashboard count .
+ */
+export const fetchDashboardCountUrl = (): string => "/vendor/dashboard-counts";
+
 /**
  * Fetches the URL to get a Booking product from the Recent Order.
  * @returns {string} API endpoint for modifying the Recent Order.
