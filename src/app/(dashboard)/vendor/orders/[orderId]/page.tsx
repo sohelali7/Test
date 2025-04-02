@@ -20,7 +20,6 @@ export default function VendorOrderDetailsPage() {
   // Ensure data is always an array
   const hasNoData = data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
 
   if (!shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;

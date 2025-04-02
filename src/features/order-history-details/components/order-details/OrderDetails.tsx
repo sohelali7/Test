@@ -26,6 +26,7 @@ export function OrderDetails({ orderItems, setOrderItems }: OrderDetailsProps) {
           "Subtotal": "min-w-[12rem]2xl: min-w-[12vw]",
           "Action": "min-w-[10rem] 2xl: min-w-[8vw]",
         }}
+        
         headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
         data={orderItems}
         renderCell={(item, header) => {
@@ -46,15 +47,15 @@ export function OrderDetails({ orderItems, setOrderItems }: OrderDetailsProps) {
                 </div>
               );
             case "Price":
-              return `$${item.price.toFixed(2)}`;
+              return `AED${item.price.toFixed(2)}`;
             case "Quantity":
               return (
                 <div className="text-[1.2rem] 2xl:text-[1.5vw] ">
-                  x {item.productId?.price}
+                  x {item?.quantity}
                 </div>
               );
             case "Subtotal":
-              return `$${(item.productId?.price * item.productId?.stockQuantity).toFixed(2)}`;
+              return `AED${(item?.price * item?.quantity).toFixed(2)}`;
             case "Action":
               return (
                 <div className="flex justify-center items-center">

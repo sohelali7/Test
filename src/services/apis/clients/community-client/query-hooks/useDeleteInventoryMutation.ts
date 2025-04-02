@@ -10,7 +10,7 @@ const MUT_VENDOR_DELETE_INVENTORY = "vendor-delete-inventory-mutation-key";
 
 interface IDeleteProductOptions {
   onSuccessCallback: (data: IDeleteProductResponse) => void;
-  onErrorCallback?: (err: IApiError) => void;
+  onErrorCallback?: (error: IApiError) => void;
 }
 
 /**

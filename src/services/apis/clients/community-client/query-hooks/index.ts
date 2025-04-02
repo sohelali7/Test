@@ -63,3 +63,4 @@ export {useDeleteSaveItemMutation} from "./useDeleteSaveItemMutation"
 export {useCustomerSaveCardQuery} from "./useCustomerSaveCardQuery"
 export {useCreateSaveCardMutation} from "./useCreateSaveCardMutation"
 export { useUserProfileQuery } from "./useUserProfileQuery";
+export { useOrderHistoryQuery } from "./useOrderHistoryQuery";

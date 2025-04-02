@@ -12,6 +12,8 @@ import {
   useUpdateInventoryMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 /**
  * Interface representing the form data for inventory.
@@ -20,8 +22,8 @@ interface FormData {
   supplier: string;
   productName: string;
   category: string;
-  productSubcategory: string;
-  stockQuantity: string;
+  subcategory: string;
+  stockQuantity: number;
   unitPrice: string;
   totalValue: string;
   status: string;
@@ -35,13 +37,13 @@ interface FormData {
  * @param {TVendorInventoryResponseData} [props.editData] - Data to pre-fill the form for editing.
  * @returns {JSX.Element} The form component for managing inventory data.
  */
-export function Inventorys({ editData }: { editData?: TVendorInventoryResponseData }) {
-  console.log("editData", editData);
-
+export function Inventorys({
+  editData,
+}: {
+  editData: TVendorInventoryResponseData;
+}) {
   // Initialize react-hook-form
-  const { register, handleSubmit, setValue, reset } = useForm<FormData>(
-    
-  );
+  const { register, handleSubmit, setValue, reset } = useForm<FormData>();
 
   // State to hold selected category ID
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
@@ -63,7 +65,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
    * @param {TVendorInventoryResponseData} data - The response data after successful creation.
    */
   const handleCreateSuccess = (data: TVendorInventoryResponseData) => {
-    console.log(data);
+    toast.success(data.message);
     reset(); // Reset form after success
   };
 
@@ -73,7 +75,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
    * @param {IApiError} error - The error response from the API.
    */
   const handleCreateError = (error: IApiError) => {
-    console.error(error);
+    toast.error(error.message);
   };
 
   // Create inventory mutation
@@ -89,7 +91,9 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
    * @param {TVendorInventoryResponseData} data - The response data after successful update.
    */
   const handleUpdateSuccess = (data: TVendorInventoryResponseData) => {
-    console.log(data);
+    toast.success(data.message, {
+      position: "top-right",
+    });
   };
 
   /**
@@ -98,7 +102,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
    * @param {IApiError} error - The error response from the API.
    */
   const handleUpdateError = (error: IApiError) => {
-    console.error(error);
+    toast.error(error.message);
   };
 
   // Update inventory mutation
@@ -114,9 +118,14 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
   useEffect(() => {
     if (editData) {
       Object.keys(editData).forEach((key) => {
-        setValue(key as keyof FormData, editData[key as keyof FormData]);
+        const value = editData[key as keyof FormData];
+        if (typeof value === "object" && value !== null && "name" in value) {
+          setValue(key as keyof FormData, value.name);
+        } else {
+          setValue(key as keyof FormData, value);
+        }
       });
-      setSelectedCategoryId(editData.categoryId);
+      setSelectedCategoryId(editData.category.id);
     }
   }, [editData, setValue]);
 
@@ -129,7 +138,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
     const payload: IVendorInventoryResponsePayload = {
       productName: data.productName,
       categoryId: data.category,
-      subcategoryId: data.productSubcategory,
+      subcategoryId: data.subcategory,
       stockQuantity: Number(data.stockQuantity),
       unitPrice: Number(data.unitPrice),
       totalValue: Number(data.totalValue),
@@ -169,7 +178,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
       (item) => item.name === value
     );
     if (selectedSubCategory) {
-      setValue("productSubcategory", selectedSubCategory.id);
+      setValue("subcategory", selectedSubCategory.id);
     }
   };
 
@@ -201,7 +210,9 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
       />
 
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
-        <h2 className="text-[1.3rem] font-semibold mb-4">General Information</h2>
+        <h2 className="text-[1.3rem] font-semibold mb-4">
+          General Information
+        </h2>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Product Name */}
           <InputField
@@ -215,12 +226,16 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
             <Dropdown
               options={categoryOptions}
               onSelect={handleSelectCategory}
-              placeholder="Select category"
+              placeholder={
+                editData ? editData.category.name : "Select category"
+              }
             />
             <Dropdown
               options={subCategoryOptions}
               onSelect={handleSelectSubCategory}
-              placeholder="Select subcategory"
+              placeholder={
+                editData ? editData.subcategory.name : "Select subcategory"
+              }
             />
           </div>
 
@@ -259,7 +274,7 @@ export function Inventorys({ editData }: { editData?: TVendorInventoryResponseDa
           <Dropdown
             options={["In Stock", "Out of stock", "Discontinued"]}
             onSelect={handleSelectStock}
-            placeholder="Select status"
+            placeholder={editData ? editData.status : "Select status"}
           />
         </form>
       </div>

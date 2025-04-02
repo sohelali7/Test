@@ -21,10 +21,12 @@ import { MdOutlineCancel } from "react-icons/md";
 export function WishList() {
   // Fetch wishlist data using the custom hook
   const { isError, isLoading, data } = useWishListQuery();
-  const hasNoData = !data || data.length === 0;
+  const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback,"gggg");
 
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   return (
     <div className="space-y-4">
       {/* Table Component displaying wishlist items */}
@@ -36,7 +38,7 @@ export function WishList() {
           "Action": "min-w-[12rem] 2xl: min-w-[8vw]",
         }}
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
-        data={data || []}
+        data={data}
         renderCell={(item, header) => {
           switch (header) {
             case "PRODUCTS":

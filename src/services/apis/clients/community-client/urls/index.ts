@@ -212,7 +212,7 @@ export const fetchVendorInventoryUrl = () => "/vendor/get-inventory";
  * @returns {string} API endpoint for modifying the wishlist.
  */
 export const fetchVendorInventoryDetailsbyIdUrl = (id: string) =>
-  `vendor/get-inventory/${id}`;
+  `/vendor/get-inventory/${id}`;
 /**
  * Fetches the URL to add or remove a product from the wishlist.
  * @returns {string} API endpoint for modifying the wishlist.
