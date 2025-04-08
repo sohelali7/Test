@@ -47,7 +47,7 @@ export function CommonSidebar({
     setSidebarVisible(false); // Close the sidebar after redirecting
   };
   return (
-    <aside className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen  bg-darkPurple ">
+    <aside className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen bg-darkPurple ">
       {/* Logo section */}
       <div className="flex justify-center items-center self-center w-[70%] xl:w-[60%] 2xl:w-[50%]">
         <Image

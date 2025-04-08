@@ -1,18 +1,18 @@
-"use client"; // Specifies that this is a Client Component in Next.js
+"use client";
 
 import React, { useState, useEffect } from "react";
 
 // Table component props interface
-export interface TableProps<T> {
+export interface ITableProps<T> {
   headers: string[]; // Array of table headers
   data: T[]; // Array of data to be displayed in the table
   renderCell: (item: T, header: string) => React.ReactNode; // Function to render each cell
-  headerStyles?: { [header: string]: string }; // Custom styles for headers
-  sortable?: string[]; // Array of headers that are sortable
-  variant?: "normal" | "short"; // Table variant (normal or short)
+  headerStyles?: { [header: string]: string }; // Optional: Custom styles for headers
+  sortable?: string[]; // Optional: Which headers are sortable
+  variant?: "normal" | "short"; // Table size variant
 }
 
-// Table component that can be used for generic data rendering
+// ✅ Generic Reusable Table Component
 export function Table<T>({
   headers,
   data,
@@ -20,51 +20,41 @@ export function Table<T>({
   headerStyles,
   sortable = [],
   variant = "normal",
-}: TableProps<T>): JSX.Element {
-  // State: Tracks which column is being sorted
+}: ITableProps<T>): JSX.Element {
   const [sortedColumn, setSortedColumn] = useState<string | null>(
     sortable.length > 0 ? sortable[0] : null
   );
-
-  // State: Sorting order (ascending or descending)
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-
-  // State: Stores sorted data
   const [sortedData, setSortedData] = useState<T[]>([...data]);
 
-  // Effect: Sorts data whenever the sorting column or order changes
   useEffect(() => {
     if (!sortedColumn) {
       setSortedData([...data]);
       return;
     }
 
-    // Sorting logic
     const sorted = [...data].sort((a, b) => {
       const aValue = a[sortedColumn as keyof T] ?? "";
       const bValue = b[sortedColumn as keyof T] ?? "";
 
-      // If values are numbers, sort numerically
       if (typeof aValue === "number" && typeof bValue === "number") {
         return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
       }
 
-      // If values are strings, sort lexicographically
       if (typeof aValue === "string" && typeof bValue === "string") {
         return sortOrder === "asc"
           ? aValue.localeCompare(bValue)
           : bValue.localeCompare(aValue);
       }
+
       return 0;
     });
 
-    // Update sorted data
     setSortedData(sorted);
   }, [sortedColumn, sortOrder, data]);
 
-  // Handles sorting when a header is clicked
   const handleSort = (header: string) => {
-    if (!sortable.includes(header)) return; // Do nothing if column is not sortable
+    if (!sortable.includes(header)) return;
     setSortOrder((prev) =>
       sortedColumn === header ? (prev === "asc" ? "desc" : "asc") : "asc"
     );
@@ -77,29 +67,29 @@ export function Table<T>({
         variant === "short" ? "text-xs" : "text-sm"
       }`}
     >
-      {/* Table */}
       <table
-        className={`min-w-full border-lightGray rounded-lg ${
+        className={`min-w-full border border-gray-300 rounded-lg ${
           variant === "short" ? "text-xs" : "text-sm"
         }`}
       >
         {/* Table Header */}
-        <thead className="bg-golden border-b-2 border-lightGray">
+        <thead className="bg-gray-100 border-b">
           <tr>
-            {headers?.map((header, index) => (
+            {headers.map((header, index) => (
               <th
                 key={index}
-                onClick={() => handleSort(header)} // Click to trigger sorting
-                className={`px-3 py-2 text-center select-none ${
+                onClick={() => handleSort(header)}
+                className={`px-3 py-2 text-center select-none font-semibold ${
                   headerStyles?.[header] || ""
                 } ${
-                  sortable.includes(header) ? "cursor-pointer hover:bg-gray-300" : "bg-gray-200"
-                } ${variant === "short" ? "py-2 text-[1rem] 2xl:text-[1.2vw]" : "py-3 text-[1rem] 2xl:text-[1.2vw]"}`}
+                  sortable.includes(header)
+                    ? "cursor-pointer hover:bg-gray-200"
+                    : ""
+                }`}
               >
-                {header}{" "}
-                {/* Show sorting icon if column is sortable */}
+                {header}
                 {sortable.includes(header) && sortedColumn === header && (
-                  <span className="inline-block ml-1 text-[1rem] 2xl:text-[1.2vw]">
+                  <span className="ml-1">
                     {sortOrder === "asc" ? "▲" : "▼"}
                   </span>
                 )}
@@ -110,23 +100,17 @@ export function Table<T>({
 
         {/* Table Body */}
         <tbody>
-          {sortedData?.map((item, rowIndex) => (
+          {sortedData.map((item, rowIndex) => (
             <tr
               key={rowIndex}
-              className={`${
-                rowIndex !== sortedData?.length - 1
-                  ? "border-b-2 border-lightGray"
+              className={
+                rowIndex !== sortedData.length - 1
+                  ? "border-b border-gray-200"
                   : ""
-              }`}
+              }
             >
-              {headers?.map((header, colIndex) => (
-                <td
-                  key={colIndex}
-                  className={`text-center px-3 ${
-                    variant === "short" ? "py-2 text-[1rem] 2xl:text-[1.2vw]" : "py-3 text-[1rem] 2xl:text-[1.2vw]"
-                  }`}
-                >
-                  {/* Call render function to display cell content */}
+              {headers.map((header, colIndex) => (
+                <td key={colIndex} className="text-center px-3 py-2">
                   {renderCell(item, header)}
                 </td>
               ))}

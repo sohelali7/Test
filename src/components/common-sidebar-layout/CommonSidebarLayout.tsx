@@ -35,7 +35,6 @@ export function CommonSidebarLayout({
   children,
   sidebarLinks,
 }: ISidebarLayoutProps): JSX.Element {
-
   //state for open and close sidebar
   const [isSidebarVisible, setSidebarVisible] = useState<boolean>(false);
 

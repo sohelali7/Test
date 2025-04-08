@@ -24,7 +24,7 @@ export const metadata = {
   description: "This is carpet market web app",
 };
 
-export default function RootAdminLayout({
+export default function RootCustomerLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

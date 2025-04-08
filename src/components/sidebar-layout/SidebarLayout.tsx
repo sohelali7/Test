@@ -29,7 +29,6 @@ export function SidebarLayout({
 
   return (
     <div className="relative w-full flex ">
-      {/* <RootAdminLayout isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar}/> */}
       {/* Mobile Sidebar Toggle Button */}
       <button
         className="md:hidden absolute bottom-[53rem] left-2 z-50 p-2 bg-gray-800 text-white rounded-md"
