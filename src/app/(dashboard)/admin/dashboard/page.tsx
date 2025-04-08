@@ -1,0 +1,8 @@
+// Importing the AdminDashBoard component from the features folder
+import { AdminDashBoard } from "@/features";
+
+// DashboardPage Component - This is the main page rendered at /dashboard route (or similar)
+export default function DashboardPage() {
+  // Rendering the AdminDashBoard component
+  return <AdminDashBoard />;
+}

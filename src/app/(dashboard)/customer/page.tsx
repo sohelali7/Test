@@ -1,6 +1,6 @@
 "use client";
 
-export default function AdminDashboard() {
+export default function CustomerDashboard() {
   return (
     <main>
     </main>
