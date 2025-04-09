@@ -27,7 +27,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:3,
     name: "Manage User",
-    path: "/admin/",
+    path: "/admin/manage-users",
     grayIcon: <IconRegistry.CalendarIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />,
   },
   {
@@ -39,19 +39,19 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:5,
     name: "Services",
-    path: "/admin/",
+    path: "/admin/services",
     grayIcon: <IconRegistry.ServicesIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />,
   },
   {
     id:6,
     name: "Products",
-    path: "/admin/",
+    path: "/admin/products",
     grayIcon: <IconRegistry.ProductIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />,
   },
   {
     id:7,
     name: "Inventory",
-    path: "/admin/",
+    path: "/admin/inventory-management",
     grayIcon: (
       <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
@@ -67,7 +67,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:9,
     name: "Refund & Return",
-    path: "/admin/",
+    path: "/admin/refund-return",
     grayIcon: (
       <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
