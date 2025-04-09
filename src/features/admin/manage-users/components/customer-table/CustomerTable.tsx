@@ -16,7 +16,7 @@ interface TableProps {
   VendorInventoryRefetch: () => void;
 }
 
-export function TableComponent({
+export function CustomerTable({
   paginatedProducts,
   VendorInventoryRefetch,
 }: TableProps) {

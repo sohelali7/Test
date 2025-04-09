@@ -4,4 +4,5 @@
  export * from "./services"
  export * from "./product-management"
  export * from "./refund-return"
+ export * from "./add-user"
 

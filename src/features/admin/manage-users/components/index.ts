@@ -1,3 +1,4 @@
 export * from "./exportandfilert"
-export * from "./table-component"
+export * from "./customer-table"
+export * from "./vendor-table"
 export * from "./pagination"

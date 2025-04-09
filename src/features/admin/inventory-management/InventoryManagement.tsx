@@ -13,7 +13,6 @@ export function AdminInventoryManagement() {
   // Ensure data is always an array
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const serviceData = data ?? [];
-   
 
   const [filters, setFilters] = useState({
     Orderid: "",
@@ -31,7 +30,7 @@ export function AdminInventoryManagement() {
   const filteredProducts = useMemo(() => {
     return serviceData?.filter((product) =>
       filters.search
-        ? product.productName  
+        ? product.productName
             .toLowerCase()
             .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
@@ -67,12 +66,13 @@ export function AdminInventoryManagement() {
     URL.revokeObjectURL(url);
   };
 
+  //navigate page
   const handleNavigate = () => {
     route.push("/admin/add-inventory");
   };
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
- 
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
@@ -83,32 +83,31 @@ export function AdminInventoryManagement() {
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       {/* heading title and buttons */}
-           <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
-             <VendorHeadingTitle
-               title="Inventory Management"
-               breadcrumbs={[
-                 { label: "Dashboard", href: "/admin/dashboard" },
-                 { label: "Inventory Management" },
-               ]}
-             />{" "}
-             <div className="flex flex-wrap gap-2">
-               <div className="relative w-48">
-                 <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                   <option>Select Vendor</option>
-                   <option>Vendor A</option>
-                   <option>Vendor B</option>
-                 </select>
-                
-               </div>
-               <Button
-                 customeclass=""
-                 variant="purple"
-                 title="Add Inventory"
-                 onClick={handleNavigate}
-               />
-             </div>
-           </div>
-{/* inventory table */}
+      <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
+        <VendorHeadingTitle
+          title="Inventory Management"
+          breadcrumbs={[
+            { label: "Dashboard", href: "/admin/dashboard" },
+            { label: "Inventory Management" },
+          ]}
+        />{" "}
+        <div className="flex flex-wrap gap-2">
+          <div className="relative w-48">
+            <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <option>Select Vendor</option>
+              <option>Vendor A</option>
+              <option>Vendor B</option>
+            </select>
+          </div>
+          <Button
+            customeclass=""
+            variant="purple"
+            title="Add Inventory"
+            onClick={handleNavigate}
+          />
+        </div>
+      </div>
+      {/* inventory table */}
       <div className="bg-white rounded-lg shadow-md p-5">
         {/* Reusable Filters Component */}
         <Filters

@@ -1,14 +1,15 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Filters, Pagination, TableComponent } from "./components";
-import { Button, VendorHeadingTitle } from "@/components";
+import {  CustomerTable, Pagination, VendorTable } from "./components";
+import { Button, TableFilterButton, VendorHeadingTitle } from "@/components";
 import { useRouter } from "next/navigation";
 import { useVendorInventoryQuery } from "@/services";
 
 export const ManageUsers = () => {
   const route = useRouter();
 
-  const [userType, setUserType] = useState<"customer" | "vendor">("customer");
+  // Toggle switch state
+  const [selectedOption, setSelectedOption] = useState("Customer");
 
   const { isError, isLoading, data, VendorInventoryRefetch } =
     useVendorInventoryQuery();
@@ -69,9 +70,11 @@ export const ManageUsers = () => {
     URL.revokeObjectURL(url);
   };
 
+  //navigate to add page
   const handleNavigate = () => {
-    route.push("/admin/add-inventory");
+      route.push("/admin/add-user");
   };
+
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
@@ -79,9 +82,6 @@ export const ManageUsers = () => {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -111,44 +111,29 @@ export const ManageUsers = () => {
       </div>
       {/* //users table */}
       <div className="bg-white rounded-lg shadow-md p-5">
-        <div className="flex flex-wrap  gap-4 mb-4 ">
-          {/* Toggle Tabs */}
-          <div className="flex border rounded w-[12rem]">
-            <button
-              onClick={() => setUserType("customer")}
-              className={`px-4 py-2 text-sm font-medium ${
-                userType === "customer"
-                  ? "bg-teal-500 text-white"
-                  : "bg-white text-black"
-              }`}
-            >
-              Customer
-            </button>
-            <button
-              onClick={() => setUserType("vendor")}
-              className={`px-4 py-2 text-sm font-medium ${
-                userType === "vendor"
-                  ? "bg-teal-500 text-white"
-                  : "bg-white text-black"
-              }`}
-            >
-              Vendor
-            </button>
-          </div>
+{/* Table Filters (Search, Export, etc.) */}
+      <TableFilterButton
+        filters={filters}
+        handleFilterChange={handleFilterChange}
+        handleExport={handleExport}
+        showSwitch={true}
+        switchOptions={["Customer", "Vendor"]}
+        selectedSwitch={selectedOption}
+        onSwitchChange={(val) => setSelectedOption(val)}
+      />
 
-          {/* Search + Export + Filter */}
-          <Filters
-            filters={filters}
-            handleFilterChange={handleFilterChange}
-            handleExport={handleExport}
-          />
-        </div>
-
-        {/* Table Component */}
-        <TableComponent
-          paginatedProducts={paginatedProducts}
-          VendorInventoryRefetch={VendorInventoryRefetch}
-        />
+{/* Conditionally render table based on switch */}
+{selectedOption === "Customer" ? (
+  <CustomerTable
+    paginatedProducts={paginatedProducts}
+    VendorInventoryRefetch={VendorInventoryRefetch}
+  />
+) : (
+  <VendorTable
+    paginatedProducts={paginatedProducts}
+    VendorInventoryRefetch={VendorInventoryRefetch}
+  />
+)}
 
         {/* Reusable Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
