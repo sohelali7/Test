@@ -40,7 +40,7 @@ interface FormData {
 export function Inventorys({
   editData,
 }: {
-  editData: TVendorInventoryResponseData;
+  editData?: TVendorInventoryResponseData;
 }) {
   // Initialize react-hook-form
   const { register, handleSubmit, setValue, reset } = useForm<FormData>();

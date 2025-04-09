@@ -6,11 +6,11 @@ import { Button, InputField } from "@/components";
 
 interface FiltersProps {
   filters: {
-    Orderid: string;
-    Customer: string;
-    category: string;
-    products: string;
-    status: string;
+    Orderid?: string;
+    Customer?: string;
+    category?: string;
+    products?: string;
+    status?: string;
     search: string;
   };
 
