@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 
 // Table component props interface
 export interface ITableProps<T> {
-  headers: string[]; // Array of table headers
-  data: T[]; // Array of data to be displayed in the table
-  renderCell: (item: T, header: string) => React.ReactNode; // Function to render each cell
-  headerStyles?: { [header: string]: string }; // Optional: Custom styles for headers
-  sortable?: string[]; // Optional: Which headers are sortable
-  variant?: "normal" | "short"; // Table size variant
+  headers: string[];
+  data: T[];
+  renderCell: (item: T, header: string) => React.ReactNode;
+  headerStyles?: { [header: string]: string };
+  sortable?: string[];
+  variant?: "normal" | "short";
+  columnKeyMap?: any
 }
 
 // ✅ Generic Reusable Table Component
@@ -20,27 +21,37 @@ export function Table<T>({
   headerStyles,
   sortable = [],
   variant = "normal",
+  columnKeyMap,
 }: ITableProps<T>): JSX.Element {
-  const [sortedColumn, setSortedColumn] = useState<string | null>(
-    sortable.length > 0 ? sortable[0] : null
-  );
+  const [sortedColumn, setSortedColumn] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [sortedData, setSortedData] = useState<T[]>([...data]);
+ 
 
-  useEffect(() => {
-    if (!sortedColumn) {
-      setSortedData([...data]);
-      return;
-    }
+  const sortedData = useMemo(() => {
+    if (!sortedColumn) return [...data];
 
-    const sorted = [...data].sort((a, b) => {
-      const aValue = a[sortedColumn as keyof T] ?? "";
-      const bValue = b[sortedColumn as keyof T] ?? "";
+    const dataKey = columnKeyMap[sortedColumn];
+    if (!dataKey) return [...data];
 
+    return [...data].sort((a, b) => {
+      const aValue = a[dataKey];
+      const bValue = b[dataKey];
+
+      // Number
       if (typeof aValue === "number" && typeof bValue === "number") {
         return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
       }
 
+      // Date check
+      const aDate = new Date(aValue as string);
+      const bDate = new Date(bValue as string);
+      if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+        return sortOrder === "asc"
+          ? aDate.getTime() - bDate.getTime()
+          : bDate.getTime() - aDate.getTime();
+      }
+
+      // String
       if (typeof aValue === "string" && typeof bValue === "string") {
         return sortOrder === "asc"
           ? aValue.localeCompare(bValue)
@@ -49,27 +60,29 @@ export function Table<T>({
 
       return 0;
     });
-
-    setSortedData(sorted);
-  }, [sortedColumn, sortOrder, data]);
+  }, [data, sortedColumn, sortOrder]);
 
   const handleSort = (header: string) => {
-    if (!sortable.includes(header)) return;
+    if (!columnKeyMap[header]) return;
+
     setSortOrder((prev) =>
       sortedColumn === header ? (prev === "asc" ? "desc" : "asc") : "asc"
     );
     setSortedColumn(header);
   };
-
   return (
     <div
       className={`table-container overflow-x-auto rounded-xl ${
-        variant === "short" ? "text-xs" : "text-sm"
+        variant === "short"
+          ? "text-[1rem] 2xl:text-[1.2vw]"
+          : "text-[1rem] 2xl:text-[1.2vw]"
       }`}
     >
       <table
         className={`min-w-full border border-gray-300 rounded-lg ${
-          variant === "short" ? "text-xs" : "text-sm"
+          variant === "short"
+            ? "text-[1rem] 2xl:text-[1.2vw]"
+            : "text-[1rem] 2xl:text-[1.2vw]"
         }`}
       >
         {/* Table Header */}
@@ -79,7 +92,7 @@ export function Table<T>({
               <th
                 key={index}
                 onClick={() => handleSort(header)}
-                className={`px-3 py-2 text-center select-none font-semibold ${
+                className={`px-3 2xl:px-4 py-2 2xl:py-3 text-center select-none font-semibold ${
                   headerStyles?.[header] || ""
                 } ${
                   sortable.includes(header)

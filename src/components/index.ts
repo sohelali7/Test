@@ -26,4 +26,5 @@ export * from "./pagination"
 export * from "./vendor-table-filter-button"
 export * from "./vendor-table-pagination"
 export * from "./modal"
+export * from "./toggle-switch-btn"
 

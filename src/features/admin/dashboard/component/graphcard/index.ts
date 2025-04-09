@@ -1,0 +1,1 @@
+export {NewRegistrationsCard} from "./NewRegistrationsCard"

@@ -1,236 +1,119 @@
 "use client";
-import Image from "next/image";
-import { CoinsIcons, OngoingIcon, OrdersIcon, TotalIcons } from "@/features";
-import { DashboardCountCard } from "@/components";
-import { ReactNode } from "react";
-import { IconRegistry, ImageRegistry, recentBooking } from "@/constants";
-import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
-import { useDashboardCountQuery } from "@/services";
 
-//interface for dashboard count data
-interface IStat {
-  label: string;
-  value: number | string;
-  color?: string;
-  icon: ReactNode;
-}
+import { Table } from "@/components";
+import { FiEdit } from "react-icons/fi";
+import { IoEyeOutline } from "react-icons/io5";
+import { useVendorGetRecentOrderQuery } from "@/services";
+import { formatDateTime } from "@/utils";
+
+// DashboardCount component: Displays a table of recent vendor orders
 export function DashboardCount() {
-  // Fetch dashboard count
-  const { data } = useDashboardCountQuery();
+  // Fetching recent orders using a custom hook (RTK Query most likely)
+  const {
+    isError,
+    isLoading,
+    data: orderData,
+  } = useVendorGetRecentOrderQuery();
 
-  //data for dashboard count
-  const stats: IStat[] = [
-    {
-      label: "Total Users",
-      value: `$${data?.totalEarnings ?? 0}`,
-      color: "cardGreen",
-      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-    },
-    {
-      label: "Total Revenue",
-      value: data?.totalProducts ?? 0,
-      color: "cardGreen",
-      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-    },
-    {
-      label: "Total Order",
-      value: data?.totalOrders ?? 0,
-      color: "cardGreen",
-      icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-    },
-    {
-      label: "Total Sallers",
-      value: data?.totalSales ?? 0,
-      color: "cardGreen",
-      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-    },
-  ];
+  // Fallback to an empty array if no data is available
+  const productData = orderData ?? [];
 
-  //data for dashboard count
-  // const serviceStats: IStat[] = [
-  //   {
-  //     label: "Ongoing Services",
-  //     value: data?.ongoingServices ?? 0,
-  //     color: "cardViolet",
-  //     icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-  //   },
-  //   {
-  //     label: "Total Services",
-  //     value: data?.totalServices ?? 0,
-  //     color: "cardViolet",
-  //     icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-  //   },
-  //   {
-  //     label: "Total Booking",
-  //     value: data?.totalBookings ?? 0,
-  //     color: "cardViolet",
-  //     icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
-  //   },
-  // ];
+  // Check if data is missing, still loading, or failed to fetch
+  const hasNoData = !productData.length;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  // Show a fallback loading or error message
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
 
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
-      {/* heading title  */}
-      <div>
-        <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold">
-          Welcome Back Jay
-        </h1>
-        <p className="text-[1.1rem]  md:text-[1.5rem] 2xl:text-[1.5vw] font-medium text-textgraycolor">
-          welcome to vendor dashboard
-        </p>
-      </div>
-      <div className="grid grid-cols-1 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-4 2xl:gap-[1vw] mt-2 2xl:mt-[1.5vw]">
-        {stats.map((stat, i) => (
-          <DashboardCountCard
-            key={i}
-            id={i}
-            label={stat.label}
-            value={stat.value}
-            color={stat.color}
-            icon={stat.icon}
-          />
-        ))}
+    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[19vw] overflow-hidden xl:w-[42.2rem] 2xl:w-[60.2vw]">
+      {/* Header section */}
+      <div className="flex md:flex-row flex-col justify-between md:items-center">
+        <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
+          New Registrations
+        </h2>
       </div>
 
-      {/* Recent Booking Section */}
-      <div className="flex lg:flex-row flex-col mt-4 2xl:mt-[1.2vw] gap-[1rem] w-[100%]">
-        {/* Ongoing and Total Services */}
-        <div className="xl:w-[24%] lg:w-[36%]">
-          {/* <div className="grid lg:grid-cols-1 md:grid-cols-2  gap-4 ">
-            {serviceStats.map((stat, i) => (
-              <DashboardCountCard
-                key={i}
-                id={i}
-                label={stat.label}
-                value={stat.value}
-                color={stat.color}
-                icon={stat.icon}
-              />
-            ))}
-          </div> */}
-        </div>
-
-        <div className="bg-white  rounded-lg shadow-md p-5  lg:w-[75%]">
-          <div className="flex md:flex-row flex-col justify-between md:items-center">
-            <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
-            New Registrations
-            </h2>
-            <div className="">
-              <p className="font-light text-[1rem] 2xl:text-[1vw]">
-                Booking Date:
-              </p>
-              <p className="font-semibold text-[1rem] 2xl:text-[1vw]">
-                {recentBooking.bookingDate}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid xl:grid-cols-3 gap-4 mt-[1rem]">
-            {/* Booking Info */}
-            <div className="bg-cardGray rounded-md p-4">
-              <div className="bg-white p-4 rounded-md flex flex-col gap-2 text-left">
-                <div className="flex  items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
-                  <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
-                    Order Id:
-                  </span>
-                  <p className="font-semibold text-[0.9rem] 2xl:text-[0.9vw]">
-                    {recentBooking.orderId}
-                  </p>
-                </div>
-
-                <div className="flex  items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
-                  <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
-                    Customer Name:
-                  </span>
-                  <p className="font-semibold text-[0.9rem] 2xl:text-[0.9vw]">
-                    {recentBooking.customerName}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-[2rem] pt-[1rem] 2xl:pt-[1vw]">
-                <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-                  <IconRegistry.DashboardCallIcon customSize="w-[1.4rem] 2xl:w-[1.4vw]" />{" "}
-                  {recentBooking.phone}
-                </p>
-                <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-                  <IconRegistry.DashboardLocationIcon customSize="xl:w-[3rem] w-[2rem] 2xl:w-[3vw]" />{" "}
-                  {recentBooking.address}
-                </p>
-              </div>
-            </div>
-            {/* services */}
-            <div className="">
-              <p className="font-medium mt-2 text-[1rem] 2xl:text-[1vw] 2xl:py-[0.5vw] py-[0.5rem]">
-                Service:
-              </p>
-
-              <div className="bg-cardGray p-2 rounded-md flex items-center gap-[0.5rem]">
-                <div className="w-[4rem] 2xl:w-[5vw]">
-                  <Image
-                    src={ImageRegistry.CleaningServices}
-                    className="w-full h-full object-fill rounded-md"
-                    alt="service image"
-                  />
-                </div>
-                <p className="font-medium text-[0.9rem] 2xl:text-[1vw]">
-                  {recentBooking.service}
-                </p>
-              </div>
-              <p className="font-medium mt-2 text-[1rem] 2xl:text-[1vw] 2xl:py-[0.5vw] py-[0.5rem]">
-                Packages Added:
-              </p>
-              {recentBooking.packages.map((pkg, i) => (
-                <>
-                  <div
-                    key={i}
-                    className="bg-cardGray p-2 rounded-md flex items-center gap-[0.5rem]"
+      {/* Scrollable Table */}
+      <div className="h-[20rem] overflow-y-auto pr-2 scroll-smooth">
+        <Table
+          headerStyles={{
+            "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+            Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
+            Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
+            "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
+            "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+            Total: "min-w-[10rem] 2xl:min-w-[10vw]",
+            "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+            Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+          }}
+          headers={[
+            "Order ID",
+            "Customer",
+            "Product(S)",
+            "Quantity",
+            "Order Date",
+            "Delivery Status",
+            "Total",
+            "Payment Status",
+            "Action",
+          ]}
+          data={productData}
+          renderCell={(item, header) => {
+            switch (header) {
+              case "Order ID":
+                return item.id;
+              case "Customer":
+                return item?.name;
+              case "Product(S)":
+                return item.products;
+              case "Quantity":
+                return item.Quantity;
+              case "Order Date":
+                return formatDateTime(item.created_at, "date");
+              case "Delivery Status":
+                return (
+                  <span
+                    className={
+                      item.deliveryMethod === "Delivered"
+                        ? "text-green-500"
+                        : item.deliveryMethod === "Cancelled"
+                        ? "text-red-500"
+                        : "text-yellow-500"
+                    }
                   >
-                    <div className="w-[2.5rem] 2xl:w-[3.5vw]">
-                      <Image
-                        src={ImageRegistry.CleaningServices}
-                        className="w-full h-full object-fill rounded-md"
-                        alt="service image"
-                      />
-                    </div>
-                    <p className="text-[0.9rem] 2xl:text-[1vw]">{pkg}</p>
+                    {item.deliveryMethod}
+                  </span>
+                );
+              case "Total":
+                return `$${item.totalAmount}`;
+              case "Payment Status":
+                return (
+                  <span
+                    className={
+                      item.paymentStatus === "Paid"
+                        ? "text-green-500"
+                        : "text-red-500"
+                    }
+                  >
+                    {item.paymentStatus}
+                  </span>
+                );
+              case "Action":
+                return (
+                  <div className="flex justify-around items-center">
+                    <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                    <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                   </div>
-                </>
-              ))}
-            </div>
-            {/* Booking Details */}
-            <div className="flex flex-col gap-[0.8rem]">
-              <p className="text-[1.1rem] 2xl:text-[1.1vw] text-purple-600 font-semibold">
-                {recentBooking.amount}
-              </p>
-              <p className="text-[1rem] 2xl:text-[1vw]">Total Amount</p>
-              <p>
-                <span className="font-light text-[1rem] 2xl:text-[1vw]">
-                  Status:
-                </span>
-                <span className="text-yellow-500 text-[1rem] 2xl:text-[1vw]">
-                  {recentBooking.status}
-                </span>
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col gap-2 mt-4 xl:w-[60%]">
-                <button className="bg-lightRed text-white py-2 px-4 rounded inline-flex items-center gap-2">
-                  <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] rounded-md">
-                    <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
-                  </span>
-                  <span className="text-[0.9rem] 2xl:text-[0.9vw]">Reject</span>
-                </button>
-                <button className="bg-limeGreen text-white py-2  px-4  rounded inline-flex items-center gap-2">
-                  <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] rounded-md">
-                    <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
-                  </span>
-                  <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+                );
+              default:
+                return null;
+            }
+          }}
+        />
       </div>
     </div>
   );
