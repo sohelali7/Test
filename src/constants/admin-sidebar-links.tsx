@@ -59,7 +59,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:8,
     name: "Report",
-    path: "/admin/",
+    path: "/admin/report",
     grayIcon: (
       <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),

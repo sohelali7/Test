@@ -1,10 +1,19 @@
 import { OrderDetails } from "@/features";
+import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
+
+type OrderDetailsProps = {
+  /**
+   * Order details data fetched from API.
+   * This data includes customer, product, and payment details.
+   */
+  data: TVendorgetOrderHistroyDetailResponseData;
+};
 /**
  * Page component for adding a new product.
  * This component renders the `OrderDetails` from vendor features.
- * 
+ *
  * @
  * **/
-export default function OrderDetailsPage() {
-  return <OrderDetails />;
+export default function OrderDetailsPage({ data }: OrderDetailsProps) {
+  return <OrderDetails data={data} />;
 }

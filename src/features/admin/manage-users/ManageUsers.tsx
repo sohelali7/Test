@@ -75,7 +75,7 @@ export const ManageUsers = () => {
       route.push("/admin/add-user");
   };
 
-  const hasNoData = serviceData.length === 0;
+  const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {

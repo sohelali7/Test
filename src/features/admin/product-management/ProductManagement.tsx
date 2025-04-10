@@ -6,6 +6,7 @@ import { useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 
 /**
+ * ----------------------------------
  * ProductManagement Component
  *
  * This component manages the inventory data, including filtering, pagination, and exporting data.
@@ -19,8 +20,8 @@ export function AdminProductManagement() {
   const route = useRouter();
   const { isError, isLoading, data } = useProductManagementListQuery();
 
-  const serviceData = data ?? []; // Ensure it's always an array
-  const hasNoData = serviceData.length === 0;
+  const serviceData = data ?? []; 
+  const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   const [filters, setFilters] = useState({
@@ -88,11 +89,12 @@ export function AdminProductManagement() {
     URL.revokeObjectURL(url);
   };
   const handleNavigate = () => {
-    route.push("/vendor/add-product");
+    route.push("/admin/add-product");
   };
-  if (!shouldRenderFallback) {
+  if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
+
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -103,7 +105,7 @@ export function AdminProductManagement() {
             { label: "Dashboard", href: "/admin/dashboard" },
             { label: "Product Management" },
           ]}
-        />{" "}
+        />
         <div className="flex flex-wrap gap-2">
           <div className="relative w-48">
             <select className="w-full  border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
