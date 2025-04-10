@@ -6,3 +6,4 @@
  export * from "./refund-return"
  export * from "./add-user"
 
+ export * from "./admin-order-details";

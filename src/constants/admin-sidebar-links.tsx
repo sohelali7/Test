@@ -33,7 +33,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:4,
     name: "Booking",
-    path: "/admin/",
+    path: "/admin/booking",
     grayIcon: <IconRegistry.ServicesIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />,
   },
   {

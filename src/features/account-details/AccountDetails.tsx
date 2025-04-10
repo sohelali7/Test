@@ -2,11 +2,7 @@
 
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
-import {
-  
-  
-  useVendorGetAccountQuery,
-} from "@/services";
+import {useVendorGetAccountQuery} from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
@@ -48,7 +44,7 @@ export function AccountDetails() {
       setName(data.name || "");
       setEmail(data.email || "");
       setAddress(data.address || "");
-    setProfileImage(data?.profileImage?.[0] || ImageRegistry.profile);
+    setProfileImage(data?.profileImage|| ImageRegistry.profile);
 
     }
   }, [data]);
