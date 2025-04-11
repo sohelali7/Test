@@ -8,13 +8,12 @@ type OrderDetailsProps = {
    */
   data: TVendorgetOrderHistroyDetailResponseData;
 };
-
 /**
  * Page component for adding a new product.
  * This component renders the `OrderDetails` from vendor features.
- * 
+ *
  * @
  * **/
-export default function OrderDetailsPage({data}:OrderDetailsProps) {
+export default function OrderDetailsPage({ data }: OrderDetailsProps) {
   return <OrderDetails data={data} />;
 }

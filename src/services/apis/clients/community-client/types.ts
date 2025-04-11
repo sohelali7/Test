@@ -404,7 +404,18 @@ export type IProductManagementListResponseData = {
   created_at: string;
   updated_at: string;
   name: string;
-  category: string;
+  category: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
+  subcategory: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
   description: string;
   price: number;
   quantity: number;
@@ -1348,9 +1359,8 @@ export interface IgetOrderDetailResponse {
   data: TgetOrderDetailResponseData;
 }
 
-
 /**
- * This API response of address get api Response 
+ * This API response of address get api Response
  */
 export type TCustomerAddressResponseData = {
   id: string;
@@ -1359,7 +1369,6 @@ export type TCustomerAddressResponseData = {
   phoneNumber: string;
   cityName: string;
   pincode: string;
-  
 };
 
 //interface for fetch address data
@@ -1402,7 +1411,6 @@ export interface IUpdateAddressPayload {
   pincode: string;
 }
 
-
 //interface for update address api response
 export type IUpdateAddressResponseData = {
   status: string;
@@ -1411,17 +1419,16 @@ export type IUpdateAddressResponseData = {
 };
 
 /**
- * This API response of dashboard count get api Response 
+ * This API response of dashboard count get api Response
  */
 export type TDashboardCountResponseData = {
-  totalEarnings: number,
-  totalProducts: number,
-  totalOrders: number,
-  totalSales: string,
-  ongoingServices: number,
-  totalServices: number,
-  totalBookings: number
-  
+  totalEarnings: number;
+  totalProducts: number;
+  totalOrders: number;
+  totalSales: string;
+  ongoingServices: number;
+  totalServices: number;
+  totalBookings: number;
 };
 
 //interface for fetch dashboard count
