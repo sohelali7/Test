@@ -8,7 +8,7 @@ import {
   TotalIcons,
 } from "@/features/icons";
 import { ReactNode } from "react";
-import { useDashboardCountQuery } from "@/services";
+import { useAdminReportCountQuery } from "@/services";
 interface IStat {
   label: string;
   value: number | string;
@@ -16,30 +16,31 @@ interface IStat {
   icon: ReactNode;
 }
 export function ReportCard() {
-  const { data: dashboardData } = useDashboardCountQuery();
+  const { data } = useAdminReportCountQuery();
+  console.log("->>>>>>>>>>>>>>>>>",data)
   // Admin report  Component - Main report view for admin
   const stats: IStat[] = [
     {
-      label: "Total Users",
-      value: `$${dashboardData?.totalEarnings ?? 0}`,
+      label: "Active Vendors",
+      value: `$${data?.activeVendors?? 0}`,
       color: "cardGreen",
       icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
-      label: "Total Revenue",
-      value: dashboardData?.totalProducts ?? 0,
+      label: "Refunds Processed",
+      value: data?.refundsProcessed ?? 0,
       color: "cardGreen",
       icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
-      label: "Total Order",
-      value: dashboardData?.totalOrders ?? 0,
+      label: "Orders Completed",
+      value: data?.ordersCompleted ?? 0,
       color: "cardGreen",
       icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
-      label: "Total Sallers",
-      value: dashboardData?.totalSales ?? 0,
+      label: "Total Sales",
+      value: data?.totalSales ?? 0,
       color: "cardGreen",
       icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },

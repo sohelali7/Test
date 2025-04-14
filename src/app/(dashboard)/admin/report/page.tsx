@@ -1,4 +1,4 @@
-import { Reports } from "@/features";
+
 /**
  * ReportPage Component
  * --------------------
@@ -10,11 +10,13 @@ import { Reports } from "@/features";
  * @returns {JSX.Element} The rendered Reports component
  */
 
+import { Reports } from "@/features/admin";
+
 export default function ReportPage(): JSX.Element {
   /**
    * ReportPage
    *
    * The main component rendered when the /report route is accessed.
    */
-  return <Reports />;
+  return <Reports/>;
 }

@@ -1425,10 +1425,14 @@ export type TDashboardCountResponseData = {
   totalEarnings: number;
   totalProducts: number;
   totalOrders: number;
-  totalSales: string;
+  totalSales: number;
   ongoingServices: number;
   totalServices: number;
   totalBookings: number;
+  activeVendors: number;
+  refundsProcessed: number;
+  ordersCompleted: number;
+  
 };
 
 //interface for fetch dashboard count
@@ -1548,4 +1552,112 @@ export interface IUserProfileResponse {
   status: boolean;
   message: string;
   data: TUserProfileResponseData;
+}
+
+// export type TIReportCountResponseData = {
+//   activeVendors: number;
+//   refundsProcessed: number;
+//   ordersCompleted: number;
+//   totalSales: number;
+// };
+// /**
+//  * This API response of all the get Customer Save Card Response on the platform
+//  */
+// export interface IReportCountResponse {
+//   status: boolean;
+//   message: string;
+//   data: TIReportCountResponseData;
+// }
+
+export type TOrderReportBookingCountResponseData = {
+  orders: number;
+  bookings: number;
+};
+/**
+ * This API response of all the get Customer Save Card Response on the platform
+ */
+export interface IOrderReportBookingCountResponse {
+  status: boolean;
+  message: string;
+  data: TOrderReportBookingCountResponseData;
+}
+
+export type TAdminVendorListResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: string;
+  provider: string;
+  providerId: string;
+  authToken: string;
+  refreshToken: string;
+  isSocialLogin: string;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: string;
+  status:string
+};
+
+/**
+ * This API response of all the get Customer Save Card Response on the platform
+ */
+export interface IAdminVendorListResponse {
+  status: boolean;
+  message: string;
+  data: TAdminVendorListResponseData[];
+}
+
+export type TAdminCustomerListResponseData = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  isVendorApproved: string;
+  provider: string;
+  providerId: string;
+  authToken: string;
+  refreshToken: string;
+  isSocialLogin: string;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: string;
+  status: string;
+};
+
+/**
+ * This API response of all the get Customer Save Card Response on the platform
+ */
+export interface IAdminCustomerListResponse {
+  status: boolean;
+  message: string;
+  data: TAdminCustomerListResponseData[];
 }

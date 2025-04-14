@@ -372,3 +372,11 @@ export const deleteCustomerSaveCardUrl = (id: string) =>  `/cards/${id}`
 export const postCreateSaveCardUrl = () => "/cards/save";
 
 export const fetchUserProfileUrl = () => "/getProfile";
+
+export const fetchAdminReportCountUrl = () => "/admin/report-count";
+
+export const fetchOrderReportBookingCountUrl = () => "/admin/report/order-booking";
+
+export const fetchAdminVendorListUrl = () => "/admin/vendor-list";
+
+export const fetchAdminCustomerListUrl = () => "/admin/customer-list";

@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminOrderReportBookingCountQuery } from "@/services";
 import {
   Chart as ChartJS,
   LineElement,
@@ -25,7 +26,17 @@ ChartJS.register(
   ArcElement
 );
 
-// Line chart dataset configuration
+
+
+ 
+
+// Component definition
+export function ReportChart(): JSX.Element {
+
+   const { data } = useAdminOrderReportBookingCountQuery();
+   console.log("------------->",data)
+ 
+   // Line chart dataset configuration
 const lineData = {
   labels: ["FEB", "MAR", "APR", "MAY", "JUN", "JUL"], // X-axis labels
   datasets: [
@@ -47,21 +58,18 @@ const lineData = {
   ],
 };
 
-// Pie chart dataset configuration
-const pieData = {
+   const pieData = {
   labels: ["Order", "Booking"],
   datasets: [
     {
       label: "Orders vs Bookings",
-      data: [10, 4], // Values for order and booking
+       data: data ? [data.orders, data.bookings] : [0, 0], // Values for order and booking
       backgroundColor: ["#4C1D95", "#16A34A"], // Pie slice colors
       borderWidth: 1,
     },
   ],
 };
 
-// Component definition
-export function ReportChart(): JSX.Element {
   return (
     <div className="flex flex-row">
       {/* Line Chart Container */}

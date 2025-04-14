@@ -64,3 +64,7 @@ export {useCustomerSaveCardQuery} from "./useCustomerSaveCardQuery"
 export {useCreateSaveCardMutation} from "./useCreateSaveCardMutation"
 export { useUserProfileQuery } from "./useUserProfileQuery";
 export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
+export { useAdminReportCountQuery } from "./useAdminReportCountQuery";
+export { useAdminOrderReportBookingCountQuery } from "./useAdminOrderReportBookingCountQuery";
+export { useAdminVendorListQuery } from "./useAdminVendorListQuery";
+export { useAdminCustomerListQuery } from "./useAdminCustomerListQuery";
