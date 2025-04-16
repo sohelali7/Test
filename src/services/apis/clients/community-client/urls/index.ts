@@ -372,3 +372,11 @@ export const deleteCustomerSaveCardUrl = (id: string) =>  `/cards/${id}`
 export const postCreateSaveCardUrl = () => "/cards/save";
 
 export const fetchUserProfileUrl = () => "/getProfile";
+
+//update booking status api endpoint
+export const updateBookingStatusUrl = (id: string): string =>
+  `/services/bookings/${id}/status`;
+
+//get single booking by id 
+export const getBookingByIdUrl = (id: string): string =>
+  `/services/bookings/${id}`;

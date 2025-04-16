@@ -64,3 +64,10 @@ export {useCustomerSaveCardQuery} from "./useCustomerSaveCardQuery"
 export {useCreateSaveCardMutation} from "./useCreateSaveCardMutation"
 export { useUserProfileQuery } from "./useUserProfileQuery";
 export { useOrderHistoryQuery } from "./useOrderHistoryQuery";
+//hook for update booking status
+export { useUpdateBookingStatusMutation } from "./useUpdateBookingStatusMutation";
+
+//hook for get booking by id status
+export { useVendorMyBookingByIdQuery } from "./useVendorMyBookingByIdQuery";
+
+

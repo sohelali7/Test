@@ -1,16 +1,16 @@
 "use client";
 import { Table } from "@/components";
 import { vendorServiceData } from "@/constants";
+import { TGetBookingByIdResponseData } from "@/services";
 import Image from "next/image";
 import { IoIosArrowForward } from "react-icons/io";
 
+//interface for booking prop data
+interface IBookingDetailsProps {
+  data: TGetBookingByIdResponseData; 
+}
 //service details component
-export function ServiceDetails() {
-  // ✅ Calculate total subtotal correctly
-  const totalSubtotal = vendorServiceData.reduce(
-    (sum, item) => sum + item.subtotal,
-    0
-  );
+export function ServiceDetails({ data }: IBookingDetailsProps) {
 
   return (
     <section>
@@ -85,7 +85,7 @@ export function ServiceDetails() {
         <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
           <span className="ml-4 text-gray-900">
-            ${totalSubtotal.toFixed(2)}
+            ${data?.subtotal}
           </span>
         </div>
       </div>
