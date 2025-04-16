@@ -1,7 +1,10 @@
-import { AddUser } from "@/features";
-
-// add user page for manage user list
-export default function DashboardPage() {
-  // Rendering the add user
-  return <AddUser />;
+import { MyBooking } from "@/features";
+/**
+ * Page component for displaying user bookings.
+ * This component renders the `MyBooking` component from vendor features.
+ * 
+ * @returns {JSX.Element} The MyBooking component.
+ */
+export default function MyBookingPage() {
+  return <MyBooking />;
 }

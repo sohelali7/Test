@@ -16,7 +16,7 @@ export function TableComponent({ paginatedProducts }: TableProps) {
   const router = useRouter();
 
   const handleNavigate = (id: string) => {
-    router.push(`/vendor/orders/${id}`);
+    router.push(`/admin/orders/${id}`);
   };
   return (
     <Table
@@ -29,7 +29,7 @@ export function TableComponent({ paginatedProducts }: TableProps) {
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Total": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Action": "min-w-[10rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Order ID",
@@ -89,8 +89,7 @@ export function TableComponent({ paginatedProducts }: TableProps) {
             return (
               <div
                 className=" flex justify-center cursor-pointer text-gray-500"
-                onClick={() => handleNavigate(item.id)}
-              >
+                onClick={() => handleNavigate(item.id)}>
                 <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
               </div>
             );

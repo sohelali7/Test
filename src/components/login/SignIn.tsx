@@ -14,7 +14,6 @@ import {
   ILoginUserResponseData,
   useAuthStore,
   useLoginMutation,
-  useUserProfileQuery,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { Button } from "../button";
@@ -23,10 +22,7 @@ import { FormData } from "@/constants/login";
 type Errors = Partial<Record<keyof FormData, string>>;
 export function SignIn() {
   const router = useRouter();
-  const { addNewSession, activeSession, updateActiveSession } = useAuthStore();
-  // const searchParams = useSearchParams();
-
-  // const userRole = searchParams && (searchParams.get("userRole") as string);
+  const { addNewSession } = useAuthStore();
 
   const [formData, setFormData] = useState<FormData>({
     email: "",
@@ -35,9 +31,10 @@ export function SignIn() {
 
   const [errors, setErrors] = useState<Errors>({});
   const [loginError, setLoginError] = useState<string | null>(null);
-  const [hasRefetch, setHasRefetch] = useState<boolean>(false);
-  const [loginApiError, setLoginApiError] = useState<IApiError>();
 
+  const [loginApiError, setLoginApiError] = useState<IApiError>();
+   const [ userRole, setUserRole] = useState("")
+   const [refresh, setRefresh] = useState<boolean>(false);
   // const [isModalOpen, setIsModalOpen] = useState(false);
   // const [modalType, setModalType] = useState<"success" | "error">("success");
   // const [modalMessage, setModalMessage] = useState("");
@@ -74,18 +71,16 @@ export function SignIn() {
   };
   // Callback function for successful login
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
-    if (!hasRefetch) {
-      // refetchUserProfile();
-      setHasRefetch(true);
-    }
     addNewSession({
       user: data.profileData,
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
+    setUserRole(data?.profileData?.role)
     toast.success("Login successful !", {
       position: "top-right",
     });
+    setRefresh(!refresh)
   };
 
   // Callback function for login failure
@@ -105,30 +100,18 @@ export function SignIn() {
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
-  const token = activeSession?.access_token as string;
-  const { data } = useUserProfileQuery(token);
 
   useEffect(() => {
-    if (data) {
-      const user = data;
-      updateActiveSession({
-        user: user,
-        refresh_token: activeSession?.refresh_token || "",
-        access_token: activeSession?.access_token || "",
-      });
-
-      if (user.role === "user") {
+  console.log("first",userRole)
+      if (userRole === "user") {
         router.push("/customer/dashboard");
-      } else if (user.role == "vendor") {
+      } else if (userRole === "vendor") {
         router.push("/vendor/dashboard");
-      } else if (user.role == "admin") {
+      } else if (userRole === "admin") {
         router.push("/admin/dashboard");
-      } else {
-        router.push("/");
-      }
-    }
+      } 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [userRole ,refresh]);
 
   // Handles forgotten password redirection
   const handleForgotPassword = () => {

@@ -1,0 +1,149 @@
+import { Table } from "@/components";
+import { WhiteSuccessIcon } from "@/features/icons";
+import {
+  TMyBookingListResponseData,
+  useUpdateBookingStatusMutation,
+} from "@/services";
+import Link from "next/link";
+import { RxCross2 } from "react-icons/rx";
+import { toast } from "react-toastify";
+
+/**
+ * Interface defining the props for the TableComponent.
+ * @property {TMyBookingListResponseData[]} myBookingListProducts - The list of products to be displayed in the table.
+ */
+
+interface TableProps {
+  myBookingListProducts: TMyBookingListResponseData[];
+  MyBookingRefetch: () => void;
+}
+
+/**
+ * TableComponent - A reusable table component for displaying product details.
+ *
+ * @param {TableProps} props - The properties object.
+ * @returns {JSX.Element} - The table component displaying product data.
+ */
+export function TableComponent({
+  myBookingListProducts,
+  MyBookingRefetch,
+}: TableProps) {
+  const { onUpdateBookingStatus, isPending } = useUpdateBookingStatusMutation({
+    onSuccessCallback: (response) => {
+      // Show toast with response message
+      toast.success(response?.message);
+      MyBookingRefetch(); // Refresh table data after status update
+    },
+    onErrorCallback: (err) => {
+      toast.error(err?.message);
+    },
+  });
+  return (
+    <>
+      <Table
+        headerStyles={{
+          "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
+          Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+          Service: "min-w-[15rem] 2xl:min-w-[15vw]",
+          "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
+          Status: "min-w-[8rem] 2xl:min-w-[8vw]",
+          Total: "min-w-[8rem] 2xl:min-w-[8vw]",
+          Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        }}
+        headers={[
+          "Order ID",
+          "Customer",
+          "Service",
+          "Order Date",
+          "Status",
+          "Total",
+          "Action",
+        ]}
+        data={myBookingListProducts}
+        renderCell={(item, header) => {
+          switch (header) {
+            case "Order ID":
+              return (
+                <Link
+                  href={`/admin/booking/${item?.id}`}
+                  className="text-black"
+                >
+                  {item?.orderId}
+                </Link>
+              );
+            case "Customer":
+              return (
+                <Link
+                  href={`/admin/booking/${item?.id}`}
+                  className="text-black"
+                >
+                  {item?.customerName}
+                </Link>
+              );
+
+            case "Service":
+              return (
+                <Link
+                  href={`/admin/booking/${item?.id}`}
+                  className="text-black"
+                >
+                  {item?.serviceName}
+                </Link>
+              );
+
+            case "Order Date":
+              return item?.orderDate;
+            case "Status":
+              return (
+                <span
+                  className={`font-semibold ${
+                    item?.status === "Accepted"
+                      ? "text-green-500"
+                      : item?.status === "Rejected"
+                      ? "text-red-500"
+                      : "text-yellow-500"
+                  }`}
+                >
+                  {item?.status}
+                </span>
+              );
+            case "Total":
+              return item?.totalAmount;
+            case "Action":
+              return (
+                <div className="flex justify-around items-center">
+                  <button
+                    disabled={isPending}
+                    onClick={() =>
+                      onUpdateBookingStatus({
+                        id: item.id,
+                        payload: { status: "Rejected" },
+                      })
+                    }
+                    className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                  >
+                    <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
+                  </button>
+
+                  <button
+                    disabled={isPending}
+                    onClick={() =>
+                      onUpdateBookingStatus({
+                        id: item.id,
+                        payload: { status: "Accepted" },
+                      })
+                    }
+                    className="bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                  >
+                    <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
+                  </button>
+                </div>
+              );
+            default:
+              return null;
+          }
+        }}
+      />
+    </>
+  );
+}

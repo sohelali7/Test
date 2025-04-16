@@ -1,4 +1,5 @@
-import { AdminOrderDetails } from "@/features";
+
+import { AdminOrderDetails } from "@/features/admin";
 import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 
 type OrderDetailsProps = {

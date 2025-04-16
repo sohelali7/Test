@@ -79,5 +79,5 @@ export { useUpdateBookingStatusMutation } from "./useUpdateBookingStatusMutation
 
 //hook for get booking by id status
 export { useVendorMyBookingByIdQuery } from "./useVendorMyBookingByIdQuery";
-
+export {useDeleteBookingMutation} from "./useDeleteBookingMutation"
 

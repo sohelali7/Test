@@ -187,6 +187,7 @@ import {
   fetchServiceDetailsUrl,
   updateBookingStatusUrl,
   getBookingByIdUrl,
+  deleteBookingUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -225,7 +226,7 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
 
-    return response?.data?.profileData;
+    return response?.data;
   };
 
   /**
@@ -251,7 +252,7 @@ export class CommunityClient extends ApiClient {
       response.data.access_token
     );
 
-    return { data: response?.data, profileData };
+    return { data: response?.data, profileData:profileData?.data };
   };
 
   /**
@@ -1629,6 +1630,19 @@ export class CommunityClient extends ApiClient {
     }
 
     return response?.data?.data;
+  };
+
+  public deleteBookingById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteBookingUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
   };
 }
 /**

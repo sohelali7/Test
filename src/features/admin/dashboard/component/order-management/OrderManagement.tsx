@@ -3,7 +3,12 @@
 import { useMemo, useState } from "react";
 import { TableFilterButton, VendorTablePagination } from "@/components";
 
-import { useVendorGetOrderQuery, useVendorMyBookingQuery } from "@/services";
+import {
+  TMyBookingListResponseData,
+  TVendorOrderListResponseData,
+  useVendorGetOrderQuery,
+  useVendorMyBookingQuery,
+} from "@/services";
 import { BookingTable, OrderTable } from "./component";
 
 export function OrderManagement() {
@@ -42,15 +47,36 @@ export function OrderManagement() {
   const filteredData = useMemo(() => {
     const dataToFilter = selectedOption === "Order" ? orderData : bookingData;
 
-    return dataToFilter.filter((product) =>
-      filters.search
-        ? product?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product?.customerId?.name
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase())
-        : true
-    );
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    return dataToFilter.filter((product) => {
+      if (!filters.search) return true;
+
+      const searchTerm = filters.search.toLowerCase();
+
+      if (selectedOption === "order") {
+        // Type cast for safety
+        const order = product as TVendorOrderListResponseData;
+
+        return (
+          order.orderNumber?.toLowerCase().includes(searchTerm) ||
+          order.customerId.name?.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      if (selectedOption === "booking") {
+        const booking = product as TMyBookingListResponseData;
+
+        return (
+          booking.id?.toLowerCase().includes(searchTerm) ||
+          booking.serviceName?.toLowerCase().includes(searchTerm) ||
+          booking.customerName?.toLowerCase().includes(searchTerm) ||
+          booking.status?.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      return true;
+    });
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedOption, filters]);
 
   const paginatedProducts = useMemo(
@@ -106,14 +132,16 @@ export function OrderManagement() {
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val)}
       />
-      {selectedOption === "Customer" ? (
+      {selectedOption === "Order" ? (
         <OrderTable
-          paginatedProducts={paginatedProducts}
+          paginatedProducts={
+            paginatedProducts as TVendorOrderListResponseData[]
+          }
           RefetchGetOrder={RefetchGetOrder}
         />
       ) : (
         <BookingTable
-          paginatedProducts={paginatedProducts}
+          paginatedProducts={paginatedProducts as TMyBookingListResponseData[]}
           AdminCustomerListRefetch={RefetchMyBooking}
         />
       )}

@@ -1,19 +1,19 @@
 import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
-import { FiEdit } from "react-icons/fi";
 import {
   IDeleteProductResponse,
-  TVendorOrderListResponseData,
-  useDeleteInventoryMutation,
+  TMyBookingListResponseData,
+  useDeleteBookingMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { IoEyeOutline } from "react-icons/io5";
 import { formatDate } from "@/services/apis/helpers";
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: TVendorOrderListResponseData[];
+  paginatedProducts: TMyBookingListResponseData[];
   AdminCustomerListRefetch: () => void;
 }
 
@@ -24,7 +24,7 @@ export function BookingTable({
   const route = useRouter();
 
   const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id);
+    onDeleteBooking(id);
   };
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
@@ -35,75 +35,71 @@ export function BookingTable({
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteInventory } =
-    useDeleteInventoryMutation({
+  const { isPending: productDelete, onDeleteBooking } =
+  useDeleteBookingMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  const handleUpdateForm = (id: string) => {
-    route.push(`/vendor/add-inventory/${id}`);
+  const handleNavigate = (id: string) => {
+    route.push(`/admin/booking/${id}`);
   };
 
   return (
     <Table
       headerStyles={{
-        "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Category: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Order Id": "min-w-[12rem] 2xl:min-w-[8vw]",
+        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+        Service: "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Total: "min-w-[8rem] 2xl:min-w-[8vw]",
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
-        "Product ID",
-        "Product Name",
-        "Category",
-        "Quantity",
-        "Unit Price",
-        "Total Value",
-        "Supplier",
+        "Order Id",
+        "Customer",
+        "Service",
+        "Order Date",
         "Status",
+        "Total",
         "Action",
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        console.log(item?.serviceName);
         switch (header) {
-          case "ID":
-            return item.id;
+          case "Order Id":
+            return item?.id;
           case "Customer":
-            return item.name;
-          case "Email":
-            return item.email;
-          case "Mobile":
-            return item.phoneNumber;
-          case "Created":
-            return formatDate(item.created_at);
-        
+            return item?.customerName;
+          case "Service":
+            return item?.serviceName;
+          case "Order Date":
+            return formatDate(item?.orderDate);
           case "Status":
             return (
               <span
                 className={
-                  item?.status === "IN_STOCK"
+                  item?.status === "Accepted"
                     ? "text-green-500"
-                    : item.status === "OUT_OF_STOCK"
+                    : item?.status === "Rejected"
                     ? "text-red-500"
-                    : ""
+                    : "text-yellow-500"
                 }
               >
-                {item.status}
+                {item?.status}
               </span>
             );
+          case "Total":
+            return item?.totalAmount;
           case "Action":
             return (
               <div className="flex justify-around items-center">
-                <button onClick={() => handleUpdateForm(item?.id)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                </button>
-
+                <IoEyeOutline
+                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] "
+                  onClick={() => handleNavigate(item.id)}
+                />
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
@@ -117,4 +113,3 @@ export function BookingTable({
     />
   );
 }
-  
