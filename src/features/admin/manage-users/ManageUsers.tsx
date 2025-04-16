@@ -90,7 +90,7 @@ export const ManageUsers = () => {
 
   // Navigation
   const handleNavigate = () => {
-    router.push("/admin/add-user");
+    router.push(`/admin/add-user?selected=${selectedOption}`);
   };
 
   const selectedData =
@@ -129,7 +129,7 @@ export const ManageUsers = () => {
           <Button
             customeclass=""
             variant="purple"
-            title="Add User"
+            title={selectedOption === "Customer" ? "Add Product":"Add vendor"}
             onClick={handleNavigate}
           />
         </div>

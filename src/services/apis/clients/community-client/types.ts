@@ -207,22 +207,14 @@ export interface IWishListResponse {
   data: IWishListItemData[];
 }
 export type TServices = {
-  priceType: string;
-  rating: number;
-  slug: ReactNode;
-  created_at: string;
-  description: string;
-  discount: number;
-  image: StaticImageData;
-  id: string;
-  isApproved: boolean;
-  isFeatured: boolean;
-  name: string;
-  price: number;
-  quantity: number;
-  status: string;
-  updated_at: string;
-  href: string;
+ id:string,
+ created_at: string,
+ updated_at: string,
+  serviceName: string,
+  subCategory: boolean,
+  imageUrl: string,
+   status: string,
+   name:string
 };
 
 /**
@@ -1810,4 +1802,57 @@ export interface IServiceDetailsResponse {
   status: string;
   message: string;
   data: ICreateVendorServicesResponseData;
+}
+
+export interface IAddVendorUserResponse {
+  status: boolean;
+  message: string;
+  data: TAddVendorUserResponseData[];
+}
+
+export interface TAddVendorUserResponseData{
+  status:boolean
+}
+
+/**
+ * This API response of  Data on the platform
+ */
+export interface IAddVendorUserResponseData {
+  status: boolean;
+  message: string;
+  data: TAddVendorUserResponseData[];
+}
+/**
+ * This API response Payload of  Data on the platform
+ */
+export interface IPostAddVendorUserResponsePayload {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  status: string;
+  isVendorApproved: boolean;
+  provider: string;
+  providerId: string;
+  authToken: string;
+  refreshToken: string;
+  isSocialLogin: boolean;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: boolean;
 }

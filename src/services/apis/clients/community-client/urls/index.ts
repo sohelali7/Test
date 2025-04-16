@@ -53,11 +53,11 @@ export const fetchAllOfferUrl = () => "/offers";
  * Fetches the URL to retrieve all services.
  * @returns {string} API endpoint for fetching services.
  */
-export const fetchAllServicesUrl = () => "/admin/services";
+export const fetchAllServicesUrl = () => "/services";
 
 /**
  * Fetches the URL to retrieve new arrivals products.
- * @returns {string} API endpoint for fetching new arrival products.
+ * @returns {string} API endpoint for fetching new arrival products./services
  */
 export const fetchAllNewArrivalsProductsUrl = () => "/getNewArrivalsProducts";
 
@@ -416,3 +416,5 @@ export const deleteServiceUrl = (id: string) =>
   `/services/${id}`;
 
 export const fetchServiceDetailsUrl = (id:string) => `/services/${id}`
+
+export const postCreateAddVendorUserUrl = () => "/admin/add-user";

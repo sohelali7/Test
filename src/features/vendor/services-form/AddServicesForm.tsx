@@ -5,7 +5,6 @@ import { VendorHeadingTitle } from "@/components";
 import { AddPackages, GeneralInformation, ProductImages } from "./components";
 import { ProductFormData } from "@/constants/services";
 
-
 /**
  * Main Add Product Form Component
  */
