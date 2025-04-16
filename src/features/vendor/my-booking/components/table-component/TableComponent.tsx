@@ -22,11 +22,32 @@ interface TableProps {
  * @param {TableProps} props - The properties object.
  * @returns {JSX.Element} - The table component displaying product data.
  */
+<<<<<<< Updated upstream
 export function TableComponent({
   myBookingListProducts,
   // MyBookingRefetch,
 }: TableProps) {
 
+=======
+
+export function TableComponent({ paginatedProducts }: TableProps) {
+  /**
+   * Maps human-readable table headers to actual data keys in the order object.
+   * Used for sorting and value extraction.
+   */
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Order ID": "id",
+    Customer: "customer",
+    "Product(S)": "products",
+    Category: "category",
+    Quantity: "stockQuantity",
+    "Order Date": "orderDate",
+    "Delivery Status": "deliveryStatus",
+    Total: "total",
+    "Payment Status": "paymentStatus",
+    Status: "status",
+  };
+>>>>>>> Stashed changes
 
   return (
     <Table

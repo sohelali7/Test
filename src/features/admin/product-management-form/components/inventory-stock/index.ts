@@ -1,1 +1,0 @@
-export {InventoryStock } from "./InventoryStock"

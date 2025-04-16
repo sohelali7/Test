@@ -858,7 +858,7 @@ export type TMyBookingListResponseData = {
 export interface IMyBookingListResponse {
   status: boolean;
   message: string;
-  data: TMyBookingListResponseData[];
+  data: TVendorOrderListResponseData[];
 }
 
 export interface ICreateVendorAccountPayload {

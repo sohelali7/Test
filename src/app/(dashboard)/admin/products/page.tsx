@@ -1,6 +1,5 @@
-import { AdminProductManagement } from "@/features/admin";
-
+import { ProductManagement } from "@/features";
 
 export default function ProductManagementPage() {
-  return <AdminProductManagement/>;
+  return <ProductManagement />;
 }

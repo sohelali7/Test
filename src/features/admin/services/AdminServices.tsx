@@ -1,75 +1,26 @@
-"use client"; // Enables client-side rendering in Next.js
+"use client"; 
 
-import { useMemo, useState } from "react"; // Importing hooks for state management and memoization
+import { useMemo, useState } from "react"; 
 import {
   Table,
   TableFilterButton,
   VendorHeadingTitle,
   VendorTablePagination,
-} from "@/components"; // Importing custom table components
-import { IoEyeOutline } from "react-icons/io5"; 
-import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
+} from "@/components";
+import { IoEyeOutline } from "react-icons/io5";
+import { FiEdit } from "react-icons/fi";
 import { useRouter } from "next/navigation";
-
-//services constant data
-const servicesData = [
-  {
-    id: "ID020120",
-    service: "Regular House Cleaning",
-    category: "Residential Cleaning",
-    subServices: 2,
-    duration: "2 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/17/2025",
-  },
-  {
-    id: "ID02712",
-    service: "Deep Cleaning",
-    category: "Residential Cleaning",
-    subServices: 1,
-    duration: "4 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/16/2025",
-  },
-  {
-    id: "ID02512",
-    service: "Move-In/Move-Out Cleaning",
-    category: "Residential Cleaning",
-    subServices: 6,
-    duration: "4 Hours",
-    status: "In Active",
-    cost: "50.00",
-    created_at: "01/15/2025",
-  },
-  {
-    id: "ID02112",
-    service: "Post-Construction Cleaning",
-    category: "Commercial Service",
-    subServices: 4,
-    duration: "2 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/14/2025",
-  },
-  {
-    id: "ID02212",
-    service: "Airbnb & Vacation Rental Cleaning",
-    category: "Commercial Service",
-    subServices: 3,
-    duration: "2 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/13/2025",
-  },
-];
+import { useVendorServiceListQuery } from "@/services";
 
 // Component: Displays recent orders in a table format
 export const AdminServices = () => {
   const route = useRouter();
   // State for filtering table data
   const [filters, setFilters] = useState({ search: "" });
+  const { isError, isLoading, data } = useVendorServiceListQuery();
+  const serviceData = data ?? [];
+  const hasNoData = !serviceData;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
 
   // State for pagination
   const [page, setPage] = useState(1);
@@ -78,16 +29,16 @@ export const AdminServices = () => {
   // Filtering data based on search input
   const filteredServices = useMemo(
     () =>
-      servicesData.filter((service) =>
+      serviceData.filter((service) =>
         filters.search
-          ? service?.service
+          ? service?.serviceName
               .toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            service.category
+            service?.subservices[0]?.name
               ?.toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            service.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            service.created_at.includes(filters.search)
+            service?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
+            service?.packages[0]?.price.includes(filters.search)
           : true
       ),
     [filters]
@@ -125,6 +76,10 @@ export const AdminServices = () => {
     route.push("/admin/add-product");
   };
 
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
+
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -159,6 +114,7 @@ export const AdminServices = () => {
         <Table
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",
+            Seller: "min-w-[15rem] 2xl:min-w-[15vw]",
             Services: "min-w-[15rem] 2xl:min-w-[15vw]",
             Category: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Sub Services": "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -169,6 +125,7 @@ export const AdminServices = () => {
           }}
           headers={[
             "Id",
+            "Seller",
             "Services",
             "Category",
             "Sub Services",
@@ -181,32 +138,32 @@ export const AdminServices = () => {
           // Rendering table cells dynamically based on column header
           renderCell={(item, header) => {
             switch (header) {
-              case "Id":
+              case "ID":
                 return item.id;
-              case "Services":
-                return item?.service;
-              case "Category":
-                return item.category;
+              case "Seller":
+                return item?.serviceName;
+              case "Service":
+                return item?.serviceName;
               case "Sub Services":
-                return item.subServices;
+                return item?.subservices[0]?.name;
               case "Duration":
-                return item.duration;
+                return item?.packages[0]?.duration;
               case "Status":
                 return (
                   <span
                     className={
-                      item.status === "Active"
+                      item?.status === "Active"
                         ? "text-green-500"
-                        : item.status === "In Active"
+                        : item?.status === "Inactive"
                         ? "text-red-500"
                         : "text-yellow-500"
                     }
                   >
-                    {item.status}
+                    {item?.status}
                   </span>
                 );
               case "Cost":
-                return `$${item.cost}`;
+                return `$${item?.packages[0]?.price}`;
               case "Action":
                 return (
                   <div className="flex justify-around items-center">

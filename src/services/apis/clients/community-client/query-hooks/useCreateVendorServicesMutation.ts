@@ -74,7 +74,6 @@ export const useCreateVendorServicesMutation = ({
 
     /** Indicates whether the mutation is currently pending. */
     isPending,
-
     /** Function to trigger the create vendor services mutation. */
     onCreateVendorServices: mutate,
   };

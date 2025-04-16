@@ -24,7 +24,7 @@ export function TableComponent({ paginatedProducts }: TableProps) {
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Customer": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Quantity": "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Total": "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -47,12 +47,12 @@ export function TableComponent({ paginatedProducts }: TableProps) {
         switch (header) {
           case "Order ID":
             return item.orderNumber;
-          case "Customer":
-            return item?.customerId?.name;
-          case "Product(S)":
-            return item?.orderItems[0]?.productId?.name;
-          case "Quantity":
-            return item?.orderItems[0]?.quantity;
+            case "Customer":
+              return item?.customerId?.name;
+            case "Product(S)":
+              return item?.orderItems[0]?.productId?.name
+            case "Quantity":
+              return item.orderItems[0]?.quantity;
           case "Order Date":
             return formatDate(item.created_at);
           case "Delivery Status":

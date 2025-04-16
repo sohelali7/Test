@@ -1,1 +1,2 @@
-export { AdminOrderDetails } from "./AdminOrderDetails";
+
+export {AdminOrderDetails} from './AdminOrderDetails'

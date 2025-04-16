@@ -32,8 +32,8 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
   };
 
   return (
-    <div className="shadow-lg rounded-lg bg-white p-4">
-      <div className="border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
+    <div className=" rounded-lg bg-white p-4">
+      <div className="flex justify-between items-center border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
         {productImage ? (
           <Image
             src={productImage}

@@ -9,7 +9,7 @@ import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 /**
  * Props type definition for OrderDetails component.
  */
-type AdminOrderDetailsProps = {
+type OrderDetailsProps = {
   /**
    * Order details data fetched from API.
    * This data includes customer, product, and payment details.
@@ -28,14 +28,14 @@ type AdminOrderDetailsProps = {
  * @param {OrderDetailsProps} props - The component props containing order details.
  * @returns {JSX.Element} - Rendered order details section.
  */
-export function AdminOrderDetails({ data }: AdminOrderDetailsProps) {
+export function AdminOrderDetails({ data }: OrderDetailsProps) {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {/* Page heading with breadcrumbs */}
       <div className="flex flex-col xl:flex-row justify-between mb-[0.6rem]">
         <div>
           <VendorHeadingTitle
-            title={`Order Id - ${data?.orderNumber ?? "#45203"}`}
+            title={`order Id - ${data?.orderNumber ?? "N/A"}`}
             breadcrumbs={[
               { label: "Dashboard", href: "#" },
               { label: "Order Management", href: "#" },
@@ -67,10 +67,10 @@ export function AdminOrderDetails({ data }: AdminOrderDetailsProps) {
       </div>
       <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
         {/* Customer details section */}
-        <CustomerDetails />
+        <CustomerDetails customerdata={data} />
 
         {/* Product details section */}
-        <ProductDetails/>
+        <ProductDetails customerdata={data} />
 
         {/* Payment details section */}
         <PaymentDetails />

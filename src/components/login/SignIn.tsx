@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import { IoMailOutline } from "react-icons/io5";
 import { CiLock } from "react-icons/ci";
@@ -14,6 +14,7 @@ import {
   ILoginUserResponseData,
   useAuthStore,
   useLoginMutation,
+  useUserProfileQuery,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { Button } from "../button";
@@ -22,7 +23,7 @@ import { FormData } from "@/constants/login";
 type Errors = Partial<Record<keyof FormData, string>>;
 export function SignIn() {
   const router = useRouter();
-  const { addNewSession } = useAuthStore();
+  const { addNewSession, activeSession, updateActiveSession } = useAuthStore();
   // const searchParams = useSearchParams();
 
   // const userRole = searchParams && (searchParams.get("userRole") as string);
@@ -42,13 +43,13 @@ export function SignIn() {
   // const [modalMessage, setModalMessage] = useState("");
 
   const [showPassword, setShowPassword] = useState(false); // New state for showing password
- // Handles input change and clears previous errors
+  // Handles input change and clears previous errors
   const handleInputChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: "" })); // Clear field-specific errors on input change
     setLoginError(null); // Clear login error on any input change
   };
-// Validates and submits the login form
+  // Validates and submits the login form
   const handleSubmit = (): void => {
     if (validateForm()) {
       submitLogin({
@@ -57,7 +58,7 @@ export function SignIn() {
       });
     }
   };
-// Toggles password visibility
+  // Toggles password visibility
   const handleButtonChange = () => {
     setShowPassword(!showPassword);
   };
@@ -71,7 +72,7 @@ export function SignIn() {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-// Callback function for successful login
+  // Callback function for successful login
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
     if (!hasRefetch) {
       // refetchUserProfile();
@@ -104,30 +105,30 @@ export function SignIn() {
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
+  const token = activeSession?.access_token as string;
+  const { data } = useUserProfileQuery(token);
 
-  // const { isLoading, data, refetchUserProfile } = useUserProfileQuery();
+  useEffect(() => {
+    if (data) {
+      const user = data;
+      updateActiveSession({
+        user: user,
+        refresh_token: activeSession?.refresh_token || "",
+        access_token: activeSession?.access_token || "",
+      });
 
-  // useEffect(() => {
-  //   if (data) {
-  //     const user = data.user;
-  //     updateActiveSession({
-  //       user: user,
-  //       refresh_token: activeSession?.refresh_token || "",
-  //       access_token: activeSession?.access_token || "",
-  //     });
-
-  //     if (user.role === "user") {
-  //       router.push("/customer/dashboard");
-  //     } else if (user.role == "vendor") {
-  //       router.push("/vendor/dashboard");
-  //     } else if (user.role == "admin") {
-  //       router.push("/admin/dashboard");
-      // } else {
-        // router.push("/");
-  //     }
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [data]);
+      if (user.role === "user") {
+        router.push("/customer/dashboard");
+      } else if (user.role == "vendor") {
+        router.push("/vendor/dashboard");
+      } else if (user.role == "admin") {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/");
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   // Handles forgotten password redirection
   const handleForgotPassword = () => {

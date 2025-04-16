@@ -220,7 +220,7 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
 
-    return response?.data?.data;
+    return response?.data?.profileData;
   };
 
   /**
