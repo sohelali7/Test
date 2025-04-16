@@ -416,3 +416,10 @@ export const deleteServiceUrl = (id: string) =>
   `/services/${id}`;
 
 export const fetchServiceDetailsUrl = (id:string) => `/services/${id}`
+//update booking status api endpoint
+export const updateBookingStatusUrl = (id: string): string =>
+  `/services/bookings/${id}/status`;
+
+//get single booking by id 
+export const getBookingByIdUrl = (id: string): string =>
+  `/services/bookings/${id}`;

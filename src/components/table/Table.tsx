@@ -10,7 +10,7 @@ export interface ITableProps<T> {
   headerStyles?: { [header: string]: string };
   sortable?: string[];
   variant?: "normal" | "short";
-  columnKeyMap?: any
+  columnKeyMap?: Record<string, keyof T>;
 }
 
 // ✅ Generic Reusable Table Component
@@ -21,7 +21,7 @@ export function Table<T>({
   headerStyles,
   sortable = [],
   variant = "normal",
-  columnKeyMap,
+  columnKeyMap={},
 }: ITableProps<T>): JSX.Element {
   const [sortedColumn, setSortedColumn] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
@@ -60,7 +60,7 @@ export function Table<T>({
 
       return 0;
     });
-  }, [data, sortedColumn, sortOrder]);
+  }, [data, sortedColumn, sortOrder,columnKeyMap]);
 
   const handleSort = (header: string) => {
     if (!columnKeyMap[header]) return;

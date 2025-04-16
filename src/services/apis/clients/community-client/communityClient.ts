@@ -96,6 +96,9 @@ import {
   IRefundListResponse,
   IServiceDetailsResponse,
 
+  IUpdateBookingStatusPayload,
+  IUpdateBookingStatusResponseData,
+  IGetBookingByIdResponse,
 } from "./types";
 
 import {
@@ -182,6 +185,8 @@ import {
   fetchBookingListUrl,
   deleteServiceUrl,
   fetchServiceDetailsUrl,
+  updateBookingStatusUrl,
+  getBookingByIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -1502,6 +1507,42 @@ export class CommunityClient extends ApiClient {
   public fetchAdminOrderReportBookingCount = async () => {
     const response = await this.get<IOrderReportBookingCountResponse>(
       fetchOrderReportBookingCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+  
+     /**
+   * update customer address api url
+   */
+     public updateBookingStatus = async (id: string, payload: IUpdateBookingStatusPayload) => {
+      const response = await this.put<IUpdateBookingStatusResponseData, IUpdateBookingStatusPayload>(
+        updateBookingStatusUrl(id), // `id` is correctly passed
+        payload,
+        {
+          requiresAuth: false
+        }
+      );
+    
+      if (!response?.success) {
+        throw response?.errorData;
+      }
+    
+      return response?.data;
+    };
+
+      /**
+   * This fetches get booking by id.
+   */
+
+  public fetchBookingDetailsByIdList = async (id: string) => {
+    const response = await this.get<IGetBookingByIdResponse>(
+      getBookingByIdUrl(id),
       {
         requiresAuth: false,
       }

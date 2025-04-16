@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorMyBookingQuery } from "@/services";
+import { ToastContainer } from "react-toastify";
 
 /**
  * MyBooking Component
@@ -16,7 +17,7 @@ import { useVendorMyBookingQuery } from "@/services";
  */
 export function MyBooking() {
  // Fetch booking data using custom hook
- const { isError, isLoading, data } = useVendorMyBookingQuery();
+ const { isError, isLoading, data,RefetchMyBooking } = useVendorMyBookingQuery();
 
  // Determine if fallback UI should be rendered
  const hasNoData = !data;
@@ -115,13 +116,12 @@ export function MyBooking() {
         {/* Product Table */}
         <TableComponent
           myBookingListProducts={paginatedProducts}
-          // MyBookingRefetch={function (): void {
-          //   throw new Error("Function not implemented.");
-          // }}
+          MyBookingRefetch={RefetchMyBooking}
         />
         {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
+      <ToastContainer/>
     </div>
   );
 }

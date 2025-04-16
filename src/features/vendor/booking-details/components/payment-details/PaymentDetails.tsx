@@ -1,7 +1,14 @@
 import { IconRegistry } from "@/constants";
+import { TGetBookingByIdResponseData } from "@/services";
+
+//interface for booking prop data
+interface IBookingDetailsProps {
+  data: TGetBookingByIdResponseData; 
+}
 
 //payment details component
-export function PaymentDetails() {
+export function PaymentDetails({ data }: IBookingDetailsProps) {
+
   return (
     <section>
       {/* heading title */}
@@ -15,7 +22,7 @@ export function PaymentDetails() {
             Payment Method{" "}
             <span className="font-bold flex items-center gap-[0.5rem] 2xl:gap-[0.5vw]">
               <IconRegistry.CreditCardIcon customSize="w-[1.5rem] 2xl:w-[1.5vw]" />{" "}
-              Credit Card
+             {data?.paymentMethod}
             </span>
           </p>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
