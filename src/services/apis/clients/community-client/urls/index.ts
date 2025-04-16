@@ -165,14 +165,14 @@ export const fetchProductDetailsUrl = (id: string) => `/products/${id}/details`;
 
 export const fetchProductManagementListUrl = () => "/products/listing";
 
-export const fetchVendorServiceListUrl = () => "/admin/services";
+export const fetchVendorServiceListUrl = () => "/services";
 
-export const postCreateServicesUrl = () => "/";
+export const postCreateServicesUrl = () => "/services/add-service";
 
 export const postCreateVendorProductUrl = () => "/";
 
 /**
- * Fetches the URL to filter products by ID.
+ * Fetches the URL to filter products by ID. 
  * @param {string} id - The ID of the product filter.
  * @returns {string} API endpoint for filtering products.
  */
@@ -380,3 +380,39 @@ export const fetchOrderReportBookingCountUrl = () => "/admin/report/order-bookin
 export const fetchAdminVendorListUrl = () => "/admin/vendor-list";
 
 export const fetchAdminCustomerListUrl = () => "/admin/customer-list";
+/**
+ * Fetches the URL to retrieve dashboard count .
+ */
+export const adminDashboardCountUrl = (): string => "/admin/dashboard-stats";
+
+/**
+ * Fetches the URL to get a Booking product from the Admin Registrations.
+ * @returns {string} API endpoint for modifying the Admin Registrations.
+ */
+export const fetchAdminRegistrationsUrl = () => "/admin/vendor-list";
+/**
+ * Fetches the URL to get product from the Vendor Get Order List.
+ * @returns {string} API endpoint for modifying the Vendor Get Order List.
+ */
+export const fetchRefundListUrl = () => "/admin/refunds";
+/**
+ * Fetches the URL to get product from the Vendor Get Order List.
+ * @returns {string} API endpoint for modifying the Vendor Get Order List.
+ */
+export const fetchBookingListUrl = () => "/bookings/bookings";
+/**
+ * Fetches the URL to get product from the Vendor Get Order List.
+ * @returns {string} API endpoint for modifying the Vendor Get Order List.
+ */
+export const fetchServicesListUrl = () => "/services";
+
+export const uploadImagesToS3Url = () => "/users/uploadToS3";
+
+/**
+ * Fetches the URL to  remove a product from the Vendor Inventory.
+ * @returns {string} API endpoint for modifying the Vendor Inventory.
+ */
+export const deleteServiceUrl = (id: string) =>
+  `/services/${id}`;
+
+export const fetchServiceDetailsUrl = (id:string) => `/services/${id}`

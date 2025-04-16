@@ -68,7 +68,6 @@ import {
   IAddCustomerAccountResponse,
   IUpdateVendorProductListResponsePayload,
   IAddVendorProductListResponse,
-  
   IGetBookingDetailsResponse,
   IUpdateServicePayload,
   IUpdateServiceResponseData,
@@ -90,11 +89,13 @@ import {
   TVendorInventoryResponseData,
   IUpdateVendorInventoryResponse,
   ILoginUserResponseData,
-   IOrderReportBookingCountResponse,
-   IAdminVendorListResponse,
-   IAdminCustomerListResponse,
-  
-  
+  IOrderReportBookingCountResponse,
+  IAdminVendorListResponse,
+  IAdminCustomerListResponse,
+  IAdminRegistrationsLisResponse,
+  IRefundListResponse,
+  IServiceDetailsResponse,
+
 } from "./types";
 
 import {
@@ -175,6 +176,12 @@ import {
   fetchOrderReportBookingCountUrl,
   fetchAdminVendorListUrl,
   fetchAdminCustomerListUrl,
+  adminDashboardCountUrl,
+  fetchAdminRegistrationsUrl,
+  fetchRefundListUrl,
+  fetchBookingListUrl,
+  deleteServiceUrl,
+  fetchServiceDetailsUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -1448,6 +1455,19 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data?.data;
   };
+  ////////////////////admin///////////////////////////////////////
+  public adminDashboardCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      adminDashboardCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
 
   public fetchAdminReportCount = async () => {
     const response = await this.get<IDashboardCountResponse>(
@@ -1462,6 +1482,23 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+  public fetchRegistrationsList = async () => {
+    const response = await this.get<IAdminRegistrationsLisResponse>(
+      fetchAdminRegistrationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
   public fetchAdminOrderReportBookingCount = async () => {
     const response = await this.get<IOrderReportBookingCountResponse>(
       fetchOrderReportBookingCountUrl(),
@@ -1469,6 +1506,16 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchGetRefundList = async () => {
+    const response = await this.get<IRefundListResponse>(fetchRefundListUrl(), {
+      requiresAuth: false,
+    });
     if (!response?.success) {
       throw response?.errorData;
     }
@@ -1498,10 +1545,51 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
+  };
+
+  public fetchGetBookingList = async () => {
+    const response = await this.get<IVendorGetOrderListResponse>(
+      fetchBookingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public deleteServiceById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteServiceUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchServiceDetails = async (id:string) => {
+    const response = await this.get<IServiceDetailsResponse>(
+      fetchServiceDetailsUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
     return response?.data?.data;
   };
 }
-
 /**
  * This creates a new instance of the class. is th base Axios API client Class
  * wrapper for All User Accounts identity related requests like login, logout,

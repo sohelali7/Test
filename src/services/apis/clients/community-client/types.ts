@@ -209,7 +209,6 @@ export interface IWishListResponse {
 export type TServices = {
   priceType: string;
   rating: number;
-
   slug: ReactNode;
   created_at: string;
   description: string;
@@ -436,32 +435,34 @@ export interface IProductManagementListResponse {
   data: IProductManagementListResponseData[];
 }
 
-export type IVendorServiceListResponseData = {
-  priceType: string;
-  rating: number;
-  slug: ReactNode;
-  created_at: string;
-  description: string;
-  discount: number;
-  image: StaticImageData;
-  isApproved: boolean;
-  isFeatured: boolean;
-  name: string;
-  price: number;
-  updated_at: string;
-  category: string;
+export interface Subservice {
   id: string;
-  customer: string;
-  products: string;
-  quantity: number;
-  orderDate: string;
-  deliveryStatus: "Pending" | "Delivered" | "Cancelled";
-  total: number;
-  paymentStatus: "Paid" | "Pending" | "Failed";
-  status: string;
-  action?: string;
-  service?: string;
-};
+  name: string;
+  image: string;
+}
+
+export interface Package {
+  id: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string; // or number, depending on your backend
+  priceType: "flat" | "hourly" | string;
+  image: string;
+}
+
+export interface IVendorServiceListResponseData {
+  id: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: "Active" | "Inactive" | string;
+  created_at: string; // ISO timestamp
+  updated_at: string;
+  subservices: Subservice[];
+  packages: Package[];
+}
 
 export interface IVendorServiceListResponse {
   status: boolean;
@@ -470,11 +471,22 @@ export interface IVendorServiceListResponse {
 }
 
 export interface ICreateVendorServicesResponseData {
-  orderNumber: string;
-  totalAmount: number;
-  paymentMethod: string;
-  deliveryMethod: string;
-  customerId: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  subservices: {
+    name: string;
+    image: string;
+  }[];
+  packages: {
+    name: string;
+    description: string;
+    rating: number;
+    duration: string;
+    price: number;
+    priceType: string;
+    image: string;
+  }[];
 }
 
 export interface ICreateVendorServicesResponse {
@@ -484,11 +496,22 @@ export interface ICreateVendorServicesResponse {
 }
 
 export interface ICreateServicesPayload {
-  userType: string;
-  customerId?: string;
-  totalAmount: number;
-  paymentMethod: string;
-  deliveryMethod: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  subservices: {
+    name: string;
+    image: string;
+  }[];
+  packages: {
+    name: string;
+    description: string;
+    rating: number;
+    duration: string;
+    price: number;
+    priceType: string;
+    image: string;
+  }[];
 }
 
 export interface ICreateVendorProductResponseData {
@@ -1432,7 +1455,10 @@ export type TDashboardCountResponseData = {
   activeVendors: number;
   refundsProcessed: number;
   ordersCompleted: number;
-  
+
+  totalUsers: number;
+  totalRevenue: number;
+  activeSellers: number;
 };
 
 //interface for fetch dashboard count
@@ -1554,21 +1580,6 @@ export interface IUserProfileResponse {
   data: TUserProfileResponseData;
 }
 
-// export type TIReportCountResponseData = {
-//   activeVendors: number;
-//   refundsProcessed: number;
-//   ordersCompleted: number;
-//   totalSales: number;
-// };
-// /**
-//  * This API response of all the get Customer Save Card Response on the platform
-//  */
-// export interface IReportCountResponse {
-//   status: boolean;
-//   message: string;
-//   data: TIReportCountResponseData;
-// }
-
 export type TOrderReportBookingCountResponseData = {
   orders: number;
   bookings: number;
@@ -1610,7 +1621,7 @@ export type TAdminVendorListResponseData = {
   otp: string;
   otpExpiresAt: string;
   isOtpVerified: string;
-  status:string
+  status: string;
 };
 
 /**
@@ -1660,4 +1671,143 @@ export interface IAdminCustomerListResponse {
   status: boolean;
   message: string;
   data: TAdminCustomerListResponseData[];
+}
+/**
+ * This API response of all the Vendor Recent Order List Response Data on the platform
+ */
+
+export interface IAdminRegistrationsListResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: "registered";
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: "vendor";
+  photo: string;
+  status: "inactive" | "active";
+  isVendorApproved: boolean;
+  provider: string;
+  providerId: string;
+  authToken: string;
+  refreshToken: string;
+  isSocialLogin: boolean;
+  otp: string;
+  otpExpiresAt: string;
+  isOtpVerified: boolean;
+}
+
+/**
+ * This API response of all the Vendor Recent Order List Response on the platform
+ */
+export interface IAdminRegistrationsLisResponse {
+  status: string;
+  message: string;
+  data: IAdminRegistrationsListResponseData[];
+}
+
+interface IRefundListResponseData {
+  id: string;
+  reason: string;
+  requestDate: string;
+  status: string;
+  refundMethod: string;
+  receiptUrl: string;
+  created_at: string;
+  updated_at: string;
+  customer: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+    lastName: string;
+    fullName: string;
+    storeName: string;
+    email: string;
+    phoneNumber: string;
+    businessType: string;
+    userType: string;
+    city: string;
+    country: string;
+    address: string;
+    registrationId: string;
+    businessLicense: string;
+    username: string;
+    role: string;
+    photo: string;
+    status: string;
+    isVendorApproved: boolean;
+    provider: string;
+    providerId: string;
+    authToken: string;
+    refreshToken: string;
+    isSocialLogin: boolean;
+    otp: string;
+    otpExpiresAt: string;
+    isOtpVerified: boolean;
+  };
+  product: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+    description: string;
+    sku: string;
+    price: number;
+    discount: number;
+    tax: number;
+    finalPrice: number;
+    weightDimension: string;
+    stockQuantity: number;
+    quantity: number;
+    lowStockAlert: number;
+    manageStock: boolean;
+    barcode: string;
+    weight: number;
+    length: number;
+    material: string;
+    color: string;
+    width: number;
+    height: number;
+    packagingType: string;
+    shippingCharges: number;
+    deliveryAvailable: boolean;
+    gallery: string[];
+    isApproved: boolean;
+    status: string;
+    isFeatured: boolean;
+    rating: number;
+    popularTags: string;
+    isFavorite: boolean;
+    brandName: string;
+    type: string;
+    variantPrices: string | number; // You can define this more strictly if needed
+  };
+}
+export interface IRefundListResponse {
+  status: string;
+  message: string;
+  data: IRefundListResponseData[];
+}
+export type TUploadImagesToS3Response = {
+  status: string;
+  message: string;
+  data: string[];
+};
+
+export interface IServiceDetailsResponse {
+  status: string;
+  message: string;
+  data: ICreateVendorServicesResponseData;
 }
