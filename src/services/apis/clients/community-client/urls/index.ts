@@ -249,7 +249,7 @@ export const fetchVendorGetOrderListUrl = () => "/orders/admin/all";
  * Fetches the URL to get a product from the Booking List.
  * @returns {string} API endpoint for modifying the Booking List.
  */
-export const fetchMyBookingListUrl = () => "/";
+export const fetchMyBookingListUrl = () => "/services/bookings";
 
 export const postVendorCreateAccountUrl = () => "/";
 

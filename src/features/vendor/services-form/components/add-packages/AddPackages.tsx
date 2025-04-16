@@ -28,7 +28,7 @@ export function AddPackages() {
 
   return (
     <div>
-      {packages.map((pkg) => (
+      {packages?.map((pkg) => (
         <div key={pkg.id} className="bg-white shadow-md rounded-lg p-4 mb-4">
           {/* Header Section with Title and Add/Remove Buttons */}
           <div className="flex justify-between items-center border-b pb-2 mb-4">
@@ -42,7 +42,7 @@ export function AddPackages() {
                 <FiPlus />
               </button>
               {/* Button to remove a package (only visible if more than one package exists) */}
-              {packages.length > 1 && (
+              {packages?.length > 1 && (
                 <button
                   onClick={() => removePackage(pkg.id)}
                   className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600"
@@ -62,7 +62,7 @@ export function AddPackages() {
                   className="flex flex-row items-center justify-center space-y-2 cursor-pointer"
                 >
                   {/* Show uploaded image if available, otherwise show upload icon */}
-                  {pkg.image ? (
+                  {pkg?.image ? (
                     <Image
                       src={URL.createObjectURL(pkg.image)}
                       alt="Uploaded"

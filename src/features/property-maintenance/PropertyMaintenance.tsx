@@ -26,7 +26,7 @@ export  function PropertyMaintenance() {
         Property Maintenance
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-        {services.map((service, index) => (
+        {services?.map((service, index) => (
           <div
             key={index}
             className={`relative cursor-pointer rounded-lg border-2 p-8 transition-all bg-[#fbfbfb] ${
@@ -37,7 +37,7 @@ export  function PropertyMaintenance() {
             onClick={() => setSelected(service.name)}
           >
             <Image
-              src={service.image}
+              src={service?.image}
               alt={service.name}
               width={100}
               height={100}
