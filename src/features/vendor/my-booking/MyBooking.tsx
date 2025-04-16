@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import { productData } from "@/constants";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
+import { useVendorMyBookingQuery } from "@/services";
 
 /**
  * MyBooking Component
@@ -15,55 +15,87 @@ import { VendorHeadingTitle } from "@/components";
  * - Exports filtered products as a JSON file.
  */
 export function MyBooking() {
-  const [filters, setFilters] = useState({
-    Orderid: "",
-    Customer: "",
-    category: "",
-    products: "",
-    status: "",
-    search: "",
-  });
-  const [page, setPage] = useState(1);
-  const pageSize = 5;
+ // Fetch booking data using custom hook
+ const { isError, isLoading, data } = useVendorMyBookingQuery();
 
-  const filteredProducts = useMemo(
-    () =>
-      productData.filter((product) =>
-        filters.search
-          ? product.customer
-              .toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            product.category
-              ?.toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            product.orderDate.includes(filters.search)
-          : true
-      ),
-    [filters]
-  );
-  const paginatedProducts = useMemo(
-    () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
-    [filteredProducts, page]
-  );
-  const totalPages = Math.ceil(filteredProducts.length / pageSize);
+ // Determine if fallback UI should be rendered
+ const hasNoData = !data;
+ const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFilters((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-  const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+ // State for filters and pagination
+ const [filters, setFilters] = useState({
+   orderId: "",
+   customerName: "",
+   serviceName: "",
+   orderDate: "",
+   status: "",
+   search: "",
+ });
+ const [page, setPage] = useState(1);
+ const pageSize = 5;
+
+ /**
+  * Filters the data based on search input
+  */
+ const filteredProducts = useMemo(() => {
+   if (!data) return [];
+   return data.filter((service) =>
+     filters.search
+       ? service.customerName
+           .toLowerCase()
+           .includes(filters.search.toLowerCase()) ||
+         service.serviceName
+           ?.toLowerCase()
+           .includes(filters.search.toLowerCase()) ||
+         service.orderId
+           ?.toLowerCase()
+           .includes(filters.search.toLowerCase()) ||
+         service?.orderDate?.includes(filters.search)
+       : true
+   );
+ }, [data, filters]);
+
+ /**
+  * Returns paginated data based on current page
+  */
+ const paginatedProducts = useMemo(() => {
+   return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
+ }, [filteredProducts, page]);
+
+ /**
+  * Calculates total number of pages
+  */
+ const totalPages = Math.ceil(filteredProducts.length / pageSize);
+
+ // Show loading or fallback message
+ if (shouldRenderFallback) {
+   return <p className="text-center py-10">Loading or no data available...</p>;
+ }
+
+ /**
+  * Handles change in any filter field
+  * @param e - Input change event
+  */
+ const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+   setFilters((prev) => ({
+     ...prev,
+     [e.target.name]: e.target.value,
+   }));
+ };
+
+ /**
+  * Exports the filtered products list as a JSON file
+  */
+ const handleExport = () => {
+   const dataStr = JSON.stringify(filteredProducts, null, 2);
+   const blob = new Blob([dataStr], { type: "application/json" });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href = url;
+   a.download = "products.json";
+   a.click();
+   URL.revokeObjectURL(url);
+ };
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
@@ -80,7 +112,14 @@ export function MyBooking() {
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-        <TableComponent paginatedProducts={paginatedProducts} />
+        {/* Product Table */}
+        <TableComponent
+          myBookingListProducts={paginatedProducts}
+          // MyBookingRefetch={function (): void {
+          //   throw new Error("Function not implemented.");
+          // }}
+        />
+        {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

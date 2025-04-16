@@ -43,7 +43,7 @@ export function ServiceDetails() {
                   <div className="flex flex-col">
                     <div className="flex items-center space-x-2">
                       <Image
-                        src={item.image}
+                        src={item?.image}
                         alt={item.name}
                         className="w-12 h-12 rounded"
                       />

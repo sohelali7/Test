@@ -813,10 +813,12 @@ export interface IUpdateVendorOrderListResponsePayload {
 
 export type TMyBookingListResponseData = {
   id: string;
-  name: string;
-  created_at: string;
-  updated_at: string;
-  logo: string;
+  orderId:string;
+  customerName: string;
+  serviceName: string;
+  orderDate: string;
+  status: string;
+  totalAmount: string;
 };
 
 export interface IMyBookingListResponse {
