@@ -98,6 +98,9 @@ import {
   IPostAddVendorUserResponsePayload,
   IAddVendorUserResponseData,
 
+  IUpdateBookingStatusPayload,
+  IUpdateBookingStatusResponseData,
+  IGetBookingByIdResponse,
 } from "./types";
 
 import {
@@ -184,6 +187,9 @@ import {
   fetchBookingListUrl,
   deleteServiceUrl,
   fetchServiceDetailsUrl,
+  updateBookingStatusUrl,
+  getBookingByIdUrl,
+  deleteBookingUrl,
   postCreateAddVendorUserUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
@@ -223,7 +229,7 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
 
-    return response?.data?.data;
+    return response?.data;
   };
 
   /**
@@ -249,7 +255,7 @@ export class CommunityClient extends ApiClient {
       response.data.access_token
     );
 
-    return { data: response?.data, profileData };
+    return { data: response?.data, profileData:profileData?.data };
   };
 
   /**
@@ -1514,6 +1520,42 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data?.data;
   };
+  
+     /**
+   * update customer address api url
+   */
+     public updateBookingStatus = async (id: string, payload: IUpdateBookingStatusPayload) => {
+      const response = await this.put<IUpdateBookingStatusResponseData, IUpdateBookingStatusPayload>(
+        updateBookingStatusUrl(id), // `id` is correctly passed
+        payload,
+        {
+          requiresAuth: false
+        }
+      );
+    
+      if (!response?.success) {
+        throw response?.errorData;
+      }
+    
+      return response?.data;
+    };
+
+      /**
+   * This fetches get booking by id.
+   */
+
+  public fetchBookingDetailsByIdList = async (id: string) => {
+    const response = await this.get<IGetBookingByIdResponse>(
+      getBookingByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
 
   public fetchGetRefundList = async () => {
     const response = await this.get<IRefundListResponse>(fetchRefundListUrl(), {
@@ -1593,6 +1635,18 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  public deleteBookingById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteBookingUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  }
   public postAddVendorUser = async (
     payload: IPostAddVendorUserResponsePayload
   ) => {

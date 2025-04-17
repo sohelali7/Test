@@ -37,7 +37,7 @@ export function ShoppingCartProduct({
    * @param {number} change - The change in quantity (positive or negative).
    */
 
-  const [quantities, setQuantities] = useState<{
+  const [,setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
     items?.reduce(
@@ -48,7 +48,6 @@ export function ShoppingCartProduct({
       {}
     )
   );
-  console.log("quantities:::::",quantities);
   
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
@@ -91,7 +90,6 @@ export function ShoppingCartProduct({
     removeItem(id);
     setProducts(products.filter((product) => product.id !== id));
   };
-  console.log("items>>>",items)
 
   return (
     <div>

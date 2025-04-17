@@ -14,7 +14,6 @@ interface IUpdateVendorServicesOptions {
   onErrorCallback?: (err: IApiError) => void;
 }
 
-
 export const useUpdateVendorServicesMutation = ({
   onSuccessCallback,
   onErrorCallback,

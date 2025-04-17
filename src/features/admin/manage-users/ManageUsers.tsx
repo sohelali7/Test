@@ -41,8 +41,8 @@ export const ManageUsers = () => {
      AdminCustomerListRefetch,
   } = useAdminCustomerListQuery();
 
-  const customerData = customerListData ?? [];
-  const vendorData = vendorListData ?? [];
+  const customerData = customerListData || [];
+  const vendorData = vendorListData || [];
 
   // Filtering logic
   const filteredProducts = useMemo(() => {
@@ -95,17 +95,20 @@ export const ManageUsers = () => {
 
   const selectedData =
     selectedOption === "Customer" ? customerData : vendorData;
+
   const isSelectedLoading =
     selectedOption === "Customer" ? isCustomerLoading : isVendorLoading;
+
   const isSelectedError =
     selectedOption === "Customer" ? isCustomerError : isVendorError;
+
   const hasNoData = !selectedData || selectedData.length === 0;
   const shouldRenderFallback = isSelectedLoading || isSelectedError || hasNoData;
-  console.log(shouldRenderFallback)
 
-  // if (shouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
+
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">

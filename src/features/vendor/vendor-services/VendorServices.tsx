@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorServiceListQuery } from "@/services";
+import { useRouter } from "next/navigation";
 
 /**
  * VendorServices Component
@@ -11,13 +12,17 @@ import { useVendorServiceListQuery } from "@/services";
  * pagination, and export functionality.
  */
 export function VendorServices() {
+  const route = useRouter();
   // Fetch vendor service list data
-  const { isError, isLoading, data } = useVendorServiceListQuery();
+  const { isError, isLoading, data,VendorServiceListRefetch } = useVendorServiceListQuery();
   
   // Ensure data is always an array
-  const serviceData = data ?? [];
+  const serviceData = data || []; 
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+
+
+ 
 
   // State for managing filters
   const [filters, setFilters] = useState({
@@ -41,10 +46,10 @@ export function VendorServices() {
   const filteredProducts = useMemo(() => {
     return serviceData.filter((product) =>
       filters.search
-        ? product.customer.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product.category?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product.orderDate.includes(filters.search)
+        ? product?.serviceName.toLowerCase().includes(filters.search.toLowerCase()) ||
+          product?.subservices[0]?.name?.toLowerCase().includes(filters.search.toLowerCase()) ||
+          product?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
+          product?.packages[0]?.price.includes(filters.search)
         : true
     );
   }, [serviceData, filters]);
@@ -90,6 +95,9 @@ export function VendorServices() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
+  const handleNavigate = () => {
+    route.push("/vendor/add-services");
+  };
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
@@ -100,6 +108,7 @@ export function VendorServices() {
         ]}
         showButton={true}
         buttonTitle="Add Services"
+        onClick={handleNavigate}
       />
       <div className="bg-white rounded-lg shadow-md p-5">
         <Filters
@@ -107,7 +116,7 @@ export function VendorServices() {
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-        <TableComponent paginatedProducts={paginatedProducts} />
+        <TableComponent paginatedProducts={paginatedProducts} VendorServiceListRefetch={VendorServiceListRefetch} />
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

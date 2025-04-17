@@ -7,5 +7,5 @@ import { AddServicesForm } from "@/features/vendor/services-form";
  * @returns {JSX.Element} The AddServicesForm component.
  */
 export default function AddServicesFormPage() {
-  return <AddServicesForm />;
+  return <AddServicesForm editForm={false} />;
 }

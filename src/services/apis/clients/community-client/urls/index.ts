@@ -249,7 +249,7 @@ export const fetchVendorGetOrderListUrl = () => "/orders/admin/all";
  * Fetches the URL to get a product from the Booking List.
  * @returns {string} API endpoint for modifying the Booking List.
  */
-export const fetchMyBookingListUrl = () => "/";
+export const fetchMyBookingListUrl = () => "/services/bookings";
 
 export const postVendorCreateAccountUrl = () => "/";
 
@@ -416,5 +416,19 @@ export const deleteServiceUrl = (id: string) =>
   `/services/${id}`;
 
 export const fetchServiceDetailsUrl = (id:string) => `/services/${id}`
+//update booking status api endpoint
+export const updateBookingStatusUrl = (id: string): string =>
+  `/services/bookings/${id}/status`;
+
+//get single booking by id 
+export const getBookingByIdUrl = (id: string): string =>
+  `/services/bookings/${id}`;
+
+/**
+ * Fetches the URL to  remove a product from the Vendor Inventory.
+ * @returns {string} API endpoint for modifying the Vendor Inventory.
+ */
+export const deleteBookingUrl = (id: string) =>
+  `/services/bookings/${id}`;
 
 export const postCreateAddVendorUserUrl = () => "/admin/add-user";

@@ -1,49 +1,65 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { FiPlus, FiMinus } from 'react-icons/fi';
-import { UploadCloud } from 'lucide-react';
-import Image from 'next/image';
-import { Button } from '@/components';
+import { useState, ChangeEvent } from "react";
+import { FiPlus, FiMinus } from "react-icons/fi";
+import { UploadCloud } from "lucide-react";
+import Image from "next/image";
+import { Button } from "@/components";
+import { UseFormSetValue, UseFormRegister, FieldErrors } from "react-hook-form";
+import { ICreateVendorServicesResponseData } from "@/services";
 
-export function AddPackages() {
-  /** State to manage the list of packages, each with an id and optional image */
-  const [packages, setPackages] = useState([{ id: 1, image: null }]);
+type Props = {
+  register: UseFormRegister<ICreateVendorServicesResponseData>;
+  setValue: UseFormSetValue<ICreateVendorServicesResponseData>;
+  errors: FieldErrors<ICreateVendorServicesResponseData>;
+};
 
-  /** Function to add a new package to the list */
+export function AddPackages({ register, setValue, errors }: Props) {
+  const [packages, setPackages] = useState([
+    { id: 1, image: null as File | null },
+  ]);
+
   const addPackage = () => {
     setPackages([...packages, { id: packages.length + 1, image: null }]);
   };
 
-  /** Function to remove a package by its id */
   const removePackage = (id: number) => {
-    setPackages(packages.filter(pkg => pkg.id !== id));
+    setPackages(packages.filter((pkg) => pkg.id !== id));
   };
 
-  
-  // const handleImageChange = (event, id) => {
-  //   const file = event.target.files[0];
-  //   setPackages(packages.map(pkg => (pkg.id === id ? { ...pkg, image: file } : pkg)));
-  // };
+  const handleImageChange = (
+    event: ChangeEvent<HTMLInputElement>,
+    index: number
+  ) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const newPackages = [...packages];
+      newPackages[index].image = file;
+      setPackages(newPackages);
+
+      setValue(`packages.${index}.image`, file); // Register the image in form
+    }
+  };
 
   return (
     <div>
-      {packages.map((pkg) => (
+      {packages.map((pkg, index) => (
         <div key={pkg.id} className="bg-white shadow-md rounded-lg p-4 mb-4">
-          {/* Header Section with Title and Add/Remove Buttons */}
+          {/* Header */}
           <div className="flex justify-between items-center border-b pb-2 mb-4">
             <h2 className="text-lg font-semibold">Add Package</h2>
             <div className="flex space-x-2">
-              {/* Button to add a new package */}
               <button
+                type="button"
                 onClick={addPackage}
                 className="bg-purple-500 text-white p-2 rounded-full hover:bg-purple-600"
               >
                 <FiPlus />
               </button>
               {/* Button to remove a package (only visible if more than one package exists) */}
-              {packages.length > 1 && (
+              {packages?.length > 1 && (
                 <button
+                  type="button"
                   onClick={() => removePackage(pkg.id)}
                   className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600"
                 >
@@ -53,69 +69,124 @@ export function AddPackages() {
             </div>
           </div>
 
-          {/* Image Upload Section */}
+          {/* Image Upload */}
           <div className="flex items-center justify-center w-full">
             <div className="border-2 border-dashed flex flex-col md:flex-row justify-between items-center border-gray-300 rounded-lg p-4 w-full my-4">
-              <div>
-                <label
-                  htmlFor={`imageUpload-${pkg.id}`}
-                  className="flex flex-row items-center justify-center space-y-2 cursor-pointer"
-                >
-                  {/* Show uploaded image if available, otherwise show upload icon */}
-                  {pkg.image ? (
-                    <Image
-                      src={URL.createObjectURL(pkg.image)}
-                      alt="Uploaded"
-                      className="w-20 h-20 object-cover rounded-lg"
-                    />
-                  ) : (
-                    <UploadCloud className="w-10 h-10 text-blue-500" />
-                  )}
-                  <span className="text-gray-500 text-[1rem] 2xl:text-[1.1vw] pl-4 2xl:pl-[2vw]">
-                    Drag and drop image here, or click to add (jpg, png)
-                  </span>
-                  {/* Hidden file input for image upload */}
-                  <input
-                    type="file"
-                    id={`imageUpload-${pkg.id}`}
-                    accept="image/png, image/jpeg"
-                    className="hidden"
-                    // onChange={(event) => handleImageChange(event, pkg.id)}
+              <label
+                htmlFor={`packages.${index}.image`}
+                className="flex flex-row items-center justify-center space-y-2 cursor-pointer"
+              >
+                {pkg.image ? (
+                  <Image
+                    src={URL.createObjectURL(pkg.image)}
+                    alt="Uploaded"
+                    width={80}
+                    height={80}
+                    className="rounded-lg object-cover"
                   />
-                </label>
-              </div>
-              {/* Upload Button */}
-              <div>
-                <Button customeclass='' title='Upload' variant='purple' widthClass='2xl:w-[10vw] w-[8rem]' heightClass='2xl:h-[3vw] h-[3rem]' />
-              </div>
+                ) : (
+                  <UploadCloud className="w-10 h-10 text-blue-500" />
+                )}
+                <span className="text-gray-500 text-[1rem] 2xl:text-[1.1vw] pl-4 2xl:pl-[2vw]">
+                  Drag and drop image here, or click to add (jpg, png)
+                </span>
+                <input
+                  type="file"
+                  id={`packages.${index}.image`}
+                  accept="image/png, image/jpeg"
+                  className="hidden"
+                  onChange={(e) => handleImageChange(e, index)}
+                />
+              </label>
+              <Button
+                customeclass=""
+                title="Upload"
+                variant="purple"
+                widthClass="2xl:w-[10vw] w-[8rem]"
+                heightClass="2xl:h-[3vw] h-[3rem]"
+              />
             </div>
           </div>
 
-          {/* Package Details Form */}
+          {/* Service Name */}
           <div className="mb-4">
             <label className="block text-gray-600 mb-1">Service</label>
-            <input type="text" className="w-full border rounded-lg px-3 py-2" placeholder="Service Name" />
+            <input
+              type="text"
+              {...register(`packages.${index}.name`, {
+                required: "Service name is required",
+              })}
+              className="w-full border rounded-lg px-3 py-2"
+              placeholder="Service Name"
+            />
+            {errors?.packages?.[index]?.name && (
+              <p className="text-red-500 text-sm">
+                {errors.packages[index].name?.message}
+              </p>
+            )}
           </div>
 
+          {/* Cost & Duration */}
           <div className="grid grid-cols-2 gap-4 mb-4">
-            {/* Cost Field (Read-Only) */}
             <div>
               <label className="block text-gray-600 mb-1">Cost</label>
-              <input type="text" className="w-full border rounded-lg px-3 py-2" value="$0" readOnly />
+              <input
+                type="number"
+                {...register(`packages.${index}.price`, {
+                  required: "Cost is required",
+                  pattern: {
+                    value: /^\d+(\.\d{1,2})?$/, 
+                    message: "Enter a valid cost (e.g., 100 or 100.50)",
+                  },
+                })}
+                className="w-full border rounded-lg px-3 py-2"
+                placeholder="$0"  
+              />
+              {errors?.packages?.[index]?.price?.message && (
+                <p className="text-red-500 text-sm">
+                  {errors.packages[index].price?.message}
+                </p>
+              )}
             </div>
-            {/* Duration Dropdown */}
+
             <div>
               <label className="block text-gray-600 mb-1">Duration</label>
-              <select className="w-full border rounded-lg px-3 py-2">
-                <option>Select</option>
+              <select
+                {...register(`packages.${index}.duration`, {
+                  required: "Duration is required",
+                })}
+                className="w-full border rounded-lg px-3 py-2"
+              >
+                <option value="">Select</option>
+                <option value="30min">30 Minutes</option>
+                <option value="1hr">1 Hour</option>
+                <option value="2hr">2 Hours</option>
               </select>
+              {errors?.packages?.[index]?.duration && (
+                <p className="text-red-500 text-sm">
+                  {errors.packages[index].duration?.message}
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Service Description Field */}
-          <div>
-            <label className="block text-gray-600 mb-1">Service Description</label>
-            <textarea className="w-full border rounded-lg px-3 py-2" placeholder="Details"></textarea>
+          {/* Description */}
+          <div className="mb-4">
+            <label className="block text-gray-600 mb-1">
+              Service Description
+            </label>
+            <textarea
+              {...register(`packages.${index}.description`, {
+                required: "Description is required",
+              })}
+              className="w-full border rounded-lg px-3 py-2"
+              placeholder="Details"
+            />
+            {errors?.packages?.[index]?.description && (
+              <p className="text-red-500 text-sm">
+                {errors.packages[index].description?.message}
+              </p>
+            )}
           </div>
         </div>
       ))}

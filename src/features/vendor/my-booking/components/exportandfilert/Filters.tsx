@@ -6,12 +6,12 @@ import { Button, InputField } from "@/components";
 
 interface FiltersProps {
   filters: {
-    Orderid: string;
-    Customer: string;
-    category: string;
-    products: string;
-    status: string;
-    search: string;
+    orderId: string,
+    customerName: string,
+    serviceName: string,
+    orderDate: string,
+    status: string,
+    search: string,
   };
   handleFilterChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleExport: () => void;

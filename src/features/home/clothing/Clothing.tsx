@@ -24,7 +24,7 @@ export function Clothing() {
 
   const { addItem, items, updateItemQuantity } = useCartStore();
   
-  const [quantities, setQuantities] = useState<{
+  const [,setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
     items?.reduce(
@@ -56,7 +56,7 @@ export function Clothing() {
       addItem(item);
     }
   };
-  console.log(quantities);
+ 
 
 
   const handleIncrement = (itemId: string) => {
@@ -108,14 +108,14 @@ export function Clothing() {
 
           {/* Clothing items list */}
           <div className="flex overflow-x-auto clothing-container gap-2">
-            {data.map((product, index) => (
+            {data?.map((product, index) => (
               <div
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
               > 
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
-                    src={ClothingItems[index].image}
+                    src={ClothingItems[index]?.image}
                     alt={product.name}
                     className="object-contain w-full h-full rounded-lg"
                   />

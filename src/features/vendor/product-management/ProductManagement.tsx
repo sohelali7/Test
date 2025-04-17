@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import {Filters, TableComponent } from "./components";
-import { Pagination, VendorHeadingTitle, } from "@/components";
+import { Filters, TableComponent } from "./components";
+import { Pagination, VendorHeadingTitle } from "@/components";
 import { useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 
@@ -16,12 +16,12 @@ import { useRouter } from "next/navigation";
  * - Exports filtered products as a JSON file.
  */
 export function ProductManagement() {
-  const route = useRouter()
+  const route = useRouter();
   const { isError, isLoading, data } = useProductManagementListQuery();
-    
-    const serviceData = data ?? []; // Ensure it's always an array
-    const hasNoData = serviceData.length === 0;
-    const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  const serviceData = data ?? []; // Ensure it's always an array
+  const hasNoData = !serviceData;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
 
   const [filters, setFilters] = useState({
     Orderid: "",
@@ -38,9 +38,7 @@ export function ProductManagement() {
     () =>
       serviceData.filter((product) =>
         filters.search
-          ? product.id
-              .toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
+          ? product.id.toLowerCase().includes(filters.search.toLowerCase()) ||
             product.name
               ?.toLowerCase()
               .includes(filters.search.toLowerCase()) ||
@@ -48,10 +46,10 @@ export function ProductManagement() {
             product.created_at.includes(filters.search)
           : true
       ),
-    [serviceData,filters]
+    [serviceData, filters]
   );
 
-   /**
+  /**
    * Paginates the filtered product list.
    * Ensures that only a specific number of products are displayed per page.
    */
@@ -59,12 +57,12 @@ export function ProductManagement() {
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
     [filteredProducts, page]
   );
-   // Calculate the total number of pages for pagination
+  // Calculate the total number of pages for pagination
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   /**
    * Handles changes in filter inputs and updates the state accordingly.
-   * 
+   *
    * @param {React.ChangeEvent<HTMLInputElement>} e - The event object for input change
    */
 
@@ -89,37 +87,41 @@ export function ProductManagement() {
     a.click();
     URL.revokeObjectURL(url);
   };
- const handleNavigate=()=>{
- route.push("/vendor/add-product")}
- if (!shouldRenderFallback) {
-  return <p className="text-center py-10">Loading or no data available...</p>;
-}
+  const handleNavigate = () => {
+    route.push("/vendor/add-product");
+  };
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
-       {/* Page Title and Breadcrumbs */}
+      {/* Page Title and Breadcrumbs */}
       <VendorHeadingTitle
-              title="Product Management"
-              breadcrumbs={[
-                { label: "Dashboard", href: "#" },
-                { label: "Product Management", },
-              ]}
-               showButton={true}
-              buttonTitle="Add Product"
-              onClick={handleNavigate}
-            />
-              {/* Main Content Section */}
+        title="Product Management"
+        breadcrumbs={[
+          { label: "Dashboard", href: "#" },
+          { label: "Product Management" },
+        ]}
+        showButton={true}
+        buttonTitle="Add Product"
+        onClick={handleNavigate}
+      />
+      {/* Main Content Section */}
       <div className="bg-white rounded-lg shadow-md p-5">
-         {/* Filter Component */}
+        {/* Filter Component */}
         <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-          {/* Product Table */}
-        <TableComponent paginatedProducts={paginatedProducts} VendorProductRefetch={function (): void {
-          throw new Error("Function not implemented.");
-        } }  />
-          {/* Pagination Component */}
+        {/* Product Table */}
+        <TableComponent
+          paginatedProducts={paginatedProducts}
+          VendorProductRefetch={function (): void {
+            throw new Error("Function not implemented.");
+          }}
+        />
+        {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

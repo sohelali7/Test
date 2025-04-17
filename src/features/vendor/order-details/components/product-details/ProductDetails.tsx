@@ -12,8 +12,6 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
     return null;
   }
   const vendorProductData = customerdata.orderItems;
-
-  console.log("vendorProductData", vendorProductData);
   const totalSubtotal = vendorProductData.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0

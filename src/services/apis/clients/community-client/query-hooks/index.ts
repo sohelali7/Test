@@ -68,6 +68,18 @@ export { useAdminReportCountQuery } from "./useAdminReportCountQuery";
 export { useAdminOrderReportBookingCountQuery } from "./useAdminOrderReportBookingCountQuery";
 export { useAdminVendorListQuery } from "./useAdminVendorListQuery";
 export { useAdminCustomerListQuery } from "./useAdminCustomerListQuery";
-export { useAddServiceMutation } from "./useAddServiceMutation";
+
+export { AdminDashboardCountQuery } from "./AdminDashboardCountQuery";
+export { useAdminNewRegistrationsQuery } from "./useAdminNewRegistrationsQuery";
+export { useAdminRefundQuery } from "./useAdminRefundQuery";
+export { useDeleteServiceMutation } from "./useDeleteServiceMutation";
 export { useFetchServiceDetailsQuery } from "./useFetchServiceDetailsQuery";
+//hook for update booking status
+export { useUpdateBookingStatusMutation } from "./useUpdateBookingStatusMutation";
+
+//hook for get booking by id status
+export { useVendorMyBookingByIdQuery } from "./useVendorMyBookingByIdQuery";
+export {useDeleteBookingMutation} from "./useDeleteBookingMutation"
+
+export { useAddServiceMutation } from "./useAddServiceMutation";
 export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";

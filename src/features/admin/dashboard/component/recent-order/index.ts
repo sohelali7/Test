@@ -1,1 +1,0 @@
-export {RecentOrdersList} from "./RecentOrdersList"
