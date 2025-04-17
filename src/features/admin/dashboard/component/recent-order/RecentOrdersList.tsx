@@ -11,7 +11,8 @@ import { formatDateTime } from "@/utils"; // Importing utility function to forma
 export const RecentOrdersList = () => {
   // Fetching recent orders from the API
   const { isError, isLoading, data } = useVendorGetRecentOrderQuery();
-  const productData = data ?? []; // If data is null, assign an empty array
+  // Memoize productData to avoid unnecessary recomputations
+  const productData = useMemo(() => data ?? [], [data]);
   const hasNoData = !productData; // Check if there are no orders
   const shouldRenderFallback = isLoading || isError || hasNoData; // Show fallback if loading, error, or no data
 

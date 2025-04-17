@@ -14,7 +14,7 @@ export * from "./commercial-cleaning-service"
 export * from "./property-maintenance"
 export * from "./select-frequency"
 export * from "./cleaning-services-model" 
-// export * from "./Property"
+export * from "./Property"
 export * from "./services-date"
 export * from "./service-category"
 

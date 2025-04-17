@@ -18,12 +18,12 @@ export default function VendorOrderDetailsPage() {
   const { isError, isLoading, data } = useVendorOrderDetailsQuery(id);
 
   // Ensure data is always an array
-  const hasNoData = data;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
+  const shouldRenderFallback = isLoading || isError || !data;
 
-  if (!shouldRenderFallback) {
+  if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
+
 
   return <OrderDetails data={data} />;
 }

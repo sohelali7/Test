@@ -1,5 +1,5 @@
 import { VendorHeadingTitle } from "@/components";
-import { IconRegistry, recentBooking } from "@/constants";
+import { IconRegistry } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
 import { TGetBookingByIdResponseData, useUpdateBookingStatusMutation } from "@/services";
 import { BiChevronDown } from "react-icons/bi";
