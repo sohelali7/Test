@@ -1,4 +1,6 @@
-import { AdminInventoryManagement } from "@/features"
+import { AdminInventoryManagement } from "@/features/admin";
+
+
 export default function InventoryPage() {
   return <AdminInventoryManagement/>
 }

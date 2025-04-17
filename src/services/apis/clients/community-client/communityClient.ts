@@ -68,7 +68,6 @@ import {
   IAddCustomerAccountResponse,
   IUpdateVendorProductListResponsePayload,
   IAddVendorProductListResponse,
-  
   IGetBookingDetailsResponse,
   IUpdateServicePayload,
   IUpdateServiceResponseData,
@@ -90,6 +89,15 @@ import {
   TVendorInventoryResponseData,
   IUpdateVendorInventoryResponse,
   ILoginUserResponseData,
+  IOrderReportBookingCountResponse,
+  IAdminVendorListResponse,
+  IAdminCustomerListResponse,
+  IAdminRegistrationsLisResponse,
+  IRefundListResponse,
+  IServiceDetailsResponse,
+  IPostAddVendorUserResponsePayload,
+  IAddVendorUserResponseData,
+
 } from "./types";
 
 import {
@@ -166,6 +174,17 @@ import {
   postCreateSaveCardUrl,
   fetchUserProfileUrl,
   fetchVendorOrderHistoryDetailsbyIdUrl,
+  fetchAdminReportCountUrl,
+  fetchOrderReportBookingCountUrl,
+  fetchAdminVendorListUrl,
+  fetchAdminCustomerListUrl,
+  adminDashboardCountUrl,
+  fetchAdminRegistrationsUrl,
+  fetchRefundListUrl,
+  fetchBookingListUrl,
+  deleteServiceUrl,
+  fetchServiceDetailsUrl,
+  postCreateAddVendorUserUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -192,17 +211,17 @@ export class CommunityClient extends ApiClient {
     return this.classInstance;
   };
 
-  public fetchUserProfileList = async (token:string) => {
+  public fetchUserProfileList = async (token: string) => {
     const response = await this.get<ILoginUserResponseData>(
       fetchUserProfileUrl(),
       {
-        accessToken:token,
+        accessToken: token,
         requiresAuth: false,
       }
     );
     if (!response?.success) {
       throw response?.errorData;
-    }   
+    }
 
     return response?.data?.data;
   };
@@ -226,11 +245,12 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.error;
     }
-     const profileData = await this.fetchUserProfileList(response.data.access_token);
+    const profileData = await this.fetchUserProfileList(
+      response.data.access_token
+    );
 
-     return {data:response?.data,profileData}
-    
-    };
+    return { data: response?.data, profileData };
+  };
 
   /**
    * This fetches the list of category on the Asrae Marketplace.
@@ -775,7 +795,7 @@ export class CommunityClient extends ApiClient {
     payload: IVendorInventoryResponsePayload
   ) => {
     const response = await this.post<
-    TVendorInventoryResponseData,
+      TVendorInventoryResponseData,
       IVendorInventoryResponsePayload
     >(postVendorInventoryUrl(), payload, {
       requiresAuth: true,
@@ -805,8 +825,8 @@ export class CommunityClient extends ApiClient {
     payload,
   }: IUpdateInventoryResponsePayload) => {
     const response = await this.put<
-    IUpdateVendorInventoryResponse,
-    IVendorInventoryResponsePayload
+      IUpdateVendorInventoryResponse,
+      IVendorInventoryResponsePayload
     >(putVendorInventoryUrl(id), payload, {
       requiresAuth: false,
     });
@@ -1296,17 +1316,16 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-    if (!response?.success)
-      {
+    if (!response?.success) {
       throw response?.errorData;
-  }
-  return response?.data?.data;
+    }
+    return response?.data?.data;
   };
 
   /**
    * This fetches the list of Address List on the Asrae Marketplace.
    */
-  
+
   public fetchAddressList = async () => {
     const response = await this.get<ICustomerAddressResponse>(
       fetchAddressListUrl(),
@@ -1334,7 +1353,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-  }
+  };
   /**
    * This delete all the previously raised for customer save Card .
    */
@@ -1368,30 +1387,28 @@ export class CommunityClient extends ApiClient {
     return response?.data.data;
   };
 
-
-       /**
+  /**
    * add customer address api url
    */
-       public postCreateAddress = async (payload: ICreateAddressPayload) => {
-        const response = await this.post<
-        ICreateAddressResponseData,
-          ICreateAddressPayload
-        >(postCreateAddressUrl(), payload, {
-          requiresAuth: false,
-        });
-    
-        if (!response?.success) {
-          throw response?.errorData;
-        }
-        return response?.data;
-      };
+  public postCreateAddress = async (payload: ICreateAddressPayload) => {
+    const response = await this.post<
+      ICreateAddressResponseData,
+      ICreateAddressPayload
+    >(postCreateAddressUrl(), payload, {
+      requiresAuth: false,
+    });
 
-      
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
   public postCreateSaveCard = async (
     payload: IPostCustomerSaveCardResponsePayload
   ) => {
     const response = await this.post<
-    ICustomerSaveCardResponseData,
+      ICustomerSaveCardResponseData,
       IPostCustomerSaveCardResponsePayload
     >(postCreateSaveCardUrl(), payload, {
       requiresAuth: false,
@@ -1403,29 +1420,32 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-     /**
+  /**
    * update customer address api url
    */
-     public updateAddress = async (id: string, payload: IUpdateAddressPayload) => {
-      const response = await this.put<IUpdateAddressResponseData, IUpdateAddressPayload>(
-        updateAddressUrl(id), // `id` is correctly passed
-        payload,
-        {
-          requiresAuth: false
-        }
-      );
-    
-      if (!response?.success) {
-        throw response?.errorData;
+  public updateAddress = async (id: string, payload: IUpdateAddressPayload) => {
+    const response = await this.put<
+      IUpdateAddressResponseData,
+      IUpdateAddressPayload
+    >(
+      updateAddressUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
       }
-    
-      return response?.data;
-    };
+    );
 
-      /**
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
    * This fetches the list of dashboard count on the Asrae Marketplace.
    */
-  
+
   public fetchDashboardCount = async () => {
     const response = await this.get<IDashboardCountResponse>(
       fetchDashboardCountUrl(),
@@ -1438,10 +1458,157 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data?.data;
   };
+  ////////////////////admin///////////////////////////////////////
+  public adminDashboardCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      adminDashboardCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
 
+  public fetchAdminReportCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      fetchAdminReportCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
 
+  /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+  public fetchRegistrationsList = async () => {
+    const response = await this.get<IAdminRegistrationsLisResponse>(
+      fetchAdminRegistrationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminOrderReportBookingCount = async () => {
+    const response = await this.get<IOrderReportBookingCountResponse>(
+      fetchOrderReportBookingCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchGetRefundList = async () => {
+    const response = await this.get<IRefundListResponse>(fetchRefundListUrl(), {
+      requiresAuth: false,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminVendorList = async () => {
+    const response = await this.get<IAdminVendorListResponse>(
+      fetchAdminVendorListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminCustomerList = async () => {
+    const response = await this.get<IAdminCustomerListResponse>(
+      fetchAdminCustomerListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+  };
+
+  public fetchGetBookingList = async () => {
+    const response = await this.get<IVendorGetOrderListResponse>(
+      fetchBookingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public deleteServiceById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteServiceUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchServiceDetails = async (id: string) => {
+    const response = await this.get<IServiceDetailsResponse>(
+      fetchServiceDetailsUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postAddVendorUser = async (
+    payload: IPostAddVendorUserResponsePayload
+  ) => {
+    const response = await this.post<
+      IAddVendorUserResponseData,
+      IPostAddVendorUserResponsePayload
+    >(postCreateAddVendorUserUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
 }
-
 /**
  * This creates a new instance of the class. is th base Axios API client Class
  * wrapper for All User Accounts identity related requests like login, logout,

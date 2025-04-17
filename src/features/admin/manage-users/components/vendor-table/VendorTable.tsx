@@ -3,22 +3,23 @@ import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
 import {
   IDeleteProductResponse,
-  TVendorInventoryResponseData,
+  TAdminVendorListResponseData,
   useDeleteInventoryMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { formatDate } from "@/services/apis/helpers";
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: TVendorInventoryResponseData[];
-  VendorInventoryRefetch: () => void;
+  paginatedProducts: TAdminVendorListResponseData[];
+  AdminVendorListRefetch: () => void;
 }
 
 export function VendorTable({
   paginatedProducts,
-  VendorInventoryRefetch,
+  AdminVendorListRefetch,
 }: TableProps) {
  const route =useRouter()
 
@@ -27,7 +28,7 @@ export function VendorTable({
   };
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
-    VendorInventoryRefetch();
+    AdminVendorListRefetch();
    
   };
 
@@ -43,51 +44,42 @@ export function VendorTable({
     const handleUpdateForm=(id: string)=>{
       route.push(`/vendor/add-inventory/${id}`)
     }
-
+  
   return (
     <Table
       headerStyles={{
-        "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Category": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Supplier": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Id": "min-w-[25rem] 2xl:min-w-[8vw]",
+        "Seller Name": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Email": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Mobile": "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Created": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
-        "Product ID",
-        "Product Name",
-        "Category",
-        "Quantity",
-        "Unit Price",
-        "Total Value",
-        "Supplier",
+        "Id",
+        "Seller Name",
+        "Email",
+        "Mobile",
+        "Created",
         "Status",
         "Action",
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        console.log(item.id)
         switch (header) {
-          case "Product ID":
+          case "Id":
             return item.id;
-          case "Product Name":
-            return item.productName;
-          case "Category":
-            return item.category?.name;
-          case "Quantity":
-            return item.stockQuantity;
-          case "Unit Price":
-            return `AED ${(+item.unitPrice || 0).toFixed(2)}`;
-          case "Total Value":
-            return `AED ${(+item.totalValue || 0).toFixed(2)}`;
-          case "Supplier":
-            // If supplier is an object, extract the name or stringify it
-            return typeof item.supplier === "object"
-              ? item.supplier || "-"
-              : item.supplier;
+          case "Seller Name":
+            return item.name;
+          case "Email":
+            return item.email;
+          case "Mobile":
+            return item.phoneNumber;
+          case "Created":
+            return formatDate(item.created_at);
+        
           case "Status":
             return (
               <span

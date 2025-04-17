@@ -7,13 +7,14 @@ import {
   VendorHeadingTitle,
   VendorTablePagination,
 } from "@/components"; // Importing custom table components
-import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
+import { IoEyeOutline } from "react-icons/io5"; 
 import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
+import { useRouter } from "next/navigation";
 
 //services constant data
 const servicesData = [
   {
-    id: "ID02012",
+    id: "ID020120",
     service: "Regular House Cleaning",
     category: "Residential Cleaning",
     subServices: 2,
@@ -65,7 +66,8 @@ const servicesData = [
 ];
 
 // Component: Displays recent orders in a table format
-export const Services = () => {
+export const AdminServices = () => {
+  const route = useRouter();
   // State for filtering table data
   const [filters, setFilters] = useState({ search: "" });
 
@@ -119,6 +121,9 @@ export const Services = () => {
     a.click();
     URL.revokeObjectURL(url);
   };
+  const handleNavigate = () => {
+    route.push("/admin/add-product");
+  };
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
@@ -143,7 +148,6 @@ export const Services = () => {
       </div>
       {/* //service table */}
       <div className="bg-white rounded-lg shadow-md p-5 mt-5">
-        
         {/* Table Filters (Search, Export, etc.) */}
         <TableFilterButton
           filters={filters}
@@ -209,7 +213,10 @@ export const Services = () => {
                     {/* View Order Button */}
                     <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                     {/* Edit Order Button */}
-                    <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                    <FiEdit
+                      onChange={handleNavigate}
+                      className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                    />
                   </div>
                 );
               default:
