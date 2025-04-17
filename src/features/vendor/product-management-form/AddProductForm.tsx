@@ -186,6 +186,7 @@ export function AddProductForm() {
     console.log(error);
   };
 
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { isPending, onCreateProduct } = useVendorCreateProductMutation({
     onSuccessCallback: handleCreateSupportSuccessCallback,
     onErrorCallback: handleCreateSupportErrorCallback,

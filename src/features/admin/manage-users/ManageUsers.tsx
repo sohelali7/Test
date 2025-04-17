@@ -1,16 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
 import { CustomerTable, Pagination, VendorTable } from "./components";
-import {
-  Button,
-  TableFilterButton,
-  VendorHeadingTitle,
-} from "@/components";
+import { Button, TableFilterButton, VendorHeadingTitle } from "@/components";
 import { useRouter } from "next/navigation";
-import {
-  useAdminCustomerListQuery,
-  useAdminVendorListQuery,
-} from "@/services";
+import { useAdminCustomerListQuery, useAdminVendorListQuery } from "@/services";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -31,14 +24,14 @@ export const ManageUsers = () => {
     isError: isVendorError,
     isLoading: isVendorLoading,
     data: vendorListData,
-     AdminVendorListRefetch
+    AdminVendorListRefetch,
   } = useAdminVendorListQuery();
 
   const {
     isError: isCustomerError,
     isLoading: isCustomerLoading,
     data: customerListData,
-     AdminCustomerListRefetch,
+    AdminCustomerListRefetch,
   } = useAdminCustomerListQuery();
 
   const customerData = customerListData || [];
@@ -51,7 +44,9 @@ export const ManageUsers = () => {
 
     return dataToFilter.filter((product) =>
       filters.search
-        ? product.fullName?.toLowerCase().includes(filters.search.toLowerCase()) ||
+        ? product.fullName
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
           (selectedOption === "Vendor" &&
             product.email?.toLowerCase().includes(filters.search.toLowerCase()))
@@ -102,13 +97,14 @@ export const ManageUsers = () => {
   const isSelectedError =
     selectedOption === "Customer" ? isCustomerError : isVendorError;
 
-  const hasNoData = !selectedData || selectedData.length === 0;
-  const shouldRenderFallback = isSelectedLoading || isSelectedError || hasNoData;
+  const hasNoData = !selectedData;
+  const shouldRenderFallback =
+    isSelectedLoading || isSelectedError || hasNoData;
+  console.log(shouldRenderFallback);
 
-
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
@@ -132,7 +128,7 @@ export const ManageUsers = () => {
           <Button
             customeclass=""
             variant="purple"
-            title={selectedOption === "Customer" ? "Add Product":"Add vendor"}
+            title={selectedOption === "Customer" ? "Add Product" : "Add vendor"}
             onClick={handleNavigate}
           />
         </div>

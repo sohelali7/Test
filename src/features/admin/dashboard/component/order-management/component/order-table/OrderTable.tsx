@@ -3,7 +3,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import {
   IDeleteProductResponse,
   TVendorOrderListResponseData,
-  useDeleteInventoryMutation,
+  useDeleteOrderMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
@@ -21,7 +21,7 @@ export function OrderTable({ paginatedProducts, RefetchGetOrder }: TableProps) {
   const router = useRouter();
 
   const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id);
+    onDeleteOrder(id);
   };
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
@@ -32,14 +32,13 @@ export function OrderTable({ paginatedProducts, RefetchGetOrder }: TableProps) {
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteInventory } =
-    useDeleteInventoryMutation({
-      onSuccessCallback: handleDeleteSuccessCallback,
-      onErrorCallback: handleDeleteErrorCallback,
-    });
-    const handleNavigate = (id: string) => {
-      router.push(`/admin/orders/${id}`);
-    };
+  const { isPending: productDelete, onDeleteOrder } = useDeleteOrderMutation({
+    onSuccessCallback: handleDeleteSuccessCallback,
+    onErrorCallback: handleDeleteErrorCallback,
+  });
+  const handleNavigate = (id: string) => {
+    router.push(`/admin/orders/${id}`);
+  };
 
   return (
     <Table
@@ -117,8 +116,8 @@ export function OrderTable({ paginatedProducts, RefetchGetOrder }: TableProps) {
                 >
                   <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </div>
- 
-                <button 
+
+                <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >

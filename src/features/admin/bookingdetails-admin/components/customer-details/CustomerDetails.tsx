@@ -1,21 +1,49 @@
+"use client";
+
+import { useState } from "react";
 import { IconRegistry } from "@/constants";
-import { WhiteSuccessIcon } from "@/features/icons";
 import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 import { formatDateTime } from "@/utils";
+import { HiOutlineUserAdd } from "react-icons/hi";
+import { ModalCard } from "@/components";
+import { DropdownModalContent } from "../dropdown-Modal-Content";
 
 interface CustomerDetailsProps {
   customerdata: TVendorgetOrderHistroyDetailResponseData;
 }
 
-// Customer details component
 export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
+  // State for modal visibility
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  // State to store selected staff from dropdown
+  const [selectedStaff, setSelectedStaff] = useState("");
+
+  // Open modal
+  const handleAssignClick = () => {
+    setIsModalOpen(true);
+  };
+
+  // Close modal and reset selection
+  const handleCancel = () => {
+    setIsModalOpen(false);
+    setSelectedStaff("");
+  };
+
+  // Handle assign logic (you can call API here)
+  const handleAssign = () => {
+    console.log("Assigned to:", selectedStaff);
+    // TODO: call API to assign order to selected staff
+    setIsModalOpen(false);
+  };
+
+  // Return if no data
   if (!customerdata) return <div>No customer details available</div>;
 
   return (
     <section>
-      {/* Order details */}
+      {/* Main card container */}
       <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] xl:gap-[10rem] 2xl:gap-[10vw] items-baseline">
-        {/* Customer info */}
+        {/* Left: Customer Info */}
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}
@@ -23,30 +51,41 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
               {customerdata?.orderItems[0].vendorId.name || "N/A"}
             </span>
           </h2>
+
+          {/* Email */}
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
-            <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]"/>
+            <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
             {customerdata?.orderItems[0].vendorId.email || "N/A"}
           </p>
+
+          {/* Phone */}
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
             <IconRegistry.DashboardCallIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
             {customerdata?.orderItems[0].vendorId.phoneNumber || "N/A"}
           </p>
+
+          {/* Address */}
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw] w-full md:w-[80%]">
             <IconRegistry.DashboardLocationIcon customSize="w-[1.8rem] 2xl:w-[2.1vw]" />
             {customerdata?.orderItems[0].vendorId.address || "N/A"}
           </p>
         </div>
 
-        {/* Order details */}
+        {/* Right: Order Info & Assign Button */}
         <div className="flex flex-col gap-[0.5rem] 2xl:gap-[0.5vw] items-center md:items-start">
+          {/* Order Date */}
           <h2 className="text-center font-light text-[1rem] 2xl:text-[1.1vw]">
-            Order Date:
+            Order Date:{" "}
             <span className="font-semibold">
-              Placed on:
-              {formatDateTime(customerdata?.orderItems[0].vendorId.created_at, "date") || "N/A"}
-              
+              Placed on:{" "}
+              {formatDateTime(
+                customerdata?.orderItems[0].vendorId.created_at,
+                "date"
+              ) || "N/A"}
             </span>
           </h2>
+
+          {/* Price */}
           <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">
             AED {customerdata?.orderItems[0].price || "N/A"}
           </p>
@@ -54,27 +93,36 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             Total Amount
           </p>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col gap-2 mt-2 w-[14rem] 2xl:w-[15vw]">
-            <div className="backdrop-blur-sm bg-red-100 text-white py-2 px-4 2xl:py-[0.7vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2 2xl:gap-[0.5vw]">
-              <span className="bg-red-100 p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
-                <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw] 2xl:h-[1vw]" />
-              </span>
-              <span className="text-cardGreen font-semibold text-[1rem] 2xl:text-[1.2vw]">
-                Mark as Processed
-              </span>
-            </div>
-             {/* <button className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2">
+          {/* Assign Order Button */}
+          <div>
+            <button
+              onClick={handleAssignClick}
+              className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
+            >
               <span className="p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
-                <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
+                <HiOutlineUserAdd className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
               </span>
               <span className="text-lightRed font-semibold text-[1rem] 2xl:text-[1.2vw]">
-                Cancel Order
-              </span>
-            </button> */}
+                Assign Order
+              </span> 
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Modal Component */}
+      <ModalCard
+        isOpen={isModalOpen}
+        onClose={handleCancel}
+        title="Assign Order"
+      >
+        <DropdownModalContent
+          selected={selectedStaff}
+          onChange={setSelectedStaff}
+          onCancel={handleCancel}
+          onConfirm={handleAssign}
+        />
+      </ModalCard>
     </section>
   );
 };

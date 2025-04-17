@@ -4,13 +4,13 @@ import { MdDeleteOutline } from "react-icons/md";
 import {
   IDeleteProductResponse,
   TMyBookingListResponseData,
-  useDeleteInventoryMutation,
+  useDeleteBookingMutation,
 } from "@/services";
-import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { IoEyeOutline } from "react-icons/io5";
 import { formatDate } from "@/services/apis/helpers";
+import { IApiError } from "@/utils";
 
 // Define prop types for the BookingTable component
 interface TableProps {
@@ -21,13 +21,14 @@ interface TableProps {
 // BookingTable component definition
 export function BookingTable({
   paginatedProducts,
-  AdminCustomerListRefetch,
-}: TableProps) {
+   AdminCustomerListRefetch,
+}:
+TableProps) {
   const route = useRouter(); // Hook for navigation
 
   // Delete handler that calls the mutation
   const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id); // Trigger delete mutation
+    onDeleteBooking(id); // Trigger delete mutation
   };
 
   // Callback when delete is successful
@@ -42,8 +43,8 @@ export function BookingTable({
   };
 
   // Use mutation hook with success and error callbacks
-  const { isPending: productDelete, onDeleteInventory } =
-    useDeleteInventoryMutation({
+  const { isPending: productDelete, onDeleteBooking } =
+  useDeleteBookingMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
@@ -81,7 +82,7 @@ export function BookingTable({
       renderCell={(item, header) => {
         switch (header) {
           case "Order Id":
-            return item?.id;
+            return item?.orderId;
           case "Customer":
             return item?.customerName;
           case "Service":

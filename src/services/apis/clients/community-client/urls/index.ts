@@ -432,4 +432,11 @@ export const getBookingByIdUrl = (id: string): string =>
 export const deleteBookingUrl = (id: string) =>
   `/services/bookings/${id}`;
 
+/**
+ * Fetches the URL to  remove a product from the Vendor Inventory.
+ * @returns {string} API endpoint for modifying the Vendor Inventory.
+ */
+export const deleteOrderUrl = (id: string) =>
+  `/orders/${id}`;
+
 export const postCreateAddVendorUserUrl = () => "/admin/add-user";

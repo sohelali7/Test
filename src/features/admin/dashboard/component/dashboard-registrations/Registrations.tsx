@@ -1,9 +1,9 @@
 "use client";
 
-import { FaCheckSquare } from "react-icons/fa";
-import { FaSquareXmark } from "react-icons/fa6";
 import { Table } from "@/components";
 import { useAdminNewRegistrationsQuery } from "@/services";
+import { RxCross2 } from "react-icons/rx";
+import { WhiteSuccessIcon } from "@/features/icons";
 
 // DashboardCount component: Displays a table of recent vendor orders
 export function Registrations() {
@@ -39,18 +39,18 @@ export function Registrations() {
       <div className="h-[20rem] overflow-y-auto pr-2 scroll-smooth">
         <Table
           headerStyles={{
-            "Id": "min-w-[8rem] 2xl:min-w-[8vw]",
+            Id: "min-w-[8rem] 2xl:min-w-[8vw]",
             "Seller Name": "min-w-[10rem] 2xl:min-w-[15vw]",
             "Store Name": "min-w-[10rem] 2xl:min-w-[15vw]",
-            "Email": "min-w-[10rem] 2xl:min-w-[10vw]",
-            "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+            Email: "min-w-[10rem] 2xl:min-w-[10vw]",
+            Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
           headers={["Id", "Seller Name", "Store Name", "Email", "Action"]}
           data={productData}
           renderCell={(item, header) => {
             switch (header) {
               case "Id":
-                return item.id;
+                return item.userId;
               case "Seller Name":
                 return item?.name;
               case "Store Name":
@@ -60,8 +60,12 @@ export function Registrations() {
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
-                    <FaSquareXmark  className="cursor-pointer  text-red-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                    <FaCheckSquare  className="cursor-pointer text-green-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                    <div className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center">
+                      <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
+                    </div>
+                    <div className="cursor-pointer bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center">
+                      <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
+                    </div>
                   </div>
                 );
               default:

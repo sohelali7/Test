@@ -1,6 +1,7 @@
 // Import custom Table component and required dependencies
 import { Table } from "@/components";
 import { TMyBookingListResponseData } from "@/services"; // Type for booking list data
+import { formatDate } from "@/services/apis/helpers";
 import { useRouter } from "next/navigation"; // For client-side navigation
 import { IoEyeOutline } from "react-icons/io5"; // Eye icon for view action
 
@@ -50,16 +51,12 @@ export function TableComponent({ myBookingListProducts }: TableProps) {
         switch (header) {
           case "Order ID":
             return item?.orderId;
-
           case "Customer":
             return item?.customerName;
-
           case "Service":
             return item?.serviceName;
-
           case "Order Date":
-            return item?.orderDate;
-
+            return formatDate(item?.orderDate)
           case "Status":
             return (
               <span
@@ -74,10 +71,8 @@ export function TableComponent({ myBookingListProducts }: TableProps) {
                 {item?.status}
               </span>
             );
-
           case "Total":
             return item?.totalAmount;
-
           case "Action":
             return (
               <IoEyeOutline

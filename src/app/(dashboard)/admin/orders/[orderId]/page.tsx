@@ -1,7 +1,7 @@
 "use client";
 
-import { OrderDetails } from "@/features";
-import { useVendorOrderDetailsQuery } from "@/services";
+import { AdminOrderDetails } from "@/features/admin";
+import { TVendorgetOrderHistroyDetailResponseData, useVendorOrderDetailsQuery } from "@/services";
 import { useParams } from "next/navigation";
 
 /**
@@ -18,12 +18,13 @@ export default function VendorOrderDetailsPage() {
   const { isError, isLoading, data } = useVendorOrderDetailsQuery(id);
 
   // Ensure data is always an array
-  const hasNoData = data;
+  const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  if (!shouldRenderFallback) {
+  if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-  return <OrderDetails data={data} />;
+  return <AdminOrderDetails data={data as TVendorgetOrderHistroyDetailResponseData} />;
+
 }

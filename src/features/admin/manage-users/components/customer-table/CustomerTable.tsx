@@ -1,15 +1,15 @@
 import { Table } from "@/components";
-import { MdDeleteOutline } from "react-icons/md";
+// import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
 import {
-  IDeleteProductResponse,
+  // IDeleteProductResponse,
   TAdminCustomerListResponseData,
-  
-  useDeleteInventoryMutation,
+
+  // useDeleteInventoryMutation,
 } from "@/services";
-import { IApiError } from "@/utils";
+// import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import { formatDate } from "@/services/apis/helpers";
 
 // Define Table Props with Product Type
@@ -20,27 +20,27 @@ interface TableProps {
 
 export function CustomerTable({
   paginatedProducts,
-  AdminCustomerListRefetch,
-}: TableProps) {
+}: // AdminCustomerListRefetch,
+TableProps) {
   const route = useRouter();
 
-  const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id);
-  };
-  const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
-    AdminCustomerListRefetch();
-  };
+  // const handleDeleteProduct = (id: string) => {
+  //   onDeleteInventory(id);
+  // };
+  // const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
+  //   toast.success(data.message);
+  //   AdminCustomerListRefetch();
+  // };
 
-  const handleDeleteErrorCallback = (error: IApiError) => {
-    toast.error(error.message);
-  };
+  // const handleDeleteErrorCallback = (error: IApiError) => {
+  //   toast.error(error.message);
+  // };
 
-  const { isPending: productDelete, onDeleteInventory } =
-    useDeleteInventoryMutation({
-      onSuccessCallback: handleDeleteSuccessCallback,
-      onErrorCallback: handleDeleteErrorCallback,
-    });
+  // const { isPending: productDelete, onDeleteInventory } =
+  //   useDeleteInventoryMutation({
+  //     onSuccessCallback: handleDeleteSuccessCallback,
+  //     onErrorCallback: handleDeleteErrorCallback,
+  //   });
   const handleUpdateForm = (id: string) => {
     route.push(`/vendor/add-inventory/${id}`);
   };
@@ -82,7 +82,7 @@ export function CustomerTable({
             return item.phoneNumber;
           case "Created":
             return formatDate(item.created_at);
-        
+
           case "Status":
             return (
               <span
@@ -104,12 +104,12 @@ export function CustomerTable({
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
 
-                <button
+                {/* <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                </button>
+                </button> */}
               </div>
             );
         }

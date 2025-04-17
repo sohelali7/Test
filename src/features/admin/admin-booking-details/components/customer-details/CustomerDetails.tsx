@@ -67,7 +67,7 @@ export const CustomerDetails = () => {
             {recentBooking.amount}
           </p>
           <p className="font-light text-[1rem] 2xl:text-[1.1vw]">
-            Total Amount
+            Total Amounttt
           </p>
 
           {/* Action Buttons */}

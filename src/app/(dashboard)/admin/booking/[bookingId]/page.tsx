@@ -1,6 +1,6 @@
 "use client";
 
-import { BookingDetails } from "@/features";
+import { BookingDetails } from "@/features/admin";
 import { useVendorMyBookingByIdQuery } from "@/services";
 import { useParams } from "next/navigation";
 

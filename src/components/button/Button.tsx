@@ -16,7 +16,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     | "purple" // Added purple variant
     | "CustomBtn"
     | "white"
-    | "skyBlue";
+    | "skyBlue"
+    | "btnbackgroundpurple";
   // |"CustomBtn-outline";
   isLoading?: boolean;
   title?: string; // Button label text
@@ -61,9 +62,11 @@ export const Button: React.FC<ButtonProps> = ({
     "teal-outline": "border border-teal-500 text-teal-500 hover:bg-teal-500  ",
     "white-outline": "border border-white text-white hover:text-teal-500",
     purple: "bg-purple-500 text-white hover:bg-purple-600",
+    btnbackgroundpurple: "bg-purple-200 text-purple-500 hover:bg-purple-300",
     skyBlue: "bg-skyBlue text-white hover:bg-skyBlue",
     white: "bg-white text-customLightPurple ",
-    CustomBtn: "bg-white border border-gray-300 text-gray-700 hover:border-gray-500 ",
+    CustomBtn:
+      "bg-white border border-gray-300 text-gray-700 hover:border-gray-500 ",
   };
 
   return (
