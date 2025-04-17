@@ -21,11 +21,10 @@ export function Table<T>({
   headerStyles,
   sortable = [],
   variant = "normal",
-  columnKeyMap={},
+  columnKeyMap = {},
 }: ITableProps<T>): JSX.Element {
   const [sortedColumn, setSortedColumn] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
- 
 
   const sortedData = useMemo(() => {
     if (!sortedColumn) return [...data];
@@ -60,7 +59,7 @@ export function Table<T>({
 
       return 0;
     });
-  }, [data, sortedColumn, sortOrder,columnKeyMap]);
+  }, [data, sortedColumn, sortOrder, columnKeyMap]);
 
   const handleSort = (header: string) => {
     if (!columnKeyMap[header]) return;
