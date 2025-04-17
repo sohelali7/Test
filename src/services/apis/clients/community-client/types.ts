@@ -1574,10 +1574,29 @@ export interface IUserProfileResponse {
   message: string;
   data: TUserProfileResponseData;
 }
+
 export interface IUserProfileResponse {
   status: boolean;
   message: string;
   data: TUserProfileResponseData;
+}
+
+export interface IAddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+}
+
+export interface ISubService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
 }
 
 export type TOrderReportBookingCountResponseData = {
@@ -1676,6 +1695,34 @@ export interface IAdminCustomerListResponse {
  * This API response of all the Vendor Recent Order List Response Data on the platform
  */
 
+export interface IAdminRegistrationsListResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+}
+
+export interface IPackage {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: "flat" | "per_hour" | string;
+  image: string;
+}
+
+//interface for get booking 
+export interface IGetBookingByIdResponse {
+  status: string;
+  message: string;
+  data: TGetBookingByIdResponseData;
+}
+ 
 export interface IAdminRegistrationsListResponseData {
   id: string;
   created_at: string;

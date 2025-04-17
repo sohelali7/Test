@@ -20,7 +20,6 @@ export function BookingDetails({
         data={data}
         VendorMyBookingByIdRefetch={VendorMyBookingByIdRefetch}
       />
-
       {/* Service details section */}
       <ServiceDetails data={data} />
 

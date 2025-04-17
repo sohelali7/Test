@@ -19,10 +19,11 @@ export function MyBooking() {
  // Fetch booking data using custom hook
  const { isError, isLoading, data,RefetchMyBooking } = useVendorMyBookingQuery();
 
- // Determine if fallback UI should be rendered
- const hasNoData = !data;
- const shouldRenderFallback = isLoading || isError || hasNoData;
-
+  // Memoize the productData to prevent unnecessary recalculations
+  const productData = useMemo(() => data ?? [], [data]);
+  const hasNoData = !productData;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  
  // State for filters and pagination
  const [filters, setFilters] = useState({
    orderId: "",

@@ -97,7 +97,6 @@ import {
   IServiceDetailsResponse,
   IPostAddVendorUserResponsePayload,
   IAddVendorUserResponseData,
-
   IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
   IGetBookingByIdResponse,
@@ -1540,9 +1539,7 @@ export class CommunityClient extends ApiClient {
       return response?.data;
     };
 
-      /**
-   * This fetches get booking by id.
-   */
+
 
   public fetchBookingDetailsByIdList = async (id: string) => {
     const response = await this.get<IGetBookingByIdResponse>(
