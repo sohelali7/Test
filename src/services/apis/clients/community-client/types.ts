@@ -1826,33 +1826,13 @@ export interface IAddVendorUserResponseData {
  * This API response Payload of  Data on the platform
  */
 export interface IPostAddVendorUserResponsePayload {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  lastName: string;
   fullName: string;
   storeName: string;
   email: string;
   phoneNumber: string;
-  businessType: string;
-  userType: string;
-  city: string;
-  country: string;
   address: string;
-  registrationId: string;
-  businessLicense: string;
-  username: string;
-  role: string;
   photo: string;
   status: string;
-  isVendorApproved: boolean;
-  provider: string;
-  providerId: string;
-  authToken: string;
-  refreshToken: string;
-  isSocialLogin: boolean;
-  otp: string;
-  otpExpiresAt: string;
-  isOtpVerified: boolean;
+  password: string;
+  confirmPassword:string
 }
