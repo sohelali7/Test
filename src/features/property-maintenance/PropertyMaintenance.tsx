@@ -3,9 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { services } from "@/constants/property-maintenance";
-
-
-
+import { useSearchParams } from "next/navigation";
+import { useFetchServiceDetailsQuery } from "@/services";
 
 /**
  * PropertyMaintenance Component
@@ -15,12 +14,12 @@ import { services } from "@/constants/property-maintenance";
  *
  * @returns {JSX.Element} A React functional component rendering the list of property maintenance services.
  */
-
 export  function PropertyMaintenance() {
   const [selected, setSelected] = useState<string | null>(null);
-
+  const paramId = useSearchParams().get("id") as string
+  const {data} = useFetchServiceDetailsQuery(paramId)
+  console.log("data::",data)
   return (
-    
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <h2 className="text-center text-[1rem] 2xl:text-[1.2vw] font-semibold mb-6">
         Property Maintenance

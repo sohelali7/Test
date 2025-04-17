@@ -1,4 +1,5 @@
-import { Services } from "@/features"
+import { AdminServices } from "@/features";
+
 export default function ServicesPage() {
-  return <Services/>
+  return <AdminServices/>
 }

@@ -35,27 +35,27 @@ export function Services() {
         />
 
         {/* {shouldRenderFallback ? null : ( */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
           {services.map((tab) => {
                     const Icon = tab.icon;
                     return (
                       <div
                         key={tab.name}
                         onClick={() => setActiveTab(tab.name)}
-                        className={`flex flex-col items-center p-[1.3rem] md:p-[2.5rem] rounded-2xl transition-all space-y-2 shadow-md ${
+                        className={`flex flex-col items-center p-[1.3rem] xl:p-[2.5rem] 2xl:p-[3vw] rounded-2xl transition-all space-y-2 shadow-md ${
                           activeTab === tab.name
                             ? "border border-purple-500 bg-purple-50 text-purple-700"
                             : "bg-[#FBF9FC] text-black"
                         }`}
                       >
-                        <div className="bg-white p-[1rem] shadow-lg rounded-md ">
+                        <div className="bg-white p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md ">
                         <Icon 
-                          customSize="text-2xl mb-1 w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
+                          customSize="text-2xl mb-1 w-[7rem] h-[5rem] 2xl:w-[11vw] 2xl:h-[6vw]"
                           stroke={activeTab === tab.name ? "purple" : "black"}
                         />
                         </div>
         
-                        <span className="text-[1rem] 2xl:text-[1.3vw] ">
+                        <span className="text-[1rem] 2xl:text-[1.5vw] md:text-nowrap ">
                           {tab.name}
                         </span>
                       </div>

@@ -1,23 +1,21 @@
 "use client";
 import { useMemo, useState } from "react";
-import {  CustomerTable, Pagination, VendorTable } from "./components";
-import { Button, TableFilterButton, VendorHeadingTitle } from "@/components";
+import { CustomerTable, Pagination, VendorTable } from "./components";
+import {
+  Button,
+  TableFilterButton,
+  VendorHeadingTitle,
+} from "@/components";
 import { useRouter } from "next/navigation";
-import { useVendorInventoryQuery } from "@/services";
+import {
+  useAdminCustomerListQuery,
+  useAdminVendorListQuery,
+} from "@/services";
 
 export const ManageUsers = () => {
-  const route = useRouter();
+  const router = useRouter();
 
-  // Toggle switch state
   const [selectedOption, setSelectedOption] = useState("Customer");
-
-  const { isError, isLoading, data, VendorInventoryRefetch } =
-    useVendorInventoryQuery();
-
-  // Ensure data is always an array
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const serviceData = data ?? [];
-
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -26,29 +24,49 @@ export const ManageUsers = () => {
     status: "",
     search: "",
   });
-
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
+  const {
+    isError: isVendorError,
+    isLoading: isVendorLoading,
+    data: vendorListData,
+     AdminVendorListRefetch
+  } = useAdminVendorListQuery();
+
+  const {
+    isError: isCustomerError,
+    isLoading: isCustomerLoading,
+    data: customerListData,
+     AdminCustomerListRefetch,
+  } = useAdminCustomerListQuery();
+
+  const customerData = customerListData ?? [];
+  const vendorData = vendorListData ?? [];
+
   // Filtering logic
   const filteredProducts = useMemo(() => {
-    return serviceData?.filter((product) =>
+    const dataToFilter =
+      selectedOption === "Customer" ? customerData : vendorData;
+
+    return dataToFilter.filter((product) =>
       filters.search
-        ? product.productName
-            .toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
+        ? product.fullName?.toLowerCase().includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product.supplier.includes(filters.search)
+          (selectedOption === "Vendor" &&
+            product.email?.toLowerCase().includes(filters.search.toLowerCase()))
         : true
     );
-  }, [serviceData, filters]);
+  }, [selectedOption, customerData, vendorData, filters]);
 
   // Pagination logic
   const paginatedProducts = useMemo(() => {
-    return filteredProducts?.slice((page - 1) * pageSize, page * pageSize);
-  }, [filteredProducts, page]);
+    return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
+  }, [filteredProducts, page, pageSize]);
 
-  const totalPages = Math.ceil(filteredProducts.length / pageSize);
+  const totalPages = useMemo(() => {
+    return Math.ceil(filteredProducts.length / pageSize);
+  }, [filteredProducts, pageSize]);
 
   // Handle filter changes
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -58,32 +76,39 @@ export const ManageUsers = () => {
     }));
   };
 
-  // Handle export function
+  // Handle export
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredProducts, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "products.json";
+    a.download = "users.json";
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  //navigate to add page
+  // Navigation
   const handleNavigate = () => {
-      route.push("/admin/add-user");
+    router.push(`/admin/add-user?selected=${selectedOption}`);
   };
 
-  const hasNoData = serviceData.length === 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
+  const selectedData =
+    selectedOption === "Customer" ? customerData : vendorData;
+  const isSelectedLoading =
+    selectedOption === "Customer" ? isCustomerLoading : isVendorLoading;
+  const isSelectedError =
+    selectedOption === "Customer" ? isCustomerError : isVendorError;
+  const hasNoData = !selectedData || selectedData.length === 0;
+  const shouldRenderFallback = isSelectedLoading || isSelectedError || hasNoData;
+  console.log(shouldRenderFallback)
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
 
   return (
-    <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
+    <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       {/* heading title and buttons */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
@@ -92,10 +117,10 @@ export const ManageUsers = () => {
             { label: "Dashboard", href: "/admin/dashboard" },
             { label: "Manage User" },
           ]}
-        />{" "}
+        />
         <div className="flex flex-wrap gap-2">
           <div className="relative w-48">
-            <select className="w-full  border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
               <option>Select Vendor</option>
               <option>Vendor A</option>
               <option>Vendor B</option>
@@ -104,38 +129,36 @@ export const ManageUsers = () => {
           <Button
             customeclass=""
             variant="purple"
-            title="Add User"
+            title={selectedOption === "Customer" ? "Add Product":"Add vendor"}
             onClick={handleNavigate}
           />
         </div>
       </div>
-      {/* //users table */}
+
+      {/* Table and filters */}
       <div className="bg-white rounded-lg shadow-md p-5">
-{/* Table Filters (Search, Export, etc.) */}
-      <TableFilterButton
-        filters={filters}
-        handleFilterChange={handleFilterChange}
-        handleExport={handleExport}
-        showSwitch={true}
-        switchOptions={["Customer", "Vendor"]}
-        selectedSwitch={selectedOption}
-        onSwitchChange={(val) => setSelectedOption(val)}
-      />
+        <TableFilterButton
+          filters={filters}
+          handleFilterChange={handleFilterChange}
+          handleExport={handleExport}
+          showSwitch={true}
+          switchOptions={["Customer", "Vendor"]}
+          selectedSwitch={selectedOption}
+          onSwitchChange={(val) => setSelectedOption(val)}
+        />
 
-{/* Conditionally render table based on switch */}
-{selectedOption === "Customer" ? (
-  <CustomerTable
-    paginatedProducts={paginatedProducts}
-    VendorInventoryRefetch={VendorInventoryRefetch}
-  />
-) : (
-  <VendorTable
-    paginatedProducts={paginatedProducts}
-    VendorInventoryRefetch={VendorInventoryRefetch}
-  />
-)}
+        {selectedOption === "Customer" ? (
+          <CustomerTable
+            paginatedProducts={paginatedProducts}
+            AdminCustomerListRefetch={AdminCustomerListRefetch}
+          />
+        ) : (
+          <VendorTable
+            paginatedProducts={paginatedProducts}
+            AdminVendorListRefetch={AdminVendorListRefetch}
+          />
+        )}
 
-        {/* Reusable Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

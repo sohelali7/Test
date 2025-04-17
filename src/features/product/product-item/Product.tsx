@@ -2,7 +2,7 @@
 import { CommonHero, Rating } from "@/components";
 // import { ProductsData } from "@/constants";
 import { ShoppingIcon } from "@/features";
-import Image from "next/image";
+// import Image from "next/image";
 // import Link from "next/link";
 import { useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
@@ -110,13 +110,13 @@ export function Product() {
                 >
                   {/* Product Image */}
                   <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
-                    <Image
+                    {/* <Image
                       src={product.gallery[0]}
                       alt={product.name}
                       width={100}
                       height={100}
                       className="w-full object-cover rounded-lg"
-                    />
+                    /> */}
                   </div>
                   <div className="w-full">
                     <div className="flex justify-between items-end">

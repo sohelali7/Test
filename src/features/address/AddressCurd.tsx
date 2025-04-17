@@ -36,7 +36,7 @@ export function AddressCurd() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
  // Function to edit an address
- const editAddress = (addressData ) => {
+ const editAddress = (addressData) => {
   handleOpenModal(addressData); // Open modal with existing address data
 };
 

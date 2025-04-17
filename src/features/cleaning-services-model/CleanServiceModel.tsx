@@ -1,10 +1,9 @@
 import React from "react";
 import { CheckCircle } from "lucide-react";
-import Image from "next/image";
-// import {  services } from "@/constants"; 
-import { service } from "@/constants";
+// import Image from "next/image";
 
 export function CleanServiceModel() {
+  
   return (
     <div className="w-[833px] h-[762px] absolute top-[214px] left-[304px] bg-white p-6 rounded-[10px] shadow-2xl   ">
       {/* Service Info */}
@@ -14,15 +13,13 @@ export function CleanServiceModel() {
             alt="Cleaning Service"
             className="w-full h-full object-cover"
             /> */}
-          <Image
-            // src={service?.image}
-            // src="https://cleankom.com/wp-content/uploads/2023/12/Mask-Group-27.png"
+          {/* <Image
             src={service[0]?.image}
             alt={""}
             width={400}
             height={200}
             className="w-full h-full object-cover"
-          />
+          /> */}
         </div>
         <div>
           <h3 className="text-black font-bold text-lg">Floor Care Services</h3>

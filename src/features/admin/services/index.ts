@@ -1,1 +1,1 @@
-export {Services} from "./Services"
+export {AdminServices} from "./AdminServices"
