@@ -95,6 +95,8 @@ import {
   IAdminRegistrationsLisResponse,
   IRefundListResponse,
   IServiceDetailsResponse,
+  IPostAddVendorUserResponsePayload,
+  IAddVendorUserResponseData,
 
   IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
@@ -188,6 +190,7 @@ import {
   updateBookingStatusUrl,
   getBookingByIdUrl,
   deleteBookingUrl,
+  postCreateAddVendorUserUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -1617,7 +1620,7 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public fetchServiceDetails = async (id:string) => {
+  public fetchServiceDetails = async (id: string) => {
     const response = await this.get<IServiceDetailsResponse>(
       fetchServiceDetailsUrl(id),
       {
@@ -1643,6 +1646,21 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
     return response?.data;
+  }
+  public postAddVendorUser = async (
+    payload: IPostAddVendorUserResponsePayload
+  ) => {
+    const response = await this.post<
+      IAddVendorUserResponseData,
+      IPostAddVendorUserResponsePayload
+    >(postCreateAddVendorUserUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
   };
 }
 /**

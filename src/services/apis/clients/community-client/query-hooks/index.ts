@@ -81,3 +81,5 @@ export { useUpdateBookingStatusMutation } from "./useUpdateBookingStatusMutation
 export { useVendorMyBookingByIdQuery } from "./useVendorMyBookingByIdQuery";
 export {useDeleteBookingMutation} from "./useDeleteBookingMutation"
 
+export { useAddServiceMutation } from "./useAddServiceMutation";
+export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";

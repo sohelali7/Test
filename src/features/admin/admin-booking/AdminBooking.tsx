@@ -7,7 +7,7 @@ import { TableFilterButton, VendorHeadingTitle } from "@/components";
 /**
  * MyBooking Component
  *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
+ * This component manages the Admin booking  data, including filtering, pagination, and exporting data.
  *
  * Features:
  * - Filters products based on search input.

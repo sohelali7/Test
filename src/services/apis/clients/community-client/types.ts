@@ -207,22 +207,14 @@ export interface IWishListResponse {
   data: IWishListItemData[];
 }
 export type TServices = {
-  priceType: string;
-  rating: number;
-  slug: ReactNode;
-  created_at: string;
-  description: string;
-  discount: number;
-  image: StaticImageData;
-  id: string;
-  isApproved: boolean;
-  isFeatured: boolean;
-  name: string;
-  price: number;
-  quantity: number;
-  status: string;
-  updated_at: string;
-  href: string;
+ id:string,
+ created_at: string,
+ updated_at: string,
+  serviceName: string,
+  subCategory: boolean,
+  imageUrl: string,
+   status: string,
+   name:string
 };
 
 /**
@@ -1894,4 +1886,36 @@ export interface IGetBookingByIdResponse {
   status: string;
   message: string;
   data: TGetBookingByIdResponseData;
+}
+export interface IAddVendorUserResponse {
+  status: boolean;
+  message: string;
+  data: TAddVendorUserResponseData[];
+}
+
+export interface TAddVendorUserResponseData{
+  status:boolean
+}
+
+/**
+ * This API response of  Data on the platform
+ */
+export interface IAddVendorUserResponseData {
+  status: boolean;
+  message: string;
+  data: TAddVendorUserResponseData[];
+}
+/**
+ * This API response Payload of  Data on the platform
+ */
+export interface IPostAddVendorUserResponsePayload {
+  fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  password: string;
+  confirmPassword:string
 }

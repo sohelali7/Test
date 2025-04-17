@@ -22,7 +22,7 @@ export function CleanServices() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   const handleCleanService = (id: string) => {
-    route.push(`/commercial-service?id=${id}`);
+    route.push(`/clean-service-model?id=${id}`);
   };
 
   // State to track the selected service

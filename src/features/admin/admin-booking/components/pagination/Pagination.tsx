@@ -1,4 +1,10 @@
 import { FaAngleRight, FaAngleLeft } from "react-icons/fa6";
+
+/**
+ * Interface for managing pagination state and behavior in a paginated component.
+ * 
+ * Includes the current page, a setter for updating the page, and the total number of pages.
+ */
 interface PaginationProps {
   page: number;
   setPage: React.Dispatch<React.SetStateAction<number>>;

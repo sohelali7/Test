@@ -2,7 +2,6 @@ import { IconRegistry } from "@/constants";
 import { WhiteSuccessIcon } from "@/features/icons";
 import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 import { formatDateTime } from "@/utils";
-import { RxCross2 } from "react-icons/rx";
 
 interface CustomerDetailsProps {
   customerdata: TVendorgetOrderHistroyDetailResponseData;
@@ -57,22 +56,22 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
 
           {/* Action Buttons */}
           <div className="flex flex-col gap-2 mt-2 w-[14rem] 2xl:w-[15vw]">
-            <button className="backdrop-blur-sm bg-limeGreen/20 text-white py-2 px-4 2xl:py-[0.7vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2 2xl:gap-[0.5vw]">
-              <span className="bg-limeGreen p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
+            <div className="backdrop-blur-sm bg-red-100 text-white py-2 px-4 2xl:py-[0.7vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2 2xl:gap-[0.5vw]">
+              <span className="bg-red-100 p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
                 <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw] 2xl:h-[1vw]" />
               </span>
               <span className="text-cardGreen font-semibold text-[1rem] 2xl:text-[1.2vw]">
                 Mark as Processed
               </span>
-            </button>
-            <button className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2">
+            </div>
+             {/* <button className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2">
               <span className="p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
                 <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
               </span>
               <span className="text-lightRed font-semibold text-[1rem] 2xl:text-[1.2vw]">
                 Cancel Order
               </span>
-            </button>
+            </button> */}
           </div>
         </div>
       </div>
