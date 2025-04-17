@@ -1,7 +1,10 @@
 import { VendorHeadingTitle } from "@/components";
-import { IconRegistry, recentBooking } from "@/constants";
+import { IconRegistry} from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
-import { TGetBookingByIdResponseData, useUpdateBookingStatusMutation } from "@/services";
+import {
+  TGetBookingByIdResponseData,
+  useUpdateBookingStatusMutation,
+} from "@/services";
 import { BiChevronDown } from "react-icons/bi";
 import { toast } from "react-toastify";
 
@@ -12,17 +15,20 @@ interface IBookingDetailsProps {
 }
 
 //payment details component
-export const CustomerDetails = ({ data, VendorMyBookingByIdRefetch }: IBookingDetailsProps) => {
-    const { onUpdateBookingStatus, isPending } = useUpdateBookingStatusMutation({
-      onSuccessCallback: (response) => {
-        // Show toast with response message
+export const CustomerDetails = ({
+  data,
+  VendorMyBookingByIdRefetch,
+}: IBookingDetailsProps) => {
+  const { onUpdateBookingStatus, isPending } = useUpdateBookingStatusMutation({
+    onSuccessCallback: (response) => {
+      // Show toast with response message
       toast.success(response?.message);
       VendorMyBookingByIdRefetch(); // Refresh table data after status update
-      },
-      onErrorCallback: (err) => {
-        toast.error(err?.message)
-      },
-    });
+    },
+    onErrorCallback: (err) => {
+      toast.error(err?.message);
+    },
+  });
   return (
     <section>
       {" "}
@@ -108,25 +114,31 @@ export const CustomerDetails = ({ data, VendorMyBookingByIdRefetch }: IBookingDe
 
           {/* Action Buttons */}
           <div className="flex md:justify-start justify-center gap-2 mt-2 md:w-[20rem] 2xl:w-[20vw]">
-            <button   disabled={isPending}
-                    onClick={() =>
-                      onUpdateBookingStatus({
-                        id: data?.id,
-                        payload: { status: "Rejected" },
-                      })
-                    } className="bg-lightRed text-white py-2 px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2">
+            <button
+              disabled={isPending}
+              onClick={() =>
+                onUpdateBookingStatus({
+                  id: data?.id,
+                  payload: { status: "Rejected" },
+                })
+              }
+              className="bg-lightRed text-white py-2 px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2"
+            >
               <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
                 <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[1vw]" />{" "}
               </span>
               <span className="text-[0.9rem] 2xl:text-[1.1vw]">Reject</span>
             </button>
-            <button   disabled={isPending}
-                    onClick={() =>
-                      onUpdateBookingStatus({
-                        id: data?.id,
-                        payload: { status: "Accepted" },
-                      })
-                    } className="bg-limeGreen text-white py-2  px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2">
+            <button
+              disabled={isPending}
+              onClick={() =>
+                onUpdateBookingStatus({
+                  id: data?.id,
+                  payload: { status: "Accepted" },
+                })
+              }
+              className="bg-limeGreen text-white py-2  px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2"
+            >
               <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
                 {" "}
                 <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw]" />

@@ -64,7 +64,7 @@ export function AddProductForm() {
   /**
    * State to manage form data for product details.
    */
-  
+
   const [formData, setFormData] = useState<FormData>(initialFormValues);
   /**
    * Handles changes in input fields and updates the state accordingly.
@@ -123,11 +123,10 @@ export function AddProductForm() {
    */
   const hasNoData = !data || data.length === 0;
   const categoryShouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(categoryShouldRenderFallback)
 
-  // if (categoryShouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
+  if (categoryShouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   /**
    * Handles brand selection and updates the form data with the selected brand ID.
    * @param {string} value - The selected brand name.
@@ -189,7 +188,6 @@ export function AddProductForm() {
 
   const { isPending, onCreateProduct } = useVendorCreateProductMutation({
     onSuccessCallback: handleCreateSupportSuccessCallback,
-
     onErrorCallback: handleCreateSupportErrorCallback,
   });
 
@@ -242,7 +240,7 @@ export function AddProductForm() {
         </div>
 
         <div>
-          <ProductVariants/>
+          <ProductVariants />
         </div>
 
         <div className="my-2">

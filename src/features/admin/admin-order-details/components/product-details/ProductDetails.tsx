@@ -12,8 +12,6 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
     return null;
   }
   const vendorProductData = customerdata.orderItems;
-
-  console.log("vendorProductData", vendorProductData);
   const totalSubtotal = vendorProductData.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -30,8 +28,8 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
         <Table
           headerStyles={{
             "Product Name": "min-w-[8rem] 2xl:min-w-[8vw]",
-            "SKU": "min-w-[15rem] 2xl:min-w-[15vw]",
-            "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+            SKU: "min-w-[15rem] 2xl:min-w-[15vw]",
+            Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
             "Unit Price": "min-w-[10rem] 2xl:min-w-[15vw]",
             "Sub Total": "min-w-[15rem] 2xl:min-w-[15vw]",
           }}

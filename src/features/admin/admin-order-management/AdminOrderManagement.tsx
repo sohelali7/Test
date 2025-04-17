@@ -11,6 +11,7 @@ import {
 import { BookingTable, OrderTable } from "./components";
 
 export function AdminOrderManagement() {
+  // Fetch order data using custom hook
   const {
     isError: isOrderError,
     isLoading: isOrderLoading,
@@ -18,6 +19,7 @@ export function AdminOrderManagement() {
     RefetchGetOrder,
   } = useVendorGetOrderQuery();
 
+  // Fetch booking data using custom hook
   const {
     isError: isBookingError,
     isLoading: isBookingLoading,
@@ -25,9 +27,11 @@ export function AdminOrderManagement() {
     RefetchMyBooking,
   } = useVendorMyBookingQuery();
 
+  // Set default values if data is undefined
   const orderData = orderListData || [];
   const bookingData = bookingListData || [];
 
+  // Filter state
   const [filters, setFilters] = useState({
     Orderid: "",
     name: "",
@@ -38,11 +42,14 @@ export function AdminOrderManagement() {
     search: "",
   });
 
+  // Pagination states
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
+  // Toggle between "Order" and "Booking" views
   const [selectedOption, setSelectedOption] = useState("Order");
 
+  // Apply filtering based on selected view and search input
   const filteredData = useMemo(() => {
     const dataToFilter = selectedOption === "Order" ? orderData : bookingData;
 
@@ -52,7 +59,6 @@ export function AdminOrderManagement() {
       const searchTerm = filters.search.toLowerCase();
 
       if (selectedOption === "order") {
-        // Type cast for safety
         const order = product as TVendorOrderListResponseData;
 
         return (
@@ -77,13 +83,16 @@ export function AdminOrderManagement() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedOption, filters]);
 
+  // Paginate filtered data
   const paginatedProducts = useMemo(
     () => filteredData.slice((page - 1) * pageSize, page * pageSize),
     [filteredData, page]
   );
 
+  // Calculate total number of pages
   const totalPages = Math.ceil(filteredData.length / pageSize);
 
+  // Handle filter input changes
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
       ...prev,
@@ -91,6 +100,7 @@ export function AdminOrderManagement() {
     }));
   };
 
+  // Export current filtered data as JSON
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredData, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
@@ -102,25 +112,31 @@ export function AdminOrderManagement() {
     URL.revokeObjectURL(url);
   };
 
+  // Set values depending on which tab is active
   const selectedData = selectedOption === "Order" ? orderData : bookingData;
   const isSelectedLoading =
     selectedOption === "Order" ? isOrderLoading : isBookingLoading;
   const isSelectedError =
     selectedOption === "Order" ? isOrderError : isBookingError;
+
+  // Determine if fallback should be shown
   const hasNoData = !selectedData || selectedData.length === 0;
   const shouldRenderFallback =
     isSelectedLoading || isSelectedError || hasNoData;
 
+  // Show loading or no data message
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
   return (
     <div className="bg-white rounded-lg shadow-md p-5 mt-5">
+      {/* Heading */}
       <h3 className="font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]">
         Order Management
       </h3>
 
+      {/* Filter and toggle switch */}
       <TableFilterButton
         filters={filters}
         handleFilterChange={handleFilterChange}
@@ -130,6 +146,8 @@ export function AdminOrderManagement() {
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val)}
       />
+
+      {/* Conditional table rendering based on selected view */}
       {selectedOption === "Order" ? (
         <OrderTable
           paginatedProducts={
@@ -144,6 +162,7 @@ export function AdminOrderManagement() {
         />
       )}
 
+      {/* Pagination component */}
       <VendorTablePagination
         page={page}
         setPage={setPage}

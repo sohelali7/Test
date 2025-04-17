@@ -1,22 +1,31 @@
-import React from 'react'
-import { CustomerDetails, PaymentDetails, ServiceDetails } from './components'
-import { TGetBookingByIdResponseData } from '@/services';
+import React from "react";
+import { CustomerDetails, PaymentDetails, ServiceDetails } from "./components";
+import { TGetBookingByIdResponseData } from "@/services";
 
-//interface for booking prop data
+// Props interface for BookingDetails
 interface IBookingDetailsProps {
-  data: TGetBookingByIdResponseData;
-  VendorMyBookingByIdRefetch: () => void;
+  data: TGetBookingByIdResponseData; // Booking details from API
+  VendorMyBookingByIdRefetch: () => void; // Function to refetch booking
 }
 
-
-export function BookingDetails({ data, VendorMyBookingByIdRefetch }: IBookingDetailsProps) {
-  console.log(data,"datadata")
+// Main component
+export function BookingDetails({
+  data,
+  VendorMyBookingByIdRefetch,
+}: IBookingDetailsProps) {
   return (
-    <div className='bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] '>
-        <CustomerDetails data={data} VendorMyBookingByIdRefetch={VendorMyBookingByIdRefetch}/>
-        <ServiceDetails data={data}/>
-        <PaymentDetails data={data}/>
-    </div>
-  )
-}
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
+      {/* Customer information */}
+      <CustomerDetails
+        data={data}
+        VendorMyBookingByIdRefetch={VendorMyBookingByIdRefetch}
+      />
 
+      {/* Service-related booking info */}
+      <ServiceDetails data={data} />
+
+      {/* Payment and billing details */}
+      <PaymentDetails data={data} />
+    </div>
+  );
+}

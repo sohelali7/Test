@@ -2,14 +2,17 @@
 
 import { ChangeEvent, useEffect, useState } from "react";
 import Image from "next/image";
-import { IoMailOutline } from "react-icons/io5";
-import { CiLock } from "react-icons/ci";
-import { toast } from "react-toastify";
+import { IoMailOutline } from "react-icons/io5"; 
+import { CiLock } from "react-icons/ci"; 
+import { toast } from "react-toastify"; 
 import "react-toastify/dist/ReactToastify.css";
 
+// Custom Components
 import { InputField } from "../input-field";
 import { ImageRegistry } from "@/constants";
 import { useRouter } from "next/navigation";
+
+// Auth-related hooks and interfaces
 import {
   ILoginUserResponseData,
   useAuthStore,
@@ -19,34 +22,39 @@ import { IApiError } from "@/utils";
 import { Button } from "../button";
 import { FormData } from "@/constants/login";
 
+// Type for form errors
 type Errors = Partial<Record<keyof FormData, string>>;
+
 export function SignIn() {
   const router = useRouter();
   const { addNewSession } = useAuthStore();
 
+  // State for form input values
   const [formData, setFormData] = useState<FormData>({
     email: "",
     password: "",
   });
 
+  // State for tracking validation errors
   const [errors, setErrors] = useState<Errors>({});
   const [loginError, setLoginError] = useState<string | null>(null);
 
+  // State for login error from API
   const [loginApiError, setLoginApiError] = useState<IApiError>();
-   const [ userRole, setUserRole] = useState("")
-   const [refresh, setRefresh] = useState<boolean>(false);
-  // const [isModalOpen, setIsModalOpen] = useState(false);
-  // const [modalType, setModalType] = useState<"success" | "error">("success");
-  // const [modalMessage, setModalMessage] = useState("");
+  const [userRole, setUserRole] = useState(""); 
+  const [refresh, setRefresh] = useState<boolean>(false); 
 
-  const [showPassword, setShowPassword] = useState(false); // New state for showing password
-  // Handles input change and clears previous errors
+  // State to toggle password visibility
+  const [showPassword, setShowPassword] = useState(false);
+
+  // Handle input change and clear respective errors
   const handleInputChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => ({ ...prev, [field]: "" })); // Clear field-specific errors on input change
-    setLoginError(null); // Clear login error on any input change
+    setErrors((prev) => ({ ...prev, [field]: "" }));
+    setLoginError(null);
   };
-  // Validates and submits the login form
+
+  // Handle login button click
   const handleSubmit = (): void => {
     if (validateForm()) {
       submitLogin({
@@ -55,11 +63,13 @@ export function SignIn() {
       });
     }
   };
-  // Toggles password visibility
+
+  // Toggle password visibility
   const handleButtonChange = () => {
     setShowPassword(!showPassword);
   };
-  // Form validation function
+
+  // Validate form input values
   const validateForm = (): boolean => {
     const newErrors: Errors = {};
 
@@ -69,21 +79,22 @@ export function SignIn() {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-  // Callback function for successful login
+
+  // On successful login, store session and redirect
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
     addNewSession({
       user: data.profileData,
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
-    setUserRole(data?.profileData?.role)
+    setUserRole(data?.profileData?.role); // Store user role for redirection
     toast.success("Login successful !", {
       position: "top-right",
     });
-    setRefresh(!refresh)
+    setRefresh(!refresh); // Retrigger useEffect
   };
 
-  // Callback function for login failure
+  // On login failure, show error
   const handleErrorCallback = (error: IApiError) => {
     setLoginApiError(error);
     if (error) {
@@ -93,38 +104,35 @@ export function SignIn() {
     }
   };
 
+  // Use mutation hook for login API
   const {
-    // isPending,
     submitLogin,
   } = useLoginMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
 
+  // Redirect based on user role after login
   useEffect(() => {
-  console.log("first",userRole)
-      if (userRole === "user") {
-        router.push("/customer/dashboard");
-      } else if (userRole === "vendor") {
-        router.push("/vendor/dashboard");
-      } else if (userRole === "admin") {
-        router.push("/admin/dashboard");
-      } 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userRole ,refresh]);
+    if (userRole === "user") {
+      router.push("/customer/dashboard");
+    } else if (userRole === "vendor") {
+      router.push("/vendor/dashboard");
+    } else if (userRole === "admin") {
+      router.push("/admin/dashboard");
+    }
+  }, [userRole, refresh]);
 
-  // Handles forgotten password redirection
+  // Navigate to forgot password screen
   const handleForgotPassword = () => {
     router.push("./email-verification");
   };
+
   return (
     <div className="flex h-screen w-full">
-      {/* Left Side - Image and marketing text */}
-      <div
-        className="hidden relative md:flex flex-col justify-center items-start 
-      w-1/2 bg-signupbg text-white p-8"
-      >
-        <div className="m-4 2xl:m-4 ">
+      {/* Left section with background image and marketing text */}
+      <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
+        <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
             <Image
               src={ImageRegistry.Loginscreen}
@@ -135,7 +143,7 @@ export function SignIn() {
             />
           </div>
           <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw]">
-            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold ">
+            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">
               Start your
             </h1>
             <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
@@ -150,11 +158,8 @@ export function SignIn() {
         </div>
       </div>
 
-      {/* Right Side */}
-      <div
-        className="flex flex-col justify-center items-center w-full
-       md:w-1/2 p-6 xl:px-[8rem]"
-      >
+      {/* Right section with form */}
+      <div className="flex flex-col justify-center items-center w-full md:w-1/2 p-6 xl:px-[8rem]">
         {/* Logo */}
         <div className="w-[15rem] 2xl:w-[20vw] ">
           <Image
@@ -171,10 +176,13 @@ export function SignIn() {
         </h2>
 
         {/* Login Form */}
-        <div className="w-full 2xl:w-[50rem]  mt-6">
+        <div className="w-full 2xl:w-[50rem] mt-6">
+          {/* Display error above form if present */}
           {loginError && (
             <p className="text-red-500 text-center mt-4">{loginError}</p>
           )}
+
+          {/* Email input field */}
           <div className="mb-4">
             <InputField
               placeholder="Email"
@@ -186,35 +194,38 @@ export function SignIn() {
               error={errors.email}
               customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
               lefticon={
-                <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw] items-start" />
+                <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
               }
             />
           </div>
 
+          {/* Password input field */}
           <div className="mb-4">
             <InputField
               placeholder="Password"
               name="password"
-              type={showPassword ? "text" : "password"} // Toggle password visibility
+              type={showPassword ? "text" : "password"}
               value={formData.password}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 handleInputChange("password", e.target.value)
               }
               error={errors.password}
               customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300"
-              // value={formData.password}
               onButtonChange={handleButtonChange}
               lefticon={
                 <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
               }
             />
           </div>
+
+          {/* Display API error description if available */}
           {loginApiError?.error ? (
-            <div className="mx-4 text text-[20px] text-red-700">
+            <div className="mx-4 text-[20px] text-red-700">
               {loginApiError.description}
             </div>
           ) : null}
 
+          {/* Forgot password link */}
           <div
             onClick={handleForgotPassword}
             className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer"
@@ -222,9 +233,9 @@ export function SignIn() {
             Forgot Password?
           </div>
 
+          {/* Login button */}
           <Button
             customeclass=""
-            // disabled={isPending || isLoading}
             title="Login"
             onClick={handleSubmit}
             variant="purple"

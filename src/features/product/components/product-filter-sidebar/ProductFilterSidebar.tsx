@@ -117,7 +117,6 @@ export function ProductFilterSidebar({
         </h3>
         <ul className="w-full ">
           {data?.map((data) => {
-            console.log("data:::", data);
             return (
               <>
                 <li className="w-full " key={data.id}>

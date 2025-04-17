@@ -9,7 +9,6 @@ import {
 import { IApiError } from "@/utils";
 import { useEffect, useState } from "react";
 
-
 /**
  * AccountForm Component
  *
@@ -33,7 +32,6 @@ export function AccountForm(): JSX.Element {
       setLastName(currentUser.name || "");
       setEmail(currentUser.email || "");
       setAddress(currentUser.address || "");
-    
     }
   }, [activeSession]);
 
@@ -127,7 +125,9 @@ export function AccountForm(): JSX.Element {
           disabled={isUpdating}
           type="button"
           variant="teal"
-          onClick={handleSave} customeclass={""}        />
+          onClick={handleSave}
+          customeclass={""}
+        />
       </div>
     </div>
   );

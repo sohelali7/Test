@@ -1,61 +1,71 @@
+// Import required modules and components
 import { Table } from "@/components";
-import { MdDeleteOutline } from "react-icons/md";
-import { FiEdit } from "react-icons/fi";
+import { MdDeleteOutline } from "react-icons/md"; // Delete icon
+import { FiEdit } from "react-icons/fi"; // Edit icon
 import {
   IDeleteProductResponse,
   TAdminVendorListResponseData,
   useDeleteInventoryMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
-import { formatDate } from "@/services/apis/helpers";
+import { useRouter } from "next/navigation"; // For route navigation
+import { toast } from "react-toastify"; // For showing toast messages
+import { formatDate } from "@/services/apis/helpers"; // For formatting date
 
-// Define Table Props with Product Type
+// Define the prop types for VendorTable
 interface TableProps {
-  paginatedProducts: TAdminVendorListResponseData[];
-  AdminVendorListRefetch: () => void;
+  paginatedProducts: TAdminVendorListResponseData[]; // Data for table rows
+  AdminVendorListRefetch: () => void; // Refetch function to reload vendor data
 }
 
+// VendorTable component
 export function VendorTable({
   paginatedProducts,
   AdminVendorListRefetch,
 }: TableProps) {
- const route =useRouter()
+  const route = useRouter(); // For programmatic navigation
 
+  // Delete handler
   const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id);
+    onDeleteInventory(id); // Trigger the mutation
   };
+
+  // Callback when delete is successful
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
-    AdminVendorListRefetch();
-   
+    toast.success(data.message); // Show success message
+    AdminVendorListRefetch(); // Refetch updated vendor list
   };
 
+  // Callback when delete fails
   const handleDeleteErrorCallback = (error: IApiError) => {
-    toast.error(error.message);
+    toast.error(error.message); // Show error message
   };
 
+  // Hook to perform delete mutation
   const { isPending: productDelete, onDeleteInventory } =
     useDeleteInventoryMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
-    const handleUpdateForm=(id: string)=>{
-      route.push(`/vendor/add-inventory/${id}`)
-    }
-  
+
+  // Navigate to edit form on edit button click
+  const handleUpdateForm = (id: string) => {
+    route.push(`/vendor/add-inventory/${id}`);
+  };
+
   return (
     <Table
+      // Define min-width styles for table headers
       headerStyles={{
-        "Id": "min-w-[25rem] 2xl:min-w-[8vw]",
+        Id: "min-w-[25rem] 2xl:min-w-[8vw]",
         "Seller Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Email": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Mobile": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Created": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        Email: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Mobile: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Created: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
+      // Define headers of the table
       headers={[
         "Id",
         "Seller Name",
@@ -65,9 +75,10 @@ export function VendorTable({
         "Status",
         "Action",
       ]}
+      // Pass table data
       data={paginatedProducts}
+      // Define how each cell will render based on the header
       renderCell={(item, header) => {
-        console.log(item.id)
         switch (header) {
           case "Id":
             return item.id;
@@ -78,8 +89,7 @@ export function VendorTable({
           case "Mobile":
             return item.phoneNumber;
           case "Created":
-            return formatDate(item.created_at);
-        
+            return formatDate(item.created_at); // Format creation date
           case "Status":
             return (
               <span
@@ -96,15 +106,15 @@ export function VendorTable({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">                
-                <button
-               onClick={() => handleUpdateForm(item?.id)}
-                >
+              <div className="flex justify-around items-center">
+                {/* Edit button */}
+                <button onClick={() => handleUpdateForm(item?.id)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
 
+                {/* Delete button */}
                 <button
-                  disabled={productDelete}
+                  disabled={productDelete} // Disable button while deleting
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />

@@ -9,6 +9,7 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { formatDate } from "@/services/apis/helpers";
+import { toast } from "react-toastify";
 
 /**
  * Interface defining the props for the TableComponent.
@@ -34,13 +35,13 @@ export function TableComponent({
     onDeleteProduct(id);
   };
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
-    console.log(data);
+    toast.success(data.message)
     VendorProductRefetch();
     // router.push("/vendor/product-management");
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
-    console.log("Error:Register>>", error);
+    toast.error(error.message)
   };
 
   const { isPending: productDelete, onDeleteProduct } =

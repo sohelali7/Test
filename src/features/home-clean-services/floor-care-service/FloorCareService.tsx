@@ -13,8 +13,7 @@ export function FloorCareService() {
   const [productData, setProductData] = useState({ ...products, quantity: 1 });
 
   // Calculate subtotal price
-  const subtotal: number = productData.price * productData.quantity;
-  console.log(subtotal);
+  // const subtotal: number = productData.price * productData.quantity;
   // Apply discount
 
   // Function to update quantity

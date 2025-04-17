@@ -121,10 +121,7 @@ export function AddServicesForm({editForm,editData}:IAddServicesProps) {
           priceType: "flat", // Or make it dynamic if needed
           image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQABqQIdskCD9BK0I81EbVfV9tTz320XvJ35A&s",
         })),
-      };
-    
-      console.log("Payload::::", payload);
-    
+      }; 
       if (editForm && editData) {
         // 👇 Edit mode: update existing service
         // onUpdateVendorServices({ id: editData.id, payload });

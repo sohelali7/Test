@@ -560,6 +560,7 @@ export type ICreateWishListResponseData = {
   name: string;
   image: string[];
   href: string;
+  message: string;
 };
 
 export interface ICreateWishListResponse {
