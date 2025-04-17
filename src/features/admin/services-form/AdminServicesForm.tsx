@@ -29,10 +29,7 @@ export function AdminServicesForm() {
     setFormData({ ...formData, [field]: value });
   };
 
-  const handleSave = () => {
-    console.log("Saving Product:", formData);
-  };
-
+ 
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
@@ -43,7 +40,7 @@ export function AdminServicesForm() {
         ]}
         showButton={true}
         buttonTitle="Save"
-        onClick={handleSave}
+
       />
       <div>
         <div className="my-2">

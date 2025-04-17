@@ -9,7 +9,7 @@ import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 /**
  * Props type definition for OrderDetails component.
  */
-type OrderDetailsProps = {
+interface OrderDetailsProps{
   /**
    * Order details data fetched from API.
    * This data includes customer, product, and payment details.
@@ -35,7 +35,7 @@ export function OrderDetails({ data }: OrderDetailsProps) {
       <div className="flex flex-col xl:flex-row justify-between mb-[0.6rem]">
         <div>
           <VendorHeadingTitle
-            title={`Booking Id - ${data?.orderNumber ?? "N/A"}`}
+            title={`Order Id - ${data?.orderNumber ?? "N/A"}`}
             breadcrumbs={[
               { label: "Dashboard", href: "#" },
               { label: "Order Management", href: "#" },

@@ -12,7 +12,7 @@ interface IDeleteProductOptions {
   onSuccessCallback: (data: IDeleteProductResponse) => void;
   onErrorCallback?: (error: IApiError) => void;
 }
-
+  
 /**
  * This register the user or vender to carpet market.
  */

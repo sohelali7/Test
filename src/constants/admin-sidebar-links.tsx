@@ -21,7 +21,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:2,
     name: "Orders & Services",
-    path: "/admin/",
+    path: "/admin/orders",
     grayIcon: <IconRegistry.OrdersIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />,
   },
   {
@@ -51,7 +51,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   {
     id:7,
     name: "Inventory",
-    path: "/admin/inventory-management",
+    path: "/admin/inventory",
     grayIcon: (
       <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),

@@ -1,5 +1,6 @@
-"use client";
-// Importing dashboard count and recent orders list components from the same folder
+"use client"; 
+
+// Import necessary components and icons
 import { DashboardCountCard } from "@/components";
 import {
   CoinsIcons,
@@ -7,22 +8,28 @@ import {
   OrdersIcon,
   TotalIcons,
 } from "@/features/icons";
+
 import { ReactNode } from "react";
 import { useAdminReportCountQuery } from "@/services";
+
+// Define the structure of each stat card
 interface IStat {
-  label: string;
-  value: number | string;
-  color?: string;
-  icon: ReactNode;
+  label: string; // Title (e.g., "Total Sales")
+  value: number | string; // Numeric or formatted value to show
+  color?: string; // Background or accent color
+  icon: ReactNode; // Icon component
 }
+
+// Main component
 export function ReportCard() {
+  // Call the API hook to fetch admin dashboard count data
   const { data } = useAdminReportCountQuery();
-  console.log("->>>>>>>>>>>>>>>>>",data)
-  // Admin report  Component - Main report view for admin
+
+  // Create an array of stats using the fetched data
   const stats: IStat[] = [
     {
       label: "Active Vendors",
-      value: `$${data?.activeVendors?? 0}`,
+      value: `$${data?.activeVendors ?? 0}`, // Add dollar sign and fallback
       color: "cardGreen",
       icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
@@ -45,12 +52,14 @@ export function ReportCard() {
       icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
   ];
+
+  // Return the cards in a responsive grid
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-4 2xl:gap-[1vw] mt-2 2xl:mt-[1.5vw]">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 2xl:gap-[1vw] mt-2 2xl:mt-[1.5vw]">
       {stats.map((stat, i) => (
         <DashboardCountCard
-          key={i}
-          id={i}
+          key={i} 
+          id={i} 
           label={stat.label}
           value={stat.value}
           color={stat.color}

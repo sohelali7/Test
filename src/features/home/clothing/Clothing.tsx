@@ -24,7 +24,7 @@ export function Clothing() {
 
   const { addItem, items, updateItemQuantity } = useCartStore();
   
-  const [quantities, setQuantities] = useState<{
+  const [,setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
     items?.reduce(
@@ -56,7 +56,7 @@ export function Clothing() {
       addItem(item);
     }
   };
-  console.log(quantities);
+ 
 
 
   const handleIncrement = (itemId: string) => {

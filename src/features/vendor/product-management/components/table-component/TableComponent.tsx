@@ -8,6 +8,8 @@ import {
   useVendorDeleteProductMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
+import { formatDate } from "@/services/apis/helpers";
+import { toast } from "react-toastify";
 
 /**
  * Interface defining the props for the TableComponent.
@@ -33,13 +35,13 @@ export function TableComponent({
     onDeleteProduct(id);
   };
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
-    console.log(data);
+    toast.success(data.message)
     VendorProductRefetch();
     // router.push("/vendor/product-management");
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
-    console.log("Error:Register>>", error);
+    toast.error(error.message)
   };
 
   const { isPending: productDelete, onDeleteProduct } =
@@ -81,7 +83,7 @@ export function TableComponent({
           case "Product Name":
             return item?.name;
           case "Category":
-            return item?.category;
+            return item?.category?.name;
           case "Quantity":
             return item?.quantity;
           case "Price":
@@ -89,7 +91,7 @@ export function TableComponent({
           case "Offers":
             return item?.discount;
           case "Date Added":
-            return item?.offer;
+            return formatDate(item?.created_at);
           case "Status":
             return (
               <span
@@ -104,18 +106,6 @@ export function TableComponent({
                 {item?.status}
               </span>
             );
-          // case "Total":
-          //   return `$${item?.offer}`;
-          // case "discount":
-          //   return (
-          //     <span
-          //       className={
-          //         item?.offer === "Paid" ? "text-green-500" : "text-red-500"
-          //       }
-          //     >
-          //       {item?.discount}
-          //     </span>
-          //   );
           case "Action":
             return (
               <div className="flex justify-around items-center">

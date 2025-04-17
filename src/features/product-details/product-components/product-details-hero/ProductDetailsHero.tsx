@@ -15,10 +15,12 @@ import {
   // useAuthStore,
   useProductDetailsQuery,
 } from "@/services";
-import { useParams, 
+import {
+  useParams,
   // useRouter
- } from "next/navigation";
+} from "next/navigation";
 import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
 
 // interface IProductCardProps {
 //   product: IProductDetails;
@@ -30,12 +32,10 @@ export function ProductDetailsHero() {
   const { productId } = useParams<{ productId: string }>(); // Ensure correct IProductDetails type
   const id = productId as string; // Directly assign since it's already a string
 
-  const { isError, isLoading, data:product } = useProductDetailsQuery(id);
+  const { isError, isLoading, data: product } = useProductDetailsQuery(id);
 
   const hasNoData = !product;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-
-  console.log(shouldRenderFallback);
 
   // State to manage selected image
   const [selectedImage, setSelectedImage] = useState(product?.images[0] || "");
@@ -45,7 +45,7 @@ export function ProductDetailsHero() {
   const [isFavorite, setIsFavorite] = useState(product?.isFavorite ?? false);
 
   // Calculate subtotal price
-  const subtotal: number = productData?.price || 1  * productData.quantity;
+  const subtotal: number = productData?.price || 1 * productData.quantity;
   console.log(subtotal);
 
   // Function to update quantity with min limit of 1
@@ -65,7 +65,7 @@ export function ProductDetailsHero() {
     const action = isFavorite ? "remove" : "add";
     const body: ICreateWishListPayload = {
       productId: id,
-      action:action,
+      action: action,
     };
     onCreateWishList(body);
   };
@@ -73,18 +73,20 @@ export function ProductDetailsHero() {
   const handleFavouriteSuccessCallback = (
     product: ICreateWishListResponseData
   ) => {
-    console.log("Favorite updated successfully:", product);
+    toast.success(product.message);
   };
 
   const handleFavouriteErrorCallback = (error: IApiError) => {
-    console.error("Favorite update error:", error);
+    toast.error(error.message);
   };
 
   const { isPending, onCreateWishList } = useAddRemoveFavoriteMutation({
     onSuccessCallback: handleFavouriteSuccessCallback,
     onErrorCallback: handleFavouriteErrorCallback,
   });
-
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
@@ -145,7 +147,7 @@ export function ProductDetailsHero() {
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
           <div className="flex justify-center items-center">
             <div className=" mb-1">
-              <Rating rating={productData?.rating || 1 } />
+              <Rating rating={productData?.rating || 1} />
             </div>
             <p className="px-4 text-priceColor text-[1rem] 2xl:text-[1.2vw]">
               {productData?.review} <span className="pl-2">Review</span>
@@ -265,7 +267,7 @@ export function ProductDetailsHero() {
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:{" "}
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.tags?.join(", ")  ?? "N/A"}
+            {productData?.tags?.join(", ") ?? "N/A"}
           </span>
         </p>
       </div>

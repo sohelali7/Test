@@ -26,49 +26,42 @@ ChartJS.register(
   ArcElement
 );
 
-
-
- 
-
 // Component definition
 export function ReportChart(): JSX.Element {
+  const { data } = useAdminOrderReportBookingCountQuery();
 
-   const { data } = useAdminOrderReportBookingCountQuery();
-   console.log("------------->",data)
- 
-   // Line chart dataset configuration
-const lineData = {
-  labels: ["FEB", "MAR", "APR", "MAY", "JUN", "JUL"], // X-axis labels
-  datasets: [
-    {
-      label: "Buyer (Blue)",
-      data: [60, 90, 50, 30, 90, 50], // Buyer data
-      borderColor: "#4C1D95", // Line color
-      backgroundColor: "#4C1D95",
-      tension: 0.4, // Smooth curve
-      
-    },
-    {
-      label: "Seller (Green)",
-      data: [30, 50, 90, 60, 50, 90,100], // Seller data
-      borderColor: "#16A34A",
-      backgroundColor: "#16A34A",
-      tension: 0.4,
-    },
-  ],
-};
+  // Line chart dataset configuration
+  const lineData = {
+    labels: ["FEB", "MAR", "APR", "MAY", "JUN", "JUL"], // X-axis labels
+    datasets: [
+      {
+        label: "Buyer (Blue)",
+        data: [60, 90, 50, 30, 90, 50], // Buyer data
+        borderColor: "#4C1D95", // Line color
+        backgroundColor: "#4C1D95",
+        tension: 0.4, // Smooth curve
+      },
+      {
+        label: "Seller (Green)",
+        data: [30, 50, 90, 60, 50, 90, 100], // Seller data
+        borderColor: "#16A34A",
+        backgroundColor: "#16A34A",
+        tension: 0.4,
+      },
+    ],
+  };
 
-   const pieData = {
-  labels: ["Order", "Booking"],
-  datasets: [
-    {
-      label: "Orders vs Bookings",
-       data: data ? [data.orders, data.bookings] : [0, 0], // Values for order and booking
-      backgroundColor: ["#4C1D95", "#16A34A"], // Pie slice colors
-      borderWidth: 1,
-    },
-  ],
-};
+  const pieData = {
+    labels: ["Order", "Booking"],
+    datasets: [
+      {
+        label: "Orders vs Bookings",
+        data: data ? [data.orders, data.bookings] : [0, 0], // Values for order and booking
+        backgroundColor: ["#4C1D95", "#16A34A"], // Pie slice colors
+        borderWidth: 1,
+      },
+    ],
+  };
 
   return (
     <div className="flex flex-row">

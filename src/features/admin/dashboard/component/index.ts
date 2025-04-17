@@ -1,2 +1,2 @@
-export * from "./dashboard-count"
-export * from "./recent-order"
+export * from "./dashboard-registrations"
+export * from "./order-management"

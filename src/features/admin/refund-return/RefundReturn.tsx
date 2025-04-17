@@ -1,71 +1,22 @@
-"use client"; // Enables client-side rendering in Next.js
+"use client";
 
-import { useMemo, useState } from "react"; // Importing hooks for state management and memoization
+import { useMemo, useState } from "react";
 import {
   Table,
   TableFilterButton,
   VendorHeadingTitle,
   VendorTablePagination,
-} from "@/components"; // Importing custom table components
-import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
-import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
-
-//services constant data
-const servicesData = [
-  {
-    id: "ID02012",
-    service: "Regular House Cleaning",
-    category: "Residential Cleaning",
-    subServices: 2,
-    duration: "2 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/17/2025",
-  },
-  {
-    id: "ID02712",
-    service: "Deep Cleaning",
-    category: "Residential Cleaning",
-    subServices: 1,
-    duration: "4 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/16/2025",
-  },
-  {
-    id: "ID02512",
-    service: "Move-In/Move-Out Cleaning",
-    category: "Residential Cleaning",
-    subServices: 6,
-    duration: "4 Hours",
-    status: "In Active",
-    cost: "50.00",
-    created_at: "01/15/2025",
-  },
-  {
-    id: "ID02112",
-    service: "Post-Construction Cleaning",
-    category: "Commercial Service",
-    subServices: 4,
-    duration: "2 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/14/2025",
-  },
-  {
-    id: "ID02212",
-    service: "Airbnb & Vacation Rental Cleaning",
-    category: "Commercial Service",
-    subServices: 3,
-    duration: "2 Hours",
-    status: "Active",
-    cost: "50.00",
-    created_at: "01/13/2025",
-  },
-];
+} from "@/components";
+import { useAdminRefundQuery } from "@/services";
 
 // Component: Displays recent orders in a table format
+
 export const RefundReturn = () => {
+  const { isError, isLoading, data } = useAdminRefundQuery();
+  const refundData = data || [];
+  const hasNoData = !refundData;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
   // State for filtering table data
   const [filters, setFilters] = useState({ search: "" });
 
@@ -76,18 +27,19 @@ export const RefundReturn = () => {
   // Filtering data based on search input
   const filteredServices = useMemo(
     () =>
-      servicesData.filter((service) =>
+      refundData.filter((items) =>
         filters.search
-          ? service?.service
-              .toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            service.category
+          ? items?.customer?.name
               ?.toLowerCase()
               .includes(filters.search.toLowerCase()) ||
-            service.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            service.created_at.includes(filters.search)
+            items?.product?.name
+              ?.toLowerCase()
+              .includes(filters.search.toLowerCase()) ||
+            items.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
+            items.created_at.includes(filters.search)
           : true
       ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [filters]
   );
 
@@ -119,7 +71,18 @@ export const RefundReturn = () => {
     a.click();
     URL.revokeObjectURL(url);
   };
-
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Request Id ": "id",
+    'customer': "customer",
+    "product Name": "product",
+    Reason: "reason",
+    "Request Date": "requestDate",
+    Status: "status",
+    "Refund Method": "refundMethod",
+  };
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -130,12 +93,10 @@ export const RefundReturn = () => {
             { label: "Dashboard", href: "/admin/dashboard" },
             { label: "Refund & Return" },
           ]}
-        />{" "}
-        
+        />
       </div>
       {/* //service table */}
       <div className="bg-white rounded-lg shadow-md p-5 mt-5">
-        
         {/* Table Filters (Search, Export, etc.) */}
         <TableFilterButton
           filters={filters}
@@ -145,40 +106,53 @@ export const RefundReturn = () => {
 
         {/* Table Component */}
         <Table
+          columnKeyMap={columnKeyMap}
+          variant="short"
+
           headerStyles={{
-            Id: "min-w-[8rem] 2xl:min-w-[8vw]",
-            Services: "min-w-[15rem] 2xl:min-w-[15vw]",
-            Category: "min-w-[15rem] 2xl:min-w-[15vw]",
-            "Sub Services": "min-w-[10rem] 2xl:min-w-[10vw]",
-            Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
-            Status: "min-w-[15rem] 2xl:min-w-[15vw]",
-            Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
-            Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+            "Request Id": "min-w-[10rem] 2xl:min-w-[10vw]",
+            Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
+            Reason: "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Request Date": "min-w-[10rem] 2xl:min-w-[15vw]",
+            Status: "min-w-[10rem] 2xl:min-w-[15vw]",
+            "Refund Method": "min-w-[15rem] 2xl:min-w-[10vw]",
+            Action: "min-w-[8rem] 2xl:min-w-[10vw]",
           }}
           headers={[
-            "Id",
-            "Services",
-            "Category",
-            "Sub Services",
-            "Duration",
+            "Request Id",
+            "Customer",
+            "Product Name",
+            "Reason",
+            "Request Date",
             "Status",
-            "Cost",
+            "Refund Method",
+            "Action",
+          ]}
+          sortable={[
+            "Request Id",
+            "Customer",
+            "Product Name",
+            "Reason",
+            "Request Date",
+            "Status",
+            "Refund Method",
             "Action",
           ]}
           data={paginatedProducts}
           // Rendering table cells dynamically based on column header
           renderCell={(item, header) => {
             switch (header) {
-              case "Id":
+              case "Request Id":
                 return item.id;
-              case "Services":
-                return item?.service;
-              case "Category":
-                return item.category;
-              case "Sub Services":
-                return item.subServices;
-              case "Duration":
-                return item.duration;
+              case "Customer":
+                return item?.customer?.name;
+              case "Product Name":
+                return item?.product?.name;
+              case "Reason":
+                return item?.reason;
+              case "Request Date":
+                return item?.requestDate;
               case "Status":
                 return (
                   <span
@@ -193,15 +167,16 @@ export const RefundReturn = () => {
                     {item.status}
                   </span>
                 );
-              case "Cost":
-                return `$${item.cost}`;
+              case "Refund Method":
+                return item?.refundMethod;
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
                     {/* View Order Button */}
-                    <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                    <span className="text-customLightPurple text-[1rem] 2xl:text-[1vw] underline cursor-pointer ">
+                      View Details
+                    </span>
                     {/* Edit Order Button */}
-                    <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                   </div>
                 );
               default:

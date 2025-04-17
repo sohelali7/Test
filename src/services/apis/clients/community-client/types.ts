@@ -552,6 +552,7 @@ export type ICreateWishListResponseData = {
   name: string;
   image: string[];
   href: string;
+  message: string;
 };
 
 export interface ICreateWishListResponse {
@@ -1574,42 +1575,10 @@ export interface IUserProfileResponse {
   data: TUserProfileResponseData;
 }
 
-//Update Booking Status Payload Interface
-export type IUpdateBookingStatusPayload ={
-  status:string
-}
-
-//interface for update booking status api response
-export type IUpdateBookingStatusResponseData = {
-  status: string;
+export interface IUserProfileResponse {
+  status: boolean;
   message: string;
-  data: [];
-};
-
-export type TGetBookingByIdResponseData = {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  orderId: string;
-  customerName: string;
-  customerEmail: string;
-  customerPhone: string;
-  customerAddress: string;
-  serviceName: string;
-  orderDate: string;
-  status: string;
-  totalAmount: string;
-  arrivalTime: string;
-  serviceTime: string;
-  subtotal: string;
-  numberOfBedrooms: number;
-  numberOfBathrooms: number;
-  frequency: string;
-  paymentMethod: string;
-  note: string;
-  addservice: IAddService;
-  subservices: ISubService[];
-  packages: IPackage[];
+  data: TUserProfileResponseData;
 }
 
 export interface IAddService {
@@ -1890,6 +1859,81 @@ export interface IServiceDetailsResponse {
   data: ICreateVendorServicesResponseData;
 }
 
+//Update Booking Status Payload Interface
+export type IUpdateBookingStatusPayload ={
+  status:string
+}
+
+//interface for update booking status api response
+export type IUpdateBookingStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+
+export type TGetBookingByIdResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  orderId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  customerAddress: string;
+  serviceName: string;
+  orderDate: string;
+  status: string;
+  totalAmount: string;
+  arrivalTime: string;
+  serviceTime: string;
+  subtotal: string;
+  numberOfBedrooms: number;
+  numberOfBathrooms: number;
+  frequency: string;
+  paymentMethod: string;
+  note: string;
+  addservice: IAddService;
+  subservices: ISubService[];
+  packages: IPackage[];
+}
+
+export interface IAddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+}
+
+export interface ISubService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+}
+
+export interface IPackage {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: "flat" | "per_hour" | string;
+  image: string;
+}
+
+//interface for get booking 
+export interface IGetBookingByIdResponse {
+  status: string;
+  message: string;
+  data: TGetBookingByIdResponseData;
+}
 export interface IAddVendorUserResponse {
   status: boolean;
   message: string;

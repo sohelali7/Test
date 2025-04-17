@@ -89,9 +89,6 @@ import {
   TVendorInventoryResponseData,
   IUpdateVendorInventoryResponse,
   ILoginUserResponseData,
-  IUpdateBookingStatusPayload,
-  IUpdateBookingStatusResponseData,
-  IGetBookingByIdResponse,
   IOrderReportBookingCountResponse,
   IAdminVendorListResponse,
   IAdminCustomerListResponse,
@@ -100,7 +97,9 @@ import {
   IServiceDetailsResponse,
   IPostAddVendorUserResponsePayload,
   IAddVendorUserResponseData,
-
+  IUpdateBookingStatusPayload,
+  IUpdateBookingStatusResponseData,
+  IGetBookingByIdResponse,
 } from "./types";
 
 import {
@@ -177,8 +176,6 @@ import {
   postCreateSaveCardUrl,
   fetchUserProfileUrl,
   fetchVendorOrderHistoryDetailsbyIdUrl,
-  updateBookingStatusUrl,
-  getBookingByIdUrl,
   fetchAdminReportCountUrl,
   fetchOrderReportBookingCountUrl,
   fetchAdminVendorListUrl,
@@ -189,6 +186,9 @@ import {
   fetchBookingListUrl,
   deleteServiceUrl,
   fetchServiceDetailsUrl,
+  updateBookingStatusUrl,
+  getBookingByIdUrl,
+  deleteBookingUrl,
   postCreateAddVendorUserUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
@@ -228,7 +228,7 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
 
-    return response?.data?.data;
+    return response?.data;
   };
 
   /**
@@ -254,7 +254,7 @@ export class CommunityClient extends ApiClient {
       response.data.access_token
     );
 
-    return { data: response?.data, profileData };
+    return { data: response?.data, profileData:profileData?.data };
   };
 
   /**
@@ -1490,6 +1490,35 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+  public fetchRegistrationsList = async () => {
+    const response = await this.get<IAdminRegistrationsLisResponse>(
+      fetchAdminRegistrationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminOrderReportBookingCount = async () => {
+    const response = await this.get<IOrderReportBookingCountResponse>(
+      fetchOrderReportBookingCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
   
      /**
    * update customer address api url
@@ -1510,44 +1539,11 @@ export class CommunityClient extends ApiClient {
       return response?.data;
     };
 
-      /**
-   * This fetches get booking by id.
-   */
 
-      public fetchBookingDetailsByIdList = async (id: string) => {
-        const response = await this.get<IGetBookingByIdResponse>(
-          getBookingByIdUrl(id),
-          {
-            requiresAuth: false,
-          }
-        );
-        if (!response?.success) {
-          throw response?.errorData;
-        }
-        return response?.data?.data;
-      };
 
-      
-  /**
-   * This fetches the list fetchRegistrationsList.
-   */
-  public fetchRegistrationsList = async () => {
-    const response = await this.get<IAdminRegistrationsLisResponse>(
-      fetchAdminRegistrationsUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
-
-    if (!response?.success) {
-      throw response?.errorData;
-    }
-    return response?.data?.data;
-  };
-
-  public fetchAdminOrderReportBookingCount = async () => {
-    const response = await this.get<IOrderReportBookingCountResponse>(
-      fetchOrderReportBookingCountUrl(),
+  public fetchBookingDetailsByIdList = async (id: string) => {
+    const response = await this.get<IGetBookingByIdResponse>(
+      getBookingByIdUrl(id),
       {
         requiresAuth: false,
       }
@@ -1636,6 +1632,18 @@ export class CommunityClient extends ApiClient {
     return response?.data?.data;
   };
 
+  public deleteBookingById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteBookingUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  }
   public postAddVendorUser = async (
     payload: IPostAddVendorUserResponsePayload
   ) => {

@@ -1,7 +1,11 @@
 "use client";
 
-import {Button, Dropdown, InputField, VendorHeadingTitle } from "@/components";
-import { ICreateSupportPayload, ICreateSupportResponseData, useCreateSupportMutation } from "@/services";
+import { Button, Dropdown, InputField, VendorHeadingTitle } from "@/components";
+import {
+  ICreateSupportPayload,
+  ICreateSupportResponseData,
+  useCreateSupportMutation,
+} from "@/services";
 import { IApiError } from "@/utils";
 import React, { useState } from "react";
 
@@ -26,49 +30,47 @@ interface FormData {
  * @returns {JSX.Element} The rendered Support form component.
  */
 
-const initialFormValues= {
-    fullName: "",
-    email: "",
-    mobile: "",
-    subject: "",
-    message: "",
-  }
+const initialFormValues = {
+  fullName: "",
+  email: "",
+  mobile: "",
+  subject: "",
+  message: "",
+};
 export function Supports() {
-
-  
- 
   /**
- * State to manage form data, initialized with default values.
- */
-const [formData, setFormData] = useState<FormData>(initialFormValues);
-
-/**
- * Callback function to handle successful support creation.
- * 
- * @param {ICreateSupportResponseData} data - The response data received after successfully creating support.
- */ 
-const handleCreateSupportSuccessCallback = (data: ICreateSupportResponseData) => {
-  console.log(data);
-  
-  // Reset the form data to initial values after a successful operation
-  setFormData(initialFormValues);
-};
-
+   * State to manage form data, initialized with default values.
+   */
+  const [formData, setFormData] = useState<FormData>(initialFormValues);
 
   /**
- * Callback function to handle errors during the support creation process.
- * @param {IApiError} error - The error object returned from the API.
- */
-const handleCreateSupportErrorCallback = (error: IApiError) => {
+   * Callback function to handle successful support creation.
+   *
+   * @param {ICreateSupportResponseData} data - The response data received after successfully creating support.
+   */
+  const handleCreateSupportSuccessCallback = (
+    data: ICreateSupportResponseData
+  ) => {
+    console.log(data);
+
+    // Reset the form data to initial values after a successful operation
+    setFormData(initialFormValues);
+  };
+
+  /**
+   * Callback function to handle errors during the support creation process.
+   * @param {IApiError} error - The error object returned from the API.
+   */
+  const handleCreateSupportErrorCallback = (error: IApiError) => {
     console.log(error);
-};
+  };
 
-/**
- * Custom hook to create support using mutation.
- * - `isPending`: Indicates whether the request is in progress.
- * - `onCreateSupport`: Function to trigger the support creation process.
- */
-const { isPending, onCreateSupport } = useCreateSupportMutation({
+  /**
+   * Custom hook to create support using mutation.
+   * - `isPending`: Indicates whether the request is in progress.
+   * - `onCreateSupport`: Function to trigger the support creation process.
+   */
+  const { isPending, onCreateSupport } = useCreateSupportMutation({
     /**
      * Callback function to execute upon a successful API response.
      */
@@ -77,9 +79,8 @@ const { isPending, onCreateSupport } = useCreateSupportMutation({
     /**
      * Callback function to execute upon an API error response.
      */
-    onErrorCallback: handleCreateSupportErrorCallback
-});
-
+    onErrorCallback: handleCreateSupportErrorCallback,
+  });
 
   /**
    * Handles input changes and updates the form data state.
@@ -97,14 +98,14 @@ const { isPending, onCreateSupport } = useCreateSupportMutation({
    *
    * @param {React.FormEvent<HTMLFormElement>} e - The form submission event.
    */
-  const handleSubmit = () => {  
-     const body:ICreateSupportPayload ={
-      fullName:formData.fullName,
-      email:formData.email,
-      mobile:formData.mobile,
-      subject:formData.subject,
-      message:formData.message
-           }
+  const handleSubmit = () => {
+    const body: ICreateSupportPayload = {
+      fullName: formData.fullName,
+      email: formData.email,
+      mobile: formData.mobile,
+      subject: formData.subject,
+      message: formData.message,
+    };
     console.log("Form Data Submitted:", body);
     onCreateSupport(body);
   };
@@ -114,7 +115,6 @@ const { isPending, onCreateSupport } = useCreateSupportMutation({
       <VendorHeadingTitle
         title="Supports"
         breadcrumbs={[{ label: "Dashboard", href: "#" }, { label: "Supports" }]}
-        
       />
       <div className="shadow-lg rounded-lg bg-white p-[1rem]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
@@ -158,12 +158,13 @@ const { isPending, onCreateSupport } = useCreateSupportMutation({
               <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
                 Mobile
               </label>
-             <Dropdown
-  options={["Option 1", "Option 2"]}
-  onSelect={(selected) => setFormData({ ...formData, mobile: selected })}
-  placeholder="Select category"
-/>
-
+              <Dropdown
+                options={["Option 1", "Option 2"]}
+                onSelect={(selected) =>
+                  setFormData({ ...formData, mobile: selected })
+                }
+                placeholder="Select category"
+              />
             </div>
           </div>
 

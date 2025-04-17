@@ -37,7 +37,7 @@ interface FormData {
  * @param {TVendorInventoryResponseData} [props.editData] - Data to pre-fill the form for editing.
  * @returns {JSX.Element} The form component for managing inventory data.
  */
-export function Inventorys({
+export function Inventorys({ 
   editData,
 }: {
   editData?: TVendorInventoryResponseData;

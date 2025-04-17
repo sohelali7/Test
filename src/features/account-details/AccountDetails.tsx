@@ -24,6 +24,7 @@ export function AccountDetails() {
   const { isPending, onUpdateAccount } = useUpdateVendorAccountMutation({
     onSuccessCallback: (data) => {
       console.log("Account updated successfully:", data);
+      
       alert("Account updated successfully!");
     },
     onErrorCallback: (error) => {

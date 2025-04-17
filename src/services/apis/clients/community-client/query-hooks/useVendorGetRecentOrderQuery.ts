@@ -20,7 +20,7 @@ export const useVendorGetRecentOrderQuery = () => {
 
   return {
     error,
-    isError,
+    isError, 
     data,
     isLoading,
     isPending,
