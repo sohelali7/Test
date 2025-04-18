@@ -1467,6 +1467,7 @@ export interface IDashboardCountResponse {
  * This API response of all the recent order on the platform
  */
 export type TVendorgetOrderHistroyDetailResponseData = {
+  subtotal: ReactNode;
   id: string;
   created_at: string;
   updated_at: string;
@@ -1729,6 +1730,7 @@ export interface IAdminRegistrationsListResponseData {
   id: string;
   created_at: string;
   updated_at: string;
+  userId:string;
   name: string;
   lastName: string;
   fullName: string;
@@ -2004,3 +2006,7 @@ export interface IAddVendorCustomerListResponse {
   data: TAddVendorCustomerListResponseData 
 }
 
+export interface IDeleteOrderResponse {
+  status: string;
+  message: string;
+}

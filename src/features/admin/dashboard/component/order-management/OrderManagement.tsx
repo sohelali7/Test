@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { TableFilterButton, VendorTablePagination } from "@/components";
-
 import {
   TMyBookingListResponseData,
   TVendorOrderListResponseData,
@@ -12,6 +11,7 @@ import {
 import { BookingTable, OrderTable } from "./component";
 
 export function OrderManagement() {
+  // API calls for Order and Booking
   const {
     isError: isOrderError,
     isLoading: isOrderLoading,
@@ -29,6 +29,7 @@ export function OrderManagement() {
   const orderData = orderListData || [];
   const bookingData = bookingListData || [];
 
+  //  Filter values stored in state
   const [filters, setFilters] = useState({
     Orderid: "",
     name: "",
@@ -42,10 +43,11 @@ export function OrderManagement() {
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
-  const [selectedOption, setSelectedOption] = useState("Order");
+  const [selectedOption, setSelectedOption] = useState("order");
 
+  //  Filter logic based on selected tab (order or booking)
   const filteredData = useMemo(() => {
-    const dataToFilter = selectedOption === "Order" ? orderData : bookingData;
+    const dataToFilter = selectedOption === "order" ? orderData : bookingData;
 
     return dataToFilter.filter((product) => {
       if (!filters.search) return true;
@@ -53,9 +55,7 @@ export function OrderManagement() {
       const searchTerm = filters.search.toLowerCase();
 
       if (selectedOption === "order") {
-        // Type cast for safety
         const order = product as TVendorOrderListResponseData;
-
         return (
           order.orderNumber?.toLowerCase().includes(searchTerm) ||
           order.customerId.name?.toLowerCase().includes(searchTerm)
@@ -64,7 +64,6 @@ export function OrderManagement() {
 
       if (selectedOption === "booking") {
         const booking = product as TMyBookingListResponseData;
-
         return (
           booking.id?.toLowerCase().includes(searchTerm) ||
           booking.serviceName?.toLowerCase().includes(searchTerm) ||
@@ -75,10 +74,9 @@ export function OrderManagement() {
 
       return true;
     });
+  }, [selectedOption, filters, orderData, bookingData]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedOption, filters]);
-
+  // Pagination Logic
   const paginatedProducts = useMemo(
     () => filteredData.slice((page - 1) * pageSize, page * pageSize),
     [filteredData, page]
@@ -86,6 +84,7 @@ export function OrderManagement() {
 
   const totalPages = Math.ceil(filteredData.length / pageSize);
 
+  // Input field changes for filters
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
       ...prev,
@@ -93,6 +92,7 @@ export function OrderManagement() {
     }));
   };
 
+  //  Exporting filtered data as JSON file
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredData, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
@@ -104,16 +104,24 @@ export function OrderManagement() {
     URL.revokeObjectURL(url);
   };
 
-  const selectedData = selectedOption === "Order" ? orderData : bookingData;
-  const isSelectedLoading =
-    selectedOption === "Order" ? isOrderLoading : isBookingLoading;
-  const isSelectedError =
-    selectedOption === "Order" ? isOrderError : isBookingError;
-  const hasNoData = !selectedData || selectedData.length === 0;
-  const shouldRenderFallback =
-    isSelectedLoading || isSelectedError || hasNoData;
+  //  Fallback logic alag-alag component ke liye
 
-  if (shouldRenderFallback) {
+  //  Order ke liye loading, error aur no-data check
+  const orderHasNoData = !orderData || orderData.length === 0;
+  const shouldRenderOrderFallback =
+    isOrderLoading || isOrderError || orderHasNoData;
+
+  // Booking ke liye loading, error aur no-data check
+  const bookingHasNoData = !bookingData || bookingData.length === 0;
+  const shouldRenderBookingFallback =
+    isBookingLoading || isBookingError || bookingHasNoData;
+
+  // selectedOption ke basis pe fallback component dikhana
+  if (selectedOption === "order" && shouldRenderOrderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }
+
+  if (selectedOption === "booking" && shouldRenderBookingFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
@@ -123,16 +131,19 @@ export function OrderManagement() {
         Order Management
       </h3>
 
+      {/*  Table Filter & Switch for Order / Booking */}
       <TableFilterButton
         filters={filters}
         handleFilterChange={handleFilterChange}
         handleExport={handleExport}
         showSwitch={true}
-        switchOptions={["Order", "Booking"]}
+        switchOptions={["order", "booking"]}
         selectedSwitch={selectedOption}
-        onSwitchChange={(val) => setSelectedOption(val)}
+        onSwitchChange={(val) => setSelectedOption(val.toLowerCase())}
       />
-      {selectedOption === "Order" ? (
+
+      {/*  Show table based on selection */}
+      {selectedOption === "order" ? (
         <OrderTable
           paginatedProducts={
             paginatedProducts as TVendorOrderListResponseData[]
@@ -146,6 +157,7 @@ export function OrderManagement() {
         />
       )}
 
+      {/*  Pagination Component */}
       <VendorTablePagination
         page={page}
         setPage={setPage}

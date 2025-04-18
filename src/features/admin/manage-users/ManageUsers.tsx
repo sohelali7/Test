@@ -1,16 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
 import { CustomerTable, Pagination, VendorTable } from "./components";
-import {
-  Button,
-  TableFilterButton,
-  VendorHeadingTitle,
-} from "@/components";
+import { Button, TableFilterButton, VendorHeadingTitle } from "@/components";
 import { useRouter } from "next/navigation";
-import {
-  useAdminCustomerListQuery,
-  useAdminVendorListQuery,
-} from "@/services";
+import { useAdminCustomerListQuery, useAdminVendorListQuery } from "@/services";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -31,14 +24,14 @@ export const ManageUsers = () => {
     isError: isVendorError,
     isLoading: isVendorLoading,
     data: vendorListData,
-     AdminVendorListRefetch
+    AdminVendorListRefetch,
   } = useAdminVendorListQuery();
 
   const {
     isError: isCustomerError,
     isLoading: isCustomerLoading,
     data: customerListData,
-     AdminCustomerListRefetch,
+    AdminCustomerListRefetch,
   } = useAdminCustomerListQuery();
 
   const customerData = customerListData || [];
@@ -51,7 +44,9 @@ export const ManageUsers = () => {
 
     return dataToFilter.filter((product) =>
       filters.search
-        ? product.fullName?.toLowerCase().includes(filters.search.toLowerCase()) ||
+        ? product.fullName
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
           (selectedOption === "Vendor" &&
             product.email?.toLowerCase().includes(filters.search.toLowerCase()))

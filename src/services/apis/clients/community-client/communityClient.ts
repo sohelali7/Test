@@ -105,6 +105,7 @@ import {
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
+  
 } from "./types";
 
 import {
@@ -197,6 +198,7 @@ import {
   postCreateAddVendorUserUrl,
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
+  
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -903,7 +905,7 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-
+  //////////////
   public fetchGetOrderList = async () => {
     const response = await this.get<IVendorGetOrderListResponse>(
       fetchVendorGetOrderListUrl(),

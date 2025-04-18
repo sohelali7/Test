@@ -25,7 +25,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             </span>
           </h2>
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
-            <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]"/>
+            <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
             {customerdata?.orderItems[0].vendorId.email || "N/A"}
           </p>
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
@@ -44,8 +44,10 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             Order Date:{" "}
             <span className="font-semibold">
               Placed on:{" "}
-              {formatDateTime(customerdata?.orderItems[0].vendorId.created_at, "date") || "N/A"}
-              
+              {formatDateTime(
+                customerdata?.orderItems[0].vendorId.created_at,
+                "date"
+              ) || "N/A"}
             </span>
           </h2>
           <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">

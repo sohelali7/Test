@@ -1,13 +1,13 @@
 "use client";
 import { Table } from "@/components";
 import { vendorServiceData } from "@/constants";
-import { TGetBookingByIdResponseData } from "@/services";
+import {TVendorgetOrderHistroyDetailResponseData } from "@/services";
 import Image from "next/image";
 import { IoIosArrowForward } from "react-icons/io";
 
 //interface for booking prop data
 interface IBookingDetailsProps {
-  data: TGetBookingByIdResponseData; 
+  data: TVendorgetOrderHistroyDetailResponseData; 
 }
 //service details component
 export function ServiceDetails({ data }: IBookingDetailsProps) {

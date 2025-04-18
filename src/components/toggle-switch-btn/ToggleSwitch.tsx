@@ -28,7 +28,7 @@ interface ToggleSwitchProps {
 
 /**
  * ToggleSwitch Component
- * 
+ *
  * A reusable toggle button group that lets users switch between multiple options.
  * Commonly used for switching between views, modes, or filters.
  *
@@ -49,7 +49,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
         <button
           key={option}
           onClick={() => onChange(option)}
-          className={`px-4 2xl:px-[1vw] 2xl:py-[0.7vw] 2xl:text-[1vw] py-[0.6rem] transition duration-200 ${
+          className={`px-4 2xl:px-[1vw] 2xl:py-[0.7vw] xl:text-[1.1rem] 2xl:text-[1vw] py-[0.6rem] transition duration-200 ${
             selected === option
               ? "bg-teal-400 text-white"
               : "bg-white text-gray-800"
