@@ -1,4 +1,5 @@
-import { BookingDetails } from "@/features";
+
+import { BookingDetails } from "@/features/admin";
 import { TGetBookingByIdResponseData } from "@/services";
 
 interface IBookingDetailsProps {

@@ -1,9 +1,9 @@
 import { IconRegistry } from "@/constants";
-import { TGetBookingByIdResponseData } from "@/services";
+import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 
 //interface for booking prop data
 interface IBookingDetailsProps {
-  data: TGetBookingByIdResponseData; 
+  data: TVendorgetOrderHistroyDetailResponseData; 
 }
 
 //payment details component

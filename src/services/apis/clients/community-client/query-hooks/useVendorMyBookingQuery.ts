@@ -6,7 +6,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 /**
  * This is to track the list of products from the backend.
  */
-const MY_BOOKING_QUERY_KEY = "get-order-query-key";
+const MY_BOOKING_QUERY_KEY = "get-booking-query-key";
 
 /**
  * This hook fetches a list of all the new arrival in the bloom portal.
