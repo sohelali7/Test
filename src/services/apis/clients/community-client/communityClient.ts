@@ -100,6 +100,11 @@ import {
   IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
   IGetBookingByIdResponse,
+  IDeleteVendorListResponse,
+  
+  IAddVendorCustomerListResponse,
+  IUpdateVendorCustomerListResponseListIdWithPayload,
+  TAddVendorCustomerListResponseData,
 } from "./types";
 
 import {
@@ -190,6 +195,8 @@ import {
   getBookingByIdUrl,
   deleteBookingUrl,
   postCreateAddVendorUserUrl,
+  deleteAdminVendorListUrl,
+  putVendorCustomerListUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -254,7 +261,7 @@ export class CommunityClient extends ApiClient {
       response.data.access_token
     );
 
-    return { data: response?.data, profileData:profileData?.data };
+    return { data: response?.data, profileData: profileData?.data };
   };
 
   /**
@@ -1519,27 +1526,31 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data?.data;
   };
-  
-     /**
+
+  /**
    * update customer address api url
    */
-     public updateBookingStatus = async (id: string, payload: IUpdateBookingStatusPayload) => {
-      const response = await this.put<IUpdateBookingStatusResponseData, IUpdateBookingStatusPayload>(
-        updateBookingStatusUrl(id), // `id` is correctly passed
-        payload,
-        {
-          requiresAuth: false
-        }
-      );
-    
-      if (!response?.success) {
-        throw response?.errorData;
+  public updateBookingStatus = async (
+    id: string,
+    payload: IUpdateBookingStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateBookingStatusResponseData,
+      IUpdateBookingStatusPayload
+    >(
+      updateBookingStatusUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
       }
-    
-      return response?.data;
-    };
+    );
 
+    if (!response?.success) {
+      throw response?.errorData;
+    }
 
+    return response?.data;
+  };
 
   public fetchBookingDetailsByIdList = async (id: string) => {
     const response = await this.get<IGetBookingByIdResponse>(
@@ -1643,7 +1654,7 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
     return response?.data;
-  }
+  };
   public postAddVendorUser = async (
     payload: IPostAddVendorUserResponsePayload
   ) => {
@@ -1652,6 +1663,36 @@ export class CommunityClient extends ApiClient {
       IPostAddVendorUserResponsePayload
     >(postCreateAddVendorUserUrl(), payload, {
       requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  public deleteVendorListById = async (id: string) => {
+    const response = await this.del<IDeleteVendorListResponse>(
+      deleteAdminVendorListUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public putVendorCustomerList = async ({
+    listId,
+    payload,
+  }: IUpdateVendorCustomerListResponseListIdWithPayload) => {
+    const response = await this.put<
+      IAddVendorCustomerListResponse,
+      TAddVendorCustomerListResponseData
+    >(putVendorCustomerListUrl(listId), payload, {
+      requiresAuth: true,
     });
 
     if (!response?.success) {

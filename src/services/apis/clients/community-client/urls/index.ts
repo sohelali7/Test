@@ -145,7 +145,7 @@ export const fetchPackagesUrl = (id: string) => `/admin/packages/${id}`;
  * Fetches the URL to retrieve fresh picks.
  * @returns {string} API endpoint for fetching fresh picks.
  */
-export const fetchFreshPicksListUrl = () => "/";
+export const fetchFreshPicksListUrl = () => "/products/daily-delivered";
 
 /**
  * Fetches the URL to retrieve the product listing.
@@ -433,3 +433,8 @@ export const deleteBookingUrl = (id: string) =>
   `/services/bookings/${id}`;
 
 export const postCreateAddVendorUserUrl = () => "/admin/add-user";
+
+export const deleteAdminVendorListUrl = (id: string) => `/admin/delete-user/${id}`;
+
+export const putVendorCustomerListUrl = (id: string): string =>
+  `/admin/update-user/${id}`;

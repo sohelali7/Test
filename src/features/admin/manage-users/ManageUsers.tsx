@@ -57,7 +57,8 @@ export const ManageUsers = () => {
             product.email?.toLowerCase().includes(filters.search.toLowerCase()))
         : true
     );
-  }, [selectedOption, customerData, vendorData, filters]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedOption, filters]);
 
   // Pagination logic
   const paginatedProducts = useMemo(() => {
@@ -104,11 +105,11 @@ export const ManageUsers = () => {
 
   const hasNoData = !selectedData || selectedData.length === 0;
   const shouldRenderFallback = isSelectedLoading || isSelectedError || hasNoData;
+  console.log(shouldRenderFallback);
 
-
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
@@ -132,7 +133,7 @@ export const ManageUsers = () => {
           <Button
             customeclass=""
             variant="purple"
-            title={selectedOption === "Customer" ? "Add Product":"Add vendor"}
+            title={selectedOption === "Customer" ? "Add User":"Add vendor"}
             onClick={handleNavigate}
           />
         </div>

@@ -1641,6 +1641,7 @@ export type TAdminVendorListResponseData = {
   otpExpiresAt: string;
   isOtpVerified: string;
   status: string;
+  storeName?:string
 };
 
 /**
@@ -1653,6 +1654,7 @@ export interface IAdminVendorListResponse {
 }
 
 export type TAdminCustomerListResponseData = {
+  storeName: ReactNode;
   id: string;
   name: string;
   created_at: string;
@@ -1966,3 +1968,39 @@ export interface IPostAddVendorUserResponsePayload {
   password: string;
   confirmPassword:string
 }
+
+export interface IDeleteVendorListResponse {
+  status: string;
+  message: string;
+}
+
+/**
+ * Interface representing the payload for updating a vendor's product list.
+ */
+export interface IUpdateVendorCustomerListResponseListIdWithPayload {
+  payload: TAddVendorCustomerListResponseData;
+  listId: string;
+}
+
+/**
+ * Type representing the response data structure for adding a vendor product list.
+ */
+export type TAddVendorCustomerListResponseData = {
+  fullName: string;
+  storeName?: string;
+  email: string;
+  phoneNumber: string;
+  address?: string;
+  photo?: string;
+  status: string;
+};
+
+/**
+ * Interface representing the API response structure when adding a vendor product list.
+ */
+export interface IAddVendorCustomerListResponse {
+  status: boolean;
+  message: string;
+  data: TAddVendorCustomerListResponseData 
+}
+

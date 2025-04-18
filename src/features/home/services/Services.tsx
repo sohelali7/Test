@@ -29,7 +29,7 @@ export function Services() {
         <HeadingTitle
           title="Services -"
           subtitle="What Service You Want Book"
-          products={false}
+          products={true}
         />
 
         {/* {shouldRenderFallback ? null : ( */}
