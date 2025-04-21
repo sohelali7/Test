@@ -1,4 +1,4 @@
-import { TCreateAccountResponseData, useMutation } from "@/services";
+import {  TCreateVendorAccountResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -10,7 +10,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 const MUT_VENDOR_SERVICE_CREATE = "create-account-mutation-key";
 
 interface IUpdateVendorServicesOptions {
-  onSuccessCallback: (data: TCreateAccountResponseData) => void;
+  onSuccessCallback: (data: TCreateVendorAccountResponseData) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 

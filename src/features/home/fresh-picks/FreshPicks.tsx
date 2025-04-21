@@ -18,8 +18,6 @@ export function FreshPicks() {
   const { isError, isLoading, data } = useFreshPicksQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  // console.log("hasNoData",hasNoData)
-  // console.log(!shouldRenderFallback)
   if (!shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
