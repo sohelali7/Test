@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
 import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
@@ -19,7 +18,9 @@ export function FreshPicks() {
   const { isError, isLoading, data } = useFreshPicksQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  if (shouldRenderFallback) {
+  // console.log("hasNoData",hasNoData)
+  // console.log(!shouldRenderFallback)
+  if (!shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 

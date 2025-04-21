@@ -1,4 +1,4 @@
-import { TClothingProduct } from "@/services/apis";
+import { TClothingProduct, TNewArrival } from "@/services/apis";
 
 /**
  * Represents an individual item in the shopping cart.
@@ -22,12 +22,14 @@ export interface ICartItem {
   productQuantity?:number
 }
 
+export type TCart = ICartItem | TNewArrival | TClothingProduct
+
 /**
  * Represents the structure of the cart's state that can be persisted.
  * - This is a subset of the full cart state focusing on the items themselves.
  */
 export type IPersistCartStoreTargetState = Partial<{
-  items: TClothingProduct[]; // Array of cart items to be stored
+  items: TCart[]; // Array of cart items to be stored
 }>;
 
 /**
@@ -45,8 +47,8 @@ export type TSetCartState = (
  * Represents the overall state of the cart, including methods for state management.
  */
 export interface ICartState {
-  items: TClothingProduct[]; // Array of items currently in the cart
-  addItem: (item: TClothingProduct) => void; // Method to add an item to the cart
+  items: TCart[]; // Array of items currently in the cart
+  addItem: (item: TCart) => void; // Method to add an item to the cart
   removeItem: (itemId: string) => void; // Method to remove an item by ID
   updateItemQuantity: (itemId: string, quantity: number) => void; // Method to update the quantity of an item
   clearCart: () => void; // Method to clear all items in the cart
