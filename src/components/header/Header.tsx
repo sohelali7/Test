@@ -1,9 +1,7 @@
 "use client";
-import React, { useState } from "react";
+
 import Image from "next/image";
 import AshraeLogo from "../../../public/images/home/asrae-logo.png";
-import { SlMenu } from "react-icons/sl";
-import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
 import { useCartStore } from "@/services";
@@ -18,14 +16,14 @@ export function Header() {
   };
 
   // State to track the visibility of the mobile menu
-  const [isVisible, setIsVisible] = useState<boolean>(false);
+  // const [isVisible, setIsVisible] = useState<boolean>(false);
 
   return (
     <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
       {/* Main container of the header */}
-      <div className="flex justify-between items-center ">
+      <div className="flex justify-between items-center">
         {/* Logo Section */}
-        <div className="w-[10rem] lg:w-[12vw]">
+        <div className="w-[12rem] lg:w-[12vw] h-[5rem]">
           <Image
             src={AshraeLogo}
             alt="carpet-market-logo"
@@ -36,7 +34,7 @@ export function Header() {
         {/* Hamburger Menu */}
 
         <div
-          className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
+          className={` w-full lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 lg:px-[4rem] max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
           <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw]">
             <select
@@ -117,6 +115,7 @@ export function Header() {
                 </li>
               </ul>
             </div>
+
             <div className="relative w-full">
               <input
                 type="search"
@@ -135,24 +134,23 @@ export function Header() {
             </div>
           </div>
         </div>
+
         <div
-          className={`${
-            isVisible ? "flex" : "hidden lg:flex"
-          } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
+          className={`flex w-full lg:w-auto lg:h-auto absolute left-0 top-[8rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-center md:justify-end gap-3 z-10`}
         >
           <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
-            <UserIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+            <UserIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
 
           <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
-            <HeartIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+            <HeartIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
 
           {/* Action Buttons (User, Wishlist, Cart) */}
 
           <div>
             <div
-              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-0 bottom-[1.5rem]
+              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[2.8rem]
                2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
             >
               {items?.length}
@@ -164,14 +162,12 @@ export function Header() {
               variant="teal"
               title="Cart"
               leftIcon={
-                <UnionIcon customSize="w-[3rem] h-[3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                <UnionIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
               }
-              // widthClass="w-25 "
-              // heightClass="h-10"
             />
           </div>
         </div>
-        {/* Hamburger Menu (Mobile) */}
+        {/* Hamburger Menu (Mobile)
 
         {isVisible ? (
           <RxCross1
@@ -185,7 +181,7 @@ export function Header() {
             className="text-xl flex lg:hidden cursor-pointer text-white"
             onClick={() => setIsVisible(true)}
           />
-        )}
+        )} */}
       </div>
     </header>
   );

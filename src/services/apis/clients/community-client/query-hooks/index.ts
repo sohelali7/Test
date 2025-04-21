@@ -83,5 +83,8 @@ export {useDeleteBookingMutation} from "./useDeleteBookingMutation"
 
 export { useAddServiceMutation } from "./useAddServiceMutation";
 export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";
+
+export { useAdminDeleteVendorListMutation } from "./useAdminDeleteVendorListMutation";
+export { useUpdateVendorCustomerListMutation } from "./useUpdateVendorCustomerListMutation";
 export { useDeleteOrderMutation } from "./useDeleteOrderMutation";
 

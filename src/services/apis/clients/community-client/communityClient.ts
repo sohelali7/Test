@@ -100,7 +100,12 @@ import {
   IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
   IGetBookingByIdResponse,
-  IDeleteOrderResponse,
+  IDeleteVendorListResponse,
+  
+  IAddVendorCustomerListResponse,
+  IUpdateVendorCustomerListResponseListIdWithPayload,
+  TAddVendorCustomerListResponseData,
+  
 } from "./types";
 
 import {
@@ -191,7 +196,9 @@ import {
   getBookingByIdUrl,
   deleteBookingUrl,
   postCreateAddVendorUserUrl,
-  deleteOrderUrl,
+  deleteAdminVendorListUrl,
+  putVendorCustomerListUrl,
+  
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -1547,10 +1554,6 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  /**
-   * This fetches get booking by id.
-   */
-
   public fetchBookingDetailsByIdList = async (id: string) => {
     const response = await this.get<IGetBookingByIdResponse>(
       getBookingByIdUrl(id),
@@ -1670,9 +1673,9 @@ export class CommunityClient extends ApiClient {
     return response?.data.data;
   };
 
-  public deleteOrderById = async (id: string) => {
-    const response = await this.del<IDeleteOrderResponse>(
-      deleteOrderUrl(id),
+  public deleteVendorListById = async (id: string) => {
+    const response = await this.del<IDeleteVendorListResponse>(
+      deleteAdminVendorListUrl(id),
       {
         requiresAuth: true,
       }
@@ -1681,6 +1684,23 @@ export class CommunityClient extends ApiClient {
       throw response?.errorData;
     }
     return response?.data;
+  };
+
+  public putVendorCustomerList = async ({
+    listId,
+    payload,
+  }: IUpdateVendorCustomerListResponseListIdWithPayload) => {
+    const response = await this.put<
+      IAddVendorCustomerListResponse,
+      TAddVendorCustomerListResponseData
+    >(putVendorCustomerListUrl(listId), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
   };
 }
 /**

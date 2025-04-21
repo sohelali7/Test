@@ -14,12 +14,29 @@ export function AddUser() {
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [status, setStatus] = useState("");
 
-  const {
-    register,
-    handleSubmit,
-    // formState: { errors },
-    watch,
-  } = useForm <IPostAddVendorUserResponsePayload>();
+const {
+  register,
+  handleSubmit,
+  // formState: { errors },
+  watch,
+} = useForm<IPostAddVendorUserResponsePayload>({
+  defaultValues: {
+    fullName: "",
+    storeName: "",
+    email: "",
+    phoneNumber: "",
+    address: "",
+    photo: "",
+    status: "",
+    password: "",
+    confirmPassword: "",
+  },
+});
+
+
+  const handleDropdownSelect = (value:string) =>{
+    setStatus(value)
+  }
 
   const handleSuccessCallback = () => {
     // handle success
@@ -52,7 +69,7 @@ export function AddUser() {
   };
 
   return (
-    <form className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
+    <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle
         title="Add Seller"
         breadcrumbs={[
@@ -172,12 +189,13 @@ export function AddUser() {
             <label className="block text-gray-600">Status</label>
             <Dropdown
               options={["Active", "In Active"]}
-              onSelect={(value) => setStatus(value)}
+              onSelect={handleDropdownSelect}
+
               placeholder="Select Status"
             />
           </div>
         </div>
       </div>
-    </form>
+    </div>
   );
 }
