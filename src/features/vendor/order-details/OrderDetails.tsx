@@ -9,13 +9,13 @@ import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 /**
  * Props type definition for OrderDetails component.
  */
-interface OrderDetailsProps{
+interface OrderDetailsProps {
   /**
    * Order details data fetched from API.
    * This data includes customer, product, and payment details.
    */
   data: TVendorgetOrderHistroyDetailResponseData;
-};
+}
 
 /**
  * OrderDetails Component
@@ -52,7 +52,7 @@ export function OrderDetails({ data }: OrderDetailsProps) {
               Status:
             </span>
             <span className="text-lightOrange font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2">
-              Pending
+              {data?.orderStatus}
             </span>
             <BiChevronDown className="xl:text-[1.5rem] text-[1.3rem] 2xl:text-[1.3vw] text-gray-400" />
           </div>
@@ -70,7 +70,7 @@ export function OrderDetails({ data }: OrderDetailsProps) {
         <CustomerDetails customerdata={data} />
 
         {/* Product details section */}
-        <ProductDetails customerdata={data}/>
+        <ProductDetails customerdata={data} />
 
         {/* Payment details section */}
         <PaymentDetails />

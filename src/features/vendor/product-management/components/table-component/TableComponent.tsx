@@ -35,13 +35,13 @@ export function TableComponent({
     onDeleteProduct(id);
   };
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
-    toast.success(data.message)
+    toast.success(data.message);
     VendorProductRefetch();
     // router.push("/vendor/product-management");
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
-    toast.error(error.message)
+    toast.error(error.message);
   };
 
   const { isPending: productDelete, onDeleteProduct } =

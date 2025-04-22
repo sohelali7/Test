@@ -8,6 +8,7 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
+
 import { toast } from "react-toastify";
 
 // Define Table Props with Product Type
@@ -20,7 +21,7 @@ export function TableComponent({
   paginatedProducts,
   VendorInventoryRefetch,
 }: TableProps) {
- const route =useRouter()
+  const route = useRouter();
 
   const handleDeleteProduct = (id: string) => {
     onDeleteInventory(id);
@@ -28,7 +29,6 @@ export function TableComponent({
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
     VendorInventoryRefetch();
-   
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
@@ -40,22 +40,22 @@ export function TableComponent({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
-    const handleUpdateForm=(id: string)=>{
-      route.push(`/vendor/add-inventory/${id}`)
-    }
+  const handleUpdateForm = (id: string) => {
+    route.push(`/vendor/add-inventory/${id}`);
+  };
 
   return (
     <Table
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Category": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Category: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Supplier": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Product ID",
@@ -72,7 +72,7 @@ export function TableComponent({
       renderCell={(item, header) => {
         switch (header) {
           case "Product ID":
-            return item.id;
+            return item.productId;
           case "Product Name":
             return item.productName;
           case "Category":
@@ -104,10 +104,8 @@ export function TableComponent({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">                
-                <button
-               onClick={() => handleUpdateForm(item?.id)}
-                >
+              <div className="flex justify-around items-center">
+                <button onClick={() => handleUpdateForm(item?.id)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
 
