@@ -9,10 +9,11 @@ import { useRouter } from "next/navigation";
 // Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: TVendorOrderListResponseData[];
+  shouldRenderFallback: boolean
   // VendorInventoryRefetch: () => void;
 }
 
-export function TableComponent({ paginatedProducts }: TableProps) {
+export function TableComponent({ paginatedProducts, shouldRenderFallback }: TableProps) {
   const router = useRouter();
 
   const handleNavigate = (id: string) => {
@@ -22,14 +23,14 @@ export function TableComponent({ paginatedProducts }: TableProps) {
     <Table
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        "Customer": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
         "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Quantity": "min-w-[15rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Total": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Total: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Order ID",
@@ -44,15 +45,20 @@ export function TableComponent({ paginatedProducts }: TableProps) {
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return (
+            <p className="text-center py-10">Loading or no data available...</p>
+          );
+        }
         switch (header) {
           case "Order ID":
             return item.orderNumber;
-            case "Customer":
-              return item?.customerId?.name;
-            case "Product(S)":
-              return item?.orderItems[0]?.productId?.name
-            case "Quantity":
-              return item.orderItems[0]?.quantity;
+          case "Customer":
+            return item?.customerId?.name;
+          case "Product(S)":
+            return item?.orderItems[0]?.productId?.name;
+          case "Quantity":
+            return item.orderItems[0]?.quantity;
           case "Order Date":
             return formatDate(item.created_at);
           case "Delivery Status":

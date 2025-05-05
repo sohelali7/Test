@@ -1,10 +1,10 @@
 "use client";
 
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useState } from "react";
 import Image from "next/image";
-import { IoMailOutline } from "react-icons/io5"; 
-import { CiLock } from "react-icons/ci"; 
-import { toast } from "react-toastify"; 
+import { IoMailOutline } from "react-icons/io5";
+import { CiLock } from "react-icons/ci";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 // Custom Components
@@ -41,8 +41,7 @@ export function SignIn() {
 
   // State for login error from API
   const [loginApiError, setLoginApiError] = useState<IApiError>();
-  const [userRole, setUserRole] = useState(""); 
-  const [refresh, setRefresh] = useState<boolean>(false); 
+  const [refresh, setRefresh] = useState<boolean>(false);
 
   // State to toggle password visibility
   const [showPassword, setShowPassword] = useState(false);
@@ -87,7 +86,7 @@ export function SignIn() {
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
-    setUserRole(data?.profileData?.role); // Store user role for redirection
+    // Store user role for redirection
     toast.success("Login successful !", {
       position: "top-right",
     });
@@ -105,23 +104,10 @@ export function SignIn() {
   };
 
   // Use mutation hook for login API
-  const {
-    submitLogin,
-  } = useLoginMutation({
+  const { submitLogin } = useLoginMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
-
-  // Redirect based on user role after login
-  useEffect(() => {
-    if (userRole === "user") {
-      router.push("/customer/dashboard");
-    } else if (userRole === "vendor") {
-      router.push("/vendor/dashboard");
-    } else if (userRole === "admin") {
-      router.push("/admin/dashboard");
-    }
-  }, [userRole, refresh]);
 
   // Navigate to forgot password screen
   const handleForgotPassword = () => {
@@ -143,9 +129,7 @@ export function SignIn() {
             />
           </div>
           <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw]">
-            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">
-              Start your
-            </h1>
+            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">Start your</h1>
             <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
               journey with us.
             </h1>
@@ -154,6 +138,9 @@ export function SignIn() {
               but the majority have suffered alteration in some form, by
               injected humour.
             </p>
+          </div>
+          <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4">
+            <div className="h-full bg-gray-300" style={{ width: "40%" }}></div>
           </div>
         </div>
       </div>

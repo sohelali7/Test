@@ -16,11 +16,13 @@ import { useRouter } from "next/navigation";
 interface TableProps {
   paginatedProducts: IVendorServiceListResponseData[];
   VendorServiceListRefetch: () => void;
+  shouldRenderFallback: boolean
 }
 
 export function TableComponent({
   paginatedProducts,
   VendorServiceListRefetch,
+  shouldRenderFallback,
 }: TableProps) {
 
   const router = useRouter()
@@ -67,6 +69,9 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return <p className="text-center py-10">Loading or no data available...</p>;
+        }
         switch (header) {
           case "ID":
             return item.id;

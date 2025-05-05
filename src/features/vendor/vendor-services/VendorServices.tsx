@@ -14,15 +14,13 @@ import { useRouter } from "next/navigation";
 export function VendorServices() {
   const route = useRouter();
   // Fetch vendor service list data
-  const { isError, isLoading, data,VendorServiceListRefetch } = useVendorServiceListQuery();
-  
+  const { isError, isLoading, data, VendorServiceListRefetch } =
+    useVendorServiceListQuery();
+
   // Ensure data is always an array
-  const serviceData = data || []; 
+  const serviceData = data || [];
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-
-
- 
 
   // State for managing filters
   const [filters, setFilters] = useState({
@@ -46,8 +44,12 @@ export function VendorServices() {
   const filteredProducts = useMemo(() => {
     return serviceData.filter((product) =>
       filters.search
-        ? product?.serviceName.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product?.subservices[0]?.name?.toLowerCase().includes(filters.search.toLowerCase()) ||
+        ? product?.serviceName
+            .toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          product?.subservices[0]?.name
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
           product?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
           product?.packages[0]?.price.includes(filters.search)
         : true
@@ -92,9 +94,7 @@ export function VendorServices() {
     a.click();
     URL.revokeObjectURL(url);
   };
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+ 
   const handleNavigate = () => {
     route.push("/vendor/add-services");
   };
@@ -102,10 +102,7 @@ export function VendorServices() {
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
         title="Services"
-        breadcrumbs={[
-          { label: "Dashboard", href: "#" },
-          { label: "Services" },
-        ]}
+        breadcrumbs={[{ label: "Dashboard", href: "#" }, { label: "Services" }]}
         showButton={true}
         buttonTitle="Add Services"
         onClick={handleNavigate}
@@ -116,7 +113,11 @@ export function VendorServices() {
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
         />
-        <TableComponent paginatedProducts={paginatedProducts} VendorServiceListRefetch={VendorServiceListRefetch} />
+        <TableComponent
+          paginatedProducts={paginatedProducts}
+          VendorServiceListRefetch={VendorServiceListRefetch}
+          shouldRenderFallback={shouldRenderFallback}
+        />
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

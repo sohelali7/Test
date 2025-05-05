@@ -42,10 +42,10 @@ export default function RootAdminLayout({
             <CommonSidebarLayout sidebarLinks={adminSidebarLinks}>
               {/* Header for all admin pages */}
               <CommonHeader />
-              
+
               {/* Page-specific content */}
               {children}
-              
+
               {/* Toast notifications (e.g., success/error messages) */}
               <ToastContainer />
             </CommonSidebarLayout>

@@ -76,13 +76,14 @@ export function NewArrivals() {
             key={product.id}
             className="border rounded-lg shadow-sm p-2 flex flex-col items-center relative group "
           >
-            <div className="pb-[1.5rem] absolute left-[1.5rem]">
+            <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
               <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
                 New
               </h5>
               <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
                 {product.discount} %
               </span>
+              
             </div>
             <div className="min-w-[10rem] w-full h-[15rem] lg:h-[20rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
               <Image

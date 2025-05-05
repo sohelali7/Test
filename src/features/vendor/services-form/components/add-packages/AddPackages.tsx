@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, ChangeEvent } from "react";
+import { useState, ChangeEvent, useRef } from "react";
 import { FiPlus, FiMinus } from "react-icons/fi";
 import { UploadCloud } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components";
 import { UseFormSetValue, UseFormRegister, FieldErrors } from "react-hook-form";
 import { ICreateVendorServicesResponseData } from "@/services";
+import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
 
 type Props = {
   register: UseFormRegister<ICreateVendorServicesResponseData>;
@@ -15,12 +16,50 @@ type Props = {
 };
 
 export function AddPackages({ register, setValue, errors }: Props) {
-  const [packages, setPackages] = useState([
-    { id: 1, image: null as File | null },
-  ]);
+  const [packages, setPackages] = useState([{ id: 1, image: "" }]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [productImage, setProductImage] = useState<string>("");
+
+  const { onUploadImages } = useUploadImagesToS3Mutation({
+    onSuccessCallback: (uploadedUrls) => {
+      // Update the displayed images with the URLs returned from S3
+      setProductImage(uploadedUrls[0]);
+    },
+    onErrorCallback: (err) => {
+      console.error("Error uploading images:", err.message);
+    },
+  });
+  const processFiles = (files: File[]) => {
+    const validImages = files.filter((file) => file.type.startsWith("image/"));
+    // Check if any valid image exceeds the 1MB size limit
+    const exceededSize = validImages.some(
+      (file) => file.size > 1 * 1024 * 1024
+    ); // 1MB = 1 * 1024 * 1024 bytes
+
+    if (exceededSize) {
+      alert("File size exceeds the 1MB limit. Please select smaller files.");
+      return; // Exit the function if a file exceeds the size limit
+    }
+
+    if (validImages.length > 0) {
+      const formData = new FormData();
+      validImages.forEach((file) => {
+        formData.append("gallery", file); // Append each file to the form data
+      });
+
+      // Trigger the mutation to upload images
+      onUploadImages(formData);
+    }
+  };
+  const handleBrowseFiles = (e: React.ChangeEvent<HTMLInputElement>): void => {
+    if (e.target.files) {
+      const selectedFiles = Array.from(e.target.files);
+      processFiles(selectedFiles);
+    }
+  };
 
   const addPackage = () => {
-    setPackages([...packages, { id: packages.length + 1, image: null }]);
+    setPackages([...packages, { id: packages.length + 1, image: "" }]);
   };
 
   const removePackage = (id: number) => {
@@ -34,10 +73,9 @@ export function AddPackages({ register, setValue, errors }: Props) {
     const file = event.target.files?.[0];
     if (file) {
       const newPackages = [...packages];
-      newPackages[index].image = file;
+      newPackages[index].image = productImage;
       setPackages(newPackages);
-
-      setValue(`packages.${index}.image`, file); // Register the image in form
+      setValue(`packages.${index}.image`, productImage); // Register the image in form
     }
   };
 
@@ -76,9 +114,15 @@ export function AddPackages({ register, setValue, errors }: Props) {
                 htmlFor={`packages.${index}.image`}
                 className="flex flex-row items-center justify-center space-y-2 cursor-pointer"
               >
+                <input
+                  type="file"
+                  ref={inputRef}
+                  onChange={handleBrowseFiles}
+                  style={{ display: "none" }}
+                />
                 {pkg.image ? (
                   <Image
-                    src={URL.createObjectURL(pkg.image)}
+                    src={pkg.image}
                     alt="Uploaded"
                     width={80}
                     height={80}
@@ -135,12 +179,12 @@ export function AddPackages({ register, setValue, errors }: Props) {
                 {...register(`packages.${index}.price`, {
                   required: "Cost is required",
                   pattern: {
-                    value: /^\d+(\.\d{1,2})?$/, 
+                    value: /^\d+(\.\d{1,2})?$/,
                     message: "Enter a valid cost (e.g., 100 or 100.50)",
                   },
                 })}
                 className="w-full border rounded-lg px-3 py-2"
-                placeholder="$0"  
+                placeholder="$0"
               />
               {errors?.packages?.[index]?.price?.message && (
                 <p className="text-red-500 text-sm">

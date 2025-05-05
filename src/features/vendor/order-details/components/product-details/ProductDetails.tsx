@@ -1,13 +1,12 @@
 "use client";
 import { Table } from "@/components";
-// import { vendorProductData } from "@/constants";
 import { TgetOrderDetailResponseData } from "@/services";
 interface CustomerDetailsProps {
   customerdata: TgetOrderDetailResponseData;
 }
 //product details component
 export function ProductDetails({ customerdata }: CustomerDetailsProps) {
-  // ✅ Calculate total subtotal correctly
+  //  Calculate total subtotal correctly
   if (!customerdata) {
     return null;
   }

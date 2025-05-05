@@ -445,3 +445,4 @@ export const deleteAdminVendorListUrl = (id: string) => `/admin/delete-user/${id
 
 export const putVendorCustomerListUrl = (id: string): string =>
   `/admin/update-user/${id}`;
+
