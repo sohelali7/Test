@@ -16,7 +16,7 @@ export default function FormInventoryPage() {
    // Directly assign since it's already a string
    const inventoryId = id as string;
   
-console.log("inventoryId",id)
+
   // Fetch inventory details using the ID
   const { isError, isLoading, data } = useVendorInventorydetailsbyIdQuery(inventoryId);
 

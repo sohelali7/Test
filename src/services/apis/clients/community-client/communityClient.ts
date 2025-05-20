@@ -101,11 +101,14 @@ import {
   IUpdateBookingStatusResponseData,
   IGetBookingByIdResponse,
   IDeleteVendorListResponse,
-  
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
-  
+  IVendorGetListResponse,
+  IAddAdminUserResponse,
+  IUpdateVendorProductResponsePayload,
+  IAddVendorProductResponse,
+  IPostAddCustomerUserResponsePayload,
 } from "./types";
 
 import {
@@ -198,7 +201,9 @@ import {
   postCreateAddVendorUserUrl,
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
-  
+  fetchVendorListUrl,
+  fetchAdminAddUserbyIdUrl,
+  putVendorProductUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -1600,6 +1605,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data?.data;
   };
 
   public fetchGetBookingList = async () => {
@@ -1658,11 +1664,13 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
   public postAddVendorUser = async (
-    payload: IPostAddVendorUserResponsePayload
+    payload:
+      | IPostAddVendorUserResponsePayload
+      | IPostAddCustomerUserResponsePayload
   ) => {
     const response = await this.post<
       IAddVendorUserResponseData,
-      IPostAddVendorUserResponsePayload
+      IPostAddVendorUserResponsePayload | IPostAddCustomerUserResponsePayload
     >(postCreateAddVendorUserUrl(), payload, {
       requiresAuth: false,
     });
@@ -1687,13 +1695,58 @@ export class CommunityClient extends ApiClient {
   };
 
   public putVendorCustomerList = async ({
-    listId,
+    id,
     payload,
   }: IUpdateVendorCustomerListResponseListIdWithPayload) => {
     const response = await this.put<
       IAddVendorCustomerListResponse,
       TAddVendorCustomerListResponseData
-    >(putVendorCustomerListUrl(listId), payload, {
+    >(putVendorCustomerListUrl(id), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  public fetchVendorList = async () => {
+    const response = await this.get<IVendorGetListResponse>(
+      fetchVendorListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchAdminAddUserbyIdList = async (id: string) => {
+    const response = await this.get<IAddAdminUserResponse>(
+      fetchAdminAddUserbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public updateProducts = async ({
+    id,
+    payload,
+  }: IUpdateVendorProductResponsePayload) => {
+    const response = await this.put<
+      IAddVendorProductResponse,
+      IUpdateVendorProductResponsePayload
+    >(putVendorProductUrl(id), payload, {
       requiresAuth: true,
     });
 

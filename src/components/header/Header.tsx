@@ -23,7 +23,7 @@ export function Header() {
       {/* Main container of the header */}
       <div className="flex justify-between items-center">
         {/* Logo Section */}
-        <div className="w-[12rem] lg:w-[12vw] h-[5rem]">
+        <div className="w-[15rem] lg:w-[12vw] h-[5rem]">
           <Image
             src={AshraeLogo}
             alt="carpet-market-logo"
@@ -36,7 +36,7 @@ export function Header() {
         <div
           className={` w-full lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 lg:px-[4rem] max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
-          <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw]">
+          <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw] hidden md:flex">
             <select
               id="countries"
               className="asrae-input 2xl:w-[11vw] 2xl:h-[3vw] text-[1rem] 2xl:text-[1vw]"

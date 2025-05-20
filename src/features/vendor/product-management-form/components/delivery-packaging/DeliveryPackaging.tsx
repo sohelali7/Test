@@ -40,7 +40,7 @@ export const DeliveryPackaging: React.FC<DeliveryPackagingProps> = ({
         <InputField
           name="packagingtype"
           label="Packaging Type"
-          type="number"
+          type="text"
           placeholder="0"
           onChange={(e) => handleChange("discount", e.target.value)}
         />
@@ -52,7 +52,7 @@ export const DeliveryPackaging: React.FC<DeliveryPackagingProps> = ({
           name="shippingcharges"
           label="Shipping Charges"
           type="number"
-          placeholder="AED0"
+          placeholder="AED"
           onChange={(e) => handleChange("Price", e.target.value)}
         />
         <InputField

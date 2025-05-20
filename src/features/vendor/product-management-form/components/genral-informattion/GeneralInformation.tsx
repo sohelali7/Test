@@ -8,7 +8,7 @@ interface GeneralInformationProps {
   /** Form data containing product information */
   brandData: string[];
   /** Function to handle input field changes */
-  handleChange: (field: string, value: string) => void;
+  handleChange: (field: string, value: string|number) => void;
   handleSelectBrand: (value: string) => void;
   description:string
   productName:string
@@ -43,7 +43,9 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className=" text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">General Information</h2>
+      <h2 className=" text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
+        General Information
+      </h2>
 
       {/* Product Name Input */}
       <InputField
@@ -61,43 +63,43 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Category
           </label>
-        <Dropdown
-              options={categoryOptions}
-              onSelect={handleSelectCategory}
-              placeholder="Select category"
-            />
+          <Dropdown
+            options={categoryOptions}
+            onSelect={handleSelectCategory}
+            placeholder="Select category"
+          />
         </div>
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Sub Category
           </label>
-           <Dropdown
-              options={subCategoryOptions}
-              onSelect={handleSelectSubCategory}
-              placeholder="Select subcategory"
-            />
+          <Dropdown
+            options={subCategoryOptions}
+            onSelect={handleSelectSubCategory}
+            placeholder="Select subcategory"
+          />
         </div>
       </div>
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Tags
           </label>
-        <Dropdown
-              options={categoryOptions}
-              onSelect={console.log}
-              placeholder="tags"
-            />
+          <Dropdown
+            options={categoryOptions}
+            onSelect={console.log}
+            placeholder="tags"
+          />
         </div>
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Types
           </label>
-           <Dropdown
-              options={subCategoryOptions}
-              onSelect={handleSelectSubCategory}
-              placeholder="type"
-            />
+          <Dropdown
+            options={subCategoryOptions}
+            onSelect={handleSelectSubCategory}
+            placeholder="type"
+          />
         </div>
       </div>
 
@@ -107,14 +109,14 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           {/* <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Brand
           </label> */}
-         <InputField
-        label="Brand"
-        type="text"
-        name="brand"
-        value={productName}
-        onChange={(e) => handleChange("brand", e.target.value)}
-        required
-      />
+          <InputField
+            label="Brand"
+            type="text"
+            name="brand"
+            value={productName}
+            onChange={(e) => handleChange("brand", e.target.value)}
+            required
+          />
         </div>
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
@@ -134,9 +136,9 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           Details
         </label>
         <textarea
-          name="Details"
+          name="description"
           value={description}
-          onChange={(e) => handleChange("Details", e.target.value)}
+          onChange={(e) => handleChange("description", e.target.value)}
           className="w-full p-2 border rounded"
           placeholder="Write your message"
           required

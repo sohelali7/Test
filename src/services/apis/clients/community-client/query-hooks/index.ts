@@ -87,4 +87,8 @@ export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";
 export { useAdminDeleteVendorListMutation } from "./useAdminDeleteVendorListMutation";
 export { useUpdateVendorCustomerListMutation } from "./useUpdateVendorCustomerListMutation";
 export { useDeleteOrderMutation } from "./useDeleteOrderMutation";
+export { useGetVendorListQuery } from "./useGetVendorListQuery";
+export { useAdminAddUserbyIdQuery } from "./useAdminAddUserbyIdQuery";
+export { useDeleteProductsMutation } from "./useDeleteProductsMutation";
+export { useUpdateVendorProductsMutation } from "./useUpdateVendorProductsMutation";
 
