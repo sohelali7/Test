@@ -4,6 +4,7 @@ import { Filters, TableComponent } from "./components";
 import { Pagination, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 import { useRouter } from "next/navigation";
+import { ToastContainer } from "react-toastify";
 
 export function InventoryManagement() {
   const route = useRouter();
@@ -13,7 +14,6 @@ export function InventoryManagement() {
   // Ensure data is always an array
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const serviceData = data ?? [];
-   
 
   const [filters, setFilters] = useState({
     Orderid: "",
@@ -31,7 +31,7 @@ export function InventoryManagement() {
   const filteredProducts = useMemo(() => {
     return serviceData?.filter((product) =>
       filters.search
-        ? product.productName  
+        ? product.productName
             .toLowerCase()
             .includes(filters.search.toLowerCase()) ||
           product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
@@ -72,7 +72,7 @@ export function InventoryManagement() {
   };
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
- 
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
@@ -110,6 +110,7 @@ export function InventoryManagement() {
         {/* Reusable Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
+      <ToastContainer />
     </div>
   );
 }

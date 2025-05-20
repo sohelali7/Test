@@ -3,14 +3,13 @@
 import { useMemo, useState } from "react"; // Importing hooks for state management and memoization
 import { Table, TableFilterButton, VendorTablePagination } from "@/components"; // Importing custom table components
 // import { productData } from "@/constants"; // (Commented out) Possible mock data
-import { IoEyeOutline } from 'react-icons/io5'; // Importing the "view" icon
-import { FiEdit } from 'react-icons/fi'; // Importing the "edit" icon
+import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
+import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
 import { useVendorGetRecentOrderQuery } from "@/services"; // Importing API hook for fetching recent orders
 import { formatDateTime } from "@/utils"; // Importing utility function to format dates
 
 // Component: Displays recent orders in a table format
-export const RecentOrdersList = () => {   
-
+export const RecentOrdersList = () => {
   // Fetching recent orders from the API
   const { isError, isLoading, data } = useVendorGetRecentOrderQuery();
   const productData = data ?? []; // If data is null, assign an empty array
@@ -19,13 +18,13 @@ export const RecentOrdersList = () => {
 
   // State for filtering table data
   const [filters, setFilters] = useState({
-      Orderid: "",
-      name: "",
-      Customer: "",
-      category: "",
-      products: "",
-      status: "",
-      search: "",
+    Orderid: "",
+    name: "",
+    Customer: "",
+    category: "",
+    products: "",
+    status: "",
+    search: "",
   });
 
   // State for pagination
@@ -37,8 +36,12 @@ export const RecentOrdersList = () => {
     () =>
       productData.filter((product) =>
         filters.search
-          ? product?.name.toLowerCase().includes(filters.search.toLowerCase()) ||
-            product.category?.toLowerCase().includes(filters.search.toLowerCase()) ||
+          ? product?.name
+              .toLowerCase()
+              .includes(filters.search.toLowerCase()) ||
+            product.category
+              ?.toLowerCase()
+              .includes(filters.search.toLowerCase()) ||
             product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
             product.created_at.includes(filters.search)
           : true
@@ -81,9 +84,9 @@ export const RecentOrdersList = () => {
   }
 
   return (
-    <div className='bg-white rounded-lg shadow-md p-5 mt-5'>
+    <div className="bg-white rounded-lg shadow-md p-5 mt-5">
       {/* Section Title */}
-      <h3 className='font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]'>
+      <h3 className="font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]">
         Recent Orders
       </h3>
 
@@ -98,14 +101,14 @@ export const RecentOrdersList = () => {
       <Table
         headerStyles={{
           "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-          "Customer": "min-w-[15rem] 2xl:min-w-[15vw]",
+          Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
           "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
-          "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+          Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
           "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
           "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-          "Total": "min-w-[10rem] 2xl:min-w-[10vw]",
+          Total: "min-w-[10rem] 2xl:min-w-[10vw]",
           "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-          "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+          Action: "min-w-[8rem] 2xl:min-w-[8vw]",
         }}
         headers={[
           "Order ID",
@@ -119,18 +122,17 @@ export const RecentOrdersList = () => {
           "Action",
         ]}
         data={paginatedProducts}
-        
         // Rendering table cells dynamically based on column header
         renderCell={(item, header) => {
           switch (header) {
             case "Order ID":
-              return item.id;
+              return item.orderNumber;
             case "Customer":
-              return item?.name;
+              return item?.customerId?.name;
             case "Product(S)":
-              return item.products;
+              return item.orderItems[0]?.productId?.name;
             case "Quantity":
-              return item.Quantity;
+              return item?.orderItems[0]?.quantity;
             case "Order Date":
               return formatDateTime(item.created_at, "date");
             case "Delivery Status":
@@ -177,7 +179,11 @@ export const RecentOrdersList = () => {
       />
 
       {/* Pagination Component */}
-      <VendorTablePagination page={page} setPage={setPage} totalPages={totalPages} />
+      <VendorTablePagination
+        page={page}
+        setPage={setPage}
+        totalPages={totalPages}
+      />
     </div>
   );
 };
