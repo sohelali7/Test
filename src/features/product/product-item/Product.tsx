@@ -1,10 +1,10 @@
 "use client";
-import { CommonHero, Rating } from "@/components";
+import { CommonHero, Pagination, Rating } from "@/components";
 // import { ProductsData } from "@/constants";
 import { ShoppingIcon } from "@/features";
 // import Image from "next/image";
 // import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
 import { useProductListingQuery } from "@/services";
@@ -16,6 +16,10 @@ import { useRouter } from "next/navigation";
  */
 export function Product() {
   const route = useRouter();
+
+  const [page, setPage] = useState(1);
+  const pageSize = 15;
+
 
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
@@ -29,6 +33,14 @@ export function Product() {
  
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+
+  // Pagination logic
+    const paginatedProducts = useMemo(() => {
+      return data?.slice((page - 1) * pageSize, page * pageSize);
+    }, [data, page]);
+  
+    const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
+  
 
   /**
    * Toggles the visibility of the product filter sidebar.
@@ -45,6 +57,8 @@ export function Product() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
+
+  
   return (
     <div>
       {/* Hero section with breadcrumbs */}
@@ -95,13 +109,13 @@ export function Product() {
 
               {/* Display Results Count */}
               <div className="text-[0.9rem] 2xl:text-[0.9vw] font-medium text-gray-700 whitespace-nowrap">
-                <span>52 Results Found</span>
+                <span>{data?.length ?? 0} Results Found</span>
               </div>
             </div>
 
             {/* Products Grid */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
-              {data?.map((product) => (
+              {paginatedProducts?.map((product) => (
                 <div
                   onClick={() => handleProduct(product.id)}
                   // href={`/product/${product.id}`}
@@ -146,8 +160,11 @@ export function Product() {
                 </div>
               ))}
             </div>
+             {/* Reusable Pagination Component */}
+             <Pagination page={page} setPage={setPage} totalPages={totalPages} />
           </div>
         </div>
+           
       </div>
     </div>
   );

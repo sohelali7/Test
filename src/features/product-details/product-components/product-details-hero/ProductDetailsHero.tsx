@@ -36,6 +36,7 @@ export function ProductDetailsHero() {
 
   const hasNoData = !product;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback)
 
   // State to manage selected image
   const [selectedImage, setSelectedImage] = useState(product?.images[0] || "");
@@ -84,9 +85,9 @@ export function ProductDetailsHero() {
     onSuccessCallback: handleFavouriteSuccessCallback,
     onErrorCallback: handleFavouriteErrorCallback,
   });
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
