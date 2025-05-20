@@ -446,3 +446,22 @@ export const deleteAdminVendorListUrl = (id: string) => `/admin/delete-user/${id
 export const putVendorCustomerListUrl = (id: string): string =>
   `/admin/update-user/${id}`;
 
+/**
+forgot password send mail url
+ */
+export const sendMailUrl = () => "/auth/forgot-password";
+
+/**
+forgot password otpVerifyUrl
+ */
+export const otpVerifyUrl = () => "/auth/verify-otp";
+
+/**
+ forgot password resetPasswordUrl
+ */
+export const resetPasswordUrl = () => "/auth/reset-password";
+
+/**
+ change password url for user
+ */
+ export const changePasswordUrl = () => "/users/changePassword";

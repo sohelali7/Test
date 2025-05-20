@@ -105,6 +105,11 @@ import {
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
   TUploadImagesToS3Response,
+  ISendMailPayload,
+  ICommonApiResponse,
+  IVerifyOtpPayload,
+  IResetPasswordPayload,
+  IAdminChangePasswordPayload,
 } from "./types";
 
 import {
@@ -198,6 +203,10 @@ import {
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
   uploadImagesToS3Url,
+  sendMailUrl,
+  otpVerifyUrl,
+  changePasswordUrl,
+  resetPasswordUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -630,7 +639,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-    
+
     console.log("data1", response?.data.product);
     return response?.data.product;
   };
@@ -1701,11 +1710,11 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data.data;
   };
-   /**
+  /**
    * This function is used to make the API call to the server to upload the images
    * to the S3 bucket and return an array of uploaded image URLs.
    */
-   public uploadImagesToS3 = async (formData: FormData) => {
+  public uploadImagesToS3 = async (formData: FormData) => {
     const response = await this.post<
       TUploadImagesToS3Response,
       FormData,
@@ -1724,6 +1733,76 @@ export class CommunityClient extends ApiClient {
 
     // Return the array of uploaded image URLs
     return response?.data?.data;
+  };
+
+  /**
+  forgot password sendMail
+   */
+  public sendMail = async (payload: ISendMailPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      ISendMailPayload,
+      IApiError
+    >(sendMailUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+  /**
+  forgot password otpVerify
+   */
+  public otpVerify = async (payload: IVerifyOtpPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IVerifyOtpPayload,
+      IApiError
+    >(otpVerifyUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+  /**
+  forgot password resetPassword
+   */
+  public resetPassword = async (payload: IResetPasswordPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IResetPasswordPayload,
+      IApiError
+    >(resetPasswordUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+
+  /**
+change password for user
+*/
+  public changePassword = async (payload: IAdminChangePasswordPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IAdminChangePasswordPayload,
+      IApiError
+    >(changePasswordUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data.data;
   };
 }
 /**

@@ -1150,6 +1150,7 @@ __metadata:
     lodash.debounce: "npm:4.0.8"
     lucide-react: "npm:^0.475.0"
     next: "npm:15.0.1"
+    otp-input-react: "npm:^0.3.0"
     postcss: "npm:8"
     react: "npm:19.0.0-rc-69d4b800-20241021"
     react-chartjs-2: "npm:^5.3.0"
@@ -3768,6 +3769,13 @@ __metadata:
     type-check: "npm:^0.4.0"
     word-wrap: "npm:^1.2.5"
   checksum: 10c0/4afb687a059ee65b61df74dfe87d8d6815cd6883cb8b3d5883a910df72d0f5d029821f37025e4bccf4048873dbdb09acc6d303d27b8f76b1a80dd5a7d5334675
+  languageName: node
+  linkType: hard
+
+"otp-input-react@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "otp-input-react@npm:0.3.0"
+  checksum: 10c0/eeb7031818544c89b0bab29a8b97cd52975dd6eb94308c29838eae2cafb85bfd9f530e21a8a8f0598f922ca135db596b52a8d6a3544dfe305716bae524e30809
   languageName: node
   linkType: hard
 

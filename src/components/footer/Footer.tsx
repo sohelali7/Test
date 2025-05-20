@@ -1,15 +1,26 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
-// import {
-//   infoLinks,
-//   paymentIcons,
-//   quickLinks,
-//   socialMedia,
-// } from "./footer-links";
-import { ImageRegistry, infoLinks, paymentIcons, quickLinks, socialMedia } from "@/constants";
+
+import {
+  ImageRegistry,
+  infoLinks,
+  paymentIcons,
+  quickLinks,
+  socialMedia,
+} from "@/constants";
 import { ArrowRightIcon } from "@/features";
+import { useRouter } from "next/navigation";
 
 export function Footer() {
+  const router = useRouter();
+  const handleNavigatePrivacy = () => {
+    router.push("/privacy-policy");
+  };
+  const handleNavigateTerms = () => {
+    router.push("/privacy-policy");
+  };
   return (
     <footer className="bg-teal-900 text-white px-4 md:px-10 2xl:px-[6vw] py-[5vw]">
       <div className="flex flex-wrap xl:flex-nowrap justify-between gap-10">
@@ -89,12 +100,12 @@ export function Footer() {
           </p>
           <div className="hidden md:flex w-[1px] h-[1rem] bg-[#6C7275]"></div>
           <div className="flex justify-center space-x-4 2xl:space-x-[1vw]">
-            <Link className="2xl:text-[1vw]" href="#">
+            <span className="2xl:text-[1vw]" onClick={handleNavigatePrivacy}>
               Privacy Policy
-            </Link>
-            <Link className="2xl:text-[1vw]" href="#">
+            </span>
+            <span className="2xl:text-[1vw]" onClick={handleNavigateTerms}>
               Terms & Conditions
-            </Link>
+            </span>
           </div>
         </div>
         <div className="w-full lg:w-[40%] flex justify-center flex-wrap lg:justify-end gap-4 2xl:gap-[1vw]">

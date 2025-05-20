@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, Suspense } from "react";
-import { SignIn } from "@/components";
 import { useAuthStore } from "@/services";
 import { useRouter } from "next/navigation";
+import { SignIn } from "@/features/auth";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function SignInPage() {
 
   useEffect(() => {
     if (userRole === "user") {
-      router.push("/customer/dashboard");
+      router.push("/customer/account");
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {

@@ -14,6 +14,9 @@ export function Header() {
   const handleNavigate = () => {
     route.push("/shopping-cart");
   };
+  const handleNavigateHome = () => {
+    route.push("/");
+  };
 
   // State to track the visibility of the mobile menu
   // const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -23,7 +26,10 @@ export function Header() {
       {/* Main container of the header */}
       <div className="flex justify-between items-center">
         {/* Logo Section */}
-        <div className="w-[12rem] lg:w-[12vw] h-[5rem]">
+        <div
+          className="w-[12rem] lg:w-[12vw] h-[5rem] cursor-pointer "
+          onClick={handleNavigateHome}
+        >
           <Image
             src={AshraeLogo}
             alt="carpet-market-logo"

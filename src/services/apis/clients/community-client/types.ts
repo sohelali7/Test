@@ -847,7 +847,7 @@ export type TMyBookingListResponseData = {
   serviceName: string;
   orderDate: string;
   status: string;
-  totalAmount: string;
+  totalAmount: number;
 };
 
 export interface IMyBookingListResponse {
@@ -1474,14 +1474,14 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   id: string;
   created_at: string;
   updated_at: string;
-  orderNumber: string;
   totalAmount: number;
+  orderNumber: string;
   orderStatus: string;
-  paymentMethod: string;
   deliveryMethod: string;
   paymentStatus: string;
-  message: string;
+  paymentMethod: string;
   orderDate: string;
+  message: string;
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
@@ -1890,7 +1890,7 @@ export type TGetBookingByIdResponseData = {
   serviceName: string;
   orderDate: string;
   status: string;
-  totalAmount: string;
+  totalAmount: number;
   arrivalTime: string;
   serviceTime: string;
   subtotal: string;
@@ -1902,6 +1902,15 @@ export type TGetBookingByIdResponseData = {
   addservice: IAddService;
   subservices: ISubService[];
   packages: IPackage[];
+  orderNumber: string;
+  orderStatus: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  deliveredAt: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
+
 };
 
 export interface IAddService {
@@ -2008,8 +2017,35 @@ export interface IAddVendorCustomerListResponse {
   message: string;
   data: TAddVendorCustomerListResponseData;
 }
+//common post api response interface
+export interface ICommonApiResponse {
+  status: string;
+  message: string;
+  data: ICommonApiResponse;
+}
 
+//send mail payload
+export interface ISendMailPayload {
+  email: string;
+}
+
+//verify otp
+export interface IVerifyOtpPayload {
+  email: string;
+  otp: string;
+}
+
+//reset password payload
+export interface IResetPasswordPayload {
+  email: string;
+  newPassword: string;
+  passwordConfirm: string;
+}
 export interface IDeleteOrderResponse {
   status: string;
   message: string;
+}
+export interface IAdminChangePasswordPayload {
+  oldPassword: string;
+  newPassword: string;
 }

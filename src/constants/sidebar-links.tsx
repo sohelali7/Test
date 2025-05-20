@@ -7,7 +7,7 @@ export interface SidebarLink {
   blueIcon?: ReactNode;
   hoverIcon?: ReactNode;
 }
-    
+
 export interface ISidebarLayoutProps {
   children: React.ReactNode;
   sidebarLinks: SidebarLink[];
@@ -17,8 +17,8 @@ export const sidebarLinks = [
   {
     path: "/customer/account",
     name: "Account",
-    blueIcon: <UserIcon stroke="#0000"/>,
-    hoverIcon: <UserIcon stroke="#0000"/>,
+    blueIcon: <UserIcon stroke="#0000" />,
+    hoverIcon: <UserIcon stroke="#0000" />,
   },
   {
     path: "/customer/order-history",
@@ -42,7 +42,7 @@ export const sidebarLinks = [
     path: "/customer/saved-card",
     name: "Saved Card",
     blueIcon: <UserIcon />,
-    hoverIcon: <UserIcon />, 
+    hoverIcon: <UserIcon />,
   },
   {
     path: "/customer/logout",

@@ -79,7 +79,7 @@ export { useUpdateBookingStatusMutation } from "./useUpdateBookingStatusMutation
 
 //hook for get booking by id status
 export { useVendorMyBookingByIdQuery } from "./useVendorMyBookingByIdQuery";
-export {useDeleteBookingMutation} from "./useDeleteBookingMutation"
+export { useDeleteBookingMutation } from "./useDeleteBookingMutation";
 
 export { useAddServiceMutation } from "./useAddServiceMutation";
 export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";
@@ -87,4 +87,6 @@ export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";
 export { useAdminDeleteVendorListMutation } from "./useAdminDeleteVendorListMutation";
 export { useUpdateVendorCustomerListMutation } from "./useUpdateVendorCustomerListMutation";
 export { useDeleteOrderMutation } from "./useDeleteOrderMutation";
-
+export { useSendEmailMutation } from "./useSendEmailMutation";
+export { useVerifyOTPMutation } from "./useVerifyOTPMutation";
+export { useResetPasswordMutation } from "./useResetPasswordMutation";

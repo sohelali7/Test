@@ -47,8 +47,9 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   } = useForm<ICreateServicesPayload>();
 
   const [productImage, setProductImage] = useState<string>('')
-  const [subSeriveImage, setSubSeriveImage] = useState<string>('')
-  const [packageImage, setPackageImage] = useState<string>('')
+  const [, setSubSeriveImage] = useState<string>('')
+  // const [packageImage, setPackageImage] = useState<string>('')
+  const [packageImage] = useState<string>('')
 
   useEffect(() => {
     if (editForm && editData) {

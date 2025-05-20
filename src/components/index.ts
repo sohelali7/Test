@@ -13,7 +13,6 @@ export * from "./common-hero";
 export * from "./rating";
 export * from "./categories";
 export * from "./table";
-export * from "./login";
 export * from "./support-desk";
 export { RoleRedirectWrapper } from "./role-redirect-wrapper";
 export * from "./common-sidebar";
