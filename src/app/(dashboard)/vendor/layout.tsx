@@ -25,7 +25,7 @@ export default function RootVendorLayout({
     <ReactQueryProvider hasDevTools={false}>
       <html lang="en">
         <body className="flex justify-between">
-          <RoleRedirectWrapper>
+          <RoleRedirectWrapper allowedRoles={["vendor"]} redirectTo="/">
             <CommonSidebarLayout sidebarLinks={vendorSidebarLinks}>
               <CommonHeader />
               {children}

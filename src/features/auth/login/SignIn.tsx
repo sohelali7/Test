@@ -20,6 +20,7 @@ import {
 import { IApiError } from "@/utils";
 import { FormData } from "@/constants/login";
 import { Button, InputField } from "@/components";
+import { ForgetPassword } from "../forget-password";
 
 // Type for form errors
 type Errors = Partial<Record<keyof FormData, string>>;
@@ -42,6 +43,7 @@ export function SignIn() {
   const [loginApiError, setLoginApiError] = useState<IApiError>();
   const [userRole, setUserRole] = useState(""); 
   const [refresh, setRefresh] = useState<boolean>(false); 
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   // State to toggle password visibility
   const [showPassword, setShowPassword] = useState(false);
@@ -122,10 +124,7 @@ export function SignIn() {
     }
   }, [userRole, refresh]);
 
-  // Navigate to forgot password screen
-  const handleForgotPassword = () => {
-    router.push("./email-verification");
-  };
+ 
 
   return (
     <div className="flex h-screen w-full">
@@ -142,25 +141,25 @@ export function SignIn() {
             />
           </div>
           <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw]">
-            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">
-              Start your
-            </h1>
+            <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">Start your</h1>
             <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
               journey with us.
             </h1>
-            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 text-wrap tracking-widest leading-[2rem] ">
+            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem]">
               There are many variations of passages of Lorem Ipsum available,
               but the majority have suffered alteration in some form, by
               injected humour.
             </p>
           </div>
+          <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4">
+            <div className="h-full bg-gray-300" style={{ width: "40%" }}></div>
+          </div>
         </div>
       </div>
 
-      {/* Right section with form */}
+      {/* Right section (Login or Forgot Password) */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 p-6 xl:px-[8rem]">
-        {/* Logo */}
-        <div className="w-[15rem] 2xl:w-[20vw] ">
+        <div className="w-[15rem] 2xl:w-[20vw]">
           <Image
             src={ImageRegistry.AsraeLogo}
             alt="Asraq Logo"
@@ -173,74 +172,70 @@ export function SignIn() {
         <h2 className="mt-6 text-[1.5rem] 2xl:text-[1.5vw] font-medium">
           Login Your <span className="font-bold text-[#061551]">Account</span>
         </h2>
+        {showForgotPassword ? (
+          <ForgetPassword goBack={() => setShowForgotPassword(false)} />
+        ) : (
+          <>
+            <div className="w-full 2xl:w-[50rem] mt-6">
+              {loginError && (
+                <p className="text-red-500 text-center mt-4">{loginError}</p>
+              )}
 
-        {/* Login Form */}
-        <div className="w-full 2xl:w-[50rem] mt-6">
-          {/* Display error above form if present */}
-          {loginError && (
-            <p className="text-red-500 text-center mt-4">{loginError}</p>
-          )}
+              <div className="mb-4">
+                <InputField
+                  placeholder="Email"
+                  name="email"
+                  value={formData.email}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    handleInputChange("email", e.target.value)
+                  }
+                  error={errors.email}
+                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
+                  lefticon={
+                    <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                  }
+                />
+              </div>
 
-          {/* Email input field */}
-          <div className="mb-4">
-            <InputField
-              placeholder="Email"
-              name="email"
-              value={formData.email}
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                handleInputChange("email", e.target.value)
-              }
-              error={errors.email}
-              customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
-              lefticon={
-                <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
-              }
-            />
-          </div>
+              <div className="mb-4">
+                <InputField
+                  placeholder="Password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  value={formData.password}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    handleInputChange("password", e.target.value)
+                  }
+                  error={errors.password}
+                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300"
+                  onButtonChange={handleButtonChange}
+                  lefticon={
+                    <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                  }
+                />
+              </div>
 
-          {/* Password input field */}
-          <div className="mb-4">
-            <InputField
-              placeholder="Password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              value={formData.password}
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                handleInputChange("password", e.target.value)
-              }
-              error={errors.password}
-              customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300"
-              onButtonChange={handleButtonChange}
-              lefticon={
-                <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
-              }
-            />
-          </div>
-
-          {/* Display API error description if available */}
-          {loginApiError?.error ? (
-            <div className="mx-4 text-[20px] text-red-700">
-              {loginApiError.description}
+              {loginApiError?.error && (
+                <div className="mx-4 text-[20px] text-red-700">
+                  {loginApiError.description}
+                </div>
+              )}
+              <div
+                onClick={() => setShowForgotPassword(true)}
+                className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer"
+              >
+                Forgot Password?
+              </div>
+              <Button
+                customeclass=""
+                title="Login"
+                onClick={handleSubmit}
+                variant="purple"
+                widthClass="w-full"
+              />
             </div>
-          ) : null}
-
-          {/* Forgot password link */}
-          <div
-            onClick={handleForgotPassword}
-            className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer"
-          >
-            Forgot Password?
-          </div>
-
-          {/* Login button */}
-          <Button
-            customeclass=""
-            title="Login"
-            onClick={handleSubmit}
-            variant="purple"
-            widthClass="w-full"
-          />
-        </div>
+          </>
+        )}
       </div>
     </div>
   );

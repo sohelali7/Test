@@ -6,8 +6,20 @@ import { SlMenu } from "react-icons/sl";
 import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
+import { useRouter } from "next/navigation";
+import { useCartStore } from "@/services";
 
 export function Header() {
+  const { items } = useCartStore();
+  const route = useRouter();
+
+  const handleNavigate = () => {
+    route.push("/shopping-cart");
+  };
+  const handleNavigateHome = () => {
+    route.push("/");
+  };
+
   // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
@@ -16,7 +28,10 @@ export function Header() {
       {/* Main container of the header */}
       <div className="flex justify-between items-center ">
         {/* Logo Section */}
-        <div className="w-[10rem] lg:w-[12vw]">
+        <div
+          className="w-[10rem] lg:w-[12vw] cursor-pointer "
+          onClick={handleNavigateHome}
+        >
           <Image
             src={AshraeLogo}
             alt="carpet-market-logo"

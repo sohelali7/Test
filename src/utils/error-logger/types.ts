@@ -1,16 +1,16 @@
-import { ErrorInfo } from 'react';
+import { ErrorInfo } from "react";
 
 export enum ErrorEventsEnum {
-  ERROR_IN_APP = '🅰️ - Application Wide Error',
-  ERROR_IN_APP_INITIALIZATION = '⭕️ - Error while initializing the application',
-  ERROR_IN_SCREEN_OR_PAGE = '🚩 - Error Caught by the Screen or Page',
-  ERROR_IN_API_CALL = '🚨 - Error in API call',
-  ERROR_IN_ATTACHMENT = '📎 - Error Image/File Attachment',
-  ERROR_IN_PAYMENT = '🏦 - Error in Payment Processing',
-  ERROR_IN__LOCAL_OR_MMKV_STORAGE = '💾 - Error in Persisted Storage',
-  ERROR_IN_PERMISSION = '🔐 - Error in Accessing Permissions',
-  ERROR_IN_PDF = '📜 - Error in PDF',
-  BIOMETRICS_AUTH_ERROR = '🔒 - Biometrics Authentication Error',
+  ERROR_IN_APP = "🅰️ - Application Wide Error",
+  ERROR_IN_APP_INITIALIZATION = "⭕️ - Error while initializing the application",
+  ERROR_IN_SCREEN_OR_PAGE = "🚩 - Error Caught by the Screen or Page",
+  ERROR_IN_API_CALL = "🚨 - Error in API call",
+  ERROR_IN_ATTACHMENT = "📎 - Error Image/File Attachment",
+  ERROR_IN_PAYMENT = "🏦 - Error in Payment Processing",
+  ERROR_IN__LOCAL_OR_MMKV_STORAGE = "💾 - Error in Persisted Storage",
+  ERROR_IN_PERMISSION = "🔐 - Error in Accessing Permissions",
+  ERROR_IN_PDF = "📜 - Error in PDF",
+  BIOMETRICS_AUTH_ERROR = "🔒 - Biometrics Authentication Error",
 }
 
 export type TErrorEventsKey = keyof typeof ErrorEventsEnum;
@@ -60,17 +60,18 @@ export interface IErrorServer {
  * error boundaries across apps.
  */
 export type TErrorType =
-  | 'JS_TYPE_ERROR'
-  | 'NETWORK_ERROR'
-  | 'SERVER_ERROR'
-  | 'SESSION_ERROR'
-  | 'TIMEOUT_ERROR';
+  | "JS_TYPE_ERROR"
+  | "NETWORK_ERROR"
+  | "SERVER_ERROR"
+  | "SESSION_ERROR"
+  | "TIMEOUT_ERROR";
 
 /**
  * Overall error throw by Axios plus additional fields to allow for customizing
  * the front end error boundaries based on the error types, message & description.
  */
 export interface IApiError {
+  response: unknown;
   /**
    * The actual error object throw by the Axios client, the error handler or
    * JS runtime thread.

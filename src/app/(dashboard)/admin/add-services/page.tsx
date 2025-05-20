@@ -1,4 +1,5 @@
-import { AdminServicesForm } from "@/features";
+import { AdminServicesForm } from "@/features/admin";
+
 
 /**
  * Page component for adding new services.

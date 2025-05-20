@@ -70,14 +70,9 @@ export function AdminInventoryManagement() {
   const handleNavigate = () => {
     route.push("/admin/add-inventory");
   };
-  const hasNoData = serviceData.length === 0;
+  const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
- 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       {/* heading title and buttons */}
@@ -118,6 +113,7 @@ export function AdminInventoryManagement() {
         <TableComponent
           paginatedProducts={paginatedProducts}
           VendorInventoryRefetch={VendorInventoryRefetch}
+          shouldRenderFallback={shouldRenderFallback}
         />
 
         {/* Reusable Pagination Component */}

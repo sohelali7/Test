@@ -76,9 +76,6 @@ export function OrderManagement() {
     URL.revokeObjectURL(url);
   };
   
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
@@ -97,6 +94,7 @@ export function OrderManagement() {
         />
         <TableComponent paginatedProducts={paginatedProducts} 
         //  VendorRefetchGetOrder={VendorRefetchGetOrder}
+        shouldRenderFallback={shouldRenderFallback}
          />
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>

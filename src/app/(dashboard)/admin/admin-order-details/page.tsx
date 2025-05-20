@@ -1,4 +1,3 @@
-
 import { AdminOrderDetails } from "@/features/admin";
 import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 
@@ -10,6 +9,6 @@ type OrderDetailsProps = {
   data: TVendorgetOrderHistroyDetailResponseData;
 };
 
-export default function AdminOrderDetailsPage({data}:OrderDetailsProps){
-    return <AdminOrderDetails data={data} />
-}      
+export default function AdminOrderDetailsPage({ data }: OrderDetailsProps) {
+  return <AdminOrderDetails data={data} />;
+}

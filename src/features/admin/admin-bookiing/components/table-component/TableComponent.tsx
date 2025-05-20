@@ -8,13 +8,14 @@ import { IoEyeOutline } from "react-icons/io5"; // Eye icon for view action
 // Define props interface for the component
 interface TableProps {
   myBookingListProducts: TMyBookingListResponseData[]; // Data to show
-  MyBookingRefetch: () => void; // Refetch function (though not used here)
+  MyBookingRefetch: () => void; 
+  shouldRenderFallback : boolean // Refetch function (though not used here)
 }
 
 /**
  * TableComponent - Displays a table of bookings with columns like Order ID, Customer, etc.
  */
-export function TableComponent({ myBookingListProducts }: TableProps) {
+export function TableComponent({ myBookingListProducts,shouldRenderFallback }: TableProps) {
   const route = useRouter(); // Next.js router
 
   // Handle navigation to booking details page when eye icon is clicked
@@ -48,6 +49,12 @@ export function TableComponent({ myBookingListProducts }: TableProps) {
       data={myBookingListProducts}
       // Render cell content based on column
       renderCell={(item, header) => {
+        // Show loading or fallback message
+        if (shouldRenderFallback) {
+          return (
+            <p className="text-center py-10">Loading or no data available...</p>
+          );
+        }
         switch (header) {
           case "Order ID":
             return item?.orderId;
@@ -56,7 +63,7 @@ export function TableComponent({ myBookingListProducts }: TableProps) {
           case "Service":
             return item?.serviceName;
           case "Order Date":
-            return formatDate(item?.orderDate)
+            return formatDate(item?.orderDate);
           case "Status":
             return (
               <span

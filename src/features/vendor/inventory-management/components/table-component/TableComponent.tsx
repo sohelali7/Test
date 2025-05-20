@@ -15,11 +15,13 @@ import { toast } from "react-toastify";
 interface TableProps {
   paginatedProducts: TVendorInventoryResponseData[];
   VendorInventoryRefetch: () => void;
+  shouldRenderFallback: boolean;
 }
 
 export function TableComponent({
   paginatedProducts,
   VendorInventoryRefetch,
+  shouldRenderFallback,
 }: TableProps) {
   const route = useRouter();
 
@@ -70,6 +72,11 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return (
+            <p className="text-center py-10">Loading or no data available...</p>
+          );
+        }
         switch (header) {
           case "Product ID":
             return item.productId;
