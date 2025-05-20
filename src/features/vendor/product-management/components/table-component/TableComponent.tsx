@@ -5,11 +5,12 @@ import { MdDeleteOutline } from "react-icons/md";
 import {
   IProductManagementListResponseData,
   IVendorDeleteProductResponse,
-  useVendorDeleteProductMutation,
+  useDeleteProductsMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { formatDate } from "@/services/apis/helpers";
 import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 /**
  * Interface defining the props for the TableComponent.
@@ -34,7 +35,7 @@ export function TableComponent({
   shouldRenderFallback
 }: TableProps) {
   const handleDeleteProduct = (id: string) => {
-    onDeleteProduct(id);
+    onDeleteProducts(id);
   };
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
     toast.success(data.message);
@@ -46,8 +47,8 @@ export function TableComponent({
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteProduct } =
-    useVendorDeleteProductMutation({
+  const { isPending: productDelete, onDeleteProducts } =
+    useDeleteProductsMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
@@ -125,7 +126,6 @@ export function TableComponent({
               </div>
             );
           default:
-            return null;
         }
       }}
     />

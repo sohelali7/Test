@@ -916,21 +916,28 @@ export interface ICreateServiceResponse {
 }
 
 export interface ICreateProductFormPayload {
-  productName: string;
-  brand: string;
-  sku: string;
+  name: string;
   description: string;
-  price: string;
-  discount: string;
-  tax: string;
+  sku: string;
+  price: number;
+  discount: number;
+  tax: number;
   finalPrice: string;
-  stockQuantity: string;
-  lowStockAlert: string;
-  weight: string;
-  shippingCharges: string;
-  category: string;
-  subCategory: string;
-  manageStock: string;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  status: "Active" | "Inactive" | string;
+  isFeatured: boolean;
+  categoryId: string;
+  subcategoryId: string;
+  brandId: string;
+  weightDimension: string;
+  quantity: number;
 }
 
 /**
@@ -1151,11 +1158,6 @@ export interface IUpdateAccountResponsePayload {
 
   email: string;
   address: string;
-}
-
-export interface IVendorDeleteProductResponse {
-  status: string;
-  message: string;
 }
 
 /**
@@ -1618,32 +1620,14 @@ export interface IOrderReportBookingCountResponse {
 
 export type TAdminVendorListResponseData = {
   id: string;
+  userId:string
   name: string;
   created_at: string;
-  updated_at: string;
-  lastName: string;
   fullName: string;
   email: string;
   phoneNumber: string;
-  businessType: string;
-  userType: string;
-  city: string;
-  country: string;
   address: string;
-  registrationId: string;
-  businessLicense: string;
-  username: string;
-  role: string;
   photo: string;
-  isVendorApproved: string;
-  provider: string;
-  providerId: string;
-  authToken: string;
-  refreshToken: string;
-  isSocialLogin: string;
-  otp: string;
-  otpExpiresAt: string;
-  isOtpVerified: string;
   status: string;
   storeName?: string;
 };
@@ -1658,34 +1642,34 @@ export interface IAdminVendorListResponse {
 }
 
 export type TAdminCustomerListResponseData = {
-  storeName: ReactNode;
+  storeName: string;
   id: string;
   name: string;
   created_at: string;
-  updated_at: string;
-  lastName: string;
+  // updated_at: string;
+  // lastName: string;
   fullName: string;
   email: string;
   phoneNumber: string;
-  businessType: string;
-  userType: string;
-  city: string;
-  country: string;
+  // businessType: string;
+  // userType: string;
+  // city: string;
+  // country: string;
   address: string;
-  registrationId: string;
-  businessLicense: string;
-  username: string;
-  role: string;
+  // registrationId: string;
+  // businessLicense: string;
+  // username: string;
+  // role: string;
   photo: string;
-  isVendorApproved: string;
-  provider: string;
-  providerId: string;
-  authToken: string;
-  refreshToken: string;
-  isSocialLogin: string;
-  otp: string;
-  otpExpiresAt: string;
-  isOtpVerified: string;
+  // isVendorApproved: string;
+  // provider: string;
+  // providerId: string;
+  // authToken: string;
+  // refreshToken: string;
+  // isSocialLogin: string;
+  // otp: string;
+  // otpExpiresAt: string;
+  // isOtpVerified: string;
   status: string;
 };
 
@@ -1695,7 +1679,7 @@ export type TAdminCustomerListResponseData = {
 export interface IAdminCustomerListResponse {
   status: boolean;
   message: string;
-  data: TAdminCustomerListResponseData[];
+  data: TAdminVendorListResponseData[];
 }
 /**
  * This API response of all the Vendor Recent Order List Response Data on the platform
@@ -1971,6 +1955,17 @@ export interface IAddVendorUserResponseData {
 /**
  * This API response Payload of  Data on the platform
  */
+export interface IPostAddCustomerUserResponsePayload {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  password: string;
+  
+}
+
 export interface IPostAddVendorUserResponsePayload {
   fullName: string;
   storeName: string;
@@ -1980,8 +1975,10 @@ export interface IPostAddVendorUserResponsePayload {
   photo: string;
   status: string;
   password: string;
-  confirmPassword: string;
+  confirmPassword?:string
+  
 }
+
 
 export interface IDeleteVendorListResponse {
   status: string;
@@ -1993,13 +1990,14 @@ export interface IDeleteVendorListResponse {
  */
 export interface IUpdateVendorCustomerListResponseListIdWithPayload {
   payload: TAddVendorCustomerListResponseData;
-  listId: string;
+  id: string;
 }
 
 /**
  * Type representing the response data structure for adding a vendor product list.
  */
 export type TAddVendorCustomerListResponseData = {
+  
   fullName: string;
   storeName?: string;
   email: string;
@@ -2049,3 +2047,92 @@ export interface IAdminChangePasswordPayload {
   oldPassword: string;
   newPassword: string;
 }
+export type TVendorGetListResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  logo: string;
+};
+
+export interface IVendorGetListResponse {
+  status: boolean;
+  message: string;
+  data: TVendorGetListResponseData[];
+};
+
+export type TAdminAddUserResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  status: string;
+  isVendorApproved: boolean;
+  provider: null;
+  providerId: null;
+  authToken: null;
+  refreshToken: null;
+  isSocialLogin: boolean;
+  otp: null;
+  otpExpiresAt: null;
+  isOtpVerified: string;
+};
+
+export interface IAddAdminUserResponse {
+  status: string;
+  message: string;
+  data: TAdminAddUserResponseData;
+}
+
+export interface IVendorDeleteProductResponse {
+  status: string;
+  message: string;
+}
+
+export interface IUpdateVendorProductResponsePayload {
+  id: string;
+  payload: IUpdateVendorProductResponsePayload;
+}
+
+export interface IAddVendorProductResponse {
+  status: boolean;
+  message: string;
+  data: TAddVendorProductResponseData;
+}
+
+export type TAddVendorProductResponseData = {
+  gallery: string[];
+  name: string;
+  categoryId: string;
+  subcategoryId: string;
+  brandId: string;
+  sku: string;
+  description: string;
+  price: number;
+  discount: string;
+  tax: number;
+  finalPrice: number;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  weightDimension: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+};

@@ -1,65 +1,82 @@
 "use client";
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
-import { IPostAddVendorUserResponsePayload, useAddVendorAndUserMutation } from "@/services";
+import {
+  
+  IPostAddVendorUserResponsePayload,
+  TAdminAddUserResponseData,
+  useAddVendorAndUserMutation,
+  useUpdateVendorCustomerListMutation,
+} from "@/services";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { FaCamera } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import { toast } from "react-toastify";
+import { IApiError } from "@/utils";
 
-
-//  Add Users Component
-export function AddUser() {
+export function AddUser({
+  editData,
+}: {
+  editData?: TAdminAddUserResponseData;
+}) {
   const paramId = useSearchParams().get("selected") as string;
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const [status, setStatus] = useState("");
+  const [isFormInitialized, setIsFormInitialized] = useState(false);
 
-const {
-  register,
-  handleSubmit,
-  // formState: { errors },
-  watch,
-} = useForm<IPostAddVendorUserResponsePayload>({
-  defaultValues: {
-    fullName: "",
-    storeName: "",
-    email: "",
-    phoneNumber: "",
-    address: "",
-    photo: "",
-    status: "",
-    password: "",
-    confirmPassword: "",
-  },
-});
-
-
-  const handleDropdownSelect = (value:string) =>{
-    setStatus(value)
-  }
-
-  const handleSuccessCallback = () => {
-    // handle success
-  };
-  const handleErrorCallback = () => {
-    // handle error
-  };
-
-  const { onCreateAdminAddVendorUser } = useAddVendorAndUserMutation({
-    onSuccessCallback: handleSuccessCallback,
-    onErrorCallback: handleErrorCallback,
+  const form = useForm<IPostAddVendorUserResponsePayload>({
+    defaultValues: {
+      fullName: "",
+      storeName: "",
+      email: "",
+      phoneNumber: "",
+      address: "",
+      photo: "",
+      status: "",
+      password: "",
+      confirmPassword: "",
+    },
   });
 
-  const handleOnSubmit = (data: IPostAddVendorUserResponsePayload) => {
-    const payload = {
-      ...data,
-      status,
-      role: paramId,
-      profileImage: selectedImage,
-    };
+  const { register, handleSubmit, setValue, watch, reset } = form;
 
-    // Use mutation function to submit data
-    onCreateAdminAddVendorUser(payload);
+  // ✅ Initialize form with edit data + set selected image from URL
+  if (editData && !isFormInitialized) {
+    reset({
+      fullName: editData.fullName,
+      storeName: editData.storeName,
+      email: editData.email,
+      phoneNumber: editData.phoneNumber,
+      address: editData.address,
+      photo: editData.photo,
+      status: editData.status,
+      password: "",
+      confirmPassword: "",
+    });
+
+    if (editData.photo) {
+      fetch(editData.photo)
+        .then((res) => res.blob())
+        .then((blob) => {
+          const file = new File([blob], "existing-image.jpg", {
+            type: blob.type,
+          });
+          setSelectedImage(file);
+          setIsFormInitialized(true);
+        })
+        .catch(() => {
+          setIsFormInitialized(true);
+        });
+    } else {
+      setIsFormInitialized(true);
+    }
+  }
+
+  const handleDropdownSelect = (value: string) => {
+    let status = "";
+    if (value === "Active") status = "Active";
+    if (value === "In Active") status = "inActive";
+    setValue("status", status);
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,16 +85,104 @@ const {
     }
   };
 
+  const handleSuccessCallback = () => {
+    toast.success("Vendor created successfully");
+  };
+
+  const handleErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const handleUpdateSuccessCallback = () => {
+    toast.success("Vendor updated successfully");
+  };
+
+  const handleUpdateErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { onCreateAdminAddVendorUser } = useAddVendorAndUserMutation({
+    onSuccessCallback: handleSuccessCallback,
+    onErrorCallback: handleErrorCallback,
+  });
+
+  const { onUpdateVendorCustomerList } = useUpdateVendorCustomerListMutation({
+    onSuccessCallback: handleUpdateSuccessCallback,
+    onErrorCallback: handleUpdateErrorCallback,
+  });
+
+  const handleOnSubmit = (data: IPostAddVendorUserResponsePayload) => {
+    let vendorPayload = {};
+    if (editData) {
+      vendorPayload = {
+        fullName: data.fullName,
+        storeName: data?.storeName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+      };
+    } else {
+      vendorPayload = {
+        fullName: data.fullName,
+        storeName: data?.storeName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        password: data.password,
+        // confirmPassword: data.confirmPassword,
+        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+      };
+    }
+    let customerPayload = {};
+    if (editData) {
+      customerPayload = {
+        fullName: data.fullName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        password: data.password,
+        // confirmPassword: data.confirmPassword,
+        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+      };
+    } else {
+      customerPayload = {
+        fullName: data.fullName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        password: data.password,
+        // confirmPassword: data.confirmPassword,
+        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+      };
+    }
+
+    const payload = paramId === "Customer" ? customerPayload : vendorPayload;
+    if(!payload){
+      return
+    }
+
+    if (editData) {
+      onUpdateVendorCustomerList({ id: editData.id, payload });
+    } else {
+      onCreateAdminAddVendorUser(payload);
+    }
+  };
+  console.log(editData);
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle
-        title="Add Seller"
+        title={editData ? "Edit Seller" : "Add Seller"}
         breadcrumbs={[
           { label: "Dashboard", href: "/admin/dashboard" },
-          { label: "Add Seller" },
+          { label: editData ? "Edit Seller" : "Add Seller" },
         ]}
         showButton
-        buttonTitle="Save"
+        buttonTitle={editData ? "Update" : "Save"}
         onClick={handleSubmit(handleOnSubmit)}
       />
 
@@ -121,7 +226,7 @@ const {
             />
           </div>
 
-          {paramId !== "Customer" && (
+          {editData?.role === "user" || paramId === "Customer" ? null : (
             <div>
               <label className="block text-gray-600">Store Name</label>
               <InputField
@@ -152,28 +257,29 @@ const {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          <div>
-            <label className="block text-gray-600">Password</label>
-            <InputField
-              type="password"
-              {...register("password", { required: true })}
-              placeholder="Enter your Password"
-            />
+        {editData ? null : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label className="block text-gray-600">Password</label>
+              <InputField
+                type="password"
+                {...register("password")}
+                placeholder="Enter your Password"
+              />
+            </div>
+            <div>
+              <label className="block text-gray-600">Confirm Password</label>
+              <InputField
+                type="password"
+                {...register("confirmPassword", {
+                  validate: (value) =>
+                    value === watch("password") || "Passwords do not match",
+                })}
+                placeholder="Enter your Confirm Password"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-gray-600">Confirm Password</label>
-            <InputField
-              type="password"
-              {...register("confirmPassword", {
-                required: true,
-                validate: (value) =>
-                  value === watch("password") || "Passwords do not match",
-              })}
-              placeholder="Enter your Confirm Password"
-            />
-          </div>
-        </div>
+        )}
 
         <div className="mb-6">
           <label className="block text-gray-600">Address</label>
@@ -190,7 +296,6 @@ const {
             <Dropdown
               options={["Active", "In Active"]}
               onSelect={handleDropdownSelect}
-
               placeholder="Select Status"
             />
           </div>

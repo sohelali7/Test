@@ -37,9 +37,9 @@ export function ProductDetailsHero() {
   const product = data;
 
   const hasNoData = !product;
-
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback)
+  console.log(shouldRenderFallback);
+
 
   // State to manage selected imag
 

@@ -44,8 +44,12 @@ export function Header() {
         <div
           className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
-          <div className="">
-            <select id="countries" className="asrae-input">
+     
+          <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw] hidden md:flex">
+            <select
+              id="countries"
+              className="asrae-input 2xl:w-[11vw] 2xl:h-[3vw] text-[1rem] 2xl:text-[1vw]"
+            >
               <option defaultValue={"Dubai"}> Dubai</option>
               <option value="US">United States</option>
               <option value="CA">Canada</option>
@@ -143,33 +147,32 @@ export function Header() {
             isVisible ? "flex" : "hidden lg:flex"
           } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
-          <Button
-            variant="white-outline"
-            leftIcon={<UserIcon />}
-            isIconOnly={true}
-            widthClass="w-10"
-            heightClass="h-10"
-            customeclass=''
-          />
-          <Button
-            variant="white-outline"
-            leftIcon={<HeartIcon />}
-            isIconOnly={true}
-            widthClass="w-10"
-            heightClass="h-10"
-                        customeclass=''
+          <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
+            <UserIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          </div>
 
-          />
+          <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
+            <HeartIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          </div>
+
           {/* Action Buttons (User, Wishlist, Cart) */}
 
           <div>
+            <div
+              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[2.8rem]
+               2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
+            >
+              {items?.length}
+            </div>
             <Button
+              onClick={handleNavigate}
+              value={items?.length}
+              customeclass="relative 2xl:h-[3vw]"
               variant="teal"
               title="Cart"
-              leftIcon={<UnionIcon customSize=''/>}
-              widthClass="w-25"
-              heightClass="h-10"
-              customeclass=''
+              leftIcon={
+                <UnionIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              }
             />
             ;
           </div>

@@ -1,16 +1,29 @@
 export interface ProductFormData {
+  name: string;
+  description: string;
+  sku: string;
+  price: number;
+  discount: number;
+  tax: number;
+  finalPrice: string;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  status: "Active" | "Inactive" | string;
+  isFeatured: boolean;
+  categoryId: string;
+  subcategoryId: string;
+  brandId: string;
+  weightDimension: string;
+  quantity: number;
   productName: string;
   brand: string;
-  sku: string;
-  description: string;
-  price: string;
-  discount: string;
-  tax: string;
-  finalPrice: string;
-  stockQuantity: string;
-  lowStockAlert: string;
   weight: string;
-  shippingCharges: string;
 }
 export interface ProductImageUploaderProps {
     onImageUpload: (image: string) => void;
