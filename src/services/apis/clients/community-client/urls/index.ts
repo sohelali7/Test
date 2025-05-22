@@ -472,3 +472,4 @@ export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
 export const deleteProductsUrl = (id: string) => `/products/${id}`;
 
 export const putVendorProductUrl = (id: string): string => `/products/${id}`;
+export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;

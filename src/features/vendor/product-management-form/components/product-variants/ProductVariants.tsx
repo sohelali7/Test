@@ -1,69 +1,67 @@
 "use client";
 
 import { InputField } from "@/components";
+import { ProductFormData } from "@/services";
 import { useState } from "react";
 
-/**
- * ProductVariants Component
- * 
- * A form component for managing product variants including color, size, material, weight,
- * and an option to specify if different prices apply to variants.
- * 
- * @component
- * @returns {JSX.Element} The rendered ProductVariants component.
- */
-export function ProductVariants() {
-  /**
-   * State to track whether different prices apply to product variants.
-   * @type {[string, Function]} differentPrices - The selected option for different pricing.
-   */
-  const [differentPrices, setDifferentPrices] = useState("");
+interface DeliveryPackagingProps {
+  formData?: ProductFormData;
+  handleChange: (field: string, value: string) => void;
+}
 
+export function ProductVariants({
+  formData,
+  handleChange,
+}: DeliveryPackagingProps) {
+  const [differentPrices, setDifferentPrices] = useState("");
   return (
     <div className="p-6 bg-white shadow-lg rounded-lg w-full">
-      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">Product Variants</h2>
+      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
+        Product Variants
+      </h2>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Input field for Color */}
-        <div>
-          <label className="block text-[1rem] 2xl:text-[1vw] font-medium text-gray-700">Color</label>
-          <InputField
-            type="text"
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-[1rem] 2xl:text-[1vw]"
-            placeholder="Enter color" 
-            name={"color"} 
-          />
-        </div>
-        {/* Input field for Size */}
-        <div>
-          <label className="block text-[1rem] 2xl:text-[1vw] font-medium text-gray-700">Size</label>
-          <InputField
-            type="text"
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-[1rem] 2xl:text-[1vw]"
-            placeholder="Enter size"
-            name={"size"} 
-          />
-        </div>
-        {/* Input field for Material */}
-        <div>
-          <label className="block text-[1rem] 2xl:text-[1vw] font-medium text-gray-700">Material</label>
-          <InputField
-            type="text"
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-[1rem] 2xl:text-[1vw]"
-            placeholder="Enter material"
-            name={"material"} 
-          />
-        </div>
-        {/* Input field for Weight */}
-        <div>
-          <label className="block text-[1rem] 2xl:text-[1vw] font-medium text-gray-700">Weight</label>
-          <InputField
-            type="text"
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-[1rem] 2xl:text-[1vw]"
-            placeholder="Enter weight"
-            name={"weight"} 
-          />
-        </div>
-        {/* Dropdown for Different Prices for Variants */}
+        {/* Color */}
+        <InputField
+          label="Color"
+          name="color"
+          type="text"
+          placeholder="Enter color"
+          value={formData?.color || ""}
+          onChange={(e) => handleChange("color", e.target.value)}
+        />
+
+        {/* Size */}
+        <InputField
+          label="Size"
+          name="size"
+          type="text"
+          placeholder="Enter size"
+          // value={formData?. || ""}
+          onChange={(e) => handleChange("size", e.target.value)}
+        />
+
+        {/* Material */}
+        <InputField
+          label="Material"
+          name="material"
+          type="text"
+          placeholder="Enter material"
+          value={formData?.material || ""}
+          onChange={(e) => handleChange("material", e.target.value)}
+        />
+
+        {/* Weight */}
+        <InputField
+          label="Weight"
+          name="weight"
+          type="text"
+          placeholder="Enter weight"
+          value={formData?.weightDimension || ""}
+          onChange={(e) => handleChange("weightDimension", e.target.value)}
+        />
+
+        {/* Different Prices for Variants */}
         <div className="md:col-span-2">
           <label className="block font-medium text-gray-700 text-[1rem] 2xl:text-[1vw]">
             Different Prices for Variants?
@@ -73,9 +71,18 @@ export function ProductVariants() {
             value={differentPrices}
             onChange={(e) => setDifferentPrices(e.target.value)}
           >
-            <option value="" className="text-[1rem] 2xl:text-[1vw]">Select an option</option>
-            <option value="yes" className="text-[1rem] 2xl:text-[1vw]">Yes</option>
-            <option value="no" className="text-[1rem] 2xl:text-[1vw]">No</option>
+            <option value="" className="text-[1rem] 2xl:text-[1vw]">
+              Select an option
+            </option>
+            <option value="50" className="text-[1rem] 2xl:text-[1vw]">
+              50
+            </option>
+            <option value="75" className="text-[1rem] 2xl:text-[1vw]">
+              75
+            </option>
+            <option value="100" className="text-[1rem] 2xl:text-[1vw]">
+              100
+            </option>
           </select>
         </div>
       </div>

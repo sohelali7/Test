@@ -94,4 +94,4 @@ export { useGetVendorListQuery } from "./useGetVendorListQuery";
 export { useAdminAddUserbyIdQuery } from "./useAdminAddUserbyIdQuery";
 export { useDeleteProductsMutation } from "./useDeleteProductsMutation";
 export { useUpdateVendorProductsMutation } from "./useUpdateVendorProductsMutation";
-
+export { useVendorProductdetailsbyIdQuery } from "./useVendorProductdetailsbyIdQuery";

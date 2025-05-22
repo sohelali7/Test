@@ -63,7 +63,6 @@ import {
   IUpdateAccountResponsePayload,
   IVendorDeleteProductResponse,
   IVendorAccountResponse,
-  ICreateProductFormPayload,
   IUpdateCustomerAccountResponsePayload,
   IAddCustomerAccountResponse,
   IUpdateVendorProductListResponsePayload,
@@ -113,8 +112,10 @@ import {
   IVendorGetListResponse,
   IAddAdminUserResponse,
   IUpdateVendorProductResponsePayload,
-  IAddVendorProductResponse,
   IPostAddCustomerUserResponsePayload,
+  ICreateProductResponse,
+  IAddVendorProductResponse,
+  ProductFormData,
 } from "./types";
 
 import {
@@ -215,6 +216,7 @@ import {
   fetchAdminAddUserbyIdUrl,
   otpVerifyUrl,
   putVendorProductUrl,
+  fetchVendorPRoductDetailsbyIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -983,10 +985,10 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public postCreateProduct = async (payload: ICreateProductFormPayload) => {
+  public postCreateProduct = async (payload: ProductFormData) => {
     const response = await this.post<
       TCreateProductResponseData,
-      ICreateProductFormPayload
+      ProductFormData
     >(postCreateProductUrl(), payload, {
       requiresAuth: true,
     });
@@ -1763,7 +1765,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data.data;
+    return response?.data;
   };
   /**
    * This function is used to make the API call to the server to upload the images
@@ -1858,6 +1860,20 @@ change password for user
       throw response?.error;
     }
     return response?.data.data;
+  };
+  public fetchVendorProductDetailsbyId = async (id: string) => {
+    const response = await this.get<ICreateProductResponse>(
+      fetchVendorPRoductDetailsbyIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.product;
   };
 }
 /**

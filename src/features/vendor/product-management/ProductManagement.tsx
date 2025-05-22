@@ -88,7 +88,7 @@ export function ProductManagement() {
     URL.revokeObjectURL(url);
   };
   const handleNavigate = () => {
-    route.push("/vendor/add-product");
+    route.push("/admin/add-product");
   };
   
   // if (shouldRenderFallback) {

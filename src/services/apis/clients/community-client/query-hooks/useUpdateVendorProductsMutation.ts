@@ -1,4 +1,4 @@
-import {  TAddVendorProductResponseData,  useMutation } from "@/services";
+import {  IAddVendorProductResponse, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -10,7 +10,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 const MUT_VENDOR_PRODUCTS_CREATE = "create-products-mutation-key";
 
 interface IUpdateVendorProductsOptions {
-  onSuccessCallback: (data: TAddVendorProductResponseData) => void;
+  onSuccessCallback: (data: IAddVendorProductResponse) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 

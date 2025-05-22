@@ -1,4 +1,3 @@
-import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
 import { FiEdit } from "react-icons/fi";
 import { MdDeleteOutline } from "react-icons/md";
@@ -11,6 +10,7 @@ import { IApiError } from "@/utils";
 import { formatDate } from "@/services/apis/helpers";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
 
 /**
  * Interface defining the props for the TableComponent.
@@ -20,7 +20,7 @@ import "react-toastify/dist/ReactToastify.css";
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
   VendorProductRefetch: () => void;
-  shouldRenderFallback: boolean
+  shouldRenderFallback: boolean;
 }
 
 /**
@@ -32,8 +32,10 @@ interface TableProps {
 export function TableComponent({
   paginatedProducts,
   VendorProductRefetch,
-  shouldRenderFallback
+  shouldRenderFallback,
 }: TableProps) {
+  const router = useRouter();
+
   const handleDeleteProduct = (id: string) => {
     onDeleteProducts(id);
   };
@@ -52,6 +54,9 @@ export function TableComponent({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
+  const handleUpdateForm = (id: string) => {
+    router.push(`/admin/add-product/${id}`);
+  };
 
   return (
     <Table
@@ -81,7 +86,9 @@ export function TableComponent({
       data={paginatedProducts}
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
-          return <p className="text-center py-10">Loading or no data available...</p>;
+          return (
+            <p className="text-center py-10">Loading or no data available...</p>
+          );
         }
         switch (header) {
           case "Product ID":
@@ -115,8 +122,10 @@ export function TableComponent({
           case "Action":
             return (
               <div className="flex justify-around items-center">
-                <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
-                <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
+                <div onClick={() => handleUpdateForm(item?.id)}>
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                </div>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}

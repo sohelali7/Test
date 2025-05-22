@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { VendorHeadingTitle } from "@/components";
 import {
   DeliveryPackaging,
@@ -10,52 +10,29 @@ import {
   ProductImages,
   ProductVariants,
 } from "./components";
+
 import {
-  ICreateProductFormPayload,
+  IAddVendorProductResponse,
+  ProductFormData,
   TCreateProductResponseData,
   useAllCategoryQuery,
   useSingleSubCategoryQuery,
+  useUpdateVendorProductsMutation,
   useVendorBrandQuery,
   useVendorCreateProductMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-interface FormData {
-  name: string;
-  description: string;
-  sku: string;
-  price: number;
-  discount: number;
-  tax: number;
-  finalPrice: string;
-  stockQuantity: number;
-  lowStockAlert: number;
-  manageStock: boolean;
-  barcode: string;
-  packagingType: string;
-  shippingCharges: number;
-  deliveryAvailable: boolean;
-  gallery: string[];
-  status: "Active" | "Inactive" | string;
-  isFeatured: boolean;
-  categoryId: string;
-  subcategoryId: string;
-  brandId: string;
-  weightDimension: string;
-  quantity: number;
-  productName: string;
-  brand: string;
-  weight: string;
-}
-
-const initialFormValues: FormData = {
+const initialFormValues: ProductFormData = {
   name: "",
   description: "",
   sku: "",
   price: 0,
   discount: 0,
   tax: 0,
-  finalPrice: "",
   stockQuantity: 0,
   lowStockAlert: 0,
   manageStock: false,
@@ -68,65 +45,44 @@ const initialFormValues: FormData = {
   isFeatured: false,
   categoryId: "",
   subcategoryId: "",
-  brandId: "",
+  finalPrice: "",
   weightDimension: "",
   quantity: 0,
-  productName: "",
-  brand: "",
-  weight: "",
+  popularTags: [""],
+  material: "",
+  color: "",
+  brandName: "",
+  variantPrices: 0,
+  size: 0,
 };
 
-export function AddProductForm() {
-  const [formData, setFormData] = useState<FormData>(initialFormValues);
+export function AddProductForm({ editData }: { editData?: ProductFormData }) {
+  const route = useRouter();
+  const [formData, setFormData] = useState<ProductFormData>(
+    editData ? editData : initialFormValues
+  );
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
+  const [tags, setTags] = useState<string[]>([]);
 
-  const {  data: brandData } = useVendorBrandQuery();
-  const { data: categoryData } = useAllCategoryQuery();
-  const { data: subCategoryData } = useSingleSubCategoryQuery(
+  const { handleSubmit, setValue } = useForm<ProductFormData>();
+
+  const { data: brandData } = useVendorBrandQuery();
+  const { data: categoryData, isLoading, isError } = useAllCategoryQuery();
+  const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
     selectedCategoryId || ""
   );
 
   const brandOptions = brandData?.map((item) => item.name) || [];
   const categoryOptions = categoryData?.map((item) => item.name) || [];
-  const subCategoryOptions = subCategoryData?.map((item) => item.name) || [];
+  const subCategoryOptions =
+    fetchedSingleSubCategoryData?.map((item) => item.name) || [];
 
-  const handleCreateSuccess = (data: TCreateProductResponseData) => {
-    console.log("Product Created Successfully:", data);
-    setFormData(initialFormValues);
-  };
+  const hasNoData = !categoryData || categoryData.length === 0;
+  const categoryShouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(categoryShouldRenderFallback);
 
-  const handleCreateError = (error: IApiError) => {
-    console.error("Error creating product:", error);
-  };
-
-  const { isPending, onCreateProduct } = useVendorCreateProductMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
-
-const handleChange = (field: string, value: string | number | boolean) => {
-  setFormData((prev) => ({ ...prev, [field]: value }));
-};
-
-
-
-  const handleSave = () => {
-    const payload: ICreateProductFormPayload = {
-      ...formData,
-      price: Number(formData.price),
-      discount: Number(formData.discount),
-      tax: Number(formData.tax),
-      finalPrice: formData.finalPrice,
-      stockQuantity: Number(formData.stockQuantity),
-      lowStockAlert: Number(formData.lowStockAlert),
-      shippingCharges: Number(formData.shippingCharges),
-      quantity: Number(formData.quantity),
-      manageStock: Boolean(formData.manageStock),
-      deliveryAvailable: Boolean(formData.deliveryAvailable),
-      isFeatured: Boolean(formData.isFeatured),
-    };
-
-    onCreateProduct(payload);
+  const handleChange = (field: string, value: string | number | boolean) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSelectBrand = (value: string) => {
@@ -145,11 +101,95 @@ const handleChange = (field: string, value: string | number | boolean) => {
   };
 
   const handleSelectSubCategory = (value: string) => {
-    const selected = subCategoryData?.find((item) => item.name === value);
+    const selected = fetchedSingleSubCategoryData?.find(
+      (item) => item.name === value
+    );
     if (selected) {
       setFormData((prev) => ({ ...prev, subcategoryId: selected.id }));
     }
   };
+
+  const handleCreateSuccess = (data: TCreateProductResponseData) => {
+    console.log("Product Created Successfully:", data);
+    setFormData(initialFormValues);
+  };
+
+  const handleCreateError = (error: IApiError) => {
+    console.error("Error creating product:", error);
+  };
+
+  const { isPending, onCreateProduct } = useVendorCreateProductMutation({
+    onSuccessCallback: handleCreateSuccess,
+    onErrorCallback: handleCreateError,
+  });
+
+  const handleSave = () => {
+    const payload: ProductFormData = {
+      ...formData,
+      price: Number(formData.price),
+      discount: Number(formData.discount),
+      tax: Number(formData.tax),
+      finalPrice: formData.finalPrice,
+      stockQuantity: Number(formData.stockQuantity),
+      lowStockAlert: Number(formData.lowStockAlert),
+      shippingCharges: Number(formData.shippingCharges),
+      quantity: Number(formData.quantity),
+      manageStock: Boolean(formData.manageStock),
+      deliveryAvailable: Boolean(formData.deliveryAvailable),
+      isFeatured: Boolean(formData.isFeatured),
+      popularTags: tags,
+    };
+    if (editData) {
+      // Update existing product
+      // onUpdateProducts({ id: editData.id, payload });
+      route.push("/admin/products");
+    } else {
+      console.log("payload:>>>>", payload);
+      // Create new product
+      onCreateProduct(payload);
+      route.push("/admin/products");
+    }
+  };
+
+  /**
+   * Handle successful product update.
+   *
+   * @param {IAddVendorProductResponse} data - The response data after successful update.
+   */
+  const handleUpdateSuccess = (data: IAddVendorProductResponse) => {
+    toast.success(data.message);
+  };
+
+  /**
+   * Handle inventory update error.
+   *
+   * @param {IApiError} error - The error response from the API.
+   */
+  const handleUpdateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  // Update inventory mutation
+  const {} = useUpdateVendorProductsMutation({
+    onSuccessCallback: handleUpdateSuccess,
+    onErrorCallback: handleUpdateError,
+  });
+
+  useEffect(() => {
+    if (editData) {
+      Object.keys(editData).forEach((key) => {
+        const value = editData[key as keyof ProductFormData];
+
+        if (key === "tags" && Array.isArray(value)) {
+          // Set local tags state if editData contains 'tags'
+          setTags(value as string[]);
+        } else {
+          // Set form values using react-hook-form
+          setValue(key as keyof ProductFormData, value);
+        }
+      });
+    }
+  }, [editData, setValue]);
 
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
@@ -162,66 +202,69 @@ const handleChange = (field: string, value: string | number | boolean) => {
         showButton
         disabled={isPending}
         buttonTitle="Save"
-        onClick={handleSave}
+        onClick={handleSubmit(handleSave)}
       />
+      <div onSubmit={handleSubmit(handleSave)} className="space-y-4">
+        <div className="my-2">
+          <ProductImages
+            onImageUpload={(image) => {
+              setFormData((prev) => ({
+                ...prev,
+                gallery: [...prev.gallery, image],
+              }));
+            }}
+          />
+        </div>
 
-      <div className="my-2">
-        <ProductImages
-          onImageUpload={(image) => {
-            console.log("Uploaded Image:", image);
-            setFormData((prev) => ({
-              ...prev,
-              gallery: [...prev.gallery, image],
-            }));
-          }}
-        />
-      </div>
+        <div className="my-2">
+          <GeneralInformation
+            formData={formData}
+            name={formData.name}
+            description={formData.description}
+            brandData={brandOptions}
+            categoryOptions={categoryOptions}
+            subCategoryOptions={subCategoryOptions}
+            handleChange={handleChange}
+            handleSelectBrand={handleSelectBrand}
+            handleSelectCategory={handleSelectCategory}
+            handleSelectSubCategory={handleSelectSubCategory}
+            tags={tags}
+            setTags={setTags}
+          />
+        </div>
 
-      <div className="my-2">
-        <GeneralInformation
-          productName={formData.productName}
-          description={formData.description}
-          brandData={brandOptions}
-          categoryOptions={categoryOptions}
-          subCategoryOptions={subCategoryOptions}
-          handleChange={handleChange}
-          handleSelectBrand={handleSelectBrand}
-          handleSelectCategory={handleSelectCategory}
-          handleSelectSubCategory={handleSelectSubCategory}
-        />
-      </div>
+        <div className="my-2">
+          <PricingDiscounts
+            price={formData.price}
+            tax={formData.tax}
+            discount={formData.discount}
+            finalPrice={Number(formData.finalPrice)}
+            handleChange={(field, value) => {
+              const numericFields = ["price", "tax", "discount"];
+              handleChange(
+                field,
+                numericFields.includes(field) ? Number(value) : value
+              );
+            }}
+          />
+        </div>
 
-      <div className="my-2">
-        <PricingDiscounts
-          price={Number(formData.price)}
-          tax={Number(formData.tax)}
-          discount={Number(formData.discount)}
-          finalPrice={Number(formData.finalPrice)}
-          handleChange={(field, value) => {
-            const numericFields = ["price", "tax", "discount"];
-            handleChange(
-              field,
-              numericFields.includes(field) ? Number(value) : value
-            );
-          }}
-        />
-      </div>
+        <div className="my-2">
+          <ProductVariants formData={formData} handleChange={handleChange} />
+        </div>
 
-      <div className="my-2">
-        <ProductVariants />
-      </div>
+        <div className="my-2">
+          <InventoryStock
+            stockQuantity={formData.stockQuantity}
+            lowStockAlert={formData.lowStockAlert}
+            manageStock={formData.manageStock}
+            handleChange={handleChange}
+          />
+        </div>
 
-      <div className="my-2">
-        <InventoryStock
-          stockQuantity={Number(formData.stockQuantity)}
-          lowStockAlert={formData.lowStockAlert}
-          manageStock={formData.manageStock}
-          handleChange={handleChange}
-        />
-      </div>
-
-      <div className="my-2">
-        <DeliveryPackaging formData={formData} handleChange={handleChange} />
+        <div className="my-2">
+          <DeliveryPackaging formData={formData} handleChange={handleChange} />
+        </div>
       </div>
     </div>
   );

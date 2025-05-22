@@ -1,14 +1,14 @@
 "use client";
 import { CommonHero, Pagination, Rating } from "@/components";
-// import { ProductsData } from "@/constants";
+
 import { ShoppingIcon } from "@/features";
-// import Image from "next/image";
-// import Link from "next/link";
+
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
-import { useProductListingQuery } from "@/services";
+import { IProductFilter, useProductListingQuery } from "@/services";
 import { useRouter } from "next/navigation";
+// import Image from "next/image";
 
 /**
  * Product component renders the product listing page
@@ -20,6 +20,10 @@ export function Product() {
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
+  const [allProductFilter, setAllProductFilter] = useState<IProductFilter[]>(
+    []
+  ); // Store filtered products
+  const [isFilterActive, setIsFilterActive] = useState(false); // Control whether filter is active
 
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
@@ -29,18 +33,16 @@ export function Product() {
   const { isError, isLoading, data } = useProductListingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  
- 
+
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
   // Pagination logic
-    const paginatedProducts = useMemo(() => {
-      return data?.slice((page - 1) * pageSize, page * pageSize);
-    }, [data, page]);
-  
-    const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
-  
+  const paginatedProducts = useMemo(() => {
+    return data?.slice((page - 1) * pageSize, page * pageSize);
+  }, [data, page]);
+
+  const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
 
   /**
    * Toggles the visibility of the product filter sidebar.
@@ -54,11 +56,11 @@ export function Product() {
     { label: "Categories", href: "#" },
     { label: "Vegetables" },
   ];
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-  
   return (
     <div>
       {/* Hero section with breadcrumbs */}
@@ -73,7 +75,13 @@ export function Product() {
                 : "lg:translate-x-0 translate-x-[-100%]"
             } `}
           >
-            <ProductFilterSidebar setIsSidebarOpen={setIsSidebarOpen} />
+            <ProductFilterSidebar
+              setAllProductFilter={(filtered) => {
+                setAllProductFilter(filtered);
+                setIsFilterActive(true); // Set filter active
+              }}
+              setIsSidebarOpen={setIsSidebarOpen}
+            />
           </div>
 
           {/* Main product listing area */}
@@ -109,62 +117,76 @@ export function Product() {
 
               {/* Display Results Count */}
               <div className="text-[0.9rem] 2xl:text-[0.9vw] font-medium text-gray-700 whitespace-nowrap">
-                <span>{data?.length ?? 0} Results Found</span>
+                <span>
+                  {isFilterActive ? allProductFilter.length : data?.length ?? 0}{" "}
+                  Results Found
+                </span>
               </div>
             </div>
 
             {/* Products Grid */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
-              {paginatedProducts?.map((product) => (
-                <div
-                  onClick={() => handleProduct(product.id)}
-                  // href={`/product/${product.id}`}
-                  key={product.id}
-                  className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center "
-                >
-                  {/* Product Image */}
-                  <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
-                    {/* <Image
-                      src={product.gallery[0]}
-                      alt={product.name}
-                      width={100}
-                      height={100}
-                      className="w-full object-cover rounded-lg"
-                    /> */}
-                  </div>
-                  <div className="w-full">
-                    <div className="flex justify-between items-end">
-                      <div>
-                        {/* Product Name */}
-                        <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
-                          {product.name}
-                        </h3>
-                        {/* Product Rating */}
-                        <Rating rating={Math.round(product.rating)} />
-                        {/* Product Price Details */}
-                        <div className="flex items-center gap-4 2xl:gap-5">
-                          <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
-                            {product.price}
-                          </p>
-                          <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
-                            {product.originalPrice}
-                          </p>
+              {(isFilterActive ? allProductFilter : paginatedProducts)?.map(
+                (product) => (
+                  <div
+                    onClick={() => handleProduct(product.id)}
+                    // href={`/product/${product.id}`}
+                    key={product.id}
+                    className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center "
+                  >
+                    <div className="w-[200px] h-[200px] relative rounded-lg overflow-hidden">
+                      {/* <Image
+                          src={product.gallery[0]}
+                          alt={product.name || "Product Image"}
+                          layout="fill"
+                          objectFit="cover"
+                          className="rounded-lg"
+                          priority={true}
+                        /> */}
+                      {/* {product.gallery?.[0] && (
+                        
+                      )} */}
+                    </div>
+                    <div className="w-full">
+                      <div className="flex justify-between items-end">
+                        <div>
+                          {/* Product Name */}
+                          <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                            {product.name}
+                          </h3>
+                          {/* Product Rating */}
+                          <Rating rating={Math.round(product.rating)} />
+                          {/* Product Price Details */}
+                          <div className="flex items-center gap-4 2xl:gap-5">
+                            <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
+                              {product.price}
+                            </p>
+                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                              {product.originalPrice}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                      {/* Add to Cart Button */}
-                      <div className="rounded-full bg-skyBlue p-2">
-                        <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
+                        {/* Add to Cart Button */}
+                        <div className="rounded-full bg-skyBlue p-2">
+                          <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                )
+              )}
             </div>
-             {/* Reusable Pagination Component */}
-             <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+
+            {/* Reusable Pagination Component - shown only if filter is not active */}
+            {!isFilterActive && (
+              <Pagination
+                page={page}
+                setPage={setPage}
+                totalPages={totalPages}
+              />
+            )}
           </div>
         </div>
-           
       </div>
     </div>
   );
