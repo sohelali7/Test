@@ -2,13 +2,13 @@
 import { CommonHero, Pagination, Rating } from "@/components";
 
 import { ShoppingIcon } from "@/features";
-
+import Image from "next/image";
+// import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
 import { IProductFilter, useProductListingQuery } from "@/services";
 import { useRouter } from "next/navigation";
-// import Image from "next/image";
 
 /**
  * Product component renders the product listing page
@@ -134,18 +134,14 @@ export function Product() {
                     key={product.id}
                     className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center "
                   >
-                    <div className="w-[200px] h-[200px] relative rounded-lg overflow-hidden">
-                      {/* <Image
-                          src={product.gallery[0]}
-                          alt={product.name || "Product Image"}
-                          layout="fill"
-                          objectFit="cover"
-                          className="rounded-lg"
-                          priority={true}
-                        /> */}
-                      {/* {product.gallery?.[0] && (
-                        
-                      )} */}
+                    <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
+                      <Image
+                        src={product?.gallery?.[0]}
+                        alt={product?.name}
+                        width={400}
+                        height={400}
+                        className="w-full h-auto object-cover rounded-lg"
+                      />
                     </div>
                     <div className="w-full">
                       <div className="flex justify-between items-end">
