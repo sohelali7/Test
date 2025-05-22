@@ -6,6 +6,7 @@ import { Button, HeadingTitle, Rating } from "@/components";
 import { ClothingItems, SingleElectronic } from "@/constants";
 import { TClothingProduct, useClothingQuery } from "@/services";
 import { useCartStore } from "@/services";
+// import { useRouter } from "next/navigation";
 
 /**
  * Clothing Component
@@ -21,7 +22,7 @@ import { useCartStore } from "@/services";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-
+// const router = useRouter()
   const { addItem, items, updateItemQuantity } = useCartStore();
   
   const [,setQuantities] = useState<{
@@ -72,6 +73,10 @@ export function Clothing() {
     });
   };
 
+//   //function for navigate more product page
+//   const handleMoreProduct = ()=>{
+// router.push("/product")
+//   }
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}

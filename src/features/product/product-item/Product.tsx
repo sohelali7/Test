@@ -2,7 +2,7 @@
 import { CommonHero, Pagination, Rating } from "@/components";
 // import { ProductsData } from "@/constants";
 import { ShoppingIcon } from "@/features";
-// import Image from "next/image";
+import Image from "next/image";
 // import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
@@ -20,7 +20,6 @@ export function Product() {
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
-
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
   };
@@ -29,18 +28,18 @@ export function Product() {
   const { isError, isLoading, data } = useProductListingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  
- 
+
+  console.log(data, "data>>>>>>>>>>>.");
+
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
   // Pagination logic
-    const paginatedProducts = useMemo(() => {
-      return data?.slice((page - 1) * pageSize, page * pageSize);
-    }, [data, page]);
-  
-    const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
-  
+  const paginatedProducts = useMemo(() => {
+    return data?.slice((page - 1) * pageSize, page * pageSize);
+  }, [data, page]);
+
+  const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
 
   /**
    * Toggles the visibility of the product filter sidebar.
@@ -58,7 +57,6 @@ export function Product() {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-  
   return (
     <div>
       {/* Hero section with breadcrumbs */}
@@ -124,13 +122,13 @@ export function Product() {
                 >
                   {/* Product Image */}
                   <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
-                    {/* <Image
-                      src={product.gallery[0]}
-                      alt={product.name}
-                      width={100}
-                      height={100}
-                      className="w-full object-cover rounded-lg"
-                    /> */}
+                    <Image
+                      src={product?.gallery?.[0]}
+                      alt={product?.name}
+                      width={400}
+                      height={400}
+                      className="w-full h-auto object-cover rounded-lg"
+                    />
                   </div>
                   <div className="w-full">
                     <div className="flex justify-between items-end">
@@ -160,11 +158,10 @@ export function Product() {
                 </div>
               ))}
             </div>
-             {/* Reusable Pagination Component */}
-             <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+            {/* Reusable Pagination Component */}
+            <Pagination page={page} setPage={setPage} totalPages={totalPages} />
           </div>
         </div>
-           
       </div>
     </div>
   );
