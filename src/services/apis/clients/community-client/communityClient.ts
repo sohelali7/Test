@@ -1755,12 +1755,13 @@ export class CommunityClient extends ApiClient {
     id,
     payload,
   }: IUpdateVendorProductResponsePayload) => {
-    const response = await this.put<
-      IAddVendorProductResponse,
-      ProductFormData
-    >(putVendorProductUrl(id), payload, {
-      requiresAuth: true,
-    });
+    const response = await this.put<IAddVendorProductResponse, ProductFormData>(
+      putVendorProductUrl(id),
+      payload,
+      {
+        requiresAuth: true,
+      }
+    );
 
     if (!response?.success) {
       throw response?.errorData;

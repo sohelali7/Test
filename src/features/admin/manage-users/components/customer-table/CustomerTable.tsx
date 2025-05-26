@@ -6,13 +6,11 @@ import {
   IDeleteProductResponse,
   TAdminVendorListResponseData,
   useAdminDeleteVendorListMutation,
-  
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { formatDate } from "@/services/apis/helpers";
-
 
 // Define Table Props with Product Type
 interface TableProps {
@@ -141,15 +139,14 @@ export function CustomerTable({
             return item.userId;
 
           case "Full Name":
-            return item.fullName
-            
+            return item.name;
 
           case "Email":
-            return item.email
-            
+            return item.email;
+
           case "Mobile":
-            return item.phoneNumber
-            
+            return item.phoneNumber;
+
           case "Created":
             return formatDate(item.created_at);
 
@@ -164,18 +161,17 @@ export function CustomerTable({
                     : ""
                 }
               >
-               {item.status}
+                {item.status}
               </span>
             );
 
           case "Action":
             return (
               <div className="flex justify-around items-center gap-2">
-             
-                  <button onClick={() => handleUpdateForm(item.id)}>
-                    <FiEdit className="cursor-pointer text-gray-500 w-6 h-6" />
-                  </button>
-              
+                <button onClick={() => handleUpdateForm(item.id)}>
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6" />
+                </button>
+
                 <button
                   onClick={() => handleDeleteProduct(item.id)}
                   disabled={productDelete}

@@ -4,6 +4,7 @@ import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorMyBookingQuery } from "@/services";
 import { ToastContainer } from "react-toastify";
+import * as XLSX from "xlsx";
 
 /**
  * MyBooking Component
@@ -41,22 +42,30 @@ export function AdminBookings() {
    */
   const filteredProducts = useMemo(() => {
     if (!data) return [];
-    return data.filter((service) =>
-      filters.search
-        ? service.customerName
-            .toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          service.serviceName
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          service.orderId
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          service?.orderDate?.includes(filters.search)
-        : true
-    );
-  }, [data, filters]);
 
+    return data.filter((product) => {
+      // Search filter logic
+      const matchesSearch = filters.search
+        ? product.customerName
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          product.serviceName
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          product.orderId
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          product.orderDate?.includes(filters.search)
+        : true;
+
+      // Status filter logic
+      const matchesStatus = filters.status
+        ? product.status?.toLowerCase() === filters.status.toLowerCase()
+        : true;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [data, filters]);
   /**
    * Returns paginated data based on current page
    */
@@ -69,8 +78,6 @@ export function AdminBookings() {
    */
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
- 
-
   /**
    * Handles change in any filter field
    * @param e - Input change event
@@ -81,19 +88,21 @@ export function AdminBookings() {
       [e.target.name]: e.target.value,
     }));
   };
-
+  // Updated filterStatus function: just update filters.status in state
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
   /**
    * Exports the filtered products list as a JSON file
    */
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
 
   return (
@@ -110,6 +119,7 @@ export function AdminBookings() {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
         {/* Product Table */}
         <TableComponent

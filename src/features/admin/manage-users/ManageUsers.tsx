@@ -1,9 +1,14 @@
 "use client";
-import {  useState } from "react";
+import { useState } from "react";
 import { CustomerTable, Pagination, VendorTable } from "./components";
 import { Button, TableFilterButton, VendorHeadingTitle } from "@/components";
 import { useRouter } from "next/navigation";
-import { useAdminCustomerListQuery, useAdminVendorListQuery, useGetVendorListQuery } from "@/services";
+import * as XLSX from "xlsx";
+import {
+  useAdminCustomerListQuery,
+  useAdminVendorListQuery,
+  useGetVendorListQuery,
+} from "@/services";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -18,8 +23,6 @@ export const ManageUsers = () => {
     search: "",
   });
   const [page, setPage] = useState(1);
-  // const vendors = ["Vendor A", "Vendor B", "Vendor C"];
-
   const pageSize = 5;
 
   const {
@@ -36,60 +39,64 @@ export const ManageUsers = () => {
     AdminCustomerListRefetch,
   } = useAdminCustomerListQuery();
 
-  const {
-    isError,
-    isLoading,
-    data: vendorList,
-    //  refetch: vendorListRefetch,
-  } = useGetVendorListQuery();
+  const { isError, isLoading, data: vendorList } = useGetVendorListQuery();
 
   const customerData = customerListData || [];
   const vendorData = vendorListData || [];
 
-  // Filtering logic
   const dataToFilter =
     selectedOption === "Customer" ? customerData : vendorData;
 
-  const filteredProducts = dataToFilter.filter((product) =>
-    filters.search
+  // Filter the data based on search and status both
+  const finalFilteredProducts = dataToFilter.filter((product) => {
+    const matchesSearch = filters.search
       ? product.fullName
           ?.toLowerCase()
           .includes(filters.search.toLowerCase()) ||
         product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
         (selectedOption === "Vendor" &&
           product.email?.toLowerCase().includes(filters.search.toLowerCase()))
-      : true
-  );
+      : true;
 
-  // Pagination logic
-  const paginatedProducts = filteredProducts.slice(
+    const matchesStatus = filters.status
+      ? product.status?.toLowerCase() === filters.status.toLowerCase()
+      : true;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  // Pagination
+  const paginatedProducts = finalFilteredProducts.slice(
     (page - 1) * pageSize,
     page * pageSize
   );
+  const totalPages = Math.ceil(finalFilteredProducts.length / pageSize);
 
-  const totalPages = Math.ceil(filteredProducts.length / pageSize);
-
-  // Handle filter changes
-  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFilterChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     setFilters((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
     }));
   };
 
-  // Handle export
-  const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "users.json";
-    a.click();
-    URL.revokeObjectURL(url);
+  // Updated filterStatus function: just update filters.status in state
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
   };
 
-  // Navigation
+  // Export to Excel
+  const handleExport = () => {
+    const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
+  };
+
   const handleNavigate = () => {
     router.push(`/admin/add-user?selected=${selectedOption}`);
   };
@@ -107,15 +114,9 @@ export const ManageUsers = () => {
   const shouldRenderFallback =
     isSelectedLoading || isSelectedError || hasNoData;
   console.log(shouldRenderFallback);
-  console.log("->>>>>>>>>>>>>>>>>>hello", customerListData);
-
-  // if (shouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
-
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
-      {/* heading title and buttons */}
+      {/* Heading and Button */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
           title="Manage User"
@@ -135,7 +136,7 @@ export const ManageUsers = () => {
                 <option value="">Select Vendor</option>
                 {vendorList?.map((vendor) => (
                   <option key={vendor.id} value={vendor.id}>
-                    {vendor.name}
+                    {vendor?.name}
                   </option>
                 ))}
               </select>
@@ -145,18 +146,19 @@ export const ManageUsers = () => {
           <Button
             customeclass=""
             variant="purple"
-            title={selectedOption === "Customer" ? "Add User" : "Add vendor"}
+            title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
             onClick={handleNavigate}
           />
         </div>
       </div>
 
-      {/* Table and filters */}
+      {/* Filters and Table */}
       <div className="bg-white rounded-lg shadow-md p-5">
         <TableFilterButton
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
           showSwitch={true}
           switchOptions={["Customer", "Vendor"]}
           selectedSwitch={selectedOption}

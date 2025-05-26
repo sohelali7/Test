@@ -1,19 +1,19 @@
 "use client";
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import {
-  
   IPostAddVendorUserResponsePayload,
   TAdminAddUserResponseData,
   useAddVendorAndUserMutation,
   useUpdateVendorCustomerListMutation,
 } from "@/services";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FaCamera } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
+import { Route } from "lucide-react";
 
 export function AddUser({
   editData,
@@ -26,6 +26,7 @@ export function AddUser({
 
   const form = useForm<IPostAddVendorUserResponsePayload>({
     defaultValues: {
+      name: "",
       fullName: "",
       storeName: "",
       email: "",
@@ -39,8 +40,8 @@ export function AddUser({
   });
 
   const { register, handleSubmit, setValue, watch, reset } = form;
-
-  // ✅ Initialize form with edit data + set selected image from URL
+  const router = useRouter();
+  // Initialize form with edit data + set selected image from URL
   if (editData && !isFormInitialized) {
     reset({
       fullName: editData.fullName,
@@ -162,14 +163,15 @@ export function AddUser({
     }
 
     const payload = paramId === "Customer" ? customerPayload : vendorPayload;
-    if(!payload){
-      return
+    if (!payload) {
+      return;
     }
-
     if (editData) {
       onUpdateVendorCustomerList({ id: editData.id, payload });
+      router.push("/admin/manage-users");
     } else {
       onCreateAdminAddVendorUser(payload);
+      router.push("/admin/manage-users");
     }
   };
   console.log(editData);
@@ -221,7 +223,7 @@ export function AddUser({
             <label className="block text-gray-600">Full Name</label>
             <InputField
               type="text"
-              {...register("fullName", { required: true })}
+              {...register("name", { required: true })}
               placeholder="Enter your full name"
             />
           </div>

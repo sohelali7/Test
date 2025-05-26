@@ -67,7 +67,7 @@ export function ProductFilterSidebar({
   const { data: allProductFilter, ProductFilterRefetch } =
     useProductFilterQuery(filterProducts);
 
-  console.log("allProductFilter::", allProductFilter);
+
   useEffect(() => {
     if (allProductFilter) {
       setAllProductFilter(allProductFilter);

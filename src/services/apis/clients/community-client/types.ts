@@ -390,7 +390,6 @@ export interface IClothingResponse {
  */
 
 export interface ProductFormData {
-
   name: string;
   description: string;
   sku: string;
@@ -645,6 +644,7 @@ export type TVendorInventoryResponseData = {
   status: string;
   message: string;
   category: {
+    toLowerCase(): unknown;
     id: string;
     created_at: string;
     updated_at: string;
@@ -2019,6 +2019,7 @@ export interface IPostAddVendorUserResponsePayload {
   status: string;
   password: string;
   confirmPassword?: string;
+  name: string;
 }
 
 export interface IDeleteVendorListResponse {
@@ -2038,13 +2039,13 @@ export interface IUpdateVendorCustomerListResponseListIdWithPayload {
  * Type representing the response data structure for adding a vendor product list.
  */
 export type TAddVendorCustomerListResponseData = {
-  fullName: string;
+  fullName?: string;
   storeName?: string;
-  email: string;
-  phoneNumber: string;
+  email?: string;
+  phoneNumber?: string;
   address?: string;
   photo?: string;
-  status: string;
+  status?: string;
 };
 
 /**
@@ -2089,9 +2090,16 @@ export interface IAdminChangePasswordPayload {
 }
 export type TVendorGetListResponseData = {
   id: string;
+  userId: string;
+  name: string;
   created_at: string;
-  updated_at: string;
-  logo: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  storeName?: string;
 };
 
 export interface IVendorGetListResponse {

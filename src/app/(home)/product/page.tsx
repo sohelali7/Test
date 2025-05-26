@@ -1,7 +1,5 @@
 import { Product } from "@/features";
 
-export default function ProductPage(){
-    return (
-        <main><Product/></main>
-    )
+export default function ProductPage() {
+  return <Product />;
 }

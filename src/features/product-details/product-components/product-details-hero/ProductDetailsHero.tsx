@@ -15,10 +15,7 @@ import {
   useAuthStore,
   useProductDetailsQuery,
 } from "@/services";
-import {
-  useParams,
-  useRouter
-} from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 
@@ -39,7 +36,6 @@ export function ProductDetailsHero() {
   const hasNoData = !product;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
-
 
   // State to manage selected imag
 
@@ -72,7 +68,7 @@ export function ProductDetailsHero() {
     const body: ICreateWishListPayload = {
       productId: id,
       action: action,
-    }
+    };
     onCreateWishList(body);
   };
 
@@ -256,7 +252,6 @@ export function ProductDetailsHero() {
               className="bg-[#e4f7f7] cursor-pointer rounded-full p-[0.8rem] 2xl:p-[1vw]"
               disabled={isPending}
               color={isFavorite ? "red" : "1dc4c4"}
-
             >
               <HeartIcon
                 fill="#1dc4c4"
