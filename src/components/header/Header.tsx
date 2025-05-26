@@ -7,7 +7,8 @@ import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
 import { useRouter } from "next/navigation";
-import { useCartStore } from "@/services";
+import { useAuthStore, useCartStore } from "@/services";
+import { IoLogOutOutline } from "react-icons/io5";
 
 export function Header() {
   const { items } = useCartStore();
@@ -22,7 +23,16 @@ export function Header() {
 
   // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);
+  const { activeSession, removeSession } = useAuthStore();
 
+  const handleUserCondition = () => {
+    if (activeSession?.user?.role === "user") {
+      removeSession();
+      route.push("/");
+    } else {
+      route.push("/sign-in"); // Redirect to login
+    }
+  };
   return (
     <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
       {/* Main container of the header */}
@@ -44,7 +54,6 @@ export function Header() {
         <div
           className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
-     
           <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw] hidden md:flex">
             <select
               id="countries"
@@ -147,12 +156,20 @@ export function Header() {
             isVisible ? "flex" : "hidden lg:flex"
           } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
-          <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
-            <UserIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          {/* userIcon*/}
+          <div
+            className="flex justify-center items-center p-[0.7rem] mb-5 border"
+            onClick={handleUserCondition}
+          >
+            {activeSession?.user?.role === "user" ? (
+              <IoLogOutOutline className="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
+            ) : (
+              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            )}
           </div>
 
-          <div className="flex justify-center items-center p-[0.5rem] mb-5 border">
-            <HeartIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          <div className="flex justify-center items-center p-[0.7rem] mb-5 border">
+            <HeartIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
 
           {/* Action Buttons (User, Wishlist, Cart) */}

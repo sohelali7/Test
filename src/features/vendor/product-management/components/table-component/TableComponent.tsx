@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
-  VendorProductRefetch: () => void;
+  ProductManagementListRefetch: () => void;
   shouldRenderFallback: boolean;
 }
 
@@ -31,7 +31,7 @@ interface TableProps {
  */
 export function TableComponent({
   paginatedProducts,
-  VendorProductRefetch,
+  ProductManagementListRefetch,
   shouldRenderFallback,
 }: TableProps) {
   const router = useRouter();
@@ -41,7 +41,7 @@ export function TableComponent({
   };
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
     toast.success(data.message);
-    VendorProductRefetch();
+    ProductManagementListRefetch();
     // router.push("/vendor/product-management");
   };
 
@@ -92,7 +92,7 @@ export function TableComponent({
         }
         switch (header) {
           case "Product ID":
-            return item?.id;
+            return item?.productId;
           case "Product Name":
             return item?.name;
           case "Category":

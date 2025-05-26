@@ -6,7 +6,7 @@ import { Button, HeadingTitle, Rating } from "@/components";
 import { ClothingItems, SingleElectronic } from "@/constants";
 import { TClothingProduct, useClothingQuery } from "@/services";
 import { useCartStore } from "@/services";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 /**
  * Clothing Component
@@ -22,10 +22,10 @@ import { useCartStore } from "@/services";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-// const router = useRouter()
+  const router = useRouter()
   const { addItem, items, updateItemQuantity } = useCartStore();
-  
-  const [,setQuantities] = useState<{
+
+  const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
     items?.reduce(
@@ -53,12 +53,10 @@ export function Clothing() {
     const hashProductInCart = items.find((i) => i.id === item.id);
     if (hashProductInCart) {
     } else {
-      handleIncrement(item.id)
+      handleIncrement(item.id);
       addItem(item);
     }
   };
- 
-
 
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
@@ -73,10 +71,10 @@ export function Clothing() {
     });
   };
 
-//   //function for navigate more product page
-//   const handleMoreProduct = ()=>{
-// router.push("/product")
-//   }
+  //   //function for navigate more product page
+  //   const handleMoreProduct = ()=>{
+  //   router.push("/product")
+  //   }
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
@@ -84,6 +82,7 @@ export function Clothing() {
         title="Glam Up -"
         subtitle="The Ultimate Fashion"
         products={true}
+        // onClick={handleMoreProduct}
       />
 
       {/* Main content area */}
@@ -117,11 +116,13 @@ export function Clothing() {
               <div
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
-              > 
+              >
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
-                    src={ClothingItems[index]?.image}
+                    src={product?.gallery[0]}
                     alt={product.name}
+                    width={150}
+                    height={150}
                     className="object-contain w-full h-full rounded-lg"
                   />
                   {/* Add to Cart button appears on hover */}

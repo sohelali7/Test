@@ -104,7 +104,7 @@ export function ProductFilterSidebar({
   const hasNoData = !data || data.length <= 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading ,No data available...</p>;
+    return <p className="text-center py-10">Loading...</p>;
   }
 
   return (

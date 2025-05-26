@@ -78,7 +78,7 @@ export function Product() {
             <ProductFilterSidebar
               setAllProductFilter={(filtered) => {
                 setAllProductFilter(filtered);
-                setIsFilterActive(true); // Set filter active
+                setIsFilterActive(true);
               }}
               setIsSidebarOpen={setIsSidebarOpen}
             />
@@ -135,13 +135,15 @@ export function Product() {
                     className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center "
                   >
                     <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
-                      <Image
-                        src={product?.gallery?.[0]}
-                        alt={product?.name}
-                        width={400}
-                        height={400}
-                        className="w-full h-auto object-cover rounded-lg"
-                      />
+                      {product.gallery?.[0] && (
+                        <Image
+                          src={product?.gallery?.[0]}
+                          alt={product?.name}
+                          width={400}
+                          height={400}
+                          className="w-full h-auto object-cover rounded-lg"
+                        />
+                      )}
                     </div>
                     <div className="w-full">
                       <div className="flex justify-between items-end">

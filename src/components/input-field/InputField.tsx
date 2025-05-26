@@ -43,7 +43,7 @@ export const InputField: FC<InputFieldProps> = ({
   ...props
 }) => {
   return (
-    <div className="my-1">
+    <div className="my-1 w-full">
       {label && (
         <label
           htmlFor={name}
