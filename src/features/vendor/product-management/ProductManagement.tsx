@@ -17,7 +17,7 @@ import { useRouter } from "next/navigation";
  */
 export function ProductManagement() {
   const route = useRouter();
-  const { isError, isLoading, data } = useProductManagementListQuery();
+  const { isError, isLoading, data,ProductManagementListRefetch } = useProductManagementListQuery();
 
   const serviceData = data ?? []; // Ensure it's always an array
   const hasNoData = !serviceData;
@@ -119,9 +119,7 @@ export function ProductManagement() {
         <TableComponent
           paginatedProducts={paginatedProducts}
           shouldRenderFallback={shouldRenderFallback}
-          VendorProductRefetch={function (): void {
-            throw new Error("Function not implemented.");
-          }}
+          ProductManagementListRefetch={ProductManagementListRefetch}
         />
         {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />

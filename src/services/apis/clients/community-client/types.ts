@@ -85,7 +85,7 @@ export type TNewArrival = {
   name: string;
   originalPrice: string;
   price: string;
-  image: StaticImageData;
+  gallery: string;
   rating: number;
   discount: string;
 };
@@ -107,7 +107,7 @@ export type TElectronic = {
   id: number;
   name: string;
   category: string;
-  image: StaticImageData;
+  gallery: string;
 };
 
 export interface IElectronicRangeResponse {
@@ -390,6 +390,7 @@ export interface IClothingResponse {
  */
 
 export interface ProductFormData {
+
   name: string;
   description: string;
   sku: string;
@@ -398,11 +399,11 @@ export interface ProductFormData {
   tax: number;
   stockQuantity: number;
   lowStockAlert: number;
-  manageStock: boolean;
+  manageStock: string;
   barcode: string;
   packagingType: string;
   shippingCharges: number;
-  deliveryAvailable: boolean | number;
+  deliveryAvailable: string;
   gallery: string[];
   status: "Active" | "Inactive" | string;
   isFeatured: boolean;
@@ -416,7 +417,20 @@ export interface ProductFormData {
   color: string;
   brandName: string;
   variantPrices: number;
-  size: number;
+  size: string;
+  weight: string;
+  category: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
+  subcategory: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
 }
 
 export type IProductManagementListResponseData = {
@@ -424,6 +438,7 @@ export type IProductManagementListResponseData = {
   created_at: string;
   updated_at: string;
   name: string;
+  productId: string;
   category: {
     created_at: string;
     id: string;
@@ -2131,7 +2146,7 @@ export interface IVendorDeleteProductResponse {
 
 export interface IUpdateVendorProductResponsePayload {
   id: string;
-  payload: IUpdateVendorProductResponsePayload;
+  payload: ProductFormData;
 }
 
 export interface IAddVendorProductResponse {
@@ -2161,4 +2176,3 @@ export type TAddVendorProductResponseData = {
   shippingCharges: number;
   deliveryAvailable: boolean;
 };
-

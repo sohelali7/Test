@@ -31,5 +31,5 @@ export default function FormProductPage() {
    * Renders the Inventorys component with the fetched data.
    * If loading or error occurs, fallback rendering is handled by Inventorys.
    */
-  return <AddProductForm editData={data} />;
+  return <AddProductForm editData={data} id={productId} />;
 }

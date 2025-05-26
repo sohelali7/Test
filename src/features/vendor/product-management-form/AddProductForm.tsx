@@ -35,11 +35,11 @@ const initialFormValues: ProductFormData = {
   tax: 0,
   stockQuantity: 0,
   lowStockAlert: 0,
-  manageStock: false,
+  manageStock: "",
   barcode: "",
   packagingType: "",
   shippingCharges: 0,
-  deliveryAvailable: false,
+  deliveryAvailable: "",
   gallery: [],
   status: "Active",
   isFeatured: false,
@@ -53,10 +53,29 @@ const initialFormValues: ProductFormData = {
   color: "",
   brandName: "",
   variantPrices: 0,
-  size: 0,
+  size: "",
+  weight: "",
+  category: {
+    created_at: "",
+    id: "",
+    name: "",
+    updated_at: "",
+  },
+  subcategory: {
+    created_at: "",
+    id: "",
+    name: "",
+    updated_at: "",
+  },
 };
 
-export function AddProductForm({ editData }: { editData?: ProductFormData }) {
+export function AddProductForm({
+  editData,
+  id,
+}: {
+  id?: string;
+  editData?: ProductFormData;
+}) {
   const route = useRouter();
   const [formData, setFormData] = useState<ProductFormData>(
     editData ? editData : initialFormValues
@@ -64,8 +83,13 @@ export function AddProductForm({ editData }: { editData?: ProductFormData }) {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
   const [tags, setTags] = useState<string[]>([]);
 
+  const [selectBarImage, setSelectBarImage] = useState<string>(
+    editData ? editData?.barcode : ""
+  );
+  const [selectImage, setSelectImage] = useState<string[]>(
+    editData ? editData?.gallery : []
+  );
   const { handleSubmit, setValue } = useForm<ProductFormData>();
-
   const { data: brandData } = useVendorBrandQuery();
   const { data: categoryData, isLoading, isError } = useAllCategoryQuery();
   const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
@@ -118,10 +142,11 @@ export function AddProductForm({ editData }: { editData?: ProductFormData }) {
     console.error("Error creating product:", error);
   };
 
-  const { isPending, onCreateProduct } = useVendorCreateProductMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
+  const { isPending: isCreating, onCreateProduct } =
+    useVendorCreateProductMutation({
+      onSuccessCallback: handleCreateSuccess,
+      onErrorCallback: handleCreateError,
+    });
 
   const handleSave = () => {
     const payload: ProductFormData = {
@@ -134,14 +159,16 @@ export function AddProductForm({ editData }: { editData?: ProductFormData }) {
       lowStockAlert: Number(formData.lowStockAlert),
       shippingCharges: Number(formData.shippingCharges),
       quantity: Number(formData.quantity),
-      manageStock: Boolean(formData.manageStock),
-      deliveryAvailable: Boolean(formData.deliveryAvailable),
       isFeatured: Boolean(formData.isFeatured),
       popularTags: tags,
+      gallery: selectImage,
+      barcode: selectBarImage,
+      variantPrices: Number(formData.variantPrices),
     };
     if (editData) {
       // Update existing product
-      // onUpdateProducts({ id: editData.id, payload });
+      onUpdateProducts({ id: id || "", payload });
+      console.log("payload:>>>>", payload);
       route.push("/admin/products");
     } else {
       console.log("payload:>>>>", payload);
@@ -170,7 +197,7 @@ export function AddProductForm({ editData }: { editData?: ProductFormData }) {
   };
 
   // Update inventory mutation
-  const {} = useUpdateVendorProductsMutation({
+  const { isPending, onUpdateProducts } = useUpdateVendorProductsMutation({
     onSuccessCallback: handleUpdateSuccess,
     onErrorCallback: handleUpdateError,
   });
@@ -191,33 +218,36 @@ export function AddProductForm({ editData }: { editData?: ProductFormData }) {
     }
   }, [editData, setValue]);
 
+  const handleImageUpload = (image: string) => {
+    setSelectImage((prev: string[]) => [...prev, image]);
+  };
+
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
-        title="Add Product"
+        title={editData ? "Edit Product" : "Add Product"}
         breadcrumbs={[
           { label: "Dashboard", href: "/vendor" },
-          { label: "Add Product" },
+          { label: editData ? "Edit Product" : "Add Product" },
         ]}
         showButton
-        disabled={isPending}
-        buttonTitle="Save"
+        disabled={isCreating || isPending}
+        buttonTitle={editData ? "Update" : "Save"}
         onClick={handleSubmit(handleSave)}
       />
       <div onSubmit={handleSubmit(handleSave)} className="space-y-4">
         <div className="my-2">
           <ProductImages
-            onImageUpload={(image) => {
-              setFormData((prev) => ({
-                ...prev,
-                gallery: [...prev.gallery, image],
-              }));
-            }}
+            formData={formData}
+            onImageUpload={handleImageUpload}
+            selectImage={selectImage}
+            setSelectImage={setSelectImage}
           />
         </div>
 
         <div className="my-2">
           <GeneralInformation
+            editData={editData}
             formData={formData}
             name={formData.name}
             description={formData.description}
@@ -250,15 +280,21 @@ export function AddProductForm({ editData }: { editData?: ProductFormData }) {
         </div>
 
         <div className="my-2">
-          <ProductVariants formData={formData} handleChange={handleChange} />
+          <ProductVariants
+            variantPrices={String(formData.variantPrices)}
+            formData={formData}
+            handleChange={handleChange}
+          />
         </div>
 
         <div className="my-2">
           <InventoryStock
+            handleChange={handleChange}
             stockQuantity={formData.stockQuantity}
             lowStockAlert={formData.lowStockAlert}
-            manageStock={formData.manageStock}
-            handleChange={handleChange}
+            formData={formData}
+            setSelectBarImage={setSelectBarImage}
+            selectBarImage={selectBarImage}
           />
         </div>
 

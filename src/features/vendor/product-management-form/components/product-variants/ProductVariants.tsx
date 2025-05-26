@@ -2,18 +2,19 @@
 
 import { InputField } from "@/components";
 import { ProductFormData } from "@/services";
-import { useState } from "react";
 
 interface DeliveryPackagingProps {
   formData?: ProductFormData;
   handleChange: (field: string, value: string) => void;
+  variantPrices: string;
 }
 
 export function ProductVariants({
   formData,
   handleChange,
+  variantPrices,
 }: DeliveryPackagingProps) {
-  const [differentPrices, setDifferentPrices] = useState("");
+  console.log("variantPrices::>", variantPrices, )
   return (
     <div className="p-6 bg-white shadow-lg rounded-lg w-full">
       <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
@@ -37,7 +38,7 @@ export function ProductVariants({
           name="size"
           type="text"
           placeholder="Enter size"
-          // value={formData?. || ""}
+          value={formData?.size || ""}
           onChange={(e) => handleChange("size", e.target.value)}
         />
 
@@ -57,8 +58,8 @@ export function ProductVariants({
           name="weight"
           type="text"
           placeholder="Enter weight"
-          value={formData?.weightDimension || ""}
-          onChange={(e) => handleChange("weightDimension", e.target.value)}
+          value={formData?.weight || ""}
+          onChange={(e) => handleChange("weight", e.target.value)}
         />
 
         {/* Different Prices for Variants */}
@@ -68,8 +69,8 @@ export function ProductVariants({
           </label>
           <select
             className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-[1rem] 2xl:text-[1vw]"
-            value={differentPrices}
-            onChange={(e) => setDifferentPrices(e.target.value)}
+            value={variantPrices}
+            onChange={(e) => handleChange("variantPrices", e.target.value)}
           >
             <option value="" className="text-[1rem] 2xl:text-[1vw]">
               Select an option

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { InputField, Dropdown } from "@/components";
 import { ProductFormData } from "@/services";
 
@@ -6,9 +6,7 @@ import { ProductFormData } from "@/services";
  * Props interface for GeneralInformation component.
  */
 interface GeneralInformationProps {
-  /** Form data containing product information */
   brandData: string[];
-  /** Function to handle input field changes */
   handleChange: (field: string, value: string | number) => void;
   handleSelectBrand: (value: string) => void;
   description: string;
@@ -20,24 +18,15 @@ interface GeneralInformationProps {
   formData?: ProductFormData;
   tags: string[];
   setTags: React.Dispatch<React.SetStateAction<string[]>>;
+  editData?: ProductFormData;
 }
 
 /**
  * GeneralInformation Component
- *
- * This component renders a form section for entering general product information.
- * It includes fields for product name, category, subcategory, brand, SKU, and details.
- *
- * @component
- * @param {GeneralInformationProps} props - The component props.
- * @returns {JSX.Element} The rendered component.
  */
 export const GeneralInformation: React.FC<GeneralInformationProps> = ({
-  // brandData,
   handleChange,
-  // handleSelectBrand,
   description,
-  // sku,
   name,
   handleSelectCategory,
   handleSelectSubCategory,
@@ -46,10 +35,23 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
   formData,
   tags,
   setTags,
+  editData,
 }) => {
   const [inputValue, setInputValue] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    editData ? editData.category.name : ""
+  );
+  const [selectedSubCategory, setSelectedSubCategory] = useState<string>(
+    editData ? editData.subcategory.name : ""
+  );
 
-  // Add tag when Enter is pressed
+  //  Pre-fill tags from editData on initial load
+  useEffect(() => {
+    if (editData?.popularTags && Array.isArray(editData.popularTags)) {
+      setTags(editData.popularTags);
+    }
+  }, [editData?.popularTags, setTags]);
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && inputValue.trim() !== "") {
       e.preventDefault();
@@ -60,13 +62,22 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
     }
   };
 
-  // Remove tag
   const removeTag = (tagToRemove: string) => {
     setTags(tags.filter((tag) => tag !== tagToRemove));
   };
+
+  useEffect(() => {
+    if (editData?.categoryId) {
+      setSelectedCategory(editData.categoryId);
+    }
+    if (editData?.subcategoryId) {
+      setSelectedSubCategory(editData.subcategoryId);
+    }
+  }, [editData]);
+
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className=" text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
+      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
         General Information
       </h2>
 
@@ -88,8 +99,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           </label>
           <Dropdown
             options={categoryOptions}
-            onSelect={handleSelectCategory}
-            placeholder="Select category"
+            onSelect={(value) => {
+              setSelectedCategory(value); // update local state
+              handleSelectCategory(value); // call parent handler
+            }}
+            placeholder={selectedCategory || "Select category"} // use selected value as placeholder
           />
         </div>
         <div>
@@ -98,11 +112,15 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           </label>
           <Dropdown
             options={subCategoryOptions}
-            onSelect={handleSelectSubCategory}
-            placeholder="Select subcategory"
+            onSelect={(value) => {
+              setSelectedSubCategory(value);
+              handleSelectSubCategory(value);
+            }}
+            placeholder={selectedSubCategory || "Select subcategory"}
           />
         </div>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">

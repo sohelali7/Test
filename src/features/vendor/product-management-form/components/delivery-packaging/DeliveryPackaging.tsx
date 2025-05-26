@@ -51,14 +51,9 @@ export const DeliveryPackaging: React.FC<DeliveryPackagingProps> = ({
         <InputField
           name="deliveryAvailable"
           label="Delivery Availability"
-          type="number"
-          placeholder="0"
+          type="text"
           required
-          value={
-            typeof formData?.deliveryAvailable === "boolean"
-              ? formData.deliveryAvailable.toString()
-              : formData?.deliveryAvailable?.toString() || ""
-          }
+          value={String(formData?.deliveryAvailable ?? "")}
           onChange={(e) => handleChange("deliveryAvailable", e.target.value)}
         />
       </div>

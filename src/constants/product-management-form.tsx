@@ -15,6 +15,3 @@ export interface IProductFormData {
   subCategory:string;
 }
 
-export interface IProductImageUploaderProps {
-  onImageUpload: (image: string) => void;
-}
