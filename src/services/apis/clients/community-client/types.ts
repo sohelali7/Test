@@ -207,14 +207,14 @@ export interface IWishListResponse {
   data: IWishListItemData[];
 }
 export type TServices = {
- id:string,
- created_at: string,
- updated_at: string,
-  serviceName: string,
-  subCategory: boolean,
-  imageUrl: string,
-   status: string,
-   name:string
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  name: string;
 };
 
 /**
@@ -301,7 +301,7 @@ export type IProductDetails = {
   rating: number;
   review: number;
   brand: string;
-  images: string[];
+  gallery: string[];
   description: string;
   categories: string[];
   tags: string[];
@@ -318,10 +318,9 @@ export type IProductDetails = {
 };
 
 export interface IProductDetailsResponse {
-  status: boolean;
   message: string;
   success: true;
-  data: IProductDetails;
+  product: IProductDetails;
 }
 
 export type IProductFilter = {
@@ -584,12 +583,14 @@ export interface ILoginUserResponseData {
 }
 
 export type TVendorInventoryResponseData = {
+  categoryId: string;
+  subcategoryId: string;
   profileImage: string;
   address: string;
   email: string;
   name: string;
   id: string;
-  productId:string
+  productId: string;
   productName: string;
   updated_at: string;
   supplier: string;
@@ -598,13 +599,13 @@ export type TVendorInventoryResponseData = {
   totalValue: number;
   status: string;
   message: string;
-  category : {
+  category: {
     id: string;
     created_at: string;
     updated_at: string;
     name: string;
   };
-    subcategory: {
+  subcategory: {
     id: string;
     created_at: string;
     updated_at: string;
@@ -841,12 +842,12 @@ export interface IUpdateVendorOrderListResponsePayload {
 
 export type TMyBookingListResponseData = {
   id: string;
-  orderId:string;
+  orderId: string;
   customerName: string;
   serviceName: string;
   orderDate: string;
   status: string;
-  totalAmount: string;
+  totalAmount: number;
 };
 
 export interface IMyBookingListResponse {
@@ -1475,14 +1476,14 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   id: string;
   created_at: string;
   updated_at: string;
-  orderNumber: string;
   totalAmount: number;
+  orderNumber: string;
   orderStatus: string;
-  paymentMethod: string;
   deliveryMethod: string;
   paymentStatus: string;
-  message: string;
+  paymentMethod: string;
   orderDate: string;
+  message: string;
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
@@ -1705,18 +1706,18 @@ export interface IPackage {
   image: string;
 }
 
-//interface for get booking 
+//interface for get booking
 export interface IGetBookingByIdResponse {
   status: string;
   message: string;
   data: TGetBookingByIdResponseData;
 }
- 
+
 export interface IAdminRegistrationsListResponseData {
   id: string;
   created_at: string;
   updated_at: string;
-  userId:string;
+  userId: string;
   name: string;
   lastName: string;
   fullName: string;
@@ -1850,9 +1851,9 @@ export interface IServiceDetailsResponse {
 }
 
 //Update Booking Status Payload Interface
-export type IUpdateBookingStatusPayload ={
-  status:string
-}
+export type IUpdateBookingStatusPayload = {
+  status: string;
+};
 
 //interface for update booking status api response
 export type IUpdateBookingStatusResponseData = {
@@ -1873,7 +1874,7 @@ export type TGetBookingByIdResponseData = {
   serviceName: string;
   orderDate: string;
   status: string;
-  totalAmount: string;
+  totalAmount: number;
   arrivalTime: string;
   serviceTime: string;
   subtotal: string;
@@ -1885,7 +1886,16 @@ export type TGetBookingByIdResponseData = {
   addservice: IAddService;
   subservices: ISubService[];
   packages: IPackage[];
-}
+  orderNumber: string;
+  orderStatus: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  deliveredAt: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
+
+};
 
 export interface IAddService {
   id: string;
@@ -1918,7 +1928,7 @@ export interface IPackage {
   image: string;
 }
 
-//interface for get booking 
+//interface for get booking
 export interface IGetBookingByIdResponse {
   status: string;
   message: string;
@@ -1930,8 +1940,8 @@ export interface IAddVendorUserResponse {
   data: TAddVendorUserResponseData[];
 }
 
-export interface TAddVendorUserResponseData{
-  status:boolean
+export interface TAddVendorUserResponseData {
+  status: boolean;
 }
 
 /**
@@ -1965,8 +1975,7 @@ export interface IPostAddVendorUserResponsePayload {
   photo: string;
   status: string;
   password: string;
-  confirmPassword?:string
-  
+  confirmPassword: string;
 }
 
 
@@ -2003,9 +2012,32 @@ export type TAddVendorCustomerListResponseData = {
 export interface IAddVendorCustomerListResponse {
   status: boolean;
   message: string;
-  data: TAddVendorCustomerListResponseData 
+  data: TAddVendorCustomerListResponseData;
+}
+//common post api response interface
+export interface ICommonApiResponse {
+  status: string;
+  message: string;
+  data: ICommonApiResponse;
 }
 
+//send mail payload
+export interface ISendMailPayload {
+  email: string;
+}
+
+//verify otp
+export interface IVerifyOtpPayload {
+  email: string;
+  otp: string;
+}
+
+//reset password payload
+export interface IResetPasswordPayload {
+  email: string;
+  newPassword: string;
+  passwordConfirm: string;
+}
 export interface IDeleteOrderResponse {
   status: string;
   message: string;
@@ -2101,3 +2133,7 @@ export type TAddVendorProductResponseData = {
   shippingCharges: number;
   deliveryAvailable: boolean;
 };
+export interface IAdminChangePasswordPayload {
+  oldPassword: string;
+  newPassword: string;
+}

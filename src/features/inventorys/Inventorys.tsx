@@ -15,7 +15,7 @@ import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/navigation";
-
+import { ToastContainer } from "react-toastify";
 
 /**
  * Interface representing the form data for inventory.
@@ -44,7 +44,7 @@ export function Inventorys({
 }: {
   editData?: TVendorInventoryResponseData;
 }) {
-  const route =useRouter()
+  const route = useRouter();
 
   // Initialize react-hook-form
   const { register, handleSubmit, setValue, reset } = useForm<FormData>();
@@ -95,9 +95,7 @@ export function Inventorys({
    * @param {TVendorInventoryResponseData} data - The response data after successful update.
    */
   const handleUpdateSuccess = (data: TVendorInventoryResponseData) => {
-    toast.success(data.message, {
-      position: "top-right",
-    });
+    toast.success(data.message);
   };
 
   /**
@@ -124,12 +122,12 @@ export function Inventorys({
       Object.keys(editData).forEach((key) => {
         const value = editData[key as keyof FormData];
         if (typeof value === "object" && value !== null && "name" in value) {
-          setValue(key as keyof FormData, value.name);
+          setValue(key as keyof FormData, value);
         } else {
           setValue(key as keyof FormData, value);
         }
       });
-      setSelectedCategoryId(editData.categoryId.id);
+      setSelectedCategoryId(editData.categoryId);
     }
   }, [editData, setValue]);
 
@@ -153,11 +151,11 @@ export function Inventorys({
     if (editData) {
       // Update existing inventory
       onUpdateInventory({ id: editData.id, payload });
+      route.push("/vendor/inventory");
     } else {
-      route.push("/vendor/inventory")
       // Create new inventory
       onCreateInventory(payload);
-      route.push("/vendor/inventory")
+      route.push("/vendor/inventory");
     }
   };
 
@@ -219,7 +217,7 @@ export function Inventorys({
         <h2 className="text-[1.3rem] font-semibold mb-4">
           General Information
         </h2>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Product Name */}
           <InputField
             {...register("productName")}
@@ -232,15 +230,13 @@ export function Inventorys({
             <Dropdown
               options={categoryOptions}
               onSelect={handleSelectCategory}
-              placeholder={
-                editData ? editData.categoryId.name : "Select category"
-              }
+              placeholder={editData ? editData.categoryId : "Select category"}
             />
             <Dropdown
               options={subCategoryOptions}
               onSelect={handleSelectSubCategory}
               placeholder={
-                editData ? editData.subcategoryId.name : "Select subcategory"
+                editData ? editData.subcategoryId : "Select subcategory"
               }
             />
           </div>
@@ -282,8 +278,9 @@ export function Inventorys({
             onSelect={handleSelectStock}
             placeholder={editData ? editData.status : "Select status"}
           />
-        </form>
+        </div>
       </div>
+      <ToastContainer />
     </div>
   );
 }

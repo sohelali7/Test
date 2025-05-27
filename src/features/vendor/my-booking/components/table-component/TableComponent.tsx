@@ -16,6 +16,7 @@ import { toast } from "react-toastify";
 interface TableProps {
   myBookingListProducts: TMyBookingListResponseData[];
   MyBookingRefetch: () => void;
+  shouldRenderFallback : boolean
 }
 
 /**
@@ -27,15 +28,16 @@ interface TableProps {
 export function TableComponent({
   myBookingListProducts,
   MyBookingRefetch,
+  shouldRenderFallback
 }: TableProps) {
   const { onUpdateBookingStatus, isPending } = useUpdateBookingStatusMutation({
     onSuccessCallback: (response) => {
       // Show toast with response message
-    toast.success(response?.message);
+      toast.success(response?.message);
       MyBookingRefetch(); // Refresh table data after status update
     },
     onErrorCallback: (err) => {
-      toast.error(err?.message)
+      toast.error(err?.message);
     },
   });
   return (
@@ -61,6 +63,14 @@ export function TableComponent({
         ]}
         data={myBookingListProducts}
         renderCell={(item, header) => {
+          // Show loading or fallback message
+          if (shouldRenderFallback) {
+            return (
+              <p className="text-center py-10">
+                Loading or no data available...
+              </p>
+            );
+          }
           switch (header) {
             case "Order ID":
               return (

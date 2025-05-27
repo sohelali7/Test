@@ -1,33 +1,59 @@
-"use client"
+"use client";
 
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { ProductImageUploaderProps } from "@/constants/services";
+import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
 
 /**
  * Component for uploading and displaying product images.
- * 
+ *
  * @param {Object} props - Component props.
  * @param {function} props.onImageUpload - Callback function to handle the uploaded image.
  */
 
 export const ProductImages: React.FC<ProductImageUploaderProps> = ({
-  onImageUpload,
+  onImageUpload
 }) => {
   const [productImage, setProductImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  /**
-   * Handles the image upload event and sets the uploaded image.
-   * 
-   * @param {React.ChangeEvent<HTMLInputElement>} event - The file input change event.
-   */
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files && event.target.files[0]) {
-      const file = event.target.files[0];
-      const imageUrl = URL.createObjectURL(file);
-      setProductImage(imageUrl);
-      onImageUpload(imageUrl);
+  const { onUploadImages } = useUploadImagesToS3Mutation({
+    onSuccessCallback: (uploadedUrls) => {
+      // Update the displayed images with the URLs returned from S3
+      onImageUpload(uploadedUrls[0]);
+      setProductImage(uploadedUrls[0])
+    },
+    onErrorCallback: (err) => {
+      console.error("Error uploading images:", err.message);
+    },
+  });
+  const processFiles = (files: File[]) => {
+    const validImages = files.filter((file) => file.type.startsWith("image/"));
+    // Check if any valid image exceeds the 1MB size limit
+    const exceededSize = validImages.some(
+      (file) => file.size > 1 * 1024 * 1024
+    ); // 1MB = 1 * 1024 * 1024 bytes
+
+    if (exceededSize) {
+      alert("File size exceeds the 1MB limit. Please select smaller files.");
+      return; // Exit the function if a file exceeds the size limit
+    }
+
+    if (validImages.length > 0) {
+      const formData = new FormData();
+      validImages.forEach((file) => {
+        formData.append("gallery", file); // Append each file to the form data
+      });
+
+      // Trigger the mutation to upload images
+      onUploadImages(formData);
+    }
+  };
+  const handleBrowseFiles = (e: React.ChangeEvent<HTMLInputElement>): void => {
+    if (e.target.files) {
+      const selectedFiles = Array.from(e.target.files);
+      processFiles(selectedFiles);
     }
   };
 
@@ -49,11 +75,11 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
         {/* Hidden Input for Image Upload */}
         <div className="flex justify-center items-center mt-2">
           <input
-            type="file" 
+            type="file"
             accept="image/*"
             className="hidden"
             ref={fileInputRef}
-            onChange={handleImageUpload}
+            onChange={handleBrowseFiles}
           />
 
           {/* Div to Trigger File Input */}

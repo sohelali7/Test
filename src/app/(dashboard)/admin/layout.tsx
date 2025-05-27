@@ -37,15 +37,15 @@ export default function RootAdminLayout({
       <html lang="en">
         <body className="flex justify-between">
           {/* Protecting routes based on role */}
-          <RoleRedirectWrapper>
+          <RoleRedirectWrapper allowedRoles={["admin"]} redirectTo="/">
             {/* Layout with sidebar and header */}
             <CommonSidebarLayout sidebarLinks={adminSidebarLinks}>
               {/* Header for all admin pages */}
               <CommonHeader />
-              
+
               {/* Page-specific content */}
               {children}
-              
+
               {/* Toast notifications (e.g., success/error messages) */}
               <ToastContainer />
             </CommonSidebarLayout>

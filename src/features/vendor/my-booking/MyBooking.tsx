@@ -69,11 +69,6 @@ export function MyBooking() {
   */
  const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
- // Show loading or fallback message
- if (shouldRenderFallback) {
-   return <p className="text-center py-10">Loading or no data available...</p>;
- }
-
  /**
   * Handles change in any filter field
   * @param e - Input change event
@@ -118,6 +113,7 @@ export function MyBooking() {
         <TableComponent
           myBookingListProducts={paginatedProducts}
           MyBookingRefetch={RefetchMyBooking}
+          shouldRenderFallback={shouldRenderFallback}
         />
         {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />

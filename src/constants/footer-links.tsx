@@ -24,18 +24,19 @@ interface PaymentIcon {
 }
 
 export const quickLinks: LinkItem[] = [
-  { name: "Home", href: "#" },
+  { name: "Home", href: "/" },
   { name: "Shop", href: "#" },
   { name: "Product", href: "#" },
   { name: "Articles", href: "#" },
-  { name: "Contact Us", href: "#" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
 export const infoLinks: LinkItem[] = [
+  { name: "About", href: "/about-us" },
   { name: "Shipping Policy", href: "#" },
   { name: "Return & Refund", href: "#" },
-  { name: "Support", href: "#" },
-  { name: "FAQs", href: "#" },
+  { name: "Support", href: "/faqs" },
+  { name: "FAQs", href: "/faqs" },
 ];
 
 export const socialMedia: SocialMediaItem[] = [
@@ -47,10 +48,12 @@ export const socialMedia: SocialMediaItem[] = [
 
 export const paymentIcons: PaymentIcon[] = [
   { src: ImageRegistry.VisaPaymentMethod, alt: "Visa" },
-  { src: ImageRegistry.AmericanExpressPaymentMethod, alt: "American Express Pay" },
+  {
+    src: ImageRegistry.AmericanExpressPaymentMethod,
+    alt: "American Express Pay",
+  },
   { src: ImageRegistry.MasterCardPaymentMethod, alt: "Mastercard" },
   { src: ImageRegistry.PaypalPaymentMethod, alt: "PayPal" },
   { src: ImageRegistry.StripePaymentMethod, alt: "Stripe" },
   { src: ImageRegistry.PayPaymentMethod, alt: "Apple Pay" },
- 
 ];

@@ -452,3 +452,23 @@ export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
 export const deleteProductsUrl = (id: string) => `/products/${id}`;
 
 export const putVendorProductUrl = (id: string): string => `/products/${id}`;
+
+/**
+forgot password send mail url
+ */
+export const sendMailUrl = () => "/auth/forgot-password";
+
+/**
+forgot password otpVerifyUrl
+ */
+export const otpVerifyUrl = () => "/auth/verify-otp";
+
+/**
+ forgot password resetPasswordUrl
+ */
+export const resetPasswordUrl = () => "/auth/reset-password";
+
+/**
+ change password url for user
+ */
+ export const changePasswordUrl = () => "/users/changePassword";

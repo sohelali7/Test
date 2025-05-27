@@ -20,6 +20,7 @@ import "react-toastify/dist/ReactToastify.css";
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
   VendorProductRefetch: () => void;
+  shouldRenderFallback: boolean
 }
 
 /**
@@ -31,6 +32,7 @@ interface TableProps {
 export function TableComponent({
   paginatedProducts,
   VendorProductRefetch,
+  shouldRenderFallback
 }: TableProps) {
   const handleDeleteProduct = (id: string) => {
     onDeleteProducts(id);
@@ -78,6 +80,9 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return <p className="text-center py-10">Loading or no data available...</p>;
+        }
         switch (header) {
           case "Product ID":
             return item?.id;

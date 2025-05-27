@@ -52,7 +52,7 @@ export default function RootCustomerLayout({
                 products={false}
               />
             </div>
-            <RoleRedirectWrapper>
+            <RoleRedirectWrapper allowedRoles={["user"]} redirectTo="/">
               <SidebarLayout sidebarLinks={sidebarLinks}>
                 {children}
               </SidebarLayout>
