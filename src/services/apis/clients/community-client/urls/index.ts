@@ -472,3 +472,5 @@ export const resetPasswordUrl = () => "/auth/reset-password";
  change password url for user
  */
  export const changePasswordUrl = () => "/users/changePassword";
+
+export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;

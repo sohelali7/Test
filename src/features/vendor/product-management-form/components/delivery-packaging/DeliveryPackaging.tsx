@@ -1,67 +1,60 @@
 import { InputField } from "@/components";
-import { ProductFormData } from "@/constants/services";
-;
+import { ProductFormData } from "@/services";
 
 /**
  * Props interface for the DeliveryPackaging component.
  */
 interface DeliveryPackagingProps {
-  formData?: ProductFormData; // Optional form data containing product details
-  handleChange: (field: string, value: string) => void; // Function to handle input changes
+  formData?: ProductFormData;
+  handleChange: (field: string, value: string) => void;
 }
 
 /**
  * DeliveryPackaging Component
- * 
- * This component provides a UI section for managing delivery and packaging details.
- * It includes input fields for weight & dimensions, packaging type, shipping charges,
- * and delivery availability.
- * 
- * @component
- * @param {DeliveryPackagingProps} props - Component props including form data and handleChange function.
  */
 export const DeliveryPackaging: React.FC<DeliveryPackagingProps> = ({
+  formData,
   handleChange,
 }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
-      {/* Section Title */}
       <h2 className="text-lg font-semibold mb-4">Delivery & Packaging</h2>
-      
-      {/* Weight & Dimensions and Packaging Type */}
+
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputField
-          name="stockquanity"
+          name="weightDimension"
           label="Weight & Dimensions"
           type="number"
           placeholder="0"
-          onChange={(e) => handleChange("Price", e.target.value)}
+          value={formData?.weightDimension?.toString() || ""}
+          onChange={(e) => handleChange("weightDimension", e.target.value)}
         />
         <InputField
           name="packagingtype"
           label="Packaging Type"
           type="text"
-          placeholder="0"
-          onChange={(e) => handleChange("discount", e.target.value)}
+          placeholder="Enter packaging type"
+          value={formData?.packagingType || ""}
+          onChange={(e) => handleChange("packagingType", e.target.value)}
         />
       </div>
-      
-      {/* Shipping Charges and Delivery Availability */}
+
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputField
-          name="shippingcharges"
+          name="shippingCharges"
           label="Shipping Charges"
           type="number"
           placeholder="AED"
-          onChange={(e) => handleChange("Price", e.target.value)}
+          value={formData?.shippingCharges?.toString() || ""}
+          onChange={(e) => handleChange("shippingCharges", e.target.value)}
         />
         <InputField
-          name="deliveryavailability"
+          name="deliveryAvailable"
           label="Delivery Availability"
-          type="number"
-          placeholder="AED0"
+          type="text"
           required
-          onChange={(e) => handleChange("discount", e.target.value)}
+          value={String(formData?.deliveryAvailable ?? "")}
+          onChange={(e) => handleChange("deliveryAvailable", e.target.value)}
         />
       </div>
     </div>

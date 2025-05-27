@@ -63,7 +63,6 @@ import {
   IUpdateAccountResponsePayload,
   IVendorDeleteProductResponse,
   IVendorAccountResponse,
-  ICreateProductFormPayload,
   IUpdateCustomerAccountResponsePayload,
   IAddCustomerAccountResponse,
   IUpdateVendorProductListResponsePayload,
@@ -104,17 +103,20 @@ import {
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
-  IVendorGetListResponse,
-  IAddAdminUserResponse,
-  IUpdateVendorProductResponsePayload,
-  IAddVendorProductResponse,
-  IPostAddCustomerUserResponsePayload,
+
   TUploadImagesToS3Response,
   ISendMailPayload,
   ICommonApiResponse,
   IVerifyOtpPayload,
   IResetPasswordPayload,
   IAdminChangePasswordPayload,
+  IVendorGetListResponse,
+  IAddAdminUserResponse,
+  IUpdateVendorProductResponsePayload,
+  IPostAddCustomerUserResponsePayload,
+  ICreateProductResponse,
+  IAddVendorProductResponse,
+  ProductFormData,
 } from "./types";
 
 import {
@@ -207,17 +209,18 @@ import {
   postCreateAddVendorUserUrl,
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
-  fetchVendorListUrl,
-  fetchAdminAddUserbyIdUrl,
-  putVendorProductUrl,
+
   uploadImagesToS3Url,
   sendMailUrl,
-  otpVerifyUrl,
   changePasswordUrl,
   resetPasswordUrl,
+  fetchVendorListUrl,
+  fetchAdminAddUserbyIdUrl,
+  otpVerifyUrl,
+  putVendorProductUrl,
+  fetchVendorPRoductDetailsbyIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
-
 /**
  * This is provides the API client methods for the application and routes.
  */
@@ -984,10 +987,10 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public postCreateProduct = async (payload: ICreateProductFormPayload) => {
+  public postCreateProduct = async (payload: ProductFormData) => {
     const response = await this.post<
       TCreateProductResponseData,
-      ICreateProductFormPayload
+      ProductFormData
     >(postCreateProductUrl(), payload, {
       requiresAuth: true,
     });
@@ -1754,17 +1757,18 @@ export class CommunityClient extends ApiClient {
     id,
     payload,
   }: IUpdateVendorProductResponsePayload) => {
-    const response = await this.put<
-      IAddVendorProductResponse,
-      IUpdateVendorProductResponsePayload
-    >(putVendorProductUrl(id), payload, {
-      requiresAuth: true,
-    });
+    const response = await this.put<IAddVendorProductResponse, ProductFormData>(
+      putVendorProductUrl(id),
+      payload,
+      {
+        requiresAuth: true,
+      }
+    );
 
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data.data;
+    return response?.data;
   };
   /**
    * This function is used to make the API call to the server to upload the images
@@ -1859,6 +1863,20 @@ change password for user
       throw response?.error;
     }
     return response?.data.data;
+  };
+  public fetchVendorProductDetailsbyId = async (id: string) => {
+    const response = await this.get<ICreateProductResponse>(
+      fetchVendorPRoductDetailsbyIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.product;
   };
 }
 /**

@@ -6,6 +6,7 @@ import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
 import { useFreshPicksQuery } from "@/services";
+import { useRouter } from "next/navigation";
 
 /**
  * FreshPicks Component
@@ -14,6 +15,7 @@ import { useFreshPicksQuery } from "@/services";
  * and additional products in a grid layout.
  */
 export function FreshPicks() {
+  const router = useRouter()
   // Fetch fresh picks data using a query hook
   const { isError, isLoading, data } = useFreshPicksQuery();
   const hasNoData = !data || data.length === 0;
@@ -24,7 +26,9 @@ export function FreshPicks() {
 
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, discount, image } = SingleFreshPics;
-
+   const handleMoreProduct = ()=>{
+    router.push("/product")
+    }
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
@@ -32,6 +36,7 @@ export function FreshPicks() {
         title="Fresh Picks -"
         subtitle="Freshness Delivered Daily!"
         products={true}
+        onClick={handleMoreProduct}
       />
       <div className="py-6">
         {/* Grid for Featured and Additional Products */}

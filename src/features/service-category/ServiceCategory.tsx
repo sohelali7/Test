@@ -8,7 +8,7 @@ import { useState } from "react";
 
 export function ServiceCategory() {
   const [activeTab, setActiveTab] = useState("Account");
-  const route = useRouter()
+  const route = useRouter();
 
   const { isError, isLoading, data } = useAllServicesQuery();
 
@@ -18,12 +18,12 @@ export function ServiceCategory() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
-   
-  const handleNavigate = (id:string,subCategory: boolean ) => {
+
+  const handleNavigate = (id: string, subCategory: boolean) => {
     if (subCategory) {
-      route.push(`/property-maintenances?id=${id}`)
+      route.push(`/property-maintenances?id=${id}`);
     } else {
-       route.push(`/cleaning-service?id=${id}`)
+      route.push(`/cleaning-service?id=${id}`);
     }
   };
 
@@ -45,10 +45,10 @@ export function ServiceCategory() {
             >
               <div className="bg-white p-[1rem] shadow-lg rounded-md">
                 <Image
-                  src={`/icons/${tab.imageUrl}`} // e.g., "account.svg"
+                  src={`/icons/${tab.imageUrl}`}
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
                   alt={""}
-                  width={100} 
+                  width={100}
                   height={100}
                   className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
                 />

@@ -1,11 +1,15 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { discountData, ProductRatings, ProductTags } from "@/constants";
 import { FilterIcon } from "@/features";
 import { RxCross1 } from "react-icons/rx";
 import { Button, Rating } from "@/components";
 import Image from "next/image";
-import { useAllCategoryQuery, useProductFilterQuery } from "@/services";
+import {
+  IProductFilter,
+  useAllCategoryQuery,
+  useProductFilterQuery,
+} from "@/services";
 
 //setIsSidebarOpen: Function to toggle the visibility of the sidebar.
 
@@ -13,10 +17,13 @@ import { useAllCategoryQuery, useProductFilterQuery } from "@/services";
  * Interface for the product filter sidebar props.
  * @param setIsSidebarOpen - Function to toggle the visibility of the sidebar.
  */
+
 interface IProductFilterSidebarProps {
   setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setAllProductFilter: React.Dispatch<
+    React.SetStateAction<IProductFilter | null>
+  >;
 }
-
 
 /**
  * Interface for tag structure.
@@ -24,15 +31,15 @@ interface IProductFilterSidebarProps {
  * @param label - Display label for the tag.
  */
 
-interface ITag{
-  id:string;
-  label:string;
+interface ITag {
+  id: string;
+  label: string;
 }
 
 export function ProductFilterSidebar({
   setIsSidebarOpen,
+  setAllProductFilter,
 }: IProductFilterSidebarProps) {
- 
   //state for set min price and max price for range slider
   const [minPrice, setMinPrice] = useState(50);
   const [maxPrice, setMaxPrice] = useState(1500);
@@ -60,7 +67,12 @@ export function ProductFilterSidebar({
   const { data: allProductFilter, ProductFilterRefetch } =
     useProductFilterQuery(filterProducts);
 
-    console.log( "allProductFilter::",allProductFilter);
+
+  useEffect(() => {
+    if (allProductFilter) {
+      setAllProductFilter(allProductFilter);
+    }
+  }, [allProductFilter, setAllProductFilter]);
 
   const handleSearch = (filters: Record<string, string>) => {
     const result = Object?.entries(filters)
@@ -69,7 +81,9 @@ export function ProductFilterSidebar({
       })
       .join("&"); // Update the query string state
     setFilterProducts(result);
-    ProductFilterRefetch();
+    setTimeout(() => {
+      ProductFilterRefetch();
+    }, 500);
   };
 
   const handleSelect = (category: string, option: string) => {
@@ -77,20 +91,20 @@ export function ProductFilterSidebar({
     setSelectedOptions(updatedFilters);
   };
 
-  const handleSelectTag = (tag:ITag) => {
+  const handleSelectTag = (tag: ITag) => {
     handleSelect("tags", tag.label);
-   if (selectedTags.includes(tag.id)) {
-     setSelectedTags((prevState) => prevState.filter((id) => id !== tag.id)); // Remove tag
-   } else {
-     setSelectedTags((prevState) => [...prevState, tag.id]); // Add tag
-   }
+    if (selectedTags.includes(tag.id)) {
+      setSelectedTags((prevState) => prevState.filter((id) => id !== tag.id)); // Remove tag
+    } else {
+      setSelectedTags((prevState) => [...prevState, tag.id]); // Add tag
+    }
   };
   const { isError, isLoading, data } = useAllCategoryQuery();
 
   const hasNoData = !data || data.length <= 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading ,No data available...</p>;
+    return <p className="text-center py-10">Loading...</p>;
   }
 
   return (
@@ -193,7 +207,6 @@ export function ProductFilterSidebar({
       </div>
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="rating-filter">
-        
         <h3 className="mb-2 font-bold text-[1rem] 2xl:text-[1vw]">Rating</h3>
         <ul className="w-full text-sm font-medium text-black  dark:bg-lightGray dark:border-lightGray dark:text-white">
           {ProductRatings.map((product) => (
@@ -234,7 +247,7 @@ export function ProductFilterSidebar({
             <div
               key={tag.id}
               onClick={() => {
-                handleSelectTag(tag)
+                handleSelectTag(tag);
               }}
               className={`px-3 py-1 text-[0.9rem] 2xl:text-[1vw] rounded-full ${
                 selectedTags.includes(tag.id)

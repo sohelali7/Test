@@ -87,11 +87,13 @@ export { useAddVendorAndUserMutation } from "./useAddVendorAndUserMutation";
 export { useAdminDeleteVendorListMutation } from "./useAdminDeleteVendorListMutation";
 export { useUpdateVendorCustomerListMutation } from "./useUpdateVendorCustomerListMutation";
 export { useDeleteOrderMutation } from "./useDeleteOrderMutation";
+export { useSendEmailMutation } from "./useSendEmailMutation";
+export { useVerifyOTPMutation } from "./useVerifyOTPMutation";
+export { useResetPasswordMutation } from "./useResetPasswordMutation";
 export { useGetVendorListQuery } from "./useGetVendorListQuery";
 export { useAdminAddUserbyIdQuery } from "./useAdminAddUserbyIdQuery";
 export { useDeleteProductsMutation } from "./useDeleteProductsMutation";
 export { useUpdateVendorProductsMutation } from "./useUpdateVendorProductsMutation";
 
-export { useSendEmailMutation } from "./useSendEmailMutation";
-export { useVerifyOTPMutation } from "./useVerifyOTPMutation";
-export { useResetPasswordMutation } from "./useResetPasswordMutation";
+
+export { useVendorProductdetailsbyIdQuery } from "./useVendorProductdetailsbyIdQuery";

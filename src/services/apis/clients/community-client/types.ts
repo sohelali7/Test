@@ -85,7 +85,7 @@ export type TNewArrival = {
   name: string;
   originalPrice: string;
   price: string;
-  image: StaticImageData;
+  gallery: string;
   rating: number;
   discount: string;
 };
@@ -107,7 +107,7 @@ export type TElectronic = {
   id: number;
   name: string;
   category: string;
-  image: StaticImageData;
+  gallery: string;
 };
 
 export interface IElectronicRangeResponse {
@@ -284,7 +284,6 @@ export type TOfferProduct = {
 };
 
 export interface IProductListingResponse {
-  status: boolean;
   message: string;
   success: true;
   data: IProductList[];
@@ -389,11 +388,56 @@ export interface IClothingResponse {
 /**
  * This API response of Vendor Product Management list  on the platform
  */
+
+export interface ProductFormData {
+  name: string;
+  description: string;
+  sku: string;
+  price: number;
+  discount: number;
+  tax: number;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: string;
+  barcode: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: string;
+  gallery: string[];
+  status: "Active" | "Inactive" | string;
+  isFeatured: boolean;
+  categoryId: string;
+  subcategoryId: string;
+  finalPrice: string;
+  weightDimension: string;
+  quantity: number;
+  popularTags: string[];
+  material: string;
+  color: string;
+  brandName: string;
+  variantPrices: number;
+  size: string;
+  weight: string;
+  category: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
+  subcategory: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
+}
+
 export type IProductManagementListResponseData = {
   id: string;
   created_at: string;
   updated_at: string;
   name: string;
+  productId: string;
   category: {
     created_at: string;
     id: string;
@@ -600,6 +644,7 @@ export type TVendorInventoryResponseData = {
   status: string;
   message: string;
   category: {
+    toLowerCase(): unknown;
     id: string;
     created_at: string;
     updated_at: string;
@@ -985,9 +1030,9 @@ export type TCreateProductResponseData = {
  * This API response of Create Product Response on the platform
  */
 export interface ICreateProductResponse {
-  status: boolean;
+  status: string;
   message: string;
-  data: TCreateProductResponseData[];
+  product: ProductFormData;
 }
 
 export type TOrderDetailsListResponseData = {
@@ -1620,7 +1665,7 @@ export interface IOrderReportBookingCountResponse {
 
 export type TAdminVendorListResponseData = {
   id: string;
-  userId:string
+  userId: string;
   name: string;
   created_at: string;
   fullName: string;
@@ -1894,7 +1939,6 @@ export type TGetBookingByIdResponseData = {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
-
 };
 
 export interface IAddService {
@@ -1963,7 +2007,6 @@ export interface IPostAddCustomerUserResponsePayload {
   photo: string;
   status: string;
   password: string;
-  
 }
 
 export interface IPostAddVendorUserResponsePayload {
@@ -1975,9 +2018,9 @@ export interface IPostAddVendorUserResponsePayload {
   photo: string;
   status: string;
   password: string;
-  confirmPassword: string;
+  confirmPassword?: string;
+  name: string;
 }
-
 
 export interface IDeleteVendorListResponse {
   status: string;
@@ -1996,14 +2039,13 @@ export interface IUpdateVendorCustomerListResponseListIdWithPayload {
  * Type representing the response data structure for adding a vendor product list.
  */
 export type TAddVendorCustomerListResponseData = {
-  
-  fullName: string;
+  fullName?: string;
   storeName?: string;
-  email: string;
-  phoneNumber: string;
+  email?: string;
+  phoneNumber?: string;
   address?: string;
   photo?: string;
-  status: string;
+  status?: string;
 };
 
 /**
@@ -2042,20 +2084,29 @@ export interface IDeleteOrderResponse {
   status: string;
   message: string;
 }
-
+export interface IAdminChangePasswordPayload {
+  oldPassword: string;
+  newPassword: string;
+}
 export type TVendorGetListResponseData = {
   id: string;
+  userId: string;
   name: string;
   created_at: string;
-  updated_at: string;
-  logo: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  storeName?: string;
 };
 
 export interface IVendorGetListResponse {
   status: boolean;
   message: string;
   data: TVendorGetListResponseData[];
-};
+}
 
 export type TAdminAddUserResponseData = {
   id: string;
@@ -2103,7 +2154,7 @@ export interface IVendorDeleteProductResponse {
 
 export interface IUpdateVendorProductResponsePayload {
   id: string;
-  payload: IUpdateVendorProductResponsePayload;
+  payload: ProductFormData;
 }
 
 export interface IAddVendorProductResponse {
