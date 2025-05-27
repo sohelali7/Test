@@ -14,6 +14,8 @@ import {
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
+
 
 /**
  * Interface representing the form data for inventory.
@@ -21,8 +23,8 @@ import "react-toastify/dist/ReactToastify.css";
 interface FormData {
   supplier: string;
   productName: string;
-  category: string;
-  subcategory: string;
+  categoryId: string;
+  subcategoryId: string;
   stockQuantity: number;
   unitPrice: string;
   totalValue: string;
@@ -37,11 +39,13 @@ interface FormData {
  * @param {TVendorInventoryResponseData} [props.editData] - Data to pre-fill the form for editing.
  * @returns {JSX.Element} The form component for managing inventory data.
  */
-export function Inventorys({ 
+export function Inventorys({
   editData,
 }: {
   editData?: TVendorInventoryResponseData;
 }) {
+  const route =useRouter()
+
   // Initialize react-hook-form
   const { register, handleSubmit, setValue, reset } = useForm<FormData>();
 
@@ -125,7 +129,7 @@ export function Inventorys({
           setValue(key as keyof FormData, value);
         }
       });
-      setSelectedCategoryId(editData.category.id);
+      setSelectedCategoryId(editData.categoryId.id);
     }
   }, [editData, setValue]);
 
@@ -137,8 +141,8 @@ export function Inventorys({
   const onSubmit = (data: FormData) => {
     const payload: IVendorInventoryResponsePayload = {
       productName: data.productName,
-      categoryId: data.category,
-      subcategoryId: data.subcategory,
+      categoryId: data.categoryId,
+      subcategoryId: data.subcategoryId,
       stockQuantity: Number(data.stockQuantity),
       unitPrice: Number(data.unitPrice),
       totalValue: Number(data.totalValue),
@@ -150,8 +154,10 @@ export function Inventorys({
       // Update existing inventory
       onUpdateInventory({ id: editData.id, payload });
     } else {
+      route.push("/vendor/inventory")
       // Create new inventory
       onCreateInventory(payload);
+      route.push("/vendor/inventory")
     }
   };
 
@@ -164,7 +170,7 @@ export function Inventorys({
     const selectedCategory = categoryData?.find((item) => item.name === value);
     if (selectedCategory) {
       setSelectedCategoryId(selectedCategory.id);
-      setValue("category", selectedCategory.id);
+      setValue("categoryId", selectedCategory.id);
     }
   };
 
@@ -178,7 +184,7 @@ export function Inventorys({
       (item) => item.name === value
     );
     if (selectedSubCategory) {
-      setValue("subcategory", selectedSubCategory.id);
+      setValue("subcategoryId", selectedSubCategory.id);
     }
   };
 
@@ -227,14 +233,14 @@ export function Inventorys({
               options={categoryOptions}
               onSelect={handleSelectCategory}
               placeholder={
-                editData ? editData.category.name : "Select category"
+                editData ? editData.categoryId.name : "Select category"
               }
             />
             <Dropdown
               options={subCategoryOptions}
               onSelect={handleSelectSubCategory}
               placeholder={
-                editData ? editData.subcategory.name : "Select subcategory"
+                editData ? editData.subcategoryId.name : "Select subcategory"
               }
             />
           </div>

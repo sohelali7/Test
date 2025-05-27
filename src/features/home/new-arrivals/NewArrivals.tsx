@@ -1,8 +1,9 @@
 "use client";
 import { Button, HeadingTitle, Rating } from "@/components";
-import { useNewArrivalQuery } from "@/services";
+import { TNewArrival, useCartStore, useNewArrivalQuery } from "@/services";
 import Image from "next/image";
 import { NewArrivalsData } from "@/constants/new-arrivals-data";
+import { useState } from "react";
 
 /**
  * NewArrivals Component
@@ -15,9 +16,21 @@ import { NewArrivalsData } from "@/constants/new-arrivals-data";
  * - Displays a "New" badge on each product.
  * - Shows discount percentage.
  * - Uses `HeadingTitle` for section heading.
- * - Renders a horizontally scrollable list of products.    
+ * - Renders a horizontally scrollable list of products.
  */
 export function NewArrivals() {
+  const { addItem, items, updateItemQuantity } = useCartStore();
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    items?.reduce(
+      (acc, item) => ({
+        ...acc,
+        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+      }),
+      {}
+    )
+  );
   const { isError, isLoading, data } = useNewArrivalQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -26,7 +39,27 @@ export function NewArrivals() {
     return <div className="text-center py-4">Loading offers...</div>;
   }
 
-  //  const { addItem, items, updateItemQuantity } = useCartStore();
+  // Function to handle Add to Cart
+  const handleAddToCart = (item: TNewArrival) => {
+    const hashProductInCart = items.find((i) => i.id === item.id);
+    if (hashProductInCart) {
+    } else {
+      handleIncrement(item.id);
+      addItem(item);
+    }
+  };
+  const handleIncrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = currentQuantity + 1;
+
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
+  };
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
@@ -57,17 +90,20 @@ export function NewArrivals() {
                 alt={product.name}
                 className="object-cover w-full h-full"
               />
-              <Button 
+              <Button
                 title="Add to Cart"
                 variant="teal"
-                // onClick={() => handleAddToCart(product)}
+                onClick={() => handleAddToCart(product)}
                 customeclass="absolute bottom-[6rem] left-1/2 -translate-x-1/2 px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-300"
               />
             </div>
-            <div className="flex flex-col items-center 2xl:gap-[1vw] gap-[0.5rem]">
-              <h3 className="font-bold mt-2 text-[16px] 2xl:text-[1.3vw]">
-                {product.name}
-              </h3>
+            <div className="flex flex-col justify-start items-start 2xl:gap-[1vw] gap-[0.5rem]">
+              <span className="font-bold mt-2 text-[16px] 2xl:text-[1.3vw]">
+                {product.name && product.name.length > 15
+                  ? product.name.slice(0, 15) + "..."
+                  : product.name}
+              </span>
+
               <Rating rating={Math.round(NewArrivalsData[0].rating)} />
               <div className="flex items-center gap-4">
                 <p className="font-semibold text-purple-600 text-[14px] 2xl:text-[1vw]">

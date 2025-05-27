@@ -81,7 +81,7 @@ export interface ICreateProductPayload {
 }
 
 export type TNewArrival = {
-  id: number;
+  id: string;
   name: string;
   originalPrice: string;
   price: string;
@@ -589,19 +589,8 @@ export type TVendorInventoryResponseData = {
   email: string;
   name: string;
   id: string;
+  productId:string
   productName: string;
-  category: {
-    id: string;
-    created_at: string;
-    updated_at: string;
-    name: string;
-  };
-  subcategory: {
-    id: string;
-    created_at: string;
-    updated_at: string;
-    name: string;
-  };
   updated_at: string;
   supplier: string;
   stockQuantity: number;
@@ -609,6 +598,18 @@ export type TVendorInventoryResponseData = {
   totalValue: number;
   status: string;
   message: string;
+  category : {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+    subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
 };
 export interface IVendorInventoryResponse {
   status: string;
@@ -1329,7 +1330,6 @@ export type TVendorRecentOrderListResponseData = {
   id: string;
   orderNumber: string;
   category: string;
-  customerId: string;
   name: string;
   products: string; // Product(s)
   Quantity: number;
@@ -1339,6 +1339,8 @@ export type TVendorRecentOrderListResponseData = {
   paymentStatus: "Paid" | "Pending" | "Failed";
   status: string;
   action?: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
 };
 
 /**
