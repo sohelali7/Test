@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+// import { useState } from "react";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ClothingItems, SingleElectronic } from "@/constants";
-import { TClothingProduct, useClothingQuery } from "@/services";
-import { useCartStore } from "@/services";
-// import { useRouter } from "next/navigation";
+import { TClothingProduct, useAuthStore, useClothingQuery } from "@/services";
+// import { useCartStore } from "@/services";
+import { useRouter } from "next/navigation";
 
 /**
  * Clothing Component
@@ -22,20 +22,21 @@ import { useCartStore } from "@/services";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-// const router = useRouter()
-  const { addItem, items, updateItemQuantity } = useCartStore();
-  
-  const [,setQuantities] = useState<{
-    [key: string]: { productQuantity: number };
-  }>(
-    items?.reduce(
-      (acc, item) => ({
-        ...acc,
-        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
-      }),
-      {}
-    )
-  );
+const router = useRouter()
+  // const { addItem, items, updateItemQuantity } = useCartStore();
+  const {activeSession} = useAuthStore()
+  console.log(activeSession,"activeSession")
+  // const [,setQuantities] = useState<{
+  //   [key: string]: { productQuantity: number };
+  // }>(
+  //   items?.reduce(
+  //     (acc, item) => ({
+  //       ...acc,
+  //       [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+  //     }),
+  //     {}
+  //   )
+  // );
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
@@ -49,29 +50,44 @@ export function Clothing() {
   }
 
   // Function to handle Add to Cart
+  // const handleAddToCart = (item: TClothingProduct) => {
+  //   const hashProductInCart = items.find((i) => i.id === item.id);
+  //   if (hashProductInCart) {
+  //   } else {
+  //     handleIncrement(item.id)
+  //     addItem(item);
+  //   }
+  // };
+
+
+    // Function to handle Add to Cart
   const handleAddToCart = (item: TClothingProduct) => {
-    const hashProductInCart = items.find((i) => i.id === item.id);
-    if (hashProductInCart) {
-    } else {
-      handleIncrement(item.id)
-      addItem(item);
-    }
+    console.log(item.id,"add to cart item")
+    if (!activeSession) {
+    alert("Please log in to add items to your cart.");
+    // Redirect to login if needed
+    router.push('/sign-in');
+    return;
+  }
+
+  
   };
+ 
  
 
 
-  const handleIncrement = (itemId: string) => {
-    setQuantities((prevState) => {
-      const currentQuantity = prevState[itemId]?.productQuantity || 0;
-      const newQuantity = currentQuantity + 1;
+  // const handleIncrement = (itemId: string) => {
+  //   setQuantities((prevState) => {
+  //     const currentQuantity = prevState[itemId]?.productQuantity || 0;
+  //     const newQuantity = currentQuantity + 1;
 
-      updateItemQuantity(itemId, newQuantity);
-      return {
-        ...prevState,
-        [itemId]: { productQuantity: newQuantity },
-      };
-    });
-  };
+  //     updateItemQuantity(itemId, newQuantity);
+  //     return {
+  //       ...prevState,
+  //       [itemId]: { productQuantity: newQuantity },
+  //     };
+  //   });
+  // };
 
 //   //function for navigate more product page
 //   const handleMoreProduct = ()=>{
