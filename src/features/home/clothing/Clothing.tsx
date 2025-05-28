@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { SingleElectronic } from "@/constants";
-import { TClothingProduct, useClothingQuery } from "@/services";
-import { useCartStore } from "@/services";
-// import { useRouter } from "next/navigation";
+import {
+  ICartItemResponse,
+  TClothingProduct,
+  useAddToCartMutation,
+  useAuthStore,
+  useClothingQuery,
+} from "@/services";
+
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { IApiError } from "@/utils";
 
 /**
  * Clothing Component
@@ -22,20 +30,27 @@ import { useCartStore } from "@/services";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-  // const router = useRouter()
-  const { addItem, items, updateItemQuantity } = useCartStore();
+  const router = useRouter();
+  const { activeSession } = useAuthStore();
+  console.log("activeSession->>>>>>>", activeSession);
 
-  const [, setQuantities] = useState<{
-    [key: string]: { productQuantity: number };
-  }>(
-    items?.reduce(
-      (acc, item) => ({
-        ...acc,
-        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
-      }),
-      {}
-    )
-  );
+  const handleCreateSuccess = (data: ICartItemResponse) => {
+    toast.success(data.message);
+    // reset(); // Reset form after success
+  };
+
+  /**
+   * Handle inventory creation error.
+   *
+   * @param {IApiError} error - The error response from the API.
+   */
+  const handleCreateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+  const {  onAddToCart } = useAddToCartMutation({
+    onSuccessCallback: handleCreateSuccess,
+    onErrorCallback: handleCreateError,
+  });
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
@@ -50,25 +65,20 @@ export function Clothing() {
 
   // Function to handle Add to Cart
   const handleAddToCart = (item: TClothingProduct) => {
-    const hashProductInCart = items.find((i) => i.id === item.id);
-    if (hashProductInCart) {
-    } else {
-      handleIncrement(item.id);
-      addItem(item);
-    }
-  };
-
-  const handleIncrement = (itemId: string) => {
-    setQuantities((prevState) => {
-      const currentQuantity = prevState[itemId]?.productQuantity || 0;
-      const newQuantity = currentQuantity + 1;
-
-      updateItemQuantity(itemId, newQuantity);
-      return {
-        ...prevState,
-        [itemId]: { productQuantity: newQuantity },
+    console.log("add to cart item--->>>", item.id);
+    if (activeSession?.access_token) {
+      const payload = {
+        userId: activeSession.user?.id ||"",
+        productId: item.id || "",
+        quantity: 1,
+        action: "add",
       };
-    });
+      onAddToCart(payload);
+    } else {
+      // Redirect to login if needed
+
+      router.push("/sign-in");
+    }
   };
 
   //   //function for navigate more product page

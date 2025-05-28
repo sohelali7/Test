@@ -474,3 +474,11 @@ export const resetPasswordUrl = () => "/auth/reset-password";
  export const changePasswordUrl = () => "/users/changePassword";
 
 export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;
+
+export const postAddToCartUrl = () => "/products/cart";
+
+export const fetchAllCartUrl = () => "/products/getCart";
+
+export const postSupportMessageUrl = () => "/support";
+
+export const fetchAllServiceListUrl = () => "/services";

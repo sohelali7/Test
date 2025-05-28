@@ -1,6 +1,6 @@
-"use client"; 
+"use client";
 
-import { useMemo, useState } from "react"; 
+import { useMemo, useState } from "react";
 import {
   Table,
   TableFilterButton,
@@ -10,50 +10,71 @@ import {
 import { IoEyeOutline } from "react-icons/io5";
 import { FiEdit } from "react-icons/fi";
 import { useRouter } from "next/navigation";
-import { useVendorServiceListQuery } from "@/services";
+import { useAdminGetAllServicesQuery, useGetVendorListQuery } from "@/services";
+import Image from "next/image";
 
 // Component: Displays recent orders in a table format
 export const AdminServices = () => {
   const route = useRouter();
-  // State for filtering table data
-  const [filters, setFilters] = useState({ search: "" });
-  const { isError, isLoading, data } = useVendorServiceListQuery();
+  const [filters, setFilters] = useState({ search: "",status:"" });
+  const [selectedVendor, setSelectedVendor] = useState(""); // ✅ FIXED: Moved outside
+  const { isError, isLoading, data } = useAdminGetAllServicesQuery();
   const serviceData = data ?? [];
   const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+  const {
+    isError: isServiceError,
+    isLoading: isServiceLoading,
+    data: vendorList = [],
+  } = useGetVendorListQuery();
 
-  // State for pagination
+  const hasServiceNoData = !vendorList;
+  const shouldServiceRenderFallback =
+    isServiceError || isServiceLoading || hasServiceNoData;
+  console.log(shouldServiceRenderFallback);
+
   const [page, setPage] = useState(1);
-  const pageSize = 5; // Number of items per page
+  const pageSize = 5;
 
-  // Filtering data based on search input
-  const filteredServices = useMemo(
-    () =>
-      serviceData.filter((service) =>
-        filters.search
-          ? service?.serviceName
-              .toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            service?.subservices[0]?.name
-              ?.toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            service?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            service?.packages[0]?.price.includes(filters.search)
-          : true
-      ),
-    [filters]
-  );
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedVendor(e.target.value);
+  };
 
-  // Paginating the filtered data
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
+
+  const filteredServices = useMemo(() => {
+    if (!serviceData) return [];
+
+    return serviceData.filter((service) => {
+      const searchTerm = filters.search?.toLowerCase() || "";
+
+      const matchesSearch = searchTerm
+        ? service?.addServiceId
+            ?.toLowerCase()
+            .includes(filters.search.toLowerCase())
+        : true;
+
+      const matchesStatus = filters.status
+        ? service.status?.toLowerCase() === filters.status.toLowerCase()
+        : true;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [filters, serviceData]);
+
   const paginatedProducts = useMemo(
     () => filteredServices.slice((page - 1) * pageSize, page * pageSize),
     [filteredServices, page]
   );
 
-  // Calculate total pages for pagination
   const totalPages = Math.ceil(filteredServices.length / pageSize);
 
-  // Function: Handles filter input changes
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
       ...prev,
@@ -61,7 +82,6 @@ export const AdminServices = () => {
     }));
   };
 
-  // Function: Exports filtered data as JSON
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredServices, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
@@ -72,13 +92,12 @@ export const AdminServices = () => {
     a.click();
     URL.revokeObjectURL(url);
   };
+
   const handleNavigate = () => {
     route.push("/admin/add-product");
   };
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+ 
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
@@ -90,34 +109,39 @@ export const AdminServices = () => {
             { label: "Dashboard", href: "/admin/dashboard" },
             { label: "Services" },
           ]}
-        />{" "}
+        />
         <div className="flex flex-wrap gap-2">
           <div className="relative sm:w-[20rem] w-[17rem]">
-            <select className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
-              <option>Select Vendor</option>
-              <option>Vendor A</option>
-              <option>Vendor B</option>
+            <select
+              value={selectedVendor}
+              onChange={handleChange}
+              className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="">Select Vendor</option>
+              {vendorList.map((vendor) => (
+                <option key={vendor.id} value={vendor.name}>
+                  {vendor.name}
+                </option>
+              ))}
             </select>
           </div>
         </div>
       </div>
-      {/* //service table */}
+
+      {/* service table */}
       <div className="bg-white rounded-lg shadow-md p-5 mt-5">
-        {/* Table Filters (Search, Export, etc.) */}
         <TableFilterButton
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
 
-        {/* Table Component */}
         <Table
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",
-            Seller: "min-w-[15rem] 2xl:min-w-[15vw]",
             Services: "min-w-[15rem] 2xl:min-w-[15vw]",
             Category: "min-w-[15rem] 2xl:min-w-[15vw]",
-            "Sub Services": "min-w-[10rem] 2xl:min-w-[10vw]",
             Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
             Status: "min-w-[15rem] 2xl:min-w-[15vw]",
             Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -125,29 +149,39 @@ export const AdminServices = () => {
           }}
           headers={[
             "Id",
-            "Seller",
             "Services",
             "Category",
-            "Sub Services",
             "Duration",
             "Status",
             "Cost",
             "Action",
           ]}
           data={paginatedProducts}
-          // Rendering table cells dynamically based on column header
           renderCell={(item, header) => {
             switch (header) {
-              case "ID":
-                return item.id;
-              case "Seller":
+              case "Id":
+                return item.addServiceId;
+              case "Services":
+                return (
+                  <div className="flex flex-col">
+                    <div className="flex items-center space-x-2">
+                      <Image
+                        src={item?.subservices[0]?.image}
+                        alt={item?.subservices[0]?.name}
+                        className="w-12 h-12 rounded"
+                        width={300}
+                        height={300}
+                      />
+                      <span className="font-semibold">
+                        {item?.subservices[0]?.name}
+                      </span>
+                    </div>
+                  </div>
+                );
+              case "Category":
                 return item?.serviceName;
-              case "Service":
-                return item?.serviceName;
-              case "Sub Services":
-                return item?.subservices[0]?.name;
               case "Duration":
-                return item?.packages[0]?.duration;
+                return item?.subservices[0]?.packages[0]?.duration;
               case "Status":
                 return (
                   <span
@@ -163,15 +197,13 @@ export const AdminServices = () => {
                   </span>
                 );
               case "Cost":
-                return `$${item?.packages[0]?.price}`;
+                return `$${item?.subservices[0]?.packages[0]?.price}`;
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
-                    {/* View Order Button */}
                     <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                    {/* Edit Order Button */}
                     <FiEdit
-                      onChange={handleNavigate}
+                      onClick={handleNavigate}
                       className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                     />
                   </div>
@@ -182,7 +214,6 @@ export const AdminServices = () => {
           }}
         />
 
-        {/* Pagination Component */}
         <VendorTablePagination
           page={page}
           setPage={setPage}

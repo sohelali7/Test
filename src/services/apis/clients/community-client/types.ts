@@ -25,8 +25,8 @@ export type TCategory = {
 export interface ICategoryResponse {
   status: boolean;
   message: string;
-  success: true;
-  data: TCategory[];
+ 
+data: TCategory[];
 }
 
 export type TSubCategory = {
@@ -2188,3 +2188,170 @@ export interface IAdminChangePasswordPayload {
   oldPassword: string;
   newPassword: string;
 }
+
+export interface IAddToCartResponsePayload {
+  userId: string;
+  productId: string;
+  quantity: number;
+  action: string
+}
+
+export type TCartItemResponseData = {
+  categoryId: string;
+  subcategoryId: string;
+  profileImage: string;
+  address: string;
+  email: string;
+  name: string;
+  id: string;
+  productId: string;
+  productName: string;
+  updated_at: string;
+  supplier: string;
+  stockQuantity: number;
+  unitPrice: number;
+  totalValue: number;
+  status: string;
+  message: string;
+  category: {
+    toLowerCase(): unknown;
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+};
+
+export interface ICartItemResponse {
+  status: string;
+  message: string;
+  data: TCartItemResponseData;
+}
+
+export interface ICartResponse {
+  status: boolean;
+  message: string;
+  data: ICart;
+}
+export interface ICart{
+  cart:TCart[]
+}
+
+export type TCart = {
+  id: string
+  productName: string;
+  price: number
+  quantity: number
+  subtotal: number
+  image:string
+};
+
+export interface ISupportMessageResponsePayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+// export type TSupportMessageResponseData = {
+//   categoryId: string;
+//   subcategoryId: string;
+//   profileImage: string;
+//   address: string;
+//   email: string;
+//   name: string;
+//   id: string;
+//   productId: string;
+//   productName: string;
+//   updated_at: string;
+//   supplier: string;
+//   stockQuantity: number;
+//   unitPrice: number;
+//   totalValue: number;
+//   status: string;
+//   message: string;
+//   category: {
+//     toLowerCase(): unknown;
+//     id: string;
+//     created_at: string;
+//     updated_at: string;
+//     name: string;
+//   };
+//   subcategory: {
+//     id: string;
+//     created_at: string;
+//     updated_at: string;
+//     name: string;
+//   };
+// };
+export interface ISupportMessageResponse {
+  status: string;
+  message: string;
+  data: TSupportMessageResponseData[];
+}
+
+export type TSupportMessageResponseData = {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+
+export type ServicesList = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  subservices: Subservice[];
+
+};
+export interface Subservice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+  packages: Package[];
+}
+
+export interface Package {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+}
+  
+/**
+ * This API response of all the category on the platform
+ */
+export interface IServicesListResponse {
+  status: boolean;
+  message: string;
+
+  data: ServicesList[];
+}
+
+/**
+ * This API response of all the category on the platform
+ */
+
+

@@ -117,6 +117,14 @@ import {
   ICreateProductResponse,
   IAddVendorProductResponse,
   ProductFormData,
+  IAddToCartResponsePayload,
+  
+  ICartItemResponse,
+  ICartResponse,
+  TSupportMessageResponseData,
+  ISupportMessageResponsePayload,
+  ISupportMessageResponse,
+  IServicesListResponse,
 } from "./types";
 
 import {
@@ -219,6 +227,10 @@ import {
   otpVerifyUrl,
   putVendorProductUrl,
   fetchVendorPRoductDetailsbyIdUrl,
+  postAddToCartUrl,
+  fetchAllCartUrl,
+  postSupportMessageUrl,
+  fetchAllServiceListUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1877,6 +1889,71 @@ change password for user
     }
 
     return response?.data?.product;
+  };
+
+  public postAddToCart = async (payload: IAddToCartResponsePayload) => {
+    const response = await this.post<
+      ICartItemResponse,
+      IAddToCartResponsePayload
+    >(postAddToCartUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchAllCart = async () => {
+    const response = await this.get<ICartResponse>(fetchAllCartUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public postSupportMessage = async (
+    payload: ISupportMessageResponsePayload
+  ) => {
+    const response = await this.post<
+      TSupportMessageResponseData,
+      ISupportMessageResponsePayload
+    >(postSupportMessageUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchAllSupportMessage = async () => {
+    const response = await this.get<ISupportMessageResponse>(
+      fetchAllServicesUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchAllServiceList = async () => {
+    const response = await this.get<IServicesListResponse>(fetchAllServiceListUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
   };
 }
 /**
