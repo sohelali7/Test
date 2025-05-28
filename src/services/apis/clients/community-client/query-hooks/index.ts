@@ -95,3 +95,4 @@ export { useAdminAddUserbyIdQuery } from "./useAdminAddUserbyIdQuery";
 export { useDeleteProductsMutation } from "./useDeleteProductsMutation";
 export { useUpdateVendorProductsMutation } from "./useUpdateVendorProductsMutation";
 export { useVendorProductdetailsbyIdQuery } from "./useVendorProductdetailsbyIdQuery";
+export { useUploadImagesToS3Mutation } from "./useUploadImagesToS3Mutation";

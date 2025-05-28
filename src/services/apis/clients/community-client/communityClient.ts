@@ -1677,7 +1677,7 @@ export class CommunityClient extends ApiClient {
   };
   public postAddVendorUser = async (
     payload:
-      | IPostAddVendorUserResponsePayload
+       IPostAddVendorUserResponsePayload
       | IPostAddCustomerUserResponsePayload
   ) => {
     const response = await this.post<
@@ -1720,7 +1720,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data.data;
+    return response?.data?.data;
   };
 
   public fetchVendorList = async () => {

@@ -32,6 +32,7 @@ export * from "./account-details"
 export * from "./notifications"
 export * from "./supports"
 export * from "./inventorys"
+export * from "./servicesTime"
 
 
 //////////// vendor////////////////

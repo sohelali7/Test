@@ -1,5 +1,4 @@
 import { CiSearch } from "react-icons/ci";
-import { IoFilterSharp } from "react-icons/io5";
 import { GoDownload } from "react-icons/go";
 import { Button, InputField, ToggleSwitch } from "@/components";
 
@@ -12,8 +11,8 @@ interface FiltersProps {
     status?: string;
     search: string;
   };
-  showSwitch?: boolean; // 👈 enable switch if needed
-  switchOptions?: string[]; // 👈 pass options like ["Order", "Booking"]
+  showSwitch?: boolean; //  enable switch if needed
+  switchOptions?: string[]; // pass options like ["Order", "Booking"]
   selectedSwitch?: string;
   onSwitchChange?: (value: string) => void;
 

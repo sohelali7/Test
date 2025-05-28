@@ -26,15 +26,15 @@ export interface ProductFormData {
   weight: string;
 }
 export interface ProductImageUploaderProps {
-    onImageUpload: (image: string) => void;
-  }
+  onImageUpload: (image: string) => void;
+}
 
 /**
  * Props interface for the GeneralInformation component.
  */
 /**
  * Interface for product form data.
-*/
+ */
 export interface IGeneralInformationProps {
   formData?: ProductFormData;
   handleChange: (field: string, value: string) => void;

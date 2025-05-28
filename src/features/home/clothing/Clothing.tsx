@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
-import { ClothingItems, SingleElectronic } from "@/constants";
+import { SingleElectronic } from "@/constants";
 import { TClothingProduct, useClothingQuery } from "@/services";
 import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
@@ -72,9 +72,9 @@ export function Clothing() {
   };
 
   //   //function for navigate more product page
-  //   const handleMoreProduct = ()=>{
-  //   router.push("/product")
-  //   }
+    const handleMoreProduct = ()=>{
+    router.push("/product")
+    }
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
@@ -82,7 +82,7 @@ export function Clothing() {
         title="Glam Up -"
         subtitle="The Ultimate Fashion"
         products={true}
-        // onClick={handleMoreProduct}
+        onClick={handleMoreProduct}
       />
 
       {/* Main content area */}
@@ -112,7 +112,7 @@ export function Clothing() {
 
           {/* Clothing items list */}
           <div className="flex overflow-x-auto clothing-container gap-2">
-            {data?.map((product, index) => (
+            {data?.map((product) => (
               <div
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"

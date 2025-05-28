@@ -1,6 +1,14 @@
 // import { StaticImageData } from "next/image";
 // import { ImageRegistry } from "./images-registry";
-import { CarRental, CleaningServiceIcon, HealthService, HomeBeauty, LaundryService, MoversIcon, PropertyIcon } from "@/features";
+import {
+  CarRental,
+  CleaningServiceIcon,
+  HealthService,
+  HomeBeauty,
+  LaundryService,
+  MoversIcon,
+  PropertyIcon,
+} from "@/features";
 import { PestControlAndDisinfectionService } from "@/features/icons/PestControlAndDisinfectionService";
 
 interface servicesItem {

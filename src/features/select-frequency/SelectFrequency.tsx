@@ -3,8 +3,7 @@
 import { Button, InputField } from "@/components";
 import { useState } from "react";
 import { frequencies } from "@/constants/select-frequently";
-
-
+import { useRouter } from "next/navigation";
 
 /**
  * SelectFrequency Component
@@ -16,8 +15,11 @@ import { frequencies } from "@/constants/select-frequently";
  */
 
 export function SelectFrequency() {
+  const router = useRouter();
   const [selected, setSelected] = useState("Onetime");
-
+  const handleNavigate = () => {
+    router.push("/shopping-cart");
+  };
   return (
     <div className=" bg-white px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] 2xl:">
       <div className="w-full flex flex-col items-center justify-center 2xl:gap-[1.5vw]">
@@ -57,20 +59,20 @@ export function SelectFrequency() {
         <div className="my-4 space-y-3 w-full md:w-[33rem] 2xl:w-[33vw] ">
           <div className="flex flex-col md:flex-row gap-3 ">
             <div className="w-full md:w-3/4 xl:w-3/4 2xl:w-[23vw]">
-            <InputField
-              type="text"
-              name=""
-              placeholder="Enter a Location"
-              className="w-full p-2  border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
-            />
+              <InputField
+                type="text"
+                name=""
+                placeholder="Enter a Location"
+                className="w-full p-2  border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+              />
             </div>
             <div className="w-full md:w-1/4 xl:w-1/4 2xl:w-[10vw]  ">
-            <InputField
-              type="text"
-              name=""
-              placeholder="Zipcode"
-              className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
-            />
+              <InputField
+                type="text"
+                name=""
+                placeholder="Zipcode"
+                className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+              />
             </div>
           </div>
           <textarea
@@ -79,9 +81,13 @@ export function SelectFrequency() {
           />
         </div>
 
-        <Button title=" Next" customeclass="" variant="teal" widthClass="w-[20vw]"/>
-         
-        
+        <Button
+          title=" Next"
+          customeclass=""
+          variant="teal"
+          widthClass="w-[20vw]"
+          onClick={handleNavigate}
+        />
       </div>
     </div>
   );

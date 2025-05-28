@@ -506,6 +506,7 @@ export interface IVendorServiceListResponse {
 }
 
 export interface ICreateVendorServicesResponseData {
+  id: string;
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
@@ -1907,6 +1908,23 @@ export type IUpdateBookingStatusResponseData = {
   data: [];
 };
 
+export interface IAddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+}
+
+export interface ISubService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+}
 export type TGetBookingByIdResponseData = {
   id: string;
   created_at: string;
@@ -1941,24 +1959,6 @@ export type TGetBookingByIdResponseData = {
   orderItems: IOrderItem[];
 };
 
-export interface IAddService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  serviceName: string;
-  subCategory: boolean;
-  imageUrl: string;
-  status: string;
-}
-
-export interface ISubService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  image: string;
-}
-
 export interface IPackage {
   id: string;
   created_at: string;
@@ -1986,6 +1986,7 @@ export interface IAddVendorUserResponse {
 
 export interface TAddVendorUserResponseData {
   status: boolean;
+  message: string;
 }
 
 /**
@@ -2008,7 +2009,6 @@ export interface IPostAddCustomerUserResponsePayload {
   status: string;
   password: string;
 }
-
 export interface IPostAddVendorUserResponsePayload {
   fullName: string;
   storeName: string;
