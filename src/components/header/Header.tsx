@@ -7,18 +7,22 @@ import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
 import { useRouter } from "next/navigation";
-import { useCartStore } from "@/services";
+// import { useCartStore } from "@/services";
 
 export function Header() {
-  const { items } = useCartStore();
+  // const { items } = useCartStore();
   const route = useRouter();
 
-  const handleNavigate = () => {
-    route.push("/shopping-cart");
-  };
+  // const handleNavigate = () => {
+  //   route.push("/shopping-cart");
+  // };
   const handleNavigateHome = () => {
     route.push("/");
   };
+
+  const handleOnClick= () =>{
+    route.push("/wishlist")
+  }
 
   // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -157,7 +161,8 @@ export function Header() {
             isIconOnly={true}
             widthClass="w-10"
             heightClass="h-10"
-                        customeclass=''
+           customeclass=''
+           onClick={handleOnClick}
 
           />
           {/* Action Buttons (User, Wishlist, Cart) */}
