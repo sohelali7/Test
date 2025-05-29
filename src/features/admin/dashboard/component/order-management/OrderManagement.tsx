@@ -26,8 +26,9 @@ export function OrderManagement() {
     RefetchMyBooking,
   } = useVendorMyBookingQuery();
 
-  const orderData = orderListData || [];
-  const bookingData = bookingListData || [];
+  const orderData = useMemo(() => orderListData || [], [orderListData]);
+  const bookingData = useMemo(() => bookingListData || [], [bookingListData]);
+  
 
   //  Filter values stored in state
   const [filters, setFilters] = useState({
@@ -125,6 +126,13 @@ export function OrderManagement() {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
+  function filterStatus(status: string): void {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  }
+
   return (
     <div className="bg-white rounded-lg shadow-md p-5 mt-5">
       <h3 className="font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]">
@@ -140,6 +148,7 @@ export function OrderManagement() {
         switchOptions={["order", "booking"]}
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val.toLowerCase())}
+        filterStatus={filterStatus}
       />
 
       {/*  Show table based on selection */}

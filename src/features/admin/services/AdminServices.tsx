@@ -19,7 +19,7 @@ export const AdminServices = () => {
   const [filters, setFilters] = useState({ search: "",status:"" });
   const [selectedVendor, setSelectedVendor] = useState(""); // ✅ FIXED: Moved outside
   const { isError, isLoading, data } = useAdminGetAllServicesQuery();
-  const serviceData = data ?? [];
+  const serviceData = useMemo(() => data ?? [], [data]);
   const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
@@ -49,24 +49,21 @@ export const AdminServices = () => {
   };
 
   const filteredServices = useMemo(() => {
-    if (!serviceData) return [];
+    const searchTerm = filters.search?.toLowerCase() || "";
+    const statusFilter = filters.status?.toLowerCase() || "";
 
     return serviceData.filter((service) => {
-      const searchTerm = filters.search?.toLowerCase() || "";
-
       const matchesSearch = searchTerm
-        ? service?.addServiceId
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase())
+        ? service?.addServiceId?.toLowerCase().includes(searchTerm)
         : true;
 
-      const matchesStatus = filters.status
-        ? service.status?.toLowerCase() === filters.status.toLowerCase()
+      const matchesStatus = statusFilter
+        ? service?.status?.toLowerCase() === statusFilter
         : true;
 
       return matchesSearch && matchesStatus;
     });
-  }, [filters, serviceData]);
+  }, [serviceData, filters]);
 
   const paginatedProducts = useMemo(
     () => filteredServices.slice((page - 1) * pageSize, page * pageSize),

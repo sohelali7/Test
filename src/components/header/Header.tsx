@@ -7,12 +7,12 @@ import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
 import { useRouter } from "next/navigation";
-import { useAuthStore, useCartStore } from "@/services";
+import { useAuthStore } from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useAllCartListQuery } from "@/services/apis/clients/community-client/query-hooks/useAllCartListQuery";
 
 export function Header() {
-  const { items } = useCartStore();
+  // const { items } = useCartStore();
   const route = useRouter();
   // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);

@@ -122,7 +122,7 @@ export function SignIn() {
     } else if (userRole === "admin") {
       router.push("/admin/dashboard");
     }
-  }, [userRole, refresh]);
+  }, [userRole, refresh, router]);
 
  
 

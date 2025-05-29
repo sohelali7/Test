@@ -18,7 +18,7 @@ export function VendorServices() {
     useVendorServiceListQuery();
 
   // Ensure data is always an array
-  const serviceData = data || [];
+  const serviceData = useMemo(() => data ?? [], [data]);
   const hasNoData = serviceData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
