@@ -20,7 +20,7 @@ export function CleanServices() {
   const { isError, isLoading, data } = useSubServicesQuery(id);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-console.log("CleanServices",data)
+
   const handleCleanService = (id: string) => {
     route.push(`/clean-service-model?id=${id}`);
   };

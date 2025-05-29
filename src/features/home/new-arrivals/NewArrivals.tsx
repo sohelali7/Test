@@ -20,6 +20,7 @@ import { useState } from "react";
  */
 export function NewArrivals() {
   const { addItem, items, updateItemQuantity } = useCartStore();
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(

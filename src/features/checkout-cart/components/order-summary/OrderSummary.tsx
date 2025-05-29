@@ -98,7 +98,7 @@ export function OrderSummary() {
                 onChange={() => setPaymentMethod(method)}
                 customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
               />
-              <span className="mb-[1rem] text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
+              <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
                 {method}
               </span>
             </div>

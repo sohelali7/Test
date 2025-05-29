@@ -1,60 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import Image from "next/image";
 import { ImageRegistry } from "@/constants";
 import { Button } from "@/components";
 import { useRouter } from "next/navigation";
+import { IPackage, useServiceStore } from "@/services";
 
-const packages = [
-  {
-    id: "basic",
-    title: "Basic Cleaning",
-    description: "Simple dusting and sweeping.",
-    duration: "1 Hr",
-    price: 5,
-  },
-  {
-    id: "plus",
-    title: "Plus Cleaning",
-    description: "Includes mopping and disinfecting.",
-    duration: "1.5 Hr",
-    price: 10,
-  },
-  {
-    id: "premium",
-    title: "Premium Cleaning",
-    description: "Deep cleaning and furniture treatment.",
-    duration: "2 Hrs",
-    price: 15,
-  },
-];
-
-export function CleanServiceModel() {
+interface IPackagesProps {
+  data: IPackage[];
+}
+export function CleanServiceModel({ data: packages }: IPackagesProps) {
   const router = useRouter();
-  const { register, handleSubmit, watch } = useForm();
+  const { addItem } = useServiceStore();
+  const { register, watch } = useForm();
   const selectedServices = watch("services") || [];
 
-  const totalPrice = packages.reduce((acc, curr) => {
-    return selectedServices.includes(curr.id) ? acc + curr.price : acc;
+  const totalPrice = packages.reduce((acc: number, curr) => {
+    return selectedServices.includes(curr.id) ? acc + Number(curr.price) : acc;
   }, 0);
 
   const handleNavigate = () => {
+    addItem({ packages: selectedServices });
     router.push("/services-date");
-  };
-  const onSubmit = (data: any) => {
-    console.log("Selected Services:", data.services);
-    console.log("Total Price:", totalPrice);
-    // ⬇️ Optional: Send to API
-    // await axios.post("/api/save", { services: data.services, totalPrice });
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="w-[15.2rem] md:w-[42.2rem] lg:w-[56.5rem] h-[30rem] bg-white p-6 rounded-[10px] shadow-2xl"
-    >
+    <form className="w-[15.2rem] md:w-[42.2rem] lg:w-[56.5rem] h-[30rem] bg-white p-6 rounded-[10px] shadow-2xl">
       {/* Service Header */}
       <div className="flex items-center gap-2 mb-4">
         <div className="w-[5rem] h-[5rem] rounded-[10px] overflow-hidden">
@@ -80,7 +52,7 @@ export function CleanServiceModel() {
             >
               <div className="flex justify-between w-full">
                 <div>
-                  <h3 className="text-black font-bold">{pkg.title}</h3>
+                  <h3 className="text-black font-bold">{pkg?.name}</h3>
                   <p className="text-gray-600 text-sm">{pkg.description}</p>
                   <span className="font-bold">{pkg.duration}</span>
                 </div>
@@ -100,13 +72,12 @@ export function CleanServiceModel() {
           ))}
 
           {/* Submit Button */}
-
           <Button
             customeclass=""
             variant="teal"
             title={`Go With Packages ${totalPrice}`}
-            type="submit"
-            // disabled={selectedServices.length === 0}
+            type="button" // changed from "submit" to "button"
+            disabled={selectedServices.length === 0}
             onClick={handleNavigate}
           />
         </div>

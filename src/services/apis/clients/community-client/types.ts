@@ -1890,10 +1890,58 @@ export type TUploadImagesToS3Response = {
   data: string[];
 };
 
+export interface IVendor {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string;
+  fullName: string | null;
+  storeName: string | null;
+  email: string;
+  phoneNumber: string;
+  role: string;
+  status: string;
+  isVendorApproved: boolean;
+}
+
+export interface IPackage {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+}
+
+export interface ISubservice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+  packages: IPackage[];
+}
+
+export interface IServiceData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  vendorId: IVendor;
+  subservices: ISubservice[];
+}
 export interface IServiceDetailsResponse {
   status: string;
   message: string;
-  data: ICreateVendorServicesResponseData;
+  data: IServiceData;
 }
 
 //Update Booking Status Payload Interface

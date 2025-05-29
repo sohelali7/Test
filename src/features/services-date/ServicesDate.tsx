@@ -1,32 +1,27 @@
 "use client";
 import { Button } from "@/components";
+import { useServiceStore } from "@/services";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-/**
- * `ServicesDate` Component
- *
- * This component allows users to customize their service requirements by selecting:
- * - Number of Bedrooms (Studio, 1-5)
- * - Number of Bathrooms (1-5)
- * - Adding a service with a count option
- *
- * It includes a counter for service selection and an input field for specifying the service.
- *
- */
 export function ServicesDate() {
-  const router = useRouter();
+  const { addItem } = useServiceStore();
 
-  // State for selected bedroom
+  const router = useRouter();
   const [selectedBedroom, setSelectedBedroom] = useState<string | number>(
     "Studio"
   );
-  // State for selected bathroom
   const [selectedBathroom, setSelectedBathroom] = useState<number>(1);
 
-  // State for service input text
   const handlenavigate = () => {
-    router.push("/service-time");
+    const bedroomValue = Number(selectedBedroom);
+    const bathroomValue = Number(selectedBathroom);
+    const query = `?bedroom=${selectedBedroom}&bathroom=${selectedBathroom}`;
+    router.push(`/service-time${query}`);
+    addItem({
+      numberOfBedrooms: bedroomValue,
+      numberOfBathrooms: bathroomValue,
+    });
   };
 
   return (

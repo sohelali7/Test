@@ -1,7 +1,7 @@
 "use client";
 
 import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
-import { useAllServicesQuery } from "@/services";
+import { useAllServicesQuery, useServiceStore } from "@/services";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,7 +9,7 @@ import { useState } from "react";
 export function ServiceCategory() {
   const [activeTab, setActiveTab] = useState("Account");
   const route = useRouter();
-
+  const { addItem } = useServiceStore();
   const { isError, isLoading, data } = useAllServicesQuery();
 
   const hasNoData = !data || data.length === 0;
@@ -21,6 +21,8 @@ export function ServiceCategory() {
 
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (subCategory) {
+      addItem({ addServiceId: id });
+
       route.push(`/property-maintenances?id=${id}`);
     } else {
       route.push(`/cleaning-service?id=${id}`);
