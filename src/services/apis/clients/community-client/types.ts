@@ -1910,7 +1910,6 @@ export type TGetBookingByIdResponseData = {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
-
 };
 
 export interface IAddService {
@@ -2048,4 +2047,92 @@ export interface IDeleteOrderResponse {
 export interface IAdminChangePasswordPayload {
   oldPassword: string;
   newPassword: string;
+}
+// category interfaces.......................
+
+//POST Category
+export interface ICreateCategoryPayload {
+  name: string;
+}
+
+export interface ICreateCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateCategoryPayload;
+}
+
+// get by id Category
+
+export interface ICreateCategoryDetailList {
+  id: string;
+  name: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface ICreateCategoryDetailResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateCategoryDetailList;
+}
+
+// update category
+
+export interface IUpdateCategoryPayload {
+  id: string;
+  payload: ICreateCategoryPayload;
+}
+
+export interface IUpdateCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IUpdateCategoryPayload;
+}
+
+// delete category
+export interface IDeleteCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateCategoryPayload;
+}
+
+// Sub Categories...................
+
+// POST Sub category
+export interface ICreateSubCategoryPayload {
+  name: string;
+  categoryId: string;
+}
+
+export interface ICreateSubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateSubCategoryPayload;
+}
+
+// update sub category 
+
+export interface IUpdateSubCategoryPayload {
+  id: string;
+  payload: ICreateSubCategoryPayload;
+}
+
+export interface IUpdateSubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IUpdateSubCategoryPayload;
+}
+
+// delete sub category
+export interface IDeleteSubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateSubCategoryPayload;
 }
