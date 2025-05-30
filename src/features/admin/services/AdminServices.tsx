@@ -9,13 +9,14 @@ import {
 } from "@/components";
 import { IoEyeOutline } from "react-icons/io5";
 import { FiEdit } from "react-icons/fi";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import { useAdminGetAllServicesQuery, useGetVendorListQuery } from "@/services";
 import Image from "next/image";
+import * as XLSX from "xlsx";
 
 // Component: Displays recent orders in a table format
 export const AdminServices = () => {
-  const route = useRouter();
+  // const route = useRouter();
   const [filters, setFilters] = useState({ search: "",status:"" });
   const [selectedVendor, setSelectedVendor] = useState(""); // ✅ FIXED: Moved outside
   const { isError, isLoading, data } = useAdminGetAllServicesQuery();
@@ -79,20 +80,16 @@ export const AdminServices = () => {
     }));
   };
 
-  const handleExport = () => {
-    const dataStr = JSON.stringify(filteredServices, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+   const handleExport = () => {
+      const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+      XLSX.writeFile(workbook, "users.xlsx");
+    };
 
-  const handleNavigate = () => {
-    route.push("/admin/add-product");
-  };
+  // const handleNavigate = () => {
+  //   route.push("/admin/add-product");
+  // };
 
  
 
@@ -194,13 +191,13 @@ export const AdminServices = () => {
                   </span>
                 );
               case "Cost":
-                return `$${item?.subservices[0]?.packages[0]?.price}`;
+                return `AED${item?.subservices[0]?.packages[0]?.price}`;
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
                     <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                     <FiEdit
-                      onClick={handleNavigate}
+                      // onClick={handleNavigate}
                       className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                     />
                   </div>

@@ -509,21 +509,22 @@ export interface ICreateVendorServicesResponseData {
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
+  status: string;
+  vendorId: string;
   subservices: {
     name: string;
     image: string;
-  }[];
-  packages: {
-    name: string;
-    description: string;
-    rating: number;
-    duration: string;
-    price: number;
-    priceType: string;
-    image: string;
+    packages: {
+      name: string;
+      description: string;
+      rating: number;
+      duration: string;
+      price: number;
+      priceType: string;
+      image: string;
+    }[];
   }[];
 }
-
 export interface ICreateVendorServicesResponse {
   status: string;
   message: string;
@@ -531,14 +532,25 @@ export interface ICreateVendorServicesResponse {
 }
 
 export interface ICreateServicesPayload {
-  serviceName: string;
-  subCategory: boolean;
-  imageUrl: string;
-  subservices: {
+  vendorId?: string;
+  serviceName?: string;
+  subCategory?: boolean;
+  imageUrl?: string;
+  status?: string;
+  subservices?: {
     name: string;
     image: string;
+    packages?: {
+      name: string;
+      description: string;
+      rating: number;
+      duration: string;
+      price: number;
+      priceType: string;
+      image: string;
+    }[];
   }[];
-  packages: {
+  packages?: {
     name: string;
     description: string;
     rating: number;
@@ -546,8 +558,9 @@ export interface ICreateServicesPayload {
     price: number;
     priceType: string;
     image: string;
-  }[];
+  }[]; // ✅ Add this line
 }
+
 
 export interface ICreateVendorProductResponseData {
   orderNumber: string;

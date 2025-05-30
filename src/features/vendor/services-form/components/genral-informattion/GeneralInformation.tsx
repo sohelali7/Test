@@ -1,14 +1,14 @@
 "use client";
 import { InputField } from "@/components";
-import { ICreateVendorServicesResponseData } from "@/services";
+import { ICreateServicesPayload } from "@/services";
 import { UseFormSetValue, UseFormRegister, FieldErrors } from "react-hook-form";
 import { ProductImages } from "../product-image";
 
 type Props = {
-  register: UseFormRegister<ICreateVendorServicesResponseData>;
-  setValue: UseFormSetValue<ICreateVendorServicesResponseData>;
-  errors: FieldErrors<ICreateVendorServicesResponseData>;
-  browserImage:(image:string)=>void;
+  register: UseFormRegister<ICreateServicesPayload>;
+  setValue: UseFormSetValue<ICreateServicesPayload>;
+  errors: FieldErrors<ICreateServicesPayload>;
+  browserImage: (image: string) => void;
 };
 
 export const GeneralInformation: React.FC<Props> = ({ register, errors,browserImage }) => {

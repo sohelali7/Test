@@ -51,7 +51,9 @@ export function VendorServices() {
             ?.toLowerCase()
             .includes(filters.search.toLowerCase()) ||
           product?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product?.packages[0]?.price.includes(filters.search)
+          product?.subservices[0]?.packages[0]?.price.includes(
+            filters.search
+          )
         : true
     );
   }, [serviceData, filters]);

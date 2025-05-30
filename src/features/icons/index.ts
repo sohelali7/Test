@@ -109,6 +109,7 @@ export * from "./CleaningServiceIcon"
 export * from "./PropertyIcon"
 export * from "./PetsGroomingService"
 export * from "./AutomotiveServicesIcon"
+export * from "./UploadIcon"
 
 //admin icons
 export * from "./VendorIcon"

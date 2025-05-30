@@ -26,8 +26,9 @@ export interface ProductFormData {
   weight: string;
 }
 export interface ProductImageUploaderProps {
-    onImageUpload: (image: string) => void;
-  }
+  onImageUpload: (image: string) => void;
+  onSelected?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
 
 /**
  * Props interface for the GeneralInformation component.

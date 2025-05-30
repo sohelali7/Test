@@ -29,7 +29,7 @@ export function Filters({ filters, handleFilterChange, handleExport }:FiltersPro
         lefticon={<CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />}
       />
       <div className="flex justify-between items-center w-[15rem] 2xl:w-[17vw]">
-        <Button customeclass="" title="Filter" variant="CustomBtn" onClick={handleExport} rightIcon={<IoFilterSharp />} />
+        <Button customeclass="" title="Filter" variant="CustomBtn" rightIcon={<IoFilterSharp />} />
         <Button  customeclass="" title="Export" variant="CustomBtn" onClick={handleExport} rightIcon={<GoDownload />} />
       </div>
     </div>
