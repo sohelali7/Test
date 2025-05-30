@@ -2232,3 +2232,41 @@ export type TAddVendorProductResponseData = {
   shippingCharges: number;
   deliveryAvailable: boolean;
 };
+export interface ICreateBookingPayload {
+  customerZipcode: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  customerAddress: string;
+
+  serviceName: string;
+  image: string;
+
+  orderDate: string;
+  arrivalTime: string;
+  serviceTime: string;
+
+  numberOfBedrooms: number;
+  numberOfBathrooms: number;
+  frequency: string;
+
+  note?: string;
+
+  status: string;
+  totalAmount: number;
+  subtotal: number;
+
+  paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
+
+  subservices: string[]; // UUIDs
+  packages: string[]; // UUIDs
+  addServiceId: string; // UUID
+}
+
+//interface for add address api response
+export type ICreateBookingResponseData = {
+  status: string;
+  message: string;
+  data: ICreateBookingPayload;
+};

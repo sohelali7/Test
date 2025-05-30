@@ -473,3 +473,4 @@ export const deleteProductsUrl = (id: string) => `/products/${id}`;
 
 export const putVendorProductUrl = (id: string): string => `/products/${id}`;
 export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;
+export const postCreateBookingUrl = () => "/services/bookings";

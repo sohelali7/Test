@@ -217,6 +217,7 @@ import {
   otpVerifyUrl,
   putVendorProductUrl,
   fetchVendorPRoductDetailsbyIdUrl,
+  postCreateBookingUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1677,7 +1678,7 @@ export class CommunityClient extends ApiClient {
   };
   public postAddVendorUser = async (
     payload:
-       IPostAddVendorUserResponsePayload
+      | IPostAddVendorUserResponsePayload
       | IPostAddCustomerUserResponsePayload
   ) => {
     const response = await this.post<
@@ -1875,6 +1876,20 @@ change password for user
     }
 
     return response?.data?.product;
+  };
+
+  public postCreateBooking = async (payload: ICreateAddressPayload) => {
+    const response = await this.post<
+      ICreateAddressResponseData,
+      ICreateAddressPayload
+    >(postCreateBookingUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
   };
 }
 /**
