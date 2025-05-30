@@ -23,7 +23,6 @@ import { useRouter } from "next/navigation";
  */
 export function Clothing() {
 const router = useRouter()
-  // const { addItem, items, updateItemQuantity } = useCartStore();
   const {activeSession} = useAuthStore()
   console.log(activeSession,"activeSession")
   // const [,setQuantities] = useState<{
