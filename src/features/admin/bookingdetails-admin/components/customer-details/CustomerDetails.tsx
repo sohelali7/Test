@@ -104,7 +104,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
               </span>
               <span className="text-lightRed font-semibold text-[1rem] 2xl:text-[1.2vw]">
                 Assign Order
-              </span> 
+              </span>
             </button>
           </div>
         </div>

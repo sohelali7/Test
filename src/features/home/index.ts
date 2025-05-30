@@ -7,3 +7,4 @@ export * from "./electronics";
 export * from "./clothing";
 export * from "./instagram";
 export * from "./limited-edition";
+export * from "./wishlist"

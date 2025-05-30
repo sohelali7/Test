@@ -11,7 +11,7 @@ const steps = [
 ];
 
 export function ProgressBar() {
-  const [currentStep] = useState(3);
+  const [currentStep] = useState(2);
   return (
     <div className="w-full flex flex-col items-center  md:p-4 py-4 ">
       <div className="w-full flex items-center justify-between">

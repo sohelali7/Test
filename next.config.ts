@@ -6,16 +6,16 @@ const nextConfig: NextConfig = {
       // Add your external image domains here
       {
         protocol: 'https',
-        hostname: 'https://carpetmarketbucket.s3.amazonaws.com',
+        hostname: 'carpetmarketbucket.s3.amazonaws.com',
         pathname: '/**', // Match any path for gravatar images
       },
-      {
-        protocol: 'https',
-        hostname: 'https://example.com',
-        pathname: '/**', // Match any path for example CDN images
+     {
+        protocol: "https",
+        hostname: "example.com",
+        pathname: "/images/**", // Match all images under /images
       },
     ],
-    domains: ['carpetmarketbucket.s3.amazonaws.com'],
+    domains: ['carpetmarketbucket.s3.amazonaws.com','example.com'],
   },  
 };
 

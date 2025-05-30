@@ -60,7 +60,7 @@ export function ProductFilterSidebar({
   const { data: allProductFilter, ProductFilterRefetch } =
     useProductFilterQuery(filterProducts);
 
-    console.log( allProductFilter);
+    console.log( "allProductFilter::",allProductFilter);
 
   const handleSearch = (filters: Record<string, string>) => {
     const result = Object?.entries(filters)
@@ -90,7 +90,7 @@ export function ProductFilterSidebar({
   const hasNoData = !data || data.length <= 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <p className="text-center py-10">Loading ,No data available...</p>;
   }
 
   return (
@@ -187,13 +187,13 @@ export function ProductFilterSidebar({
         <p className="text-[0.8rem] 2xl:text-[1vw] font-medium text-black mt-4">
           <span className="text-gray-500 text-[1rem] 2xl:text-[1vw]">
             Price:
-          </span>{" "}
+          </span>
           {minPrice} — {maxPrice}
         </p>
       </div>
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
       <div className="rating-filter">
-        {" "}
+        
         <h3 className="mb-2 font-bold text-[1rem] 2xl:text-[1vw]">Rating</h3>
         <ul className="w-full text-sm font-medium text-black  dark:bg-lightGray dark:border-lightGray dark:text-white">
           {ProductRatings.map((product) => (

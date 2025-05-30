@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { VendorHeadingTitle } from "@/components";
 import { AddPackages, GeneralInformation, SubService } from "./components";
@@ -31,13 +31,12 @@ export interface ICreateVendorServicesResponseData {
   }[];
 }
 
-interface IAddServicesProps{
-  editForm:boolean;
-  editData?:ICreateVendorServicesResponseData
+interface IAddServicesProps {
+  editForm: boolean;
+  editData?: ICreateVendorServicesResponseData;
 }
 
-export function AddServicesForm({editForm,editData}:IAddServicesProps) {
-
+export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   const {
     register,
     handleSubmit,
@@ -46,6 +45,11 @@ export function AddServicesForm({editForm,editData}:IAddServicesProps) {
     getValues,
     formState: { errors },
   } = useForm<ICreateServicesPayload>();
+
+  const [productImage, setProductImage] = useState<string>('')
+  const [, setSubSeriveImage] = useState<string>('')
+  // const [packageImage, setPackageImage] = useState<string>('')
+  const [packageImage] = useState<string>('')
 
   useEffect(() => {
     if (editForm && editData) {
@@ -106,31 +110,40 @@ export function AddServicesForm({editForm,editData}:IAddServicesProps) {
       onErrorCallback: handleCreateError,
     });
 
-    const onSubmit = (formData: ICreateServicesPayload) => {
-      const payload: ICreateServicesPayload = {
-        serviceName: getValues("serviceName"),
-        subCategory: true,
-        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQABqQIdskCD9BK0I81EbVfV9tTz320XvJ35A&s",
-        subservices: formData.subservices,
-        packages: formData.packages.map((pkg) => ({
-          name: pkg.name,
-          description: pkg.description,
-          rating: 4.5, // You can dynamically assign rating if needed
-          duration: pkg.duration,
-          price: Number(pkg.price),
-          priceType: "flat", // Or make it dynamic if needed
-          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQABqQIdskCD9BK0I81EbVfV9tTz320XvJ35A&s",
-        })),
-      }; 
-      if (editForm && editData) {
-        // 👇 Edit mode: update existing service
-        // onUpdateVendorServices({ id: editData.id, payload });
-      } else {
-        // 👇 Add mode: create new service
-        onCreateVendorServices(payload);
-      }
+  const onSubmit = (formData: ICreateServicesPayload) => {
+    const payload: ICreateServicesPayload = {
+      serviceName: getValues("serviceName"),
+      subCategory: true,
+      imageUrl:productImage,
+      subservices: formData.subservices,
+      packages: formData.packages.map((pkg) => ({
+        name: pkg.name,
+        description: pkg.description,
+        rating: 4.5, // You can dynamically assign rating if needed
+        duration: pkg.duration,
+        price: Number(pkg.price),
+        priceType: "flat", // Or make it dynamic if needed
+        image:packageImage
+      })),
     };
-    
+    if (editForm && editData) {
+      // 👇 Edit mode: update existing service
+      // onUpdateVendorServices({ id: editData.id, payload });
+    } else {
+      // 👇 Add mode: create new service
+      onCreateVendorServices(payload);
+    }
+  };
+
+  const handleSetProductImage=(value:string)=>{
+    setProductImage(value)
+  }
+  const handleSubSeriveImage=(value:string)=>{
+    setSubSeriveImage(value)
+  }
+  // const handleSetPackageImage=(value:string)=>{
+  //   setPackageImage(value)
+  // }
 
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
@@ -148,17 +161,21 @@ export function AddServicesForm({editForm,editData}:IAddServicesProps) {
 
       <div className="my-2">
         <GeneralInformation
+          browserImage={(image:string)=>handleSetProductImage(image)}
           register={register}
           setValue={setValue}
           errors={errors}
         />
       </div>
       <div className="my-2">
-        <SubService register={register} setValue={setValue} errors={errors} />
+        <SubService
+        browserSubServiceImage={(image:string)=>handleSubSeriveImage(image)}
+         register={register} setValue={setValue} errors={errors} />
       </div>
 
       <div className="my-2">
-        <AddPackages register={register} setValue={setValue} errors={errors} />
+        <AddPackages 
+        register={register} setValue={setValue} errors={errors} />
       </div>
     </div>
   );

@@ -12,9 +12,11 @@ type Props = {
   register: UseFormRegister<ICreateVendorServicesResponseData>;
   setValue: UseFormSetValue<ICreateVendorServicesResponseData>;
   errors: FieldErrors<ICreateVendorServicesResponseData>;
+  browserSubServiceImage:(image:string)=>void;
 };
 
-export const SubService: React.FC<Props> = ({ register, setValue, errors }) => {
+export const SubService: React.FC<Props> = ({ register, errors,browserSubServiceImage }) => {
+
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
       <h2 className="text-lg font-semibold mb-4">Sub Service</h2>
@@ -22,9 +24,7 @@ export const SubService: React.FC<Props> = ({ register, setValue, errors }) => {
       {/* Upload Image (for first subservice) */}
       <div className="my-2">
         <ProductImages
-          onImageUpload={(image) =>
-            setValue("subservices.0.image", image) 
-          }
+          onImageUpload={browserSubServiceImage}
         />
         {errors?.subservices?.[0]?.image && (
           <p className="text-red-500 text-sm">

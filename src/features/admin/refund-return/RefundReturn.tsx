@@ -12,7 +12,7 @@ import { useAdminRefundQuery } from "@/services";
 // Component: Displays recent orders in a table format
 
 export const RefundReturn = () => {
-  const { isError, isLoading, data } = useAdminRefundQuery();
+  const { isError, isLoading, data, } = useAdminRefundQuery();
   const refundData = data || [];
   const hasNoData = !refundData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -71,18 +71,17 @@ export const RefundReturn = () => {
     a.click();
     URL.revokeObjectURL(url);
   };
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
     "Request Id ": "id",
-    'customer': "customer",
+    customer: "customer",
     "product Name": "product",
     Reason: "reason",
     "Request Date": "requestDate",
     Status: "status",
     "Refund Method": "refundMethod",
   };
+
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -108,7 +107,6 @@ export const RefundReturn = () => {
         <Table
           columnKeyMap={columnKeyMap}
           variant="short"
-
           headerStyles={{
             "Request Id": "min-w-[10rem] 2xl:min-w-[10vw]",
             Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -142,6 +140,13 @@ export const RefundReturn = () => {
           data={paginatedProducts}
           // Rendering table cells dynamically based on column header
           renderCell={(item, header) => {
+            if (shouldRenderFallback) {
+              return (
+                <p className="text-center py-10">
+                  Loading or no data available...
+                </p>
+              );
+            }
             switch (header) {
               case "Request Id":
                 return item.id;

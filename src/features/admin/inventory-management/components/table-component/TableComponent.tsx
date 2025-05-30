@@ -14,13 +14,15 @@ import { toast } from "react-toastify";
 interface TableProps {
   paginatedProducts: TVendorInventoryResponseData[];
   VendorInventoryRefetch: () => void;
+  shouldRenderFallback: boolean;
 }
 
 export function TableComponent({
   paginatedProducts,
   VendorInventoryRefetch,
+  shouldRenderFallback,
 }: TableProps) {
- const route =useRouter()
+  const route = useRouter();
 
   const handleDeleteProduct = (id: string) => {
     onDeleteInventory(id);
@@ -28,7 +30,6 @@ export function TableComponent({
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
     VendorInventoryRefetch();
-   
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
@@ -40,22 +41,22 @@ export function TableComponent({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
-    const handleUpdateForm=(id: string)=>{
-      route.push(`/vendor/add-inventory/${id}`)
-    }
+  const handleUpdateForm = (id: string) => {
+    route.push(`/vendor/add-inventory/${id}`);
+  };
 
   return (
     <Table
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Category": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Quantity": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Category: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
         "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Supplier": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Status": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Action": "min-w-[8rem] 2xl:min-w-[8vw]",
+        Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Product ID",
@@ -70,6 +71,11 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return (
+            <p className="text-center py-10">Loading or no data available...</p>
+          );
+        }
         switch (header) {
           case "Product ID":
             return item.id;
@@ -104,10 +110,8 @@ export function TableComponent({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">                
-                <button
-               onClick={() => handleUpdateForm(item?.id)}
-                >
+              <div className="flex justify-around items-center">
+                <button onClick={() => handleUpdateForm(item?.id)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
 

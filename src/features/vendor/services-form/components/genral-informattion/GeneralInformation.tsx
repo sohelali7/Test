@@ -8,15 +8,16 @@ type Props = {
   register: UseFormRegister<ICreateVendorServicesResponseData>;
   setValue: UseFormSetValue<ICreateVendorServicesResponseData>;
   errors: FieldErrors<ICreateVendorServicesResponseData>;
+  browserImage:(image:string)=>void;
 };
 
-export const GeneralInformation: React.FC<Props> = ({ register, errors }) => {
+export const GeneralInformation: React.FC<Props> = ({ register, errors,browserImage }) => {
   return (
     <div className="shadow-lg rounded-lg bg-white p-4 ">
       <h2 className="text-lg font-semibold mb-4">General Information</h2>
       <div className="my-2">
         <ProductImages
-          onImageUpload={(image) => console.log("Uploaded Image:", image)}
+          onImageUpload={browserImage}
         />
       </div>
 

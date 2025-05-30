@@ -101,11 +101,26 @@ import {
   IUpdateBookingStatusResponseData,
   IGetBookingByIdResponse,
   IDeleteVendorListResponse,
-  
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
-  
+  TUploadImagesToS3Response,
+  ISendMailPayload,
+  ICommonApiResponse,
+  IVerifyOtpPayload,
+  IResetPasswordPayload,
+  IAdminChangePasswordPayload,
+  ICreateCategoryPayload,
+  ICreateCategoryResponse,
+  ICreateCategoryDetailResponse,
+  IUpdateCategoryPayload,
+  IUpdateCategoryResponse,
+  IDeleteCategoryResponse,
+  ICreateSubCategoryPayload,
+  ICreateSubCategoryResponse,
+  IUpdateSubCategoryPayload,
+  IUpdateSubCategoryResponse,
+  IDeleteSubCategoryResponse,
 } from "./types";
 
 import {
@@ -198,7 +213,18 @@ import {
   postCreateAddVendorUserUrl,
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
-  
+  uploadImagesToS3Url,
+  sendMailUrl,
+  otpVerifyUrl,
+  changePasswordUrl,
+  resetPasswordUrl,
+  createCategoryUrl,
+  getCategoryDetailByIdUrl,
+  updateCategoryUrl,
+  deleteCategoryUrl,
+  createSubCategoryUrl,
+  updateSubCategoryUrl,
+  deleteSubCategoryUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -628,12 +654,12 @@ export class CommunityClient extends ApiClient {
         requiresAuth: false,
       }
     );
-
     if (!response?.success) {
       throw response?.errorData;
     }
 
-    return response?.data?.data;
+    console.log("data1", response?.data.product);
+    return response?.data.product;
   };
 
   public fetchProductFilter = async (id: string) => {
@@ -1702,6 +1728,203 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data.data;
   };
+  /**
+   * This function is used to make the API call to the server to upload the images
+   * to the S3 bucket and return an array of uploaded image URLs.
+   */
+  public uploadImagesToS3 = async (formData: FormData) => {
+    const response = await this.post<
+      TUploadImagesToS3Response,
+      FormData,
+      IApiError
+    >(uploadImagesToS3Url(), formData, {
+      requiresAuth: false,
+      headers: {
+        "Content-Type": "multipart/form-data", // Ensure the correct headers for form-data
+      },
+    });
+
+    // Handle error if the API call fails
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    // Return the array of uploaded image URLs
+    return response?.data?.data;
+  };
+
+  /**
+  forgot password sendMail
+   */
+  public sendMail = async (payload: ISendMailPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      ISendMailPayload,
+      IApiError
+    >(sendMailUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+  /**
+  forgot password otpVerify
+   */
+  public otpVerify = async (payload: IVerifyOtpPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IVerifyOtpPayload,
+      IApiError
+    >(otpVerifyUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+  /**
+  forgot password resetPassword
+   */
+  public resetPassword = async (payload: IResetPasswordPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IResetPasswordPayload,
+      IApiError
+    >(resetPasswordUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+
+  /**
+change password for user
+*/
+  public changePassword = async (payload: IAdminChangePasswordPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IAdminChangePasswordPayload,
+      IApiError
+    >(changePasswordUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data.data;
+  };
+
+// category ...................................
+
+
+// POST Category
+
+  public postCreateCategory = async (payload: ICreateCategoryPayload) => {
+    const response = await this.post<ICreateCategoryResponse>(
+      createCategoryUrl(),
+      payload,
+      { requiresAuth: false }
+    )
+
+    if (!response?.success) {
+      throw response
+    }
+    return response?.data
+  }
+
+// get by id Category
+
+  public getCategoryDetailById = async (id: string) => {
+    const response = await this.get<ICreateCategoryDetailResponse>(
+      getCategoryDetailByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    )
+
+    const isMock = true
+
+    if (!response?.success && !isMock) {
+      throw response?.errorData
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response
+  }
+
+// update category 
+  public updateCategory = async ({ id, payload }: IUpdateCategoryPayload) => {
+    const response = await this.put<IUpdateCategoryResponse>(
+      updateCategoryUrl(id),
+      payload,
+    )
+
+    if (!response?.success) {
+      throw response.error
+    }
+    return response?.data
+  }
+
+ // delete category
+   public deleteCategory = async (id: string) => {
+    const response = await this.del<IDeleteCategoryResponse>(deleteCategoryUrl(id))
+
+    if (!response?.success) {
+      throw response?.errorData
+    }
+    return response?.data
+  }
+
+  
+// Sub category................
+
+// Post Sub category 
+  public createSubCategory = async (payload: ICreateSubCategoryPayload) => {
+    const response = await this.post<ICreateSubCategoryResponse>(
+      createSubCategoryUrl(),
+      payload,
+      { requiresAuth: false }
+    )
+
+    if (!response?.success) {
+      throw response
+    }
+    return response?.data
+  }
+// update sub category 
+
+  public updateSubCategory = async ({ id, payload }: IUpdateSubCategoryPayload) => {
+    const response = await this.put<IUpdateSubCategoryResponse>(
+      updateSubCategoryUrl(id),
+      payload,
+    )
+
+    if (!response?.success) {
+      throw response.error
+    }
+    return response?.data
+  }
+ 
+ // delete sub category
+   public deleteSubCategory = async (id: string) => {
+    const response = await this.del<IDeleteSubCategoryResponse>(deleteSubCategoryUrl(id))
+
+    if (!response?.success) {
+      throw response?.errorData
+    }
+    return response?.data
+  }
+
+
 }
 /**
  * This creates a new instance of the class. is th base Axios API client Class

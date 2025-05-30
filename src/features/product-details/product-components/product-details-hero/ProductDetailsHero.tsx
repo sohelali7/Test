@@ -12,12 +12,12 @@ import {
   ICreateWishListPayload,
   ICreateWishListResponseData,
   useAddRemoveFavoriteMutation,
-  // useAuthStore,
+  useAuthStore,
   useProductDetailsQuery,
 } from "@/services";
 import {
   useParams,
-  // useRouter
+  useRouter
 } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
@@ -27,18 +27,23 @@ import { toast } from "react-toastify";
 // }
 
 export function ProductDetailsHero() {
-  // const router = useRouter();
-  // const { activeSession } = useAuthStore();
-  const { productId } = useParams<{ productId: string }>(); // Ensure correct IProductDetails type
-  const id = productId as string; // Directly assign since it's already a string
+  const router = useRouter();
+  const { activeSession } = useAuthStore();
+  const { productId } = useParams<{ productId: string }>();
+  const id = productId as string;
 
-  const { isError, isLoading, data: product } = useProductDetailsQuery(id);
+  const { isError, isLoading, data } = useProductDetailsQuery(id);
+
+  const product = data;
 
   const hasNoData = !product;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // State to manage selected image
-  const [selectedImage, setSelectedImage] = useState(product?.images[0] || "");
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback)
+
+  // State to manage selected imag
+
+  const [selectedImage, setSelectedImage] = useState(product?.gallery[0] || "");
 
   // State to manage product details including quantity
   const [productData, setProductData] = useState({ ...product, quantity: 1 });
@@ -57,16 +62,17 @@ export function ProductDetailsHero() {
   };
 
   const toggleFavorite = async () => {
-    // if (!activeSession?.user) {
-    //   router.push("/sign-in");
-    //   return;
-    // }
+    if (!activeSession?.user) {
+      router.push("/sign-in");
+      return;
+    }
+
     setIsFavorite((prev) => !prev);
     const action = isFavorite ? "remove" : "add";
     const body: ICreateWishListPayload = {
       productId: id,
       action: action,
-    };
+    }
     onCreateWishList(body);
   };
 
@@ -84,9 +90,11 @@ export function ProductDetailsHero() {
     onSuccessCallback: handleFavouriteSuccessCallback,
     onErrorCallback: handleFavouriteErrorCallback,
   });
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
+
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
@@ -109,7 +117,7 @@ export function ProductDetailsHero() {
               className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
             />
           </div>
-          {product?.images?.map((img, index) => (
+          {product?.gallery?.map((img, index) => (
             <div key={index} className="h-16 w-full 2xl:h-[4vw]">
               <Image
                 src={img}
@@ -154,7 +162,7 @@ export function ProductDetailsHero() {
             </p>
           </div>
           <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            SKU: {productData?.sku}
+            SKU:{productData?.sku}
           </p>
         </div>
 
@@ -167,7 +175,7 @@ export function ProductDetailsHero() {
             ${product?.price?.toFixed(2) ?? "0.00"}
           </span>
           <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
-            {product?.discount ?? 0}% OFF
+            {product?.discount ?? "0"}% OFF
           </span>
         </div>
 
@@ -247,11 +255,12 @@ export function ProductDetailsHero() {
               onClick={toggleFavorite}
               className="bg-[#e4f7f7] cursor-pointer rounded-full p-[0.8rem] 2xl:p-[1vw]"
               disabled={isPending}
+              color={isFavorite ? "red" : "1dc4c4"}
+
             >
               <HeartIcon
                 fill="#1dc4c4"
                 customSize={`text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw] `}
-                // color={isFavorite ? "red" : "black"}
               />
             </button>
           </div>
@@ -259,13 +268,13 @@ export function ProductDetailsHero() {
 
         {/* Categories and Tags */}
         <p className="text-[1rem] 2xl:text-[1.2vw]">
-          Category:{" "}
+          Category:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
             {productData?.categories?.join(", ") ?? "N/A"}
           </span>
         </p>
         <p className="text-[1rem] 2xl:text-[1.2vw]">
-          Tags:{" "}
+          Tags:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
             {productData?.tags?.join(", ") ?? "N/A"}
           </span>
