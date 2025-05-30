@@ -29,17 +29,16 @@ type Props = {
   billing: IServiceItem | null;
 };
 
-export function OrderSummary({ data,products , address, billing }: Props) {
+export function OrderSummary({ data, products, address, billing }: Props) {
   // const { clearService } = useServiceStore();
   const [paymentMethod, setPaymentMethod] = useState("COD");
-  
+
   //  data use karna hai matchedPackage se fetch kara kr
 
   // const matchedPackage =
   //   products?.subservices.flatMap((sub) =>
   //     sub.packages.filter((pkg) => data?.packages?.includes(pkg.id))
   //   ) || [];
-
 
   const matchedPackage = products?.subservices[0].packages.find((pkg) =>
     data?.packages?.includes(pkg.id)
@@ -58,7 +57,9 @@ export function OrderSummary({ data,products , address, billing }: Props) {
     console.error("Error creating product:", error);
   };
 
-  const { onCreateBooking } = useCreateAddBookingMutation({
+  const {
+    //  onCreateBooking
+     } = useCreateAddBookingMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
   });
@@ -102,6 +103,7 @@ export function OrderSummary({ data,products , address, billing }: Props) {
     // onCreateBooking(payload);
     console.log("handleSubmit:::", payload, id);
   };
+
 
   return (
     <div className="p-4 rounded-lg border border-gray-300">
