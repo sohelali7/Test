@@ -1,83 +1,87 @@
-import React from "react";
-import { CheckCircle } from "lucide-react";
-// import Image from "next/image";
+"use client";
 
-export function CleanServiceModel() {
-  
+import { useForm } from "react-hook-form";
+import Image from "next/image";
+import { ImageRegistry } from "@/constants";
+import { Button } from "@/components";
+import { useRouter } from "next/navigation";
+import { IPackage, useServiceStore } from "@/services";
+
+interface IPackagesProps {
+  data: IPackage[];
+}
+export function CleanServiceModel({ data: packages }: IPackagesProps) {
+  const router = useRouter();
+  const { addItem } = useServiceStore();
+  const { register, watch } = useForm();
+  const selectedServices = watch("services") || [];
+
+  const totalPrice = packages.reduce((acc: number, curr) => {
+    return selectedServices.includes(curr.id) ? acc + Number(curr.price) : acc;
+  }, 0);
+
+  const handleNavigate = () => {
+    addItem({ packages: selectedServices });
+    router.push("/services-date");
+  };
+
   return (
-    <div className="w-[833px] h-[762px] absolute top-[214px] left-[304px] bg-white p-6 rounded-[10px] shadow-2xl   ">
-      {/* Service Info */}
-      <div className="flex gap-4 mb-4">
-        <div className="w-[332px] h-[228px] rounded-[10px] overflow-hidden">
-          {/* <img
-            alt="Cleaning Service"
-            className="w-full h-full object-cover"
-            /> */}
-          {/* <Image
-            src={service[0]?.image}
-            alt={""}
+    <form className="w-[15.2rem] md:w-[42.2rem] lg:w-[56.5rem] h-[30rem] bg-white p-6 rounded-[10px] shadow-2xl">
+      {/* Service Header */}
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-[5rem] h-[5rem] rounded-[10px] overflow-hidden">
+          <Image
+            src={ImageRegistry.CleaningServices}
+            alt=""
             width={400}
             height={200}
             className="w-full h-full object-cover"
-          /> */}
+          />
         </div>
-        <div>
-          <h3 className="text-black font-bold text-lg">Floor Care Services</h3>
-          <p className="text-gray-600 text-sm">
-            Stripping, waxing, buffing, and polishing various types of flooring
-            to maintain appearance and longevity.
-          </p>
-          <div className="flex items-center gap-2 mt-2">
-            <div className="flex text-yellow-400 text-xl">
-              {Array(5).fill("⭐")}
-            </div>
-            <span className="text-purple-400 font-bold">
-              $3.00 per square foot
-            </span>
-            <button className="bg-teal-500 text-white px-4 py-1 flex items-center rounded-full">
-              <CheckCircle size={16} className="mr-1" /> Added
-            </button>
-          </div>
-        </div>
+        <h3 className="text-black font-bold text-lg">Care Services</h3>
       </div>
 
-      {/* Packages Section */}
-      <h2 className="font-bold text-lg">Packages</h2>
+      {/* Package List */}
+      <div className="flex flex-col">
+        <h2 className="font-bold text-lg mb-2">Packages</h2>
+        <div className="overflow-y-auto max-h-[44vh] pr-2">
+          {packages.map((pkg) => (
+            <div
+              key={pkg.id}
+              className="w-full bg-[#F9F9FC] p-4 rounded-lg mb-2 flex items-start gap-3"
+            >
+              <div className="flex justify-between w-full">
+                <div>
+                  <h3 className="text-black font-bold">{pkg?.name}</h3>
+                  <p className="text-gray-600 text-sm">{pkg.description}</p>
+                  <span className="font-bold">{pkg.duration}</span>
+                </div>
+                <div className="">
+                  <input
+                    type="checkbox"
+                    value={pkg.id}
+                    {...register("services")}
+                    className="mt-1"
+                  />
+                  <span className="text-purple-400 font-bold pl-4">
+                    ${pkg.price}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
 
-      {/* Package Card */}
-      {[
-        {
-          title: "Deep Cleaning",
-          description:
-            "Are you looking for basic details about starting a cleaning service, or do you need a description for an existing cleaning service?",
-          duration: "2 Hrs",
-          price: "$10",
-        },
-        {
-          title: "Sofa Cleaning",
-          description:
-            "Are you looking for basic details about starting a cleaning service, or do you need a description for an existing cleaning service?",
-          duration: "2 Hrs",
-          price: "$5",
-        },
-      ].map((pkg, index) => (
-        <div
-          key={index}
-          className="w-full bg-[#F9F9FC] p-4 rounded-lg shadow-md mb-2"
-        >
-          <h3 className="text-black font-bold">{pkg.title}</h3>
-          <p className="text-gray-600 text-sm">{pkg.description}</p>
-          <div className="flex justify-between items-center">
-            <span className="font-bold">{pkg.duration}</span>
-            <span className="text-purple-400 font-bold">{pkg.price}</span>
-          </div>
+          {/* Submit Button */}
+          <Button
+            customeclass=""
+            variant="teal"
+            title={`Go With Packages ${totalPrice}`}
+            type="button" // changed from "submit" to "button"
+            disabled={selectedServices.length === 0}
+            onClick={handleNavigate}
+          />
         </div>
-      ))}
-
-      {/* CTA Button */}
-      <button className="w-[211px] h-[46px] bg-teal-500 text-white rounded-[8px] p-[8px_24px] shadow-md mt-4 flex items-center justify-center gap-2">
-        Go With Packages <span className="font-bold">$18</span>
-      </button>
-    </div>
+      </div>
+    </form>
   );
 }

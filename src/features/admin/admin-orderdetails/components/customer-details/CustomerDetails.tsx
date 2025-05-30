@@ -52,7 +52,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
       {/*  Main Customer Card */}
       <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] xl:gap-[10rem] 2xl:gap-[10vw] items-baseline">
 
-        {/* 👤 Left: Customer Info */}
+        {/* Left: Customer Info */}
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}

@@ -20,6 +20,7 @@ import { useState } from "react";
  */
 export function NewArrivals() {
   const { addItem, items, updateItemQuantity } = useCartStore();
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -74,22 +75,24 @@ export function NewArrivals() {
         {data?.map((product) => (
           <div
             key={product.id}
-            className="border rounded-lg shadow-sm p-2 flex flex-col items-center relative group "
+            className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
-             {product.discount != null && (
-            <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
-              <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
-                New
-              </h5>
-              <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
-                {product.discount} %
-              </span>
-            </div>
-             )}
-            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[20rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
+            {product.discount != null && (
+              <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
+                <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
+                  New
+                </h5>
+                <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
+                  {product?.discount} %
+                </span>
+              </div>
+            )}
+            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[17rem] lg:w-[16.5rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
               <Image
-                src={NewArrivalsData[0].image}
+                src={product?.gallery[0]}
                 alt={product.name}
+                width={150}
+                height={150}
                 className="object-cover w-full h-full"
               />
               <Button

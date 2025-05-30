@@ -85,7 +85,7 @@ export type TNewArrival = {
   name: string;
   originalPrice: string;
   price: string;
-  image: StaticImageData;
+  gallery: string;
   rating: number;
   discount: string;
 };
@@ -107,7 +107,7 @@ export type TElectronic = {
   id: number;
   name: string;
   category: string;
-  image: StaticImageData;
+  gallery: string;
 };
 
 export interface IElectronicRangeResponse {
@@ -284,7 +284,6 @@ export type TOfferProduct = {
 };
 
 export interface IProductListingResponse {
-  status: boolean;
   message: string;
   success: true;
   data: IProductList[];
@@ -389,11 +388,56 @@ export interface IClothingResponse {
 /**
  * This API response of Vendor Product Management list  on the platform
  */
+
+export interface ProductFormData {
+  name: string;
+  description: string;
+  sku: string;
+  price: number;
+  discount: number;
+  tax: number;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: string;
+  barcode: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: string;
+  gallery: string[];
+  status: "Active" | "Inactive" | string;
+  isFeatured: boolean;
+  categoryId: string;
+  subcategoryId: string;
+  finalPrice: string;
+  weightDimension: string;
+  quantity: number;
+  popularTags: string[];
+  material: string;
+  color: string;
+  brandName: string;
+  variantPrices: number;
+  size: string;
+  weight: string;
+  category: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
+  subcategory: {
+    created_at: string;
+    id: string;
+    name: string;
+    updated_at: string;
+  };
+}
+
 export type IProductManagementListResponseData = {
   id: string;
   created_at: string;
   updated_at: string;
   name: string;
+  productId: string;
   category: {
     created_at: string;
     id: string;
@@ -462,6 +506,7 @@ export interface IVendorServiceListResponse {
 }
 
 export interface ICreateVendorServicesResponseData {
+  id: string;
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
@@ -600,6 +645,7 @@ export type TVendorInventoryResponseData = {
   status: string;
   message: string;
   category: {
+    toLowerCase(): unknown;
     id: string;
     created_at: string;
     updated_at: string;
@@ -916,21 +962,28 @@ export interface ICreateServiceResponse {
 }
 
 export interface ICreateProductFormPayload {
-  productName: string;
-  brand: string;
-  sku: string;
+  name: string;
   description: string;
-  price: string;
-  discount: string;
-  tax: string;
+  sku: string;
+  price: number;
+  discount: number;
+  tax: number;
   finalPrice: string;
-  stockQuantity: string;
-  lowStockAlert: string;
-  weight: string;
-  shippingCharges: string;
-  category: string;
-  subCategory: string;
-  manageStock: string;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  status: "Active" | "Inactive" | string;
+  isFeatured: boolean;
+  categoryId: string;
+  subcategoryId: string;
+  brandId: string;
+  weightDimension: string;
+  quantity: number;
 }
 
 /**
@@ -978,9 +1031,9 @@ export type TCreateProductResponseData = {
  * This API response of Create Product Response on the platform
  */
 export interface ICreateProductResponse {
-  status: boolean;
+  status: string;
   message: string;
-  data: TCreateProductResponseData[];
+  product: ProductFormData;
 }
 
 export type TOrderDetailsListResponseData = {
@@ -1151,11 +1204,6 @@ export interface IUpdateAccountResponsePayload {
 
   email: string;
   address: string;
-}
-
-export interface IVendorDeleteProductResponse {
-  status: string;
-  message: string;
 }
 
 /**
@@ -1618,32 +1666,14 @@ export interface IOrderReportBookingCountResponse {
 
 export type TAdminVendorListResponseData = {
   id: string;
+  userId: string;
   name: string;
   created_at: string;
-  updated_at: string;
-  lastName: string;
   fullName: string;
   email: string;
   phoneNumber: string;
-  businessType: string;
-  userType: string;
-  city: string;
-  country: string;
   address: string;
-  registrationId: string;
-  businessLicense: string;
-  username: string;
-  role: string;
   photo: string;
-  isVendorApproved: string;
-  provider: string;
-  providerId: string;
-  authToken: string;
-  refreshToken: string;
-  isSocialLogin: string;
-  otp: string;
-  otpExpiresAt: string;
-  isOtpVerified: string;
   status: string;
   storeName?: string;
 };
@@ -1658,34 +1688,34 @@ export interface IAdminVendorListResponse {
 }
 
 export type TAdminCustomerListResponseData = {
-  storeName: ReactNode;
+  storeName: string;
   id: string;
   name: string;
   created_at: string;
-  updated_at: string;
-  lastName: string;
+  // updated_at: string;
+  // lastName: string;
   fullName: string;
   email: string;
   phoneNumber: string;
-  businessType: string;
-  userType: string;
-  city: string;
-  country: string;
+  // businessType: string;
+  // userType: string;
+  // city: string;
+  // country: string;
   address: string;
-  registrationId: string;
-  businessLicense: string;
-  username: string;
-  role: string;
+  // registrationId: string;
+  // businessLicense: string;
+  // username: string;
+  // role: string;
   photo: string;
-  isVendorApproved: string;
-  provider: string;
-  providerId: string;
-  authToken: string;
-  refreshToken: string;
-  isSocialLogin: string;
-  otp: string;
-  otpExpiresAt: string;
-  isOtpVerified: string;
+  // isVendorApproved: string;
+  // provider: string;
+  // providerId: string;
+  // authToken: string;
+  // refreshToken: string;
+  // isSocialLogin: string;
+  // otp: string;
+  // otpExpiresAt: string;
+  // isOtpVerified: string;
   status: string;
 };
 
@@ -1695,7 +1725,7 @@ export type TAdminCustomerListResponseData = {
 export interface IAdminCustomerListResponse {
   status: boolean;
   message: string;
-  data: TAdminCustomerListResponseData[];
+  data: TAdminVendorListResponseData[];
 }
 /**
  * This API response of all the Vendor Recent Order List Response Data on the platform
@@ -1860,10 +1890,58 @@ export type TUploadImagesToS3Response = {
   data: string[];
 };
 
+export interface IVendor {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string;
+  fullName: string | null;
+  storeName: string | null;
+  email: string;
+  phoneNumber: string;
+  role: string;
+  status: string;
+  isVendorApproved: boolean;
+}
+
+export interface IPackage {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+}
+
+export interface ISubservice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+  packages: IPackage[];
+}
+
+export interface IServiceData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  vendorId: IVendor;
+  subservices: ISubservice[];
+}
 export interface IServiceDetailsResponse {
   status: string;
   message: string;
-  data: ICreateVendorServicesResponseData;
+  data: IServiceData;
 }
 
 //Update Booking Status Payload Interface
@@ -1878,6 +1956,23 @@ export type IUpdateBookingStatusResponseData = {
   data: [];
 };
 
+export interface IAddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+}
+
+export interface ISubService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+}
 export type TGetBookingByIdResponseData = {
   id: string;
   created_at: string;
@@ -1912,24 +2007,6 @@ export type TGetBookingByIdResponseData = {
   orderItems: IOrderItem[];
 };
 
-export interface IAddService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  serviceName: string;
-  subCategory: boolean;
-  imageUrl: string;
-  status: string;
-}
-
-export interface ISubService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  image: string;
-}
-
 export interface IPackage {
   id: string;
   created_at: string;
@@ -1957,6 +2034,7 @@ export interface IAddVendorUserResponse {
 
 export interface TAddVendorUserResponseData {
   status: boolean;
+  message: string;
 }
 
 /**
@@ -1970,6 +2048,15 @@ export interface IAddVendorUserResponseData {
 /**
  * This API response Payload of  Data on the platform
  */
+export interface IPostAddCustomerUserResponsePayload {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  password: string;
+}
 export interface IPostAddVendorUserResponsePayload {
   fullName: string;
   storeName: string;
@@ -1979,7 +2066,8 @@ export interface IPostAddVendorUserResponsePayload {
   photo: string;
   status: string;
   password: string;
-  confirmPassword: string;
+  confirmPassword?: string;
+  name: string;
 }
 
 export interface IDeleteVendorListResponse {
@@ -1992,20 +2080,20 @@ export interface IDeleteVendorListResponse {
  */
 export interface IUpdateVendorCustomerListResponseListIdWithPayload {
   payload: TAddVendorCustomerListResponseData;
-  listId: string;
+  id: string;
 }
 
 /**
  * Type representing the response data structure for adding a vendor product list.
  */
 export type TAddVendorCustomerListResponseData = {
-  fullName: string;
+  fullName?: string;
   storeName?: string;
-  email: string;
-  phoneNumber: string;
+  email?: string;
+  phoneNumber?: string;
   address?: string;
   photo?: string;
-  status: string;
+  status?: string;
 };
 
 /**
@@ -2048,6 +2136,140 @@ export interface IAdminChangePasswordPayload {
   oldPassword: string;
   newPassword: string;
 }
+export type TVendorGetListResponseData = {
+  id: string;
+  userId: string;
+  name: string;
+  created_at: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  storeName?: string;
+};
+
+export interface IVendorGetListResponse {
+  status: boolean;
+  message: string;
+  data: TVendorGetListResponseData[];
+}
+
+export type TAdminAddUserResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string;
+  name: string;
+  lastName: string;
+  fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  businessType: string;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string;
+  businessLicense: string;
+  username: string;
+  role: string;
+  photo: string;
+  status: string;
+  isVendorApproved: boolean;
+  provider: null;
+  providerId: null;
+  authToken: null;
+  refreshToken: null;
+  isSocialLogin: boolean;
+  otp: null;
+  otpExpiresAt: null;
+  isOtpVerified: string;
+};
+
+export interface IAddAdminUserResponse {
+  status: string;
+  message: string;
+  data: TAdminAddUserResponseData;
+}
+
+export interface IVendorDeleteProductResponse {
+  status: string;
+  message: string;
+}
+
+export interface IUpdateVendorProductResponsePayload {
+  id: string;
+  payload: ProductFormData;
+}
+
+export interface IAddVendorProductResponse {
+  status: boolean;
+  message: string;
+  data: TAddVendorProductResponseData;
+}
+
+export type TAddVendorProductResponseData = {
+  gallery: string[];
+  name: string;
+  categoryId: string;
+  subcategoryId: string;
+  brandId: string;
+  sku: string;
+  description: string;
+  price: number;
+  discount: string;
+  tax: number;
+  finalPrice: number;
+  stockQuantity: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  weightDimension: string;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+};
+export interface ICreateBookingPayload {
+  customerZipcode: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  customerAddress: string;
+
+  serviceName: string;
+  image: string;
+
+  orderDate: string;
+  arrivalTime: string;
+  serviceTime: string;
+
+  numberOfBedrooms: number;
+  numberOfBathrooms: number;
+  frequency: string;
+
+  note?: string;
+
+  status: string;
+  totalAmount: number;
+  subtotal: number;
+
+  paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
+
+  subservices: string[]; // UUIDs
+  packages: string[]; // UUIDs
+  addServiceId: string; // UUID
+}
+
+//interface for add address api response
+export type ICreateBookingResponseData = {
+  status: string;
+  message: string;
+  data: ICreateBookingPayload;
+};
 // category interfaces.......................
 
 //POST Category

@@ -19,9 +19,10 @@ interface IDropdownProps {
 }
 
 export const Dropdown: React.FC<IDropdownProps> = ({
-  options, 
+  options,
   placeholder = "Select an option",
   onSelect,
+  
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);

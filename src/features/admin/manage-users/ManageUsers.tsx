@@ -1,9 +1,14 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { CustomerTable, Pagination, VendorTable } from "./components";
 import { Button, TableFilterButton, VendorHeadingTitle } from "@/components";
 import { useRouter } from "next/navigation";
-import { useAdminCustomerListQuery, useAdminVendorListQuery } from "@/services";
+import * as XLSX from "xlsx";
+import {
+  useAdminCustomerListQuery,
+  useAdminVendorListQuery,
+  useGetVendorListQuery,
+} from "@/services";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -34,57 +39,64 @@ export const ManageUsers = () => {
     AdminCustomerListRefetch,
   } = useAdminCustomerListQuery();
 
+  const { isError, isLoading, data: vendorList } = useGetVendorListQuery();
+
   const customerData = customerListData || [];
   const vendorData = vendorListData || [];
 
-  // Filtering logic
-  const filteredProducts = useMemo(() => {
-    const dataToFilter =
-      selectedOption === "Customer" ? customerData : vendorData;
+  const dataToFilter =
+    selectedOption === "Customer" ? customerData : vendorData;
 
-    return dataToFilter.filter((product) =>
-      filters.search
-        ? product.fullName
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          (selectedOption === "Vendor" &&
-            product.email?.toLowerCase().includes(filters.search.toLowerCase()))
-        : true
-    );
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedOption, filters]);
+  // Filter the data based on search and status both
+  const finalFilteredProducts = dataToFilter.filter((product) => {
+    const matchesSearch = filters.search
+      ? product.fullName
+          ?.toLowerCase()
+          .includes(filters.search.toLowerCase()) ||
+        product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
+        (selectedOption === "Vendor" &&
+          product.email?.toLowerCase().includes(filters.search.toLowerCase()))
+      : true;
 
-  // Pagination logic
-  const paginatedProducts = useMemo(() => {
-    return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
-  }, [filteredProducts, page, pageSize]);
+    const matchesStatus = filters.status
+      ? product.status?.toLowerCase() === filters.status.toLowerCase()
+      : true;
 
-  const totalPages = useMemo(() => {
-    return Math.ceil(filteredProducts.length / pageSize);
-  }, [filteredProducts, pageSize]);
+    return matchesSearch && matchesStatus;
+  });
 
-  // Handle filter changes
-  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Pagination
+  const paginatedProducts = finalFilteredProducts.slice(
+    (page - 1) * pageSize,
+    page * pageSize
+  );
+  const totalPages = Math.ceil(finalFilteredProducts.length / pageSize);
+
+  const handleFilterChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     setFilters((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
     }));
   };
 
-  // Handle export
-  const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "users.json";
-    a.click();
-    URL.revokeObjectURL(url);
+  // Updated filterStatus function: just update filters.status in state
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
   };
 
-  // Navigation
+  // Export to Excel
+  const handleExport = () => {
+    const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
+  };
+
   const handleNavigate = () => {
     router.push(`/admin/add-user?selected=${selectedOption}`);
   };
@@ -99,16 +111,12 @@ export const ManageUsers = () => {
     selectedOption === "Customer" ? isCustomerError : isVendorError;
 
   const hasNoData = !selectedData || selectedData.length === 0;
-  const shouldRenderFallback = isSelectedLoading || isSelectedError || hasNoData;
+  const shouldRenderFallback =
+    isSelectedLoading || isSelectedError || hasNoData;
   console.log(shouldRenderFallback);
-
-  // if (shouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
-
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
-      {/* heading title and buttons */}
+      {/* Heading and Button */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
           title="Manage User"
@@ -119,27 +127,38 @@ export const ManageUsers = () => {
         />
         <div className="flex flex-wrap gap-2">
           <div className="relative w-48">
-            <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
-              <option>Select Vendor</option>
-              <option>Vendor A</option>
-              <option>Vendor B</option>
-            </select>
+            {isLoading ? (
+              <div className="text-sm text-gray-500">Loading vendors...</div>
+            ) : isError ? (
+              <div className="text-sm text-red-500">Failed to load vendors</div>
+            ) : (
+              <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <option value="">Select Vendor</option>
+                {vendorList?.map((vendor) => (
+                  <option key={vendor.id} value={vendor.id}>
+                    {vendor?.name}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
+
           <Button
             customeclass=""
             variant="purple"
-            title={selectedOption === "Customer" ? "Add User":"Add vendor"}
+            title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
             onClick={handleNavigate}
           />
         </div>
       </div>
 
-      {/* Table and filters */}
+      {/* Filters and Table */}
       <div className="bg-white rounded-lg shadow-md p-5">
         <TableFilterButton
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
           showSwitch={true}
           switchOptions={["Customer", "Vendor"]}
           selectedSwitch={selectedOption}

@@ -3,7 +3,7 @@
 // import { useState } from "react";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
-import { ClothingItems, SingleElectronic } from "@/constants";
+import { SingleElectronic } from "@/constants";
 import { TClothingProduct, useAuthStore, useClothingQuery } from "@/services";
 // import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
@@ -88,10 +88,10 @@ const router = useRouter()
   //   });
   // };
 
-//   //function for navigate more product page
-//   const handleMoreProduct = ()=>{
-// router.push("/product")
-//   }
+  //   //function for navigate more product page
+    const handleMoreProduct = ()=>{
+    router.push("/product")
+    }
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
@@ -99,6 +99,7 @@ const router = useRouter()
         title="Glam Up -"
         subtitle="The Ultimate Fashion"
         products={true}
+        onClick={handleMoreProduct}
       />
 
       {/* Main content area */}
@@ -128,15 +129,17 @@ const router = useRouter()
 
           {/* Clothing items list */}
           <div className="flex overflow-x-auto clothing-container gap-2">
-            {data?.map((product, index) => (
+            {data?.map((product) => (
               <div
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
-              > 
+              >
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
-                    src={ClothingItems[index]?.image}
+                    src={product?.gallery[0]}
                     alt={product.name}
+                    width={150}
+                    height={150}
                     className="object-contain w-full h-full rounded-lg"
                   />
                   {/* Add to Cart button appears on hover */}

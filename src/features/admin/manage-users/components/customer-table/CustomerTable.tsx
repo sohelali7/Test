@@ -1,4 +1,4 @@
-import { useState } from "react";
+// import { useState } from "react";
 import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
@@ -6,10 +6,9 @@ import {
   IDeleteProductResponse,
   TAdminVendorListResponseData,
   useAdminDeleteVendorListMutation,
-  useUpdateVendorCustomerListMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { formatDate } from "@/services/apis/helpers";
 
@@ -23,48 +22,48 @@ export function CustomerTable({
   paginatedProducts,
   AdminCustomerListRefetch,
 }: TableProps) {
-  // const route = useRouter();
+  const route = useRouter();
 
-  const [editCustomerId, setEditCustomerId] = useState<string | null>(null);
-  const [editFullName, setEditFullName] = useState<string>("");
+  // const [editCustomerId, setEditCustomerId] = useState<string | null>(null);
+  // const [editFullName, setEditFullName] = useState<string>("");
 
-  const [editEmail, setEditEmail] = useState<string>("");
-  const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
+  // const [editEmail, setEditEmail] = useState<string>("");
+  // const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
 
-  const [editPhoto, setEditPhoto] = useState<string>("");
-  const [editStatus, setEditStatus] = useState<string>("");
+  // const [editPhoto, setEditPhoto] = useState<string>("");
+  // const [editStatus, setEditStatus] = useState<string>("");
 
-  const resetEditFields = () => {
-    setEditFullName("");
+  // const resetEditFields = () => {
+  //   setEditFullName("");
 
-    setEditEmail("");
-    setEditPhoneNumber("");
+  //   setEditEmail("");
+  //   setEditPhoneNumber("");
 
-    setEditPhoto("");
-    setEditStatus("");
-  };
+  //   setEditPhoto("");
+  //   setEditStatus("");
+  // };
 
-  const handleEditCustomer = (item: TAdminVendorListResponseData) => {
-    setEditCustomerId(item.id);
-    setEditFullName(item.name || "");
+  // const handleEditCustomer = (item: TAdminVendorListResponseData) => {
+  //   setEditCustomerId(item.id);
+  //   setEditFullName(item.name || "");
 
-    setEditEmail(item.email || "");
-    setEditPhoneNumber(item.phoneNumber || "");
+  //   setEditEmail(item.email || "");
+  //   setEditPhoneNumber(item.phoneNumber || "");
 
-    setEditPhoto(item.photo || "");
-    setEditStatus(item.status || "");
-  };
+  //   setEditPhoto(item.photo || "");
+  //   setEditStatus(item.status || "");
+  // };
 
-  const handleUpdateSuccessCallback = () => {
-    toast.success("Vendor updated successfully");
-    resetEditFields();
-    setEditCustomerId(null);
-    AdminCustomerListRefetch();
-  };
+  // const handleUpdateSuccessCallback = () => {
+  //   toast.success("Vendor updated successfully");
+  //   resetEditFields();
+  //   setEditCustomerId(null);
+  //   AdminCustomerListRefetch();
+  // };
 
-  const handleUpdateErrorCallback = (error: IApiError) => {
-    toast.error(error.message);
-  };
+  // const handleUpdateErrorCallback = (error: IApiError) => {
+  //   toast.error(error.message);
+  // };
 
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
@@ -81,35 +80,35 @@ export function CustomerTable({
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  const { isPending: isUpdating, onUpdateVendorCustomerList } =
-    useUpdateVendorCustomerListMutation({
-      onSuccessCallback: handleUpdateSuccessCallback,
-      onErrorCallback: handleUpdateErrorCallback,
-    });
+  // const { isPending: isUpdating, onUpdateVendorCustomerList } =
+  //   useUpdateVendorCustomerListMutation({
+  //     onSuccessCallback: handleUpdateSuccessCallback,
+  //     onErrorCallback: handleUpdateErrorCallback,
+  //   });
 
   const handleDeleteProduct = (id: string) => {
     onDeleteVendorList(id);
   };
 
-  const handleUpdateVendor = () => {
-    if (!editCustomerId) return;
+  // const handleUpdateVendor = () => {
+  //   if (!editCustomerId) return;
 
-    const payload = {
-      listId: editCustomerId,
-      payload: {
-        fullName: editFullName,
-        email: editEmail,
-        phoneNumber: editPhoneNumber,
-        photo: editPhoto,
-        status: editStatus,
-      },
-    };
-    onUpdateVendorCustomerList(payload);
-  };
-
-  // const handleUpdateForm = (id: string) => {
-  //   route.push(`/vendor/add-inventory/${id}`);
+  //   const payload = {
+  //     listId: editCustomerId,
+  //     payload: {
+  //       fullName: editFullName,
+  //       email: editEmail,
+  //       phoneNumber: editPhoneNumber,
+  //       photo: editPhoto,
+  //       status: editStatus,
+  //     },
+  //   };
+  //   onUpdateVendorCustomerList(payload);
   // };
+
+  const handleUpdateForm = (id: string) => {
+    route.push(`/admin/add-user/${id}`);
+  };
 
   return (
     <Table
@@ -133,55 +132,21 @@ export function CustomerTable({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-        const isEditing = editCustomerId === item.id;
+        // const isEditing = editCustomerId === item.id;
 
         switch (header) {
           case "ID":
-            return item.id;
-
+            return item.userId;
           case "Full Name":
-            return isEditing ? (
-              <input
-                value={editFullName}
-                onChange={(e) => setEditFullName(e.target.value)}
-              />
-            ) : (
-              item.fullName
-            );
-
+            return item?.fullName;
           case "Email":
-            return isEditing ? (
-              <input
-                value={editEmail}
-                onChange={(e) => setEditEmail(e.target.value)}
-              />
-            ) : (
-              item.email
-            );
+            return item.email;
           case "Mobile":
-            return isEditing ? (
-              <input
-                type="text"
-                value={editPhoneNumber}
-                onChange={(e) => setEditPhoneNumber(e.target.value)}
-                className="border p-1 w-full rounded"
-              />
-            ) : (
-              item.phoneNumber
-            );
+            return item.phoneNumber;
           case "Created":
             return formatDate(item.created_at);
-
           case "Status":
-            return isEditing ? (
-              <select
-                value={editStatus}
-                onChange={(e) => setEditStatus(e.target.value)}
-              >
-                <option value="ACTIVE">Active</option>
-                <option value="INACTIVE">Inactive</option>
-              </select>
-            ) : (
+            return (
               <span
                 className={
                   item.status === "IN_STOCK"
@@ -198,19 +163,10 @@ export function CustomerTable({
           case "Action":
             return (
               <div className="flex justify-around items-center gap-2">
-                {isEditing ? (
-                  <button
-                    onClick={handleUpdateVendor}
-                    disabled={isUpdating}
-                    className="text-blue-600"
-                  >
-                    Save
-                  </button>
-                ) : (
-                  <button onClick={() => handleEditCustomer(item)}>
-                    <FiEdit className="cursor-pointer text-gray-500 w-6 h-6" />
-                  </button>
-                )}
+                <button onClick={() => handleUpdateForm(item.id)}>
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6" />
+                </button>
+
                 <button
                   onClick={() => handleDeleteProduct(item.id)}
                   disabled={productDelete}

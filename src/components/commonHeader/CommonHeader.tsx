@@ -7,12 +7,17 @@ import { useState } from "react";
 
 export const CommonHeader = () => {
   const router = useRouter();
-  const { activeSession ,removeSession } = useAuthStore();
+  const { activeSession, removeSession } = useAuthStore();
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const handleNavigation = () => {
     removeSession();
     router.push("/sign-in");
   };
+  const handleProfileNavigation = () => {
+    removeSession();
+    router.push("/add-user");
+  };
+
   return (
     <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center justify-end px-6 gap-2">
       {/* Left Side - Notification Icon */}
@@ -38,7 +43,7 @@ export const CommonHeader = () => {
               Hello
             </p>
             <h1 className="text-gray-900 font-semibold text-[0.9rem] md:text-[1.1rem] 2xl:text-[1.1vw]">
-             {activeSession?.user?.name}
+              {activeSession?.user?.name}
             </h1>
           </div>
           <button className="mb-5">
@@ -50,8 +55,12 @@ export const CommonHeader = () => {
         {isDropdownOpen && (
           <div className="absolute right-0 top-12 bg-white shadow-lg rounded-lg py-2 w-40 border">
             <ul className="text-sm text-gray-700">
-              <li className="px-4 py-2 hover:bg-gray-100">Profile</li>
-              <li className="px-4 py-2 hover:bg-gray-100">Settings</li>
+              <li
+                className="px-4 py-2 hover:bg-gray-100"
+                onClick={handleProfileNavigation}
+              >
+                Profile
+              </li>
               <li
                 className="px-4 py-2 hover:bg-gray-100"
                 onClick={handleNavigation}

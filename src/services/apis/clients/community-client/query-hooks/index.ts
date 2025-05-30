@@ -89,6 +89,12 @@ export { useDeleteOrderMutation } from "./useDeleteOrderMutation";
 export { useSendEmailMutation } from "./useSendEmailMutation";
 export { useVerifyOTPMutation } from "./useVerifyOTPMutation";
 export { useResetPasswordMutation } from "./useResetPasswordMutation";
+export { useGetVendorListQuery } from "./useGetVendorListQuery";
+export { useAdminAddUserbyIdQuery } from "./useAdminAddUserbyIdQuery";
+export { useDeleteProductsMutation } from "./useDeleteProductsMutation";
+export { useUpdateVendorProductsMutation } from "./useUpdateVendorProductsMutation";
+export { useVendorProductdetailsbyIdQuery } from "./useVendorProductdetailsbyIdQuery";
+export { useUploadImagesToS3Mutation } from "./useUploadImagesToS3Mutation";
 
 
 // hooks for category

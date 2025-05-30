@@ -2,6 +2,7 @@
 import { HeadingTitle } from "@/components";
 import { useElectronicRangeQuery } from "@/services";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 /**
  * Electronics Component
@@ -16,6 +17,7 @@ import Image from "next/image";
  * - Handles loading and error states gracefully.
  */
 export function Electronics() {
+  const router = useRouter();
   const { isError, isLoading, data } = useElectronicRangeQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -23,30 +25,35 @@ export function Electronics() {
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading Product...</div>;
   }
-  console.log("Electronics-data", data);
+  //   //function for navigate more product page
+  const handleMoreProduct = () => {
+    router.push("/product");
+  };
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
       <HeadingTitle
         title="Gadget Heaven -"
         subtitle="Explore Our Electronics Range"
-        products={false}
+        products={true}
+        onClick={handleMoreProduct}
       />
       {/* Main content grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Highlighted Product */}
 
         <div className="border rounded-lg bg-lightMistGray shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
-          <div className="md:w-[500px] w-full h-full md:h-[500px] 2xl:w-[30vw] 2xl:h-[30vw]">
+          <div className="p-4 md:w-[500px] w-full h-full md:h-[500px] xl:w-[36rem] xl:h-[34rem] 2xl:w-[30vw] 2xl:h-[30vw]">
             <Image
-              src={data[0].image} // Add image in backend data base
-              // src={ElectronicProducts[0].image} // Add image in backend data base
+              src={data[0].gallery[0]} // Add image in backend data base
               alt={data[0].name}
+              width={150}
+              height={150}
               className="object-fit bg-center w-full h-full"
             />
           </div>
-          <div className="p-4">
-            <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold">
+          <div className="p-4 flex ">
+            <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold pr-4">
               {data[0].name}
             </h2>
             <a
@@ -70,15 +77,17 @@ export function Electronics() {
               {/* Image (Centered on Mobile) */}
               <div className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0">
                 <Image
-                  src={data[0].image}
+                  src={product?.gallery[0]}
                   alt={product.name}
+                  width={150}
+                  height={150}
                   className="object-contain bg-center w-full h-full"
                 />
               </div>
 
               {/* Name & Category (Start from Left) */}
-              <div className="p-2 flex  text-start md:text-left">
-                <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold text-nowrap px-2">
+              <div className="p-2 flex text-start md:text-left">
+                <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold text-nowrap pr-4">
                   {product.name}
                 </h2>
                 <a
