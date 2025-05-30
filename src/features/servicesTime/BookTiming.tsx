@@ -5,34 +5,25 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-// Generate next 14 days dynamically from a base date
+// Generate next 31 days dynamically from a base date
 const generateDates = (baseDate: Date) => {
   const dates = [];
   for (let i = 0; i < 31; i++) {
     const date = new Date(baseDate);
     date.setDate(baseDate.getDate() + i);
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
+
     dates.push({
       day: date.getDate(),
       month: date.toLocaleString("default", { month: "long" }),
-      full: date.toISOString().split("T")[0], // "YYYY-MM-DD"
+      full: `${day}-${month}-${year}`, // "DD-MM-YYYY"
     });
   }
   return dates;
 };
-
-const timeSlots = [
-  "08:00am",
-  "08:30am",
-  "09:00am",
-  "09:30am",
-  "10:00am",
-  "10:30am",
-  "11:00am",
-  "11:30am",
-  "12:00pm",
-  "12:30pm",
-  "01:00pm",
-];
 
 export function BookTiming() {
   const { addItem } = useServiceStore();
@@ -42,7 +33,7 @@ export function BookTiming() {
   const [selectedDate, setSelectedDate] = useState(
     generateDates(new Date())[2].full
   );
-  const [selectedTime, setSelectedTime] = useState("09:00am");
+  const [selectedTime, setSelectedTime] = useState("09:00 AM");
 
   const dates = generateDates(currentDate);
 
@@ -75,11 +66,40 @@ export function BookTiming() {
 
   const handleNavigate = () => {
     addItem({
-      orderDate: selectedDate, // "YYYY-MM-DD" format
-      arrivalTime: selectedTime, // e.g. "09:00am"
+      orderDate: selectedDate, // "DD-MM-YYYY" format
+      arrivalTime: selectedTime, // e.g. "09:00 AM"
     });
     router.push("/frequency");
   };
+
+  const generateTimeSlots = (
+    startHour = 8,
+    endHour = 22,
+    intervalMinutes = 30
+  ) => {
+    const timeSlots = [];
+    const start = new Date();
+    start.setHours(startHour, 0, 0, 0);
+
+    const end = new Date();
+    end.setHours(endHour, 0, 0, 0);
+
+    while (start < end) {
+      const hours = start.getHours();
+      const minutes = start.getMinutes();
+      const period = hours >= 12 ? "PM" : "AM";
+      const displayHour = hours % 12 === 0 ? 12 : hours % 12;
+      const displayMinutes = minutes.toString().padStart(2, "0");
+
+      timeSlots.push(`${displayHour}:${displayMinutes} ${period}`);
+
+      start.setMinutes(start.getMinutes() + intervalMinutes);
+    }
+
+    return timeSlots;
+  };
+
+  const timeSlots = generateTimeSlots();
 
   return (
     <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-5xl">
@@ -125,7 +145,6 @@ export function BookTiming() {
       <div className="bg-white border-2 border-teal-300 rounded p-4 mb-4">
         <div className="flex justify-between items-center font-semibold text-gray-800">
           <span className="text-black font-bold">Flexible</span>
-          {/* <span className="text-black">Save $8.10 off</span> */}
         </div>
         <p className="text-sm text-gray-600 mt-1">
           Cleaner will arrive {selectedTime}

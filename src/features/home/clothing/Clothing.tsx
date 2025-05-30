@@ -22,10 +22,10 @@ import { useRouter } from "next/navigation";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-const router = useRouter()
+  const router = useRouter();
   // const { addItem, items, updateItemQuantity } = useCartStore();
-  const {activeSession} = useAuthStore()
-  console.log(activeSession,"activeSession")
+  const { activeSession } = useAuthStore();
+  console.log(activeSession, "activeSession");
   // const [,setQuantities] = useState<{
   //   [key: string]: { productQuantity: number };
   // }>(
@@ -59,22 +59,16 @@ const router = useRouter()
   //   }
   // };
 
-
-    // Function to handle Add to Cart
+  // Function to handle Add to Cart
   const handleAddToCart = (item: TClothingProduct) => {
-    console.log(item.id,"add to cart item")
+    console.log(item.id, "add to cart item");
     if (!activeSession) {
-    alert("Please log in to add items to your cart.");
-    // Redirect to login if needed
-    router.push('/sign-in');
-    return;
-  }
-
-  
+      alert("Please log in to add items to your cart.");
+      // Redirect to login if needed
+      router.push("/sign-in");
+      return;
+    }
   };
- 
- 
-
 
   // const handleIncrement = (itemId: string) => {
   //   setQuantities((prevState) => {
@@ -90,9 +84,9 @@ const router = useRouter()
   // };
 
   //   //function for navigate more product page
-    const handleMoreProduct = ()=>{
-    router.push("/product")
-    }
+  const handleMoreProduct = () => {
+    router.push("/product");
+  };
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}

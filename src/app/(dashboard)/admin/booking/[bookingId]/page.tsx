@@ -19,7 +19,8 @@ export default function BookingDetailsPage() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
-
+  // console.log(id);
+  console.log(data, "VendorMyBookingByIdRefetch");
   return (
     <BookingDetails
       data={data}

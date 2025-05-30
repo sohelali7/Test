@@ -1,5 +1,5 @@
 // Import necessary dependencies and types
-import { ICreateAddressResponseData, useMutation } from "@/services";
+import { ICreateBookingResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -9,7 +9,7 @@ const MUT_CREATE_BOOKING = "create-booking-mutation-key";
 
 // Define the interface for options to be passed to the hook
 interface ICreateAddressOptions {
-  onSuccessCallback: (data: ICreateAddressResponseData) => void; // Function to handle successful API response
+  onSuccessCallback: (data: ICreateBookingResponseData) => void; // Function to handle successful API response
   onErrorCallback?: (err: IApiError) => void; // Optional function to handle errors
 }
 
@@ -53,6 +53,6 @@ export const useCreateAddBookingMutation = ({
   return {
     error, // API error state
     isPending, // Boolean indicating whether the request is in progress
-    onCreateAddress: mutate, // Function to trigger the API request
+    onCreateBooking: mutate, // Function to trigger the API request
   };
 };

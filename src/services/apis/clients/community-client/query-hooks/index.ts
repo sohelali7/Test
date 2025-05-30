@@ -108,3 +108,4 @@ export {useDeleteCategoryMutation} from "./useDeleteCategoryMutation";
 export {useCreateSubCategoryMutation} from './useCreateSubCategoryMutation';
 export {useUpdateSubCategoryMutation} from "./useUpdateSubCategoryMutation";
 export {useDeleteSubCategoryMutation} from "./useDeleteSubCategoryMutation"
+export { useCreateAddBookingMutation } from "./useCreateAddBookingMutation";

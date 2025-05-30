@@ -98,7 +98,6 @@ import {
   IAddVendorUserResponseData,
   IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
-  IGetBookingByIdResponse,
   IDeleteVendorListResponse,
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
@@ -127,6 +126,9 @@ import {
   ICreateCategoryResponse,
   IUpdateCategoryPayload,
   IUpdateCategoryResponse,
+  ICreateBookingResponseData,
+  ICreateBookingPayload,
+  IAdmingetBookingDetailResponse,
 } from "./types";
 
 import {
@@ -1591,7 +1593,7 @@ export class CommunityClient extends ApiClient {
   };
 
   public fetchBookingDetailsByIdList = async (id: string) => {
-    const response = await this.get<IGetBookingByIdResponse>(
+    const response = await this.get<IAdmingetBookingDetailResponse>(
       getBookingByIdUrl(id),
       {
         requiresAuth: false,
@@ -1896,10 +1898,10 @@ change password for user
     return response?.data?.product;
   };
 
-  public postCreateBooking = async (payload: ICreateAddressPayload) => {
+  public postCreateBooking = async (payload: ICreateBookingPayload) => {
     const response = await this.post<
-      ICreateAddressResponseData,
-      ICreateAddressPayload
+      ICreateBookingResponseData,
+      ICreateBookingPayload
     >(postCreateBookingUrl(), payload, {
       requiresAuth: false,
     });
@@ -1910,25 +1912,24 @@ change password for user
     return response?.data;
   };
 
-// category ...................................
+  // category ...................................
 
-
-// POST Category
+  // POST Category
 
   public postCreateCategory = async (payload: ICreateCategoryPayload) => {
     const response = await this.post<ICreateCategoryResponse>(
       createCategoryUrl(),
       payload,
       { requiresAuth: false }
-    )
+    );
 
     if (!response?.success) {
-      throw response
+      throw response;
     }
-    return response?.data
-  }
+    return response?.data;
+  };
 
-// get by id Category
+  // get by id Category
 
   public getCategoryDetailById = async (id: string) => {
     const response = await this.get<ICreateCategoryDetailResponse>(
@@ -1936,79 +1937,84 @@ change password for user
       {
         requiresAuth: false,
       }
-    )
+    );
 
-    const isMock = true
+    const isMock = true;
 
     if (!response?.success && !isMock) {
-      throw response?.errorData
+      throw response?.errorData;
     }
 
     // TODO: Remove this comment once the isMock is removed above.
-    return response
-  }
+    return response;
+  };
 
-// update category 
+  // update category
   public updateCategory = async ({ id, payload }: IUpdateCategoryPayload) => {
     const response = await this.put<IUpdateCategoryResponse>(
       updateCategoryUrl(id),
-      payload,
-    )
+      payload
+    );
 
     if (!response?.success) {
-      throw response.error
+      throw response.error;
     }
-    return response?.data
-  }
+    return response?.data;
+  };
 
- // delete category
-   public deleteCategory = async (id: string) => {
-    const response = await this.del<IDeleteCategoryResponse>(deleteCategoryUrl(id))
+  // delete category
+  public deleteCategory = async (id: string) => {
+    const response = await this.del<IDeleteCategoryResponse>(
+      deleteCategoryUrl(id)
+    );
 
     if (!response?.success) {
-      throw response?.errorData
+      throw response?.errorData;
     }
-    return response?.data
-  }
+    return response?.data;
+  };
 
-// Post Sub category 
+  // Post Sub category
   public createSubCategory = async (payload: ICreateSubCategoryPayload) => {
     const response = await this.post<ICreateSubCategoryResponse>(
       createSubCategoryUrl(),
       payload,
       { requiresAuth: false }
-    )
+    );
 
     if (!response?.success) {
-      throw response
+      throw response;
     }
-    return response?.data
-  }
-// update sub category 
+    return response?.data;
+  };
+  // update sub category
 
-  public updateSubCategory = async ({ id, payload }: IUpdateSubCategoryPayload) => {
+  public updateSubCategory = async ({
+    id,
+    payload,
+  }: IUpdateSubCategoryPayload) => {
     const response = await this.put<IUpdateSubCategoryResponse>(
       updateSubCategoryUrl(id),
-      payload,
-    )
+      payload
+    );
 
     if (!response?.success) {
-      throw response.error
+      throw response.error;
     }
-    return response?.data
-  }
- 
- // delete sub category
-   public deleteSubCategory = async (id: string) => {
-    const response = await this.del<IDeleteSubCategoryResponse>(deleteSubCategoryUrl(id))
+    return response?.data;
+  };
+
+  // delete sub category
+  public deleteSubCategory = async (id: string) => {
+    const response = await this.del<IDeleteSubCategoryResponse>(
+      deleteSubCategoryUrl(id)
+    );
 
     if (!response?.success) {
-      throw response?.errorData
+      throw response?.errorData;
     }
-    return response?.data
-  }
-
-
+    return response?.data;
+  };
 }
 /**
  * This creates a new instance of the class. is th base Axios API client Class

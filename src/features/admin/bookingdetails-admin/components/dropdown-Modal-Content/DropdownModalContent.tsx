@@ -20,13 +20,13 @@ export function DropdownModalContent({
 }: DropdownModalContentProps) {
   const [selectedStaff, setSelectedStaff] = useState<string | null>(null);
 
-  // 🔁 API Call to get vendor list
+  //  API Call to get vendor list
   const { isError, isLoading, data } = useAdminVendorListQuery();
 
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // 🧠 Prepare dropdown data
+  //  Prepare dropdown data
   const vendorNames: string[] =
     data?.map((vendor: TAdminVendorListResponseData) => vendor.name) || [];
 

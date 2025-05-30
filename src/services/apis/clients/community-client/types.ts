@@ -1517,31 +1517,84 @@ export interface IDashboardCountResponse {
 /**
  * This API response of all the recent order on the platform
  */
-export type TVendorgetOrderHistroyDetailResponseData = {
-  subtotal: ReactNode;
+
+export interface TAdminGetBookingDetailsResponseData {
   id: string;
   created_at: string;
   updated_at: string;
-  totalAmount: number;
-  orderNumber: string;
-  orderStatus: string;
-  deliveryMethod: string;
-  paymentStatus: string;
-  paymentMethod: string;
+  orderId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  customerAddress: string;
+  serviceName: string;
   orderDate: string;
-  message: string;
-  deliveredAt: string;
-  customerId: IUserdetails;
-  orderItems: IOrderItem[];
-};
+  status: string;
+  totalAmount: string;
+  arrivalTime: string;
+  serviceTime: string;
+  subtotal: string;
+  numberOfBedrooms: number;
+  numberOfBathrooms: number;
+  frequency: string;
+  paymentMethod: string;
+  note: string;
+  customerZipcode: string;
+  addservice: AddService;
+  subservices: Subservice[];
+  packages: Package[];
+}
+
+export interface AddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  vendorId: string | null;
+  isDeleted: boolean;
+  vendor: string;
+}
+
+export interface Subservice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+  isDeleted: boolean;
+}
+
+export interface Package {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+  isDeleted: boolean;
+}
 
 /**
  * This API response of all the get Order history Detail Response on the platform
  */
+export interface IAdmingetBookingDetailResponse {
+  status: string;
+  message: string;
+  data: TAdminGetBookingDetailsResponseData[];
+}
+
 export interface IgetOrderhistoryDetailResponse {
   status: string;
   message: string;
-  data: TgetOrderDetailResponseData;
+  data: TAdminGetBookingDetailsResponseData[];
 }
 /**
  * This API response of all the delete save card on the platform
@@ -1756,7 +1809,7 @@ export interface IPackage {
 export interface IGetBookingByIdResponse {
   status: string;
   message: string;
-  data: TGetBookingByIdResponseData;
+  data: TGetBookingByIdResponseData[];
 }
 
 export interface IAdminRegistrationsListResponseData {
@@ -2021,11 +2074,6 @@ export interface IPackage {
 }
 
 //interface for get booking
-export interface IGetBookingByIdResponse {
-  status: string;
-  message: string;
-  data: TGetBookingByIdResponseData;
-}
 export interface IAddVendorUserResponse {
   status: boolean;
   message: string;
@@ -2239,26 +2287,19 @@ export interface ICreateBookingPayload {
   customerEmail: string;
   customerPhone: string;
   customerAddress: string;
-
   serviceName: string;
   image: string;
-
   orderDate: string;
   arrivalTime: string;
   serviceTime: string;
-
   numberOfBedrooms: number;
   numberOfBathrooms: number;
   frequency: string;
-
   note?: string;
-
   status: string;
   totalAmount: number;
   subtotal: number;
-
   paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
-
   subservices: string[]; // UUIDs
   packages: string[]; // UUIDs
   addServiceId: string; // UUID
@@ -2337,7 +2378,7 @@ export interface ICreateSubCategoryResponse {
   data: ICreateSubCategoryPayload;
 }
 
-// update sub category 
+// update sub category
 
 export interface IUpdateSubCategoryPayload {
   id: string;

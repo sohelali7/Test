@@ -1,12 +1,13 @@
 "use client";
 
 import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
-import { useAllServicesQuery, useServiceStore } from "@/services";
+import { useAllServicesQuery, useAuthStore, useServiceStore } from "@/services";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function ServiceCategory() {
+  const { activeSession } = useAuthStore();
   const [activeTab, setActiveTab] = useState("Account");
   const route = useRouter();
   const { addItem } = useServiceStore();
@@ -20,12 +21,17 @@ export function ServiceCategory() {
   }
 
   const handleNavigate = (id: string, subCategory: boolean) => {
-    if (subCategory) {
-      addItem({ addServiceId: id });
-
-      route.push(`/property-maintenances?id=${id}`);
+    if (!activeSession) {
+      alert("Please log in to add items to your cart.");
+      route.push("/sign-in");
+      return;
     } else {
-      route.push(`/cleaning-service?id=${id}`);
+      if (subCategory) {
+        addItem({ addServiceId: id });
+        route.push(`/property-maintenances?id=${id}`);
+      } else {
+        route.push(`/cleaning-service?id=${id}`);
+      }
     }
   };
 

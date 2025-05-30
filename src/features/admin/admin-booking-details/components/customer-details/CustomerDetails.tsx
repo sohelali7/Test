@@ -7,7 +7,6 @@ import { BiChevronDown } from "react-icons/bi";
 export const CustomerDetails = () => {
   return (
     <section>
-      {" "}
       {/* header buttons and heading title */}
       <div className="flex flex-col md:flex-row justify-between mb-[0.6rem]">
         {/* heading title */}
