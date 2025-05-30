@@ -110,6 +110,17 @@ import {
   IVerifyOtpPayload,
   IResetPasswordPayload,
   IAdminChangePasswordPayload,
+  ICreateCategoryPayload,
+  ICreateCategoryResponse,
+  ICreateCategoryDetailResponse,
+  IUpdateCategoryPayload,
+  IUpdateCategoryResponse,
+  IDeleteCategoryResponse,
+  ICreateSubCategoryPayload,
+  ICreateSubCategoryResponse,
+  IUpdateSubCategoryPayload,
+  IUpdateSubCategoryResponse,
+  IDeleteSubCategoryResponse,
 } from "./types";
 
 import {
@@ -207,6 +218,13 @@ import {
   otpVerifyUrl,
   changePasswordUrl,
   resetPasswordUrl,
+  createCategoryUrl,
+  getCategoryDetailByIdUrl,
+  updateCategoryUrl,
+  deleteCategoryUrl,
+  createSubCategoryUrl,
+  updateSubCategoryUrl,
+  deleteSubCategoryUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 
@@ -1804,6 +1822,109 @@ change password for user
     }
     return response?.data.data;
   };
+
+// category ...................................
+
+
+// POST Category
+
+  public postCreateCategory = async (payload: ICreateCategoryPayload) => {
+    const response = await this.post<ICreateCategoryResponse>(
+      createCategoryUrl(),
+      payload,
+      { requiresAuth: false }
+    )
+
+    if (!response?.success) {
+      throw response
+    }
+    return response?.data
+  }
+
+// get by id Category
+
+  public getCategoryDetailById = async (id: string) => {
+    const response = await this.get<ICreateCategoryDetailResponse>(
+      getCategoryDetailByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    )
+
+    const isMock = true
+
+    if (!response?.success && !isMock) {
+      throw response?.errorData
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response
+  }
+
+// update category 
+  public updateCategory = async ({ id, payload }: IUpdateCategoryPayload) => {
+    const response = await this.put<IUpdateCategoryResponse>(
+      updateCategoryUrl(id),
+      payload,
+    )
+
+    if (!response?.success) {
+      throw response.error
+    }
+    return response?.data
+  }
+
+ // delete category
+   public deleteCategory = async (id: string) => {
+    const response = await this.del<IDeleteCategoryResponse>(deleteCategoryUrl(id))
+
+    if (!response?.success) {
+      throw response?.errorData
+    }
+    return response?.data
+  }
+
+  
+// Sub category................
+
+// Post Sub category 
+  public createSubCategory = async (payload: ICreateSubCategoryPayload) => {
+    const response = await this.post<ICreateSubCategoryResponse>(
+      createSubCategoryUrl(),
+      payload,
+      { requiresAuth: false }
+    )
+
+    if (!response?.success) {
+      throw response
+    }
+    return response?.data
+  }
+// update sub category 
+
+  public updateSubCategory = async ({ id, payload }: IUpdateSubCategoryPayload) => {
+    const response = await this.put<IUpdateSubCategoryResponse>(
+      updateSubCategoryUrl(id),
+      payload,
+    )
+
+    if (!response?.success) {
+      throw response.error
+    }
+    return response?.data
+  }
+ 
+ // delete sub category
+   public deleteSubCategory = async (id: string) => {
+    const response = await this.del<IDeleteSubCategoryResponse>(deleteSubCategoryUrl(id))
+
+    if (!response?.success) {
+      throw response?.errorData
+    }
+    return response?.data
+  }
+
+
 }
 /**
  * This creates a new instance of the class. is th base Axios API client Class
