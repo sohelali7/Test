@@ -1531,7 +1531,7 @@ export interface IDashboardCountResponse {
  * This API response of all the recent order on the platform
  */
 export type TVendorgetOrderHistroyDetailResponseData = {
-  subtotal: ReactNode;
+  subtotal?: ReactNode;
   id: string;
   created_at: string;
   updated_at: string;
@@ -2113,7 +2113,7 @@ export type TAddVendorCustomerListResponseData = {
  * Interface representing the API response structure when adding a vendor product list.
  */
 export interface IAddVendorCustomerListResponse {
-  status: boolean;
+  status: string;
   message: string;
   data: TAddVendorCustomerListResponseData;
 }
@@ -2541,4 +2541,58 @@ export interface IDeleteSubCategoryResponse {
   message: string;
   success: true;
   data: ICreateSubCategoryPayload;
+}
+
+//interface for update vendor and user 
+export interface IVendorUserUpdatePayload {
+  
+   fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  password: string;
+  confirmPassword?: string;
+  name: string;
+}
+
+export interface IVendorUserUpdateData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string | null;
+  name: string | null;
+  lastName: string | null;
+  fullName: string;
+  storeName?: string | null;
+  email: string;
+  phoneNumber: string;
+  businessType: string | null;
+  userType: string;
+  city: string | null;
+  country: string | null;
+  address: string;
+  registrationId: string | null;
+  businessLicense: string | null;
+  username: string | null;
+  role: string;
+  photo: string;
+  status: string;
+  isVendorApproved: boolean;
+  provider: string | null;
+  providerId: string | null;
+  authToken: string | null;
+  refreshToken: string | null;
+  isSocialLogin: boolean;
+  otp: string | null;
+  otpExpiresAt: string | null;
+  isOtpVerified: boolean;
+}
+
+export interface IVendorUserUpdateApiResponse {
+  status: string; // "success" or "error"
+  message: string;
+  data: IVendorUserUpdateData;
 }

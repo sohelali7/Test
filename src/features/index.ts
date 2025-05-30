@@ -13,7 +13,7 @@ export * from "./home-clean-services";
 export * from "./commercial-cleaning-service";
 export * from "./property-maintenance";
 export * from "./select-frequency";
-export * from "./cleaning-services-model";
+// export * from "./cleaning-services-model";
 export * from "./services-date";
 export * from "./service-category";
 export * from "./service-checkout";
@@ -33,6 +33,7 @@ export * from "./notifications";
 export * from "./supports";
 export * from "./inventorys";
 export * from "./servicesTime";
+export * from "./Property";
 
 //////////// vendor////////////////
 
