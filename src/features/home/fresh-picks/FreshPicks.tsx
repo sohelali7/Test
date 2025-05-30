@@ -15,9 +15,10 @@ import { useRouter } from "next/navigation";
  * and additional products in a grid layout.
  */
 export function FreshPicks() {
-  const router = useRouter()
+  const router = useRouter();
   // Fetch fresh picks data using a query hook
   const { isError, isLoading, data } = useFreshPicksQuery();
+  console.log("useFreshPicksQuery", data);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   if (!shouldRenderFallback) {
@@ -26,9 +27,9 @@ export function FreshPicks() {
 
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, discount, image } = SingleFreshPics;
-   const handleMoreProduct = ()=>{
-    router.push("/product")
-    }
+  const handleMoreProduct = () => {
+    router.push(`/product${data} `);
+  };
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
@@ -50,7 +51,8 @@ export function FreshPicks() {
               <h1 className="text-teal-500 font-bold my-2 text-[32px]">
                 {discount}
               </h1>
-              <Button customeclass=""
+              <Button
+                customeclass=""
                 variant="teal"
                 title="Shop Now"
                 rightIcon={

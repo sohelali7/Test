@@ -1,25 +1,30 @@
-import { TClothingProduct } from "@/services/apis";
-
 /**
  * Represents an individual item in the shopping cart.
  */
 export interface IServiceItem {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  description: string;
-  price: number;
-  quantity: number;
-  discount: number;
-  gallery: string[];
-  isApproved: boolean;
-  status: string;
-  isFeatured: boolean;
-  rating: number;
-  popularTags: string[] | null;
-  offer: string | null;
-  productQuantity?:number
+  id?:string;
+  customerZipcode?: string;
+  customerId?: string;
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  customerAddress?: string;
+  serviceName?: string;
+  image?: string;
+  orderDate?: string; // ISO format, e.g. "2025-04-20"
+  status?: "Pending" | "Confirmed" | "Completed" | "Cancelled";
+  totalAmount?: number;
+  arrivalTime?: string; // e.g. "09:30"
+  serviceTime?: string; // e.g. "3 hours"
+  subtotal?: number;
+  numberOfBedrooms?: number;
+  numberOfBathrooms?: number;
+  frequency?: "One-time" | "Weekly" | "Bi-weekly" | "Monthly";
+  paymentMethod?: "CASH" | "DEBIT_CARD" | "CREDIT_CARD" | "UPI";
+  note?: string;
+  subservices?: string[];  // UUID list
+  packages?: string[];     // UUID list
+  addServiceId?: string;   // single UUID
 }
 
 /**
@@ -27,7 +32,7 @@ export interface IServiceItem {
  * - This is a subset of the full cart state focusing on the items themselves.
  */
 export type IPersistServiceStoreTargetState = Partial<{
-  items: TClothingProduct[]; // Array of cart items to be stored
+  items: IServiceItem; // Array of cart items to be stored
 }>;
 
 /**
@@ -45,9 +50,10 @@ export type TSetServiceState = (
  * Represents the overall state of the cart, including methods for state management.
  */
 export interface IServiceState {
-  items: TClothingProduct[]; // Array of items currently in the cart
-  addItem: (item: TClothingProduct) => void; // Method to add an item to the cart
-  removeItem: (itemId: string) => void; // Method to remove an item by ID
-  updateItemQuantity: (itemId: string, quantity: number) => void; // Method to update the quantity of an item
-  clearService: () => void; // Method to clear all items in the cart
+  items: IServiceItem;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  addItem: (newItem: IServiceItem) => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  updateItemQuantity: (key: string, value: any) => void;
+  clearService: () => void;
 }

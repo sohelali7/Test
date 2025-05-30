@@ -17,25 +17,6 @@ export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
 }: ILoginWithEmailAndPasswordUrlOptions) =>
   `https://${tenantName}.b2clogin.com/${tenantName}.onmicrosoft.com/oauth2/v2.0/token?p=${policyName}`;
 
-/**
- * Fetches the URL to retrieve all product categories.
- * @returns {string} API endpoint for fetching categories.
- */
-export const fetchAllCategoryUrl = () => "/admin/categories";
-
-/**
- * Fetches the URL to retrieve all subcategories.
- * @returns {string} API endpoint for fetching subcategories.
- */
-export const fetchAllSubCategoryUrl = () => `/admin/subcategories`;
-
-/**
- * Fetches the URL to retrieve a single subcategory by ID.
- * @param {string} id - The ID of the subcategory.
- * @returns {string} API endpoint for fetching a specific subcategory.
- */
-export const fetchSingleSubCategoryUrl = (id: string) =>
-  `/admin/subcategories/${id}`;
 
 /**
  * Fetches the URL to retrieve featured products.
@@ -451,7 +432,7 @@ export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
 
 export const deleteProductsUrl = (id: string) => `/products/${id}`;
 
-export const putVendorProductUrl = (id: string): string => `/products/${id}`;
+
 
 /**
 forgot password send mail url
@@ -473,7 +454,7 @@ export const resetPasswordUrl = () => "/auth/reset-password";
  */
  export const changePasswordUrl = () => "/users/changePassword";
 
-export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;
+
 
 export const postAddToCartUrl = () => "/products/cart";
 
@@ -482,3 +463,31 @@ export const fetchAllCartUrl = () => "/products/getCart";
 export const postSupportMessageUrl = () => "/support";
 
 export const fetchAllServiceListUrl = () => "/services";
+export const putVendorProductUrl = (id: string): string => `/products/${id}`;
+export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;
+export const postCreateBookingUrl = () => "/services/bookings";
+
+
+ // Category hooks.....
+ export const fetchAllCategoryUrl = () => "/admin/categories"; //Get
+ 
+ export const createCategoryUrl = () => "/admin/categories"; //post
+ 
+ export const getCategoryDetailByIdUrl = (id: string) => `/admin/categories/${id}`;//get by id
+ 
+ export const updateCategoryUrl = (id: string) => `/admin/categories/${id}`;//put
+ 
+ export const deleteCategoryUrl = (id: string) => `/admin/categories/${id}`; //delete
+
+
+
+ // SubCategory hooks.....
+ export const fetchAllSubCategoryUrl = () => "/admin/subcategories"; //Get
+ 
+ export const createSubCategoryUrl = () => "/admin/subcategories"; //post
+ 
+ export const fetchSingleSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`;//get by id
+ 
+ export const updateSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`;//put
+ 
+ export const deleteSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`; //delete

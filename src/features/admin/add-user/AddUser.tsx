@@ -1,7 +1,9 @@
 "use client";
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import {
+  IAddVendorCustomerListResponse,
   IPostAddVendorUserResponsePayload,
+  TAddVendorUserResponseData,
   TAdminAddUserResponseData,
   useAddVendorAndUserMutation,
   useUpdateVendorCustomerListMutation,
@@ -10,7 +12,7 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FaCamera } from "react-icons/fa";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 // import { Route } from "lucide-react";
@@ -41,37 +43,40 @@ export function AddUser({
 
   const { register, handleSubmit, setValue, watch, reset } = form;
   const router = useRouter();
-  // Initialize form with edit data + set selected image from URL
-  if (editData && !isFormInitialized) {
-    reset({
-      fullName: editData.fullName,
-      storeName: editData.storeName,
-      email: editData.email,
-      phoneNumber: editData.phoneNumber,
-      address: editData.address,
-      photo: editData.photo,
-      status: editData.status,
-      password: "",
-      confirmPassword: "",
-    });
 
-    if (editData.photo) {
-      fetch(editData.photo)
-        .then((res) => res.blob())
-        .then((blob) => {
-          const file = new File([blob], "existing-image.jpg", {
-            type: blob.type,
+  // Initialize form with edit data + set selected image from URL
+  useEffect(() => {
+    if (editData && !isFormInitialized) {
+      reset({
+        fullName: editData.fullName,
+        storeName: editData.storeName,
+        email: editData.email,
+        phoneNumber: editData.phoneNumber,
+        address: editData.address,
+        photo: editData.photo,
+        status: editData.status,
+        password: "",
+        confirmPassword: "",
+      });
+
+      if (editData.photo) {
+        fetch(editData.photo)
+          .then((res) => res.blob())
+          .then((blob) => {
+            const file = new File([blob], "existing-image.jpg", {
+              type: blob.type,
+            });
+            setSelectedImage(file);
+            setIsFormInitialized(true);
+          })
+          .catch(() => {
+            setIsFormInitialized(true);
           });
-          setSelectedImage(file);
-          setIsFormInitialized(true);
-        })
-        .catch(() => {
-          setIsFormInitialized(true);
-        });
-    } else {
-      setIsFormInitialized(true);
+      } else {
+        setIsFormInitialized(true);
+      }
     }
-  }
+  }, [editData, isFormInitialized, reset]);
 
   const handleDropdownSelect = (value: string) => {
     let status = "";
@@ -86,16 +91,17 @@ export function AddUser({
     }
   };
 
-  const handleSuccessCallback = () => {
-    toast.success("Vendor created successfully");
+  const handleSuccessCallback = (data: TAddVendorUserResponseData[]) => {
+    toast.success(data[0]?.message || "created successfully");
   };
 
   const handleErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
-
-  const handleUpdateSuccessCallback = () => {
-    toast.success("Vendor updated successfully");
+  const handleUpdateSuccessCallback = (
+    data: IAddVendorCustomerListResponse
+  ) => {
+    toast.success(data.message || "Updated successfully");
   };
 
   const handleUpdateErrorCallback = (error: IApiError) => {
@@ -133,10 +139,10 @@ export function AddUser({
         address: data.address,
         status: data.status,
         password: data.password,
-        // confirmPassword: data.confirmPassword,
-        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+        photo: selectedImage ? selectedImage.name : data?.photo || "",
       };
     }
+
     let customerPayload = {};
     if (editData) {
       customerPayload = {
@@ -146,7 +152,6 @@ export function AddUser({
         address: data.address,
         status: data.status,
         password: data.password,
-        // confirmPassword: data.confirmPassword,
         photo: selectedImage ? selectedImage.name : editData?.photo || "",
       };
     } else {
@@ -157,8 +162,7 @@ export function AddUser({
         address: data.address,
         status: data.status,
         password: data.password,
-        // confirmPassword: data.confirmPassword,
-        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+        photo: selectedImage ? selectedImage.name : data?.photo || "",
       };
     }
 
@@ -174,7 +178,7 @@ export function AddUser({
       router.push("/admin/manage-users");
     }
   };
-  console.log(editData);
+
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle
@@ -223,7 +227,7 @@ export function AddUser({
             <label className="block text-gray-600">Full Name</label>
             <InputField
               type="text"
-              {...register("name", { required: true })}
+              {...register("fullName", { required: true })}
               placeholder="Enter your full name"
             />
           </div>

@@ -9,6 +9,7 @@ import {
   useVendorMyBookingQuery,
 } from "@/services";
 import { BookingTable, OrderTable } from "./component";
+import * as XLSX from "xlsx";
 
 export function OrderManagement() {
   // API calls for Order and Booking
@@ -94,17 +95,14 @@ export function OrderManagement() {
   };
 
   //  Exporting filtered data as JSON file
+  // Export to Excel
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredData, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
-
+ 
   //  Fallback logic alag-alag component ke liye
 
   //  Order ke liye loading, error aur no-data check

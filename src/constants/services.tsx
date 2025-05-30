@@ -35,7 +35,7 @@ export interface ProductImageUploaderProps {
  */
 /**
  * Interface for product form data.
-*/
+ */
 export interface IGeneralInformationProps {
   formData?: ProductFormData;
   handleChange: (field: string, value: string) => void;

@@ -12,6 +12,7 @@ import {
   useClothingQuery,
 } from "@/services";
 
+
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
@@ -30,27 +31,21 @@ import { IApiError } from "@/utils";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-  const router = useRouter();
-  const { activeSession } = useAuthStore();
-  console.log("activeSession->>>>>>>", activeSession);
-
-  const handleCreateSuccess = (data: ICartItemResponse) => {
-    toast.success(data.message);
-    // reset(); // Reset form after success
-  };
-
-  /**
-   * Handle inventory creation error.
-   *
-   * @param {IApiError} error - The error response from the API.
-   */
-  const handleCreateError = (error: IApiError) => {
-    toast.error(error.message);
-  };
-  const {  onAddToCart } = useAddToCartMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
+const router = useRouter()
+  // const { addItem, items, updateItemQuantity } = useCartStore();
+  const {activeSession} = useAuthStore()
+  console.log(activeSession,"activeSession")
+  // const [,setQuantities] = useState<{
+  //   [key: string]: { productQuantity: number };
+  // }>(
+  //   items?.reduce(
+  //     (acc, item) => ({
+  //       ...acc,
+  //       [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+  //     }),
+  //     {}
+  //   )
+  // );
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
@@ -76,15 +71,15 @@ export function Clothing() {
       onAddToCart(payload);
     } else {
       // Redirect to login if needed
-
+      alert("Please log in to add items to your cart.");
       router.push("/sign-in");
     }
   };
 
   //   //function for navigate more product page
-  //   const handleMoreProduct = ()=>{
-  //   router.push("/product")
-  //   }
+    const handleMoreProduct = ()=>{
+    router.push("/product")
+    }
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
@@ -92,7 +87,7 @@ export function Clothing() {
         title="Glam Up -"
         subtitle="The Ultimate Fashion"
         products={true}
-        // onClick={handleMoreProduct}
+        onClick={handleMoreProduct}
       />
 
       {/* Main content area */}
@@ -165,3 +160,7 @@ export function Clothing() {
     </div>
   );
 }
+function onAddToCart(payload: { userId: string; productId: string; quantity: number; action: string; }) {
+  throw new Error("Function not implemented.");
+}
+

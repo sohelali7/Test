@@ -2,6 +2,7 @@
 import { HeadingTitle } from "@/components";
 import { useElectronicRangeQuery } from "@/services";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 /**
  * Electronics Component
@@ -16,6 +17,7 @@ import Image from "next/image";
  * - Handles loading and error states gracefully.
  */
 export function Electronics() {
+  const router = useRouter();
   const { isError, isLoading, data } = useElectronicRangeQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -23,7 +25,10 @@ export function Electronics() {
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading Product...</div>;
   }
-  console.log("Electronics-data", data[0].gallery[0]);
+  //   //function for navigate more product page
+  const handleMoreProduct = () => {
+    router.push("/product");
+  };
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
@@ -31,6 +36,7 @@ export function Electronics() {
         title="Gadget Heaven -"
         subtitle="Explore Our Electronics Range"
         products={true}
+        onClick={handleMoreProduct}
       />
       {/* Main content grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

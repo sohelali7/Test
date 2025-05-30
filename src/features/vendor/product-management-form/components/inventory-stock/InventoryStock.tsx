@@ -1,8 +1,10 @@
 import { InputField } from "@/components";
-import { ProductFormData } from "@/services";
-import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
+
 import Image from "next/image";
-import React, { useRef } from "react";
+
+import { ProductFormData, useUploadImagesToS3Mutation } from "@/services";
+
+import { useRef } from "react";
 
 interface InventoryStockProps {
   handleChange: (field: string, value: string | number | boolean) => void;

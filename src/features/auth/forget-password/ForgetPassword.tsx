@@ -23,7 +23,7 @@ export function ForgetPassword({ goBack }: ForgetPasswordPageProps) {
 
   //handle page for navigate
   const handleNextStep = () => setStep((prev) => (prev + 1) as 1 | 2 | 3);
-  const handlePrevStep = () => setStep((prev) => (prev - 1) as 1 | 2 | 3); // ✅ Add this
+  const handlePrevStep = () => setStep((prev) => (prev - 1) as 1 | 2 | 3); // Add this
 
   return (
     <>

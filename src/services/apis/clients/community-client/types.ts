@@ -506,6 +506,7 @@ export interface IVendorServiceListResponse {
 }
 
 export interface ICreateVendorServicesResponseData {
+  id: string;
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
@@ -1902,10 +1903,58 @@ export type TUploadImagesToS3Response = {
   data: string[];
 };
 
+export interface IVendor {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string;
+  fullName: string | null;
+  storeName: string | null;
+  email: string;
+  phoneNumber: string;
+  role: string;
+  status: string;
+  isVendorApproved: boolean;
+}
+
+export interface IPackage {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+}
+
+export interface ISubservice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+  packages: IPackage[];
+}
+
+export interface IServiceData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  vendorId: IVendor;
+  subservices: ISubservice[];
+}
 export interface IServiceDetailsResponse {
   status: string;
   message: string;
-  data: ICreateVendorServicesResponseData;
+  data: IServiceData;
 }
 
 //Update Booking Status Payload Interface
@@ -1920,6 +1969,23 @@ export type IUpdateBookingStatusResponseData = {
   data: [];
 };
 
+export interface IAddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+}
+
+export interface ISubService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+}
 export type TGetBookingByIdResponseData = {
   id: string;
   created_at: string;
@@ -1954,24 +2020,6 @@ export type TGetBookingByIdResponseData = {
   orderItems: IOrderItem[];
 };
 
-export interface IAddService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  serviceName: string;
-  subCategory: boolean;
-  imageUrl: string;
-  status: string;
-}
-
-export interface ISubService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  image: string;
-}
-
 export interface IPackage {
   id: string;
   created_at: string;
@@ -1999,6 +2047,7 @@ export interface IAddVendorUserResponse {
 
 export interface TAddVendorUserResponseData {
   status: boolean;
+  message: string;
 }
 
 /**
@@ -2021,7 +2070,6 @@ export interface IPostAddCustomerUserResponsePayload {
   status: string;
   password: string;
 }
-
 export interface IPostAddVendorUserResponsePayload {
   fullName: string;
   storeName: string;
@@ -2368,3 +2416,129 @@ export interface IServicesListResponse {
  */
 
 
+export interface ICreateBookingPayload {
+  customerZipcode: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  customerAddress: string;
+
+  serviceName: string;
+  image: string;
+
+  orderDate: string;
+  arrivalTime: string;
+  serviceTime: string;
+
+  numberOfBedrooms: number;
+  numberOfBathrooms: number;
+  frequency: string;
+
+  note?: string;
+
+  status: string;
+  totalAmount: number;
+  subtotal: number;
+
+  paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
+
+  subservices: string[]; // UUIDs
+  packages: string[]; // UUIDs
+  addServiceId: string; // UUID
+}
+
+//interface for add address api response
+export type ICreateBookingResponseData = {
+  status: string;
+  message: string;
+  data: ICreateBookingPayload;
+};
+// category interfaces.......................
+
+//POST Category
+export interface ICreateCategoryPayload {
+  name: string;
+}
+
+export interface ICreateCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateCategoryPayload;
+}
+
+// get by id Category
+
+export interface ICreateCategoryDetailList {
+  id: string;
+  name: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface ICreateCategoryDetailResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateCategoryDetailList;
+}
+
+// update category
+
+export interface IUpdateCategoryPayload {
+  id: string;
+  payload: ICreateCategoryPayload;
+}
+
+export interface IUpdateCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IUpdateCategoryPayload;
+}
+
+// delete category
+export interface IDeleteCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateCategoryPayload;
+}
+
+// Sub Categories...................
+
+// POST Sub category
+export interface ICreateSubCategoryPayload {
+  name: string;
+  categoryId: string;
+}
+
+export interface ICreateSubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateSubCategoryPayload;
+}
+
+// update sub category 
+
+export interface IUpdateSubCategoryPayload {
+  id: string;
+  payload: ICreateSubCategoryPayload;
+}
+
+export interface IUpdateSubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: IUpdateSubCategoryPayload;
+}
+
+// delete sub category
+export interface IDeleteSubCategoryResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: ICreateSubCategoryPayload;
+}

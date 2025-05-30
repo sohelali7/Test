@@ -137,19 +137,14 @@ export function CustomerTable({
         switch (header) {
           case "ID":
             return item.userId;
-
           case "Full Name":
-            return item.name;
-
+            return item?.fullName;
           case "Email":
             return item.email;
-
           case "Mobile":
             return item.phoneNumber;
-
           case "Created":
             return formatDate(item.created_at);
-
           case "Status":
             return (
               <span

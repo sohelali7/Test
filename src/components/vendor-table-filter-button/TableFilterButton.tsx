@@ -11,9 +11,11 @@ interface FiltersProps {
     products?: string;
     status?: string;
     search: string;
+    name: string,
+    
   };
-  showSwitch?: boolean; // 👈 enable switch if needed
-  switchOptions?: string[]; // 👈 pass options like ["Order", "Booking"]
+  showSwitch?: boolean; //  enable switch if needed
+  switchOptions?: string[]; // pass options like ["Order", "Booking"]
   selectedSwitch?: string;
   onSwitchChange?: (value: string) => void;
 
