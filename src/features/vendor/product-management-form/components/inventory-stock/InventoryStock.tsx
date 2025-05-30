@@ -1,79 +1,163 @@
 import { InputField } from "@/components";
-// import { ProductFormData } from "@/constants/services";
+import { ProductFormData, useUploadImagesToS3Mutation } from "@/services";
 
-/**
- * Props interface for InventoryStock component.
- */
+import { useRef} from "react";
+
 interface InventoryStockProps {
-  /** Form data containing product inventory details */
-  // formData?: ProductFormData;
-  /** Function to handle input field changes */
-  handleChange: (field: string, value: string) => void;
-    stockQuantity:string
-  lowStockAlert:string
-  // manageStock:string
-  
+  handleChange: (field: string, value: string | number | boolean) => void;
+  stockQuantity: number;
+  lowStockAlert: number;
+  formData?: ProductFormData;
+  setSelectBarImage: React.Dispatch<React.SetStateAction<string>>;
+  selectBarImage: string;
 }
 
-/**
- * InventoryStock Component
- * 
- * This component renders a form section for managing product inventory and stock.
- * It includes fields for stock quantity, low stock alert, manage stock, and barcode/QR code.
- * 
- * @component
- * @param {InventoryStockProps} props - The component props.
- * @returns {JSX.Element} The rendered component.
- */
 export const InventoryStock: React.FC<InventoryStockProps> = ({
   handleChange,
   stockQuantity,
   lowStockAlert,
-  // manageStock,
-
+  formData,
+  setSelectBarImage,
+  selectBarImage,
 }) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  // Trigger hidden file input click
+  const handleFakeInputClick = () => {
+    fileInputRef.current?.click();
+  };
+  const { onUploadImages } = useUploadImagesToS3Mutation({
+    onSuccessCallback: (uploadedUrls) => {
+      // Update the displayed images with the URLs returned from S3
+      setSelectBarImage(uploadedUrls[0]);
+    },
+    onErrorCallback: (err) => {
+      console.error("Error uploading images:", err.message);
+    },
+  });
+  const processFiles = (files: File[]) => {
+    const validImages = files.filter((file) => file.type.startsWith("image/"));
+    // Check if any valid image exceeds the 1MB size limit
+    const exceededSize = validImages.some(
+      (file) => file.size > 1 * 1024 * 1024
+    ); // 1MB = 1 * 1024 * 1024 bytes
+
+    if (exceededSize) {
+      alert("File size exceeds the 1MB limit. Please select smaller files.");
+      return; // Exit the function if a file exceeds the size limit
+    }
+
+    if (validImages.length > 0) {
+      const formData = new FormData();
+      validImages.forEach((file) => {
+        formData.append("gallery", file); // Append each file to the form data
+      });
+
+      // Trigger the mutation to upload images
+      onUploadImages(formData);
+    }
+  };
+  const handleBrowseFiles = (e: React.ChangeEvent<HTMLInputElement>): void => {
+    if (e.target.files) {
+      const selectedFiles = Array.from(e.target.files);
+      processFiles(selectedFiles);
+    }
+  };
+  console.log("first", selectBarImage);
   return (
     <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className=" text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-1">Inventory & Stock</h2>
+      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-1">
+        Inventory & Stock
+      </h2>
 
       {/* Stock Quantity & Low Stock Alert */}
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputField
           name="stockQuantity"
           label="Stock Quantity"
-          type="number"
-          value={stockQuantity}
+          type="text"
+          value={String(stockQuantity)}
           placeholder="0"
-          onChange={(e) => handleChange("stockQuantity", e.target.value)}
+          onChange={(e) => {
+            const value = e.target.value;
+            if (/^\d*$/.test(value)) {
+              handleChange("stockQuantity", value === "" ? 0 : Number(value));
+            }
+          }}
         />
+
         <InputField
           name="lowStockAlert"
           label="Low Stock Alert"
-          value={lowStockAlert}
-          type="number"
-          placeholder="AED0"
-          onChange={(e) => handleChange("lowStockAlert", e.target.value)}
+          type="text"
+          value={String(lowStockAlert)}
+          placeholder="0"
+          onChange={(e) => {
+            const value = e.target.value;
+            if (/^\d*$/.test(value)) {
+              handleChange("lowStockAlert", value === "" ? 0 : Number(value));
+            }
+          }}
         />
-      </div>  
+      </div>
 
       {/* Manage Stock & Barcode/QR Code */}
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <InputField
-          name="manageStock"
-          label="Manage Stock"
-          // value={manageStock}
-          type="number"
-          placeholder="0"
-          onChange={(e) => handleChange("manageStock", e.target.value)}
-        />
-        <InputField
-          name="barcode"
-          label="Barcode/QR Code"
-          type="text"
-          placeholder="Enter Code"
-          onChange={(e) => handleChange("barcode", e.target.value)}
-        />
-      </div> 
+        <div className="flex items-center gap-2 w-full">
+          <InputField
+            name="manageStock"
+            label="Manage Stock"
+            type="text"
+            required
+            value={String(formData?.manageStock ?? "")}
+            onChange={(e) => handleChange("manageStock", e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw] mb-2">
+            Barcode / QR Code
+          </label>
+
+          {selectBarImage ? (
+            <div className="flex items-center gap-4 mb-2">
+              <div className="w-24 h-[2.5rem]">
+                <img
+                  src={selectBarImage}
+                  alt="Barcode"
+                  className="w-full h-full object-contain border p-1 rounded"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectBarImage("")}
+                className="text-red-500 hover:underline flex justify-end items-end "
+              >
+                Replace
+              </button>
+            </div>
+          ) : (
+            <div className="relative">
+              {/* Hidden actual file input */}
+              <input
+                type="file"
+                accept="image/*"
+                ref={fileInputRef}
+                onChange={handleBrowseFiles}
+                className="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
+              />
+
+              {/* Fake input that looks like text input */}
+              <input
+                type="text"
+                readOnly
+                onClick={handleFakeInputClick}
+                placeholder="Upload"
+                className="w-full border placeholder:text-blue-500  border-gray-500 rounded px-3 py-2 cursor-pointer"
+              />
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

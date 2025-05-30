@@ -1,4 +1,9 @@
-import {  TAddVendorCustomerListResponseData, TAdminCustomerListResponseData, useMutation } from "@/services";
+import {
+  IAddVendorCustomerListResponse,
+  TAddVendorCustomerListResponseData,
+  TAdminCustomerListResponseData,
+  useMutation,
+} from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -11,7 +16,10 @@ const MUT_VENDOR_CUSTOMER_UPDATE__LIST =
 
 interface ICreateVendorCustomerListOptions {
   onSuccessCallback: (
-    data: TAddVendorCustomerListResponseData | TAdminCustomerListResponseData
+    data:
+       TAddVendorCustomerListResponseData
+      | TAdminCustomerListResponseData
+      | IAddVendorCustomerListResponse
   ) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
@@ -33,7 +41,7 @@ export const useUpdateVendorCustomerListMutation = ({
     mutationFn: COMMUNITY_CLIENT.putVendorCustomerList,
 
     onSuccess: (response) => {
-      onSuccessCallback(response)
+      onSuccessCallback(response);
     },
 
     onError: (err: IApiError) => {

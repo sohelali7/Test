@@ -12,7 +12,7 @@ const ADMIN_CUSTOMER_LIST_QUERY_KEY = "admin-customer-list-query-key";
 export const useAdminCustomerListQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
     queryKey: [ADMIN_CUSTOMER_LIST_QUERY_KEY],
-    queryFn: COMMUNITY_CLIENT.fetchAdminCustomerList,
+    queryFn: ()=>COMMUNITY_CLIENT.fetchAdminCustomerList(),
     networkMode: "always",
   });
 

@@ -272,7 +272,7 @@ export const postCreateServiceUrl = () => "/";
  * Fetches the URL to add  product from the Create Product.
  * @returns {string} API endpoint for modifying the Create Product.
  */
-export const postCreateProductUrl = () => "/";
+export const postCreateProductUrl = () => "/products/create";
 
 /**
  * Fetches the URL to get a Booking product from the Booking Details.
@@ -446,6 +446,15 @@ export const resetPasswordUrl = () => "/auth/reset-password";
  change password url for user
  */
  export const changePasswordUrl = () => "/users/changePassword";
+export const fetchVendorListUrl = () => "/admin/vendor-list";
+
+export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
+
+export const deleteProductsUrl = (id: string) => `/products/${id}`;
+
+export const putVendorProductUrl = (id: string): string => `/products/${id}`;
+export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;
+export const postCreateBookingUrl = () => "/services/bookings";
 
 
  // Category hooks.....

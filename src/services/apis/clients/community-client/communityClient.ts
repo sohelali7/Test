@@ -63,7 +63,6 @@ import {
   IUpdateAccountResponsePayload,
   IVendorDeleteProductResponse,
   IVendorAccountResponse,
-  ICreateProductFormPayload,
   IUpdateCustomerAccountResponsePayload,
   IAddCustomerAccountResponse,
   IUpdateVendorProductListResponsePayload,
@@ -110,17 +109,24 @@ import {
   IVerifyOtpPayload,
   IResetPasswordPayload,
   IAdminChangePasswordPayload,
-  ICreateCategoryPayload,
-  ICreateCategoryResponse,
-  ICreateCategoryDetailResponse,
-  IUpdateCategoryPayload,
-  IUpdateCategoryResponse,
-  IDeleteCategoryResponse,
-  ICreateSubCategoryPayload,
-  ICreateSubCategoryResponse,
+  IVendorGetListResponse,
+  IAddAdminUserResponse,
+  IUpdateVendorProductResponsePayload,
+  IPostAddCustomerUserResponsePayload,
+  ICreateProductResponse,
+  IAddVendorProductResponse,
+  ProductFormData,
   IUpdateSubCategoryPayload,
   IUpdateSubCategoryResponse,
   IDeleteSubCategoryResponse,
+  ICreateSubCategoryPayload,
+  ICreateSubCategoryResponse,
+  IDeleteCategoryResponse,
+  ICreateCategoryDetailResponse,
+  ICreateCategoryPayload,
+  ICreateCategoryResponse,
+  IUpdateCategoryPayload,
+  IUpdateCategoryResponse,
 } from "./types";
 
 import {
@@ -215,19 +221,23 @@ import {
   putVendorCustomerListUrl,
   uploadImagesToS3Url,
   sendMailUrl,
-  otpVerifyUrl,
   changePasswordUrl,
   resetPasswordUrl,
-  createCategoryUrl,
-  getCategoryDetailByIdUrl,
-  updateCategoryUrl,
-  deleteCategoryUrl,
-  createSubCategoryUrl,
+  fetchVendorListUrl,
+  fetchAdminAddUserbyIdUrl,
+  otpVerifyUrl,
+  putVendorProductUrl,
+  fetchVendorPRoductDetailsbyIdUrl,
+  postCreateBookingUrl,
   updateSubCategoryUrl,
   deleteSubCategoryUrl,
+  createSubCategoryUrl,
+  deleteCategoryUrl,
+  getCategoryDetailByIdUrl,
+  createCategoryUrl,
+  updateCategoryUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
-
 /**
  * This is provides the API client methods for the application and routes.
  */
@@ -994,10 +1004,10 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public postCreateProduct = async (payload: ICreateProductFormPayload) => {
+  public postCreateProduct = async (payload: ProductFormData) => {
     const response = await this.post<
       TCreateProductResponseData,
-      ICreateProductFormPayload
+      ProductFormData
     >(postCreateProductUrl(), payload, {
       requiresAuth: true,
     });
@@ -1626,6 +1636,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data?.data;
   };
 
   public fetchGetBookingList = async () => {
@@ -1684,11 +1695,13 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
   public postAddVendorUser = async (
-    payload: IPostAddVendorUserResponsePayload
+    payload:
+      | IPostAddVendorUserResponsePayload
+      | IPostAddCustomerUserResponsePayload
   ) => {
     const response = await this.post<
       IAddVendorUserResponseData,
-      IPostAddVendorUserResponsePayload
+      IPostAddVendorUserResponsePayload | IPostAddCustomerUserResponsePayload
     >(postCreateAddVendorUserUrl(), payload, {
       requiresAuth: false,
     });
@@ -1713,20 +1726,66 @@ export class CommunityClient extends ApiClient {
   };
 
   public putVendorCustomerList = async ({
-    listId,
+    id,
     payload,
   }: IUpdateVendorCustomerListResponseListIdWithPayload) => {
     const response = await this.put<
       IAddVendorCustomerListResponse,
       TAddVendorCustomerListResponseData
-    >(putVendorCustomerListUrl(listId), payload, {
+    >(putVendorCustomerListUrl(id), payload, {
       requiresAuth: true,
     });
 
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data.data;
+    return response?.data?.data;
+  };
+
+  public fetchVendorList = async () => {
+    const response = await this.get<IVendorGetListResponse>(
+      fetchVendorListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchAdminAddUserbyIdList = async (id: string) => {
+    const response = await this.get<IAddAdminUserResponse>(
+      fetchAdminAddUserbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public updateProducts = async ({
+    id,
+    payload,
+  }: IUpdateVendorProductResponsePayload) => {
+    const response = await this.put<IAddVendorProductResponse, ProductFormData>(
+      putVendorProductUrl(id),
+      payload,
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
   };
   /**
    * This function is used to make the API call to the server to upload the images
@@ -1822,6 +1881,34 @@ change password for user
     }
     return response?.data.data;
   };
+  public fetchVendorProductDetailsbyId = async (id: string) => {
+    const response = await this.get<ICreateProductResponse>(
+      fetchVendorPRoductDetailsbyIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.product;
+  };
+
+  public postCreateBooking = async (payload: ICreateAddressPayload) => {
+    const response = await this.post<
+      ICreateAddressResponseData,
+      ICreateAddressPayload
+    >(postCreateBookingUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
 
 // category ...................................
 
@@ -1883,9 +1970,6 @@ change password for user
     }
     return response?.data
   }
-
-  
-// Sub category................
 
 // Post Sub category 
   public createSubCategory = async (payload: ICreateSubCategoryPayload) => {

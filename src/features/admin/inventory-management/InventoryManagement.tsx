@@ -4,6 +4,7 @@ import { Filters, TableComponent } from "./components";
 import { Button, Pagination, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 import { useRouter } from "next/navigation";
+import * as XLSX from "xlsx";
 
 export function AdminInventoryManagement() {
   const route = useRouter();
@@ -28,15 +29,23 @@ export function AdminInventoryManagement() {
 
   // Filtering logic
   const filteredProducts = useMemo(() => {
-    return serviceData?.filter((product) =>
-      filters.search
-        ? product.productName
-            .toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product.supplier.includes(filters.search)
-        : true
-    );
+    if (!serviceData) return [];
+
+    return serviceData.filter((product) => {
+      const searchTerm = filters.search?.toLowerCase() || "";
+
+      const matchesSearch = searchTerm
+        ? product.productName?.toLowerCase().includes(searchTerm) ||
+          product.id?.toLowerCase().includes(searchTerm) ||
+          product.supplier?.toLowerCase().includes(searchTerm)
+        : true;
+
+      const matchesStatus = filters.status
+        ? product.status?.toLowerCase() === filters.status.toLowerCase()
+        : true;
+
+      return matchesSearch && matchesStatus;
+    });
   }, [serviceData, filters]);
 
   // Pagination logic
@@ -54,16 +63,19 @@ export function AdminInventoryManagement() {
     }));
   };
 
-  // Handle export function
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
+
+  // Export to Excel
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
 
   //navigate page
@@ -107,6 +119,7 @@ export function AdminInventoryManagement() {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
 
         {/* Table Component */}

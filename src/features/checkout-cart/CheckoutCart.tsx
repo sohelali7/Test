@@ -23,7 +23,7 @@ export function CheckoutCart() {
             <OrderSummary />
           </div>
         </div>
-      </div>
+      </div>  
     </div>
   );
 }

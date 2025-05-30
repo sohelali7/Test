@@ -1,5 +1,4 @@
 import { CiSearch } from "react-icons/ci";
-import { IoFilterSharp } from "react-icons/io5";
 import { GoDownload } from "react-icons/go";
 import { Button, InputField, ToggleSwitch } from "@/components";
 
@@ -11,14 +10,17 @@ interface FiltersProps {
     products?: string;
     status?: string;
     search: string;
+    name: string,
+    
   };
-  showSwitch?: boolean; // 👈 enable switch if needed
-  switchOptions?: string[]; // 👈 pass options like ["Order", "Booking"]
+  showSwitch?: boolean; //  enable switch if needed
+  switchOptions?: string[]; // pass options like ["Order", "Booking"]
   selectedSwitch?: string;
   onSwitchChange?: (value: string) => void;
 
   handleFilterChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleExport: () => void;
+  filterStatus: (status: string) => void;
 }
 
 export function TableFilterButton({
@@ -29,6 +31,7 @@ export function TableFilterButton({
   switchOptions = [],
   selectedSwitch = "",
   onSwitchChange = () => {},
+  filterStatus,
 }: FiltersProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mb-4 gap-4 items-center">
@@ -56,15 +59,16 @@ export function TableFilterButton({
         />
       </div>
       <div className="flex gap-2">
-        <Button
-          customeclass="2xl:py-[0.4vw] 2xl:text-[1vw] py-[0.5rem]"
-          title="Filter"
-          variant="CustomBtn"
-          onClick={handleExport}
-          rightIcon={
-            <IoFilterSharp className="w-4 2xl:w-[4vw] h-4 2xl:h-[1.1vw]" />
-          }
-        />
+        <select
+          value={filters.status}
+          onChange={(e) => filterStatus(e.target.value)}
+          className="border p-2 rounded"
+        >
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+
         <Button
           customeclass="2xl:py-[0.4vw] py-[0.5rem]"
           title="Export"

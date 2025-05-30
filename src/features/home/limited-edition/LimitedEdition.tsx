@@ -3,7 +3,7 @@
 import { Button } from "@/components";
 import { LimitedEditionData } from "@/constants/limited-edition";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface TimeLeft {
   hours: string;
@@ -19,9 +19,21 @@ export function LimitedEdition() {
   });
 
   useEffect(() => {
+    let offerEndTime: number;
+
+    // Check if we already have an offer end time in localStorage
+    const savedEndTime = localStorage.getItem("limitedOfferEndTime");
+
+    if (savedEndTime) {
+      offerEndTime = parseInt(savedEndTime, 10);
+    } else {
+      // First time visit, set the offer to end in 2 hours
+      offerEndTime = new Date().getTime() + 2 * 60 * 60 * 1000;
+      localStorage.setItem("limitedOfferEndTime", offerEndTime.toString());
+    }
+
     const countdown = setInterval(() => {
       const now = new Date().getTime();
-      const offerEndTime = new Date().setHours(new Date().getHours() + 2);
       const timeDifference = offerEndTime - now;
 
       if (timeDifference > 0) {
@@ -40,6 +52,12 @@ export function LimitedEdition() {
         });
       } else {
         clearInterval(countdown);
+        setTimeLeft({
+          hours: "00",
+          minutes: "00",
+          seconds: "00",
+        });
+        localStorage.removeItem("limitedOfferEndTime"); // optional: clear so next time it can restart
       }
     }, 1000);
 
@@ -57,6 +75,7 @@ export function LimitedEdition() {
           fill
         />
       </div>
+
       {/* Content Section */}
       <div className="flex flex-col items-center lg:items-start gap-4 pb-4">
         <p className="text-[0.9rem] md:text-[1rem] 2xl:text-[1vw] text-skyBlue font-medium">
@@ -71,6 +90,7 @@ export function LimitedEdition() {
         <p className="text-[1rem] md:text-[0.9rem] 2xl:text-[1.1vw] font-light">
           {LimitedEditionData.text}
         </p>
+
         {/* Countdown Timer */}
         <div className="flex items-center gap-4">
           <span className="bg-gray-800 text-white text-[1rem] md:text-[0.9rem] 2xl:text-[1.2vw] font-mono px-4 py-2 rounded-md border">
@@ -82,12 +102,15 @@ export function LimitedEdition() {
           <span className="bg-gray-800 text-white font-mono text-[1rem] md:text-[0.9rem] 2xl:text-[1.2vw] px-4 py-2 rounded-md border">
             {timeLeft.seconds}
           </span>
-          <span className="bg-gray-800 text-white font-mono text-[1rem] md:text-[0.9rem] 2xl:text-[1.2vw] px-4 py-2 rounded-md border">
-            {timeLeft.seconds}
-          </span>
         </div>
+
         {/* Action Button */}
-        <Button customeclass="" title="Buy Now" variant="teal" widthClass="2xl:w-[10vw]" />
+        <Button
+          customeclass=""
+          title="Buy Now"
+          variant="teal"
+          widthClass="2xl:w-[10vw]"
+        />
       </div>
     </div>
   );
