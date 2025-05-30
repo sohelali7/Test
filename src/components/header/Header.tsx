@@ -159,23 +159,22 @@ export function Header() {
         <div
           className={`${
             isVisible ? "flex" : "hidden lg:flex"
-          } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
+          } w-full h-full lg:w-auto lg:h-auto items-center absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
           {/* userIcon*/}
-
+          <div
+            className="flex justify-center items-center p-[0.5rem] mb-5 border rounded-md "
+            onClick={handleUserCondition}
+          >
+            {activeSession?.user?.role === "user" ? (
+              <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
+            ) : (
+              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            )}
+          </div>
           {/* Action Buttons (User, Wishlist, Cart) */}
 
-          <div>
-            <div
-              className="flex justify-center items-center p-[0.7rem] mb-5 border"
-              onClick={handleUserCondition}
-            >
-              {activeSession?.user?.role === "user" ? (
-                <IoLogOutOutline className="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
-              ) : (
-                <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-              )}
-            </div>
+          <div className=" flex justify-center items-center mb-5 gap-4  ">
             <Button
               variant="white-outline"
               leftIcon={<HeartIcon />}
@@ -186,7 +185,7 @@ export function Header() {
               onClick={handleOnClick}
             />
             <div
-              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[2.8rem]
+              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[3.5rem]
                2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
             >
               {/* {items?.length} */}
@@ -201,7 +200,6 @@ export function Header() {
                 <UnionIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
               }
             />
-            ;
           </div>
         </div>
         {/* Hamburger Menu (Mobile) */}
