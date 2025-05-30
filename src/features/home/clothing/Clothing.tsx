@@ -35,17 +35,23 @@ const router = useRouter()
   // const { addItem, items, updateItemQuantity } = useCartStore();
   const {activeSession} = useAuthStore()
   console.log(activeSession,"activeSession")
-  // const [,setQuantities] = useState<{
-  //   [key: string]: { productQuantity: number };
-  // }>(
-  //   items?.reduce(
-  //     (acc, item) => ({
-  //       ...acc,
-  //       [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
-  //     }),
-  //     {}
-  //   )
-  // );
+  const handleCreateSuccess = (data: ICartItemResponse) => {
+    toast.success(data.message);
+    // reset(); // Reset form after success
+  };
+
+  /**
+   * Handle inventory creation error.
+   *
+   * @param {IApiError} error - The error response from the API.
+   */
+  const handleCreateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+  const { onAddToCart } = useAddToCartMutation({
+    onSuccessCallback: handleCreateSuccess,
+    onErrorCallback: handleCreateError,
+  });
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
@@ -160,7 +166,7 @@ const router = useRouter()
     </div>
   );
 }
-function onAddToCart(payload: { userId: string; productId: string; quantity: number; action: string; }) {
-  throw new Error("Function not implemented.");
-}
+// function onAddToCart(payload: { userId: string; productId: string; quantity: number; action: string; }) {
+//   throw new Error("Function not implemented.");
+// }
 
