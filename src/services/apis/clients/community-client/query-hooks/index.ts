@@ -1,4 +1,3 @@
-export { useAllCategoryQuery } from "./useAllCategoryQuery";
 export { useSubCategoryQuery } from "./useSubCategoryQuery";
 export { useSingleSubCategoryQuery } from "./useSingleSubCategoryQuery";
 export { useAllServicesQuery } from "./useAllServicesQuery";
@@ -90,3 +89,16 @@ export { useDeleteOrderMutation } from "./useDeleteOrderMutation";
 export { useSendEmailMutation } from "./useSendEmailMutation";
 export { useVerifyOTPMutation } from "./useVerifyOTPMutation";
 export { useResetPasswordMutation } from "./useResetPasswordMutation";
+
+
+// hooks for category
+export { useAllCategoryQuery } from "./useAllCategoryQuery";
+export {useCreateCategoryMutation} from "./useCreateCategoryMutation";
+export {useCategoryDetailQuery} from "./useCategoryDetailsQuery";
+export {useUpdateCategoryMutation} from "./useUpdateCategoryMutation";
+export {useDeleteCategoryMutation} from "./useDeleteCategoryMutation";
+
+// hooks for sub category
+export {useCreateSubCategoryMutation} from './useCreateSubCategoryMutation';
+export {useUpdateSubCategoryMutation} from "./useUpdateSubCategoryMutation";
+export {useDeleteSubCategoryMutation} from "./useDeleteSubCategoryMutation"
