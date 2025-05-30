@@ -9,6 +9,7 @@ import { IApiError } from "@/utils";
 import {
   ICreateServicesPayload,
   ICreateVendorServicesResponse,
+  useAuthStore,
   useCreateVendorServicesMutation,
 } from "@/services";
 
@@ -45,7 +46,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
     getValues,
     formState: { errors },
   } = useForm<ICreateServicesPayload>();
-
+const {activeSession} = useAuthStore()
   const [productImage, setProductImage] = useState<string>('')
   const [, setSubSeriveImage] = useState<string>('')
   // const [packageImage, setPackageImage] = useState<string>('')
@@ -92,6 +93,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   const handleCreateSuccess = (data: ICreateVendorServicesResponse) => {
     toast.success(data.message);
     // onreset(); // Reset form after success
+    
   };
 
   /**
@@ -112,20 +114,26 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
   const onSubmit = (formData: ICreateServicesPayload) => {
     const payload: ICreateServicesPayload = {
+      vendorId: activeSession?.user?.id || "", // dynamically insert vendor id
       serviceName: getValues("serviceName"),
-      subCategory: true,
-      imageUrl:productImage,
-      subservices: formData.subservices,
-      packages: formData.packages.map((pkg) => ({
-        name: pkg.name,
-        description: pkg.description,
-        rating: 4.5, // You can dynamically assign rating if needed
-        duration: pkg.duration,
-        price: Number(pkg.price),
-        priceType: "flat", // Or make it dynamic if needed
-        image:packageImage
+      subCategory: true, // ✅ must be string not boolean
+      imageUrl: productImage,
+      status: "active", // ✅ required field, update based on your logic
+      subservices: (formData.subservices ?? []).map((sub) => ({
+        name: sub.name,
+        image: sub.image,
+        packages: (formData.packages ?? []).map((pkg) => ({
+          name: pkg.name,
+          description: pkg.description,
+          rating: 4.5,
+          duration: pkg.duration,
+          price: Number(pkg.price),
+          priceType: "flat",
+          image: packageImage,
+        })),
       })),
     };
+    
     if (editForm && editData) {
       // 👇 Edit mode: update existing service
       // onUpdateVendorServices({ id: editData.id, payload });
@@ -161,7 +169,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
       <div className="my-2">
         <GeneralInformation
-          browserImage={(image:string)=>handleSetProductImage(image)}
+          browserImage={(image: string) => handleSetProductImage(image)}
           register={register}
           setValue={setValue}
           errors={errors}
@@ -169,13 +177,24 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
       </div>
       <div className="my-2">
         <SubService
-        browserSubServiceImage={(image:string)=>handleSubSeriveImage(image)}
-         register={register} setValue={setValue} errors={errors} />
+          browserSubServiceImage={(image: string) =>
+            handleSubSeriveImage(image)
+          }
+          register={register}
+          setValue={setValue}
+          errors={errors}
+        />
       </div>
 
       <div className="my-2">
-        <AddPackages 
-        register={register} setValue={setValue} errors={errors} />
+        <AddPackages
+          browserPackagesImage={(image: string) =>
+            handleSubSeriveImage(image)
+          }
+          register={register}
+          setValue={setValue}
+          errors={errors}
+        />
       </div>
     </div>
   );

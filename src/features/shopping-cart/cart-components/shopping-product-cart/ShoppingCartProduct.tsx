@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+// import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
 import { Button, Table } from "@/components";
-import { TClothingProduct, useCartStore } from "@/services";
+import { TCart } from "@/services/apis/clients/community-client/types";
+import { useCartStore } from "@/services";
+import Image from "next/image";
+
 
 // Props for the MyShoppingCartProduct component
 interface CartProductsProps {
   /** List of products in the cart */
-  products: TClothingProduct[];
+  products: TCart[];
   /** Function to update the products in the cart */
-  setProducts: (products: TClothingProduct[]) => void;
+ 
 }
 
 /**
@@ -21,15 +24,15 @@ interface CartProductsProps {
  * allowing the user to update the quantity, remove products, and see a breakdown
  * of product details such as price, quantity, and subtotal.
  *
- * @param {TClothingProduct[]} products - The list of products in the cart.
- * @param {(products: TClothingProduct[]) => void} setProducts - Function to update the product list.
+ * @param {TCart[]} products - The list of products in the cart.
+ * @param {(products: TCart[]) => void} setProducts - Function to update the product list.
  *
  */
 export function ShoppingCartProduct({
   products,
-  setProducts,
+ 
 }: CartProductsProps) {
-  const { items, removeItem, updateItemQuantity } = useCartStore();
+  const { items,removeItem, updateItemQuantity } = useCartStore();
   /**
    * Update the quantity of a product in the cart.
    *
@@ -61,7 +64,7 @@ export function ShoppingCartProduct({
       };
     });
   };
-
+console.log("tttttttttt",products)
   const handleDecrement = (itemId: string) => {
     setQuantities((prevState) => {
       const currentQuantity = prevState[itemId]?.productQuantity || 0;
@@ -88,7 +91,7 @@ export function ShoppingCartProduct({
    */
   const removeProduct = (id: string) => {
     removeItem(id);
-    setProducts(products.filter((product) => product.id !== id));
+    console.log(products.filter((product) => product.id !== id));
   };
 
   return (
@@ -103,7 +106,7 @@ export function ShoppingCartProduct({
             Action: "min-w-[6rem] 2xl: min-w-[8vw]",
           }}
           headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
-          data={items}
+          data={products}
           renderCell={(item, header) => {
             switch (header) {
               case "Product":
@@ -111,18 +114,18 @@ export function ShoppingCartProduct({
                   <div className="flex items-center gap-2 2xl:gap-4">
                     <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
                       <Image
-                        src={item.gallery[0]}
-                        alt={item.name}
+                        src={item?.image[0]}
+                        alt={item.image}
                         width={200}
                         height={50}
                         className="w-full h-full"
                       />
                     </div>
-                    {item.name}
+                    {item.productName}
                   </div>
                 );
               case "Price":
-                return `${item.price.toFixed(2)}`;
+                return `${item.price}`;
               case "Quantity":
                 return (
                   <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full ">
@@ -134,7 +137,7 @@ export function ShoppingCartProduct({
                       <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
                     </div>
                     <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw] ">
-                      {item.productQuantity}
+                      {item.quantity}
                     </div>
                     <div
                       className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
@@ -146,7 +149,7 @@ export function ShoppingCartProduct({
                   </div>
                 );
               case "Subtotal":
-                return `AED ${(item.price * (item.productQuantity || 1)).toFixed(2)}`;
+                return `AED ${(item.price * (item.quantity))}`;
               case "Action":
                 return (
                   <div className="flex justify-center items-center">

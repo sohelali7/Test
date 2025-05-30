@@ -1,7 +1,10 @@
 import { InputField } from "@/components";
+
+import Image from "next/image";
+
 import { ProductFormData, useUploadImagesToS3Mutation } from "@/services";
 
-import { useRef} from "react";
+import { useRef } from "react";
 
 interface InventoryStockProps {
   handleChange: (field: string, value: string | number | boolean) => void;
@@ -121,7 +124,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
           {selectBarImage ? (
             <div className="flex items-center gap-4 mb-2">
               <div className="w-24 h-[2.5rem]">
-                <img
+                <Image
                   src={selectBarImage}
                   alt="Barcode"
                   className="w-full h-full object-contain border p-1 rounded"

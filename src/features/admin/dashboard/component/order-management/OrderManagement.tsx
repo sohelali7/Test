@@ -27,10 +27,9 @@ export function OrderManagement() {
     RefetchMyBooking,
   } = useVendorMyBookingQuery();
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const orderData = orderListData || [];
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const bookingData = bookingListData || [];
+  const orderData = useMemo(() => orderListData || [], [orderListData]);
+  const bookingData = useMemo(() => bookingListData || [], [bookingListData]);
+  
 
   //  Filter values stored in state
   const [filters, setFilters] = useState({
@@ -103,12 +102,7 @@ export function OrderManagement() {
     XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
     XLSX.writeFile(workbook, "users.xlsx");
   };
-  const filterStatus = (status: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      status,
-    }));
-  };
+ 
   //  Fallback logic alag-alag component ke liye
 
   //  Order ke liye loading, error aur no-data check
@@ -128,6 +122,13 @@ export function OrderManagement() {
 
   if (selectedOption === "booking" && shouldRenderBookingFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
+  }
+
+  function filterStatus(status: string): void {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
   }
 
   return (

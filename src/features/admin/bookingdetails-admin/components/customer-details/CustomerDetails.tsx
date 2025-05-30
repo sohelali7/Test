@@ -10,6 +10,7 @@ import { DropdownModalContent } from "../dropdown-Modal-Content";
 
 interface CustomerDetailsProps {
   customerdata: TVendorgetOrderHistroyDetailResponseData;
+  VendorMyBookingByIdRefetch: () => void;
 }
 
 export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {

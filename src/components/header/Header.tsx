@@ -9,27 +9,36 @@ import { Button } from "../button";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
+import { useAllCartListQuery } from "@/services/apis/clients/community-client/query-hooks/useAllCartListQuery";
 // import { useCartStore } from "@/services";
 
 export function Header() {
   // const { items } = useCartStore();
   const route = useRouter();
+  // State to track the visibility of the mobile menu
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const { activeSession, removeSession } = useAuthStore();
 
-  // const handleNavigate = () => {
-  //   route.push("/shopping-cart");
-  // };
+  const handleNavigate = () => {
+    route.push("/shopping-cart");
+  };
   const handleNavigateHome = () => {
     route.push("/");
   };
 
+  const { isError, isLoading, data } = useAllCartListQuery();
+  const hasNoData = !data ;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  if (shouldRenderFallback) {
+    return <div className="text-center py-4">Loading offers...</div>;
+  }
   const handleOnClick = () => {
     route.push("/wishlist");
   };
 
   // State to track the visibility of the mobile menu
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-  const { activeSession, removeSession } = useAuthStore();
-
+  
   const handleUserCondition = () => {
     if (activeSession?.user?.role === "user") {
       removeSession();
@@ -38,6 +47,7 @@ export function Header() {
       route.push("/sign-in"); // Redirect to login
     }
   };
+
   return (
     <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
       {/* Main container of the header */}
@@ -189,11 +199,11 @@ export function Header() {
               className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[2.8rem]
                2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
             >
-              {/* {items?.length} */}
+              {data?.cart.length}
             </div>
             <Button
-              // onClick={handleNavigate}
-              // value={items?.length}
+              onClick={handleNavigate}
+              value={data?.cart.length}
               customeclass="relative 2xl:h-[3vw]"
               variant="teal"
               title="Cart"

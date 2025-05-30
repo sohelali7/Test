@@ -1,31 +1,38 @@
 "use client";
 import { Button, InputField } from "@/components";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useCreateSupportMessageMutation } from "@/services";
+import { toast } from "react-toastify";
 
-/**
- * ContactForm Component
- *
- * This component renders a contact form with fields for name, email, phone, and message.
- * It maintains state using the useState hook and handles user input dynamically.
- * On form submission, it logs the form data to the console.
- */
+type FormValues = {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
 export function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<FormValues>();
+
+  const { onSupportMessage, isPending } = useCreateSupportMessageMutation({
+    onSuccessCallback: (data) => {
+      toast.success(data?.message || "Message sent successfully!");
+      reset(); // Reset the form after success
+    },
+    onErrorCallback: (error) => {
+      toast.error(error?.message || "Something went wrong!");
+    },
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const onSubmit = (data: FormValues) => {
+    console.log("Submitting form data:", data);
+    onSupportMessage(data); // API mutation
   };
 
   return (
@@ -33,43 +40,66 @@ export function ContactForm() {
       <h2 className="text-[1.2rem] 2xl:text-[1.3vw] font-semibold mb-4">
         Send Message
       </h2>
-      <div className="border-b-2 border-purple-700 w-[3rem] mt-2 mb-4 " />
-      <div onSubmit={handleSubmit} className="space-y-4">
+      <div className="border-b-2 border-purple-700 w-[3rem] mt-2 mb-4" />
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <InputField
           type="text"
-          name="name"
           placeholder="Name"
-          value={formData.name}
-          onChange={handleChange}
+          {...register("fullName", { required: "Name is required" })}
         />
+        {errors.fullName && (
+          <p className="text-red-500 text-sm">{errors.fullName.message}</p>
+        )}
+
         <InputField
           type="email"
-          name="email"
           placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
+          {...register("email", {
+            required: "Email is required",
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: "Invalid email address",
+            },
+          })}
         />
+        {errors.email && (
+          <p className="text-red-500 text-sm">{errors.email.message}</p>
+        )}
+
         <InputField
           type="text"
-          name="phone"
           placeholder="Phone"
-          value={formData.phone}
-          onChange={handleChange}
+          {...register("mobile", { required: "Phone is required" })}
         />
+        {errors.mobile && (
+          <p className="text-red-500 text-sm">{errors.mobile.message}</p>
+        )}
+
+        <InputField
+          type="text"
+          placeholder="Subject"
+          {...register("subject", { required: "Subject is required" })}
+        />
+        {errors.subject && (
+          <p className="text-red-500 text-sm">{errors.subject.message}</p>
+        )}
+
         <textarea
-          name="message"
           placeholder="Message"
-          value={formData.message}
-          onChange={handleChange}
+          {...register("message", { required: "Message is required" })}
           className="w-full px-4 py-2 border rounded-md focus-border focus:border-red-600 h-24 text-[1rem] 2xl:text-[1.2vw]"
         />
+        {errors.message && (
+          <p className="text-red-500 text-sm">{errors.message.message}</p>
+        )}
+
         <Button
-        customeclass=""
           type="submit"
-          title="Send Message"
-          className="w-full bg-teal-500 text-white py-2 2xl:py-[0.8vw] rounded-md hover:bg-teal-600 "
+          title={isPending ? "Sending..." : "Send Message"}
+          // disabled={isPending}
+          customeclass="w-full bg-teal-500 text-white py-2 2xl:py-[0.8vw] rounded-md hover:bg-teal-600"
         />
-      </div>
+      </form>
     </div>
   );
 }

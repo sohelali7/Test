@@ -21,7 +21,8 @@ export function ProductManagement() {
   const { isError, isLoading, data, ProductManagementListRefetch } =
     useProductManagementListQuery();
 
-  const serviceData = data ?? []; // Ensure it's always an array
+  const serviceData = useMemo(() => data ?? [], [data]);
+
   const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);

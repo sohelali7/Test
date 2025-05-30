@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import { ProductImageUploaderProps } from "@/constants/services";
 import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
+import { UploadIcon } from "@/features/icons";
 
 /**
  * Component for uploading and displaying product images.
@@ -11,6 +12,7 @@ import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-c
  * @param {Object} props - Component props.
  * @param {function} props.onImageUpload - Callback function to handle the uploaded image.
  */
+
 
 export const ProductImages: React.FC<ProductImageUploaderProps> = ({
   onImageUpload
@@ -60,6 +62,9 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
   return (
     <div className=" rounded-lg bg-white p-4">
       <div className="flex justify-between items-center border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
+        <div className="bg-[#E0F7FA] p-3 rounded-lg">
+          <UploadIcon customSize="text-cyan-600 text-2xl" />
+        </div>
         {productImage ? (
           <Image
             src={productImage}
@@ -87,7 +92,7 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
             className="bg-purple-200 px-4 py-2 rounded-lg text-purple-500 text-[1rem] 2xl:text-[1vw]"
             onClick={() => fileInputRef.current?.click()} // Clicking input file
           >
-            <span>Add Image</span>
+            <span>Upload</span>
           </div>
         </div>
       </div>

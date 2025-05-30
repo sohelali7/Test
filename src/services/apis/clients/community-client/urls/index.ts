@@ -426,6 +426,13 @@ export const deleteAdminVendorListUrl = (id: string) => `/admin/delete-user/${id
 
 export const putVendorCustomerListUrl = (id: string): string =>
   `/admin/update-user/${id}`;
+export const fetchVendorListUrl = () => "/admin/vendor-list";
+
+export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
+
+export const deleteProductsUrl = (id: string) => `/products/${id}`;
+
+
 
 /**
 forgot password send mail url
@@ -446,12 +453,16 @@ export const resetPasswordUrl = () => "/auth/reset-password";
  change password url for user
  */
  export const changePasswordUrl = () => "/users/changePassword";
-export const fetchVendorListUrl = () => "/admin/vendor-list";
 
-export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
 
-export const deleteProductsUrl = (id: string) => `/products/${id}`;
 
+export const postAddToCartUrl = () => "/products/cart";
+
+export const fetchAllCartUrl = () => "/products/getCart";
+
+export const postSupportMessageUrl = () => "/support";
+
+export const fetchAllServiceListUrl = () => "/services";
 export const putVendorProductUrl = (id: string): string => `/products/${id}`;
 export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>`/products/${id}/details`;
 export const postCreateBookingUrl = () => "/services/bookings";
