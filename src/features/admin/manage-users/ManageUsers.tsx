@@ -21,6 +21,7 @@ export const ManageUsers = () => {
     products: "",
     status: "",
     search: "",
+    name:"",
   });
   const [page, setPage] = useState(1);
   const pageSize = 5;

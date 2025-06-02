@@ -3,8 +3,10 @@ import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import {
   IAddVendorCustomerListResponse,
   IPostAddVendorUserResponsePayload,
+  TAddVendorCustomerListResponseData,
   TAddVendorUserResponseData,
   TAdminAddUserResponseData,
+  TAdminCustomerListResponseData,
   useAddVendorAndUserMutation,
   useUpdateVendorCustomerListMutation,
 } from "@/services";
@@ -98,11 +100,20 @@ export function AddUser({
   const handleErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
+  
   const handleUpdateSuccessCallback = (
-    data: IAddVendorCustomerListResponse
+    data:
+      | TAddVendorCustomerListResponseData
+      | IAddVendorCustomerListResponse
+      | TAdminCustomerListResponseData
   ) => {
-    toast.success(data.message || "Updated successfully");
+    if ("message" in data) {
+      toast.success(data.message || "Updated successfully");
+    } else {
+      toast.success("Updated successfully");
+    }
   };
+  
 
   const handleUpdateErrorCallback = (error: IApiError) => {
     toast.error(error.message);
