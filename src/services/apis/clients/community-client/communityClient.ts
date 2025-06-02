@@ -102,6 +102,7 @@ import {
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
+
   TUploadImagesToS3Response,
   ISendMailPayload,
   ICommonApiResponse,
@@ -115,6 +116,14 @@ import {
   ICreateProductResponse,
   IAddVendorProductResponse,
   ProductFormData,
+  IAddToCartResponsePayload,
+  
+  ICartItemResponse,
+  ICartResponse,
+  TSupportMessageResponseData,
+  ISupportMessageResponsePayload,
+  ISupportMessageResponse,
+  IServicesListResponse,
   IUpdateSubCategoryPayload,
   IUpdateSubCategoryResponse,
   IDeleteSubCategoryResponse,
@@ -222,6 +231,7 @@ import {
   postCreateAddVendorUserUrl,
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
+
   uploadImagesToS3Url,
   sendMailUrl,
   changePasswordUrl,
@@ -231,6 +241,10 @@ import {
   otpVerifyUrl,
   putVendorProductUrl,
   fetchVendorPRoductDetailsbyIdUrl,
+  postAddToCartUrl,
+  fetchAllCartUrl,
+  postSupportMessageUrl,
+  fetchAllServiceListUrl,
   postCreateBookingUrl,
   updateSubCategoryUrl,
   deleteSubCategoryUrl,
@@ -1899,6 +1913,30 @@ change password for user
     return response?.data?.product;
   };
 
+
+  public postAddToCart = async (payload: IAddToCartResponsePayload) => {
+    const response = await this.post<
+      ICartItemResponse,
+      IAddToCartResponsePayload
+    >(postAddToCartUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchAllCart = async () => {
+    const response = await this.get<ICartResponse>(fetchAllCartUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
   public postCreateBooking = async (payload: ICreateBookingPayload) => {
     const response = await this.post<
       ICreateBookingResponseData,
@@ -1910,11 +1948,50 @@ change password for user
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data?.data;
+  };
+
+  public postSupportMessage = async (
+    payload: ISupportMessageResponsePayload
+  ) => {
+    const response = await this.post<
+      TSupportMessageResponseData,
+      ISupportMessageResponsePayload
+    >(postSupportMessageUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
     return response?.data;
   };
 
-  // category ...................................
+  public fetchAllSupportMessage = async () => {
+    const response = await this.get<ISupportMessageResponse>(
+      fetchAllServicesUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
 
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchAllServiceList = async () => {
+    const response = await this.get<IServicesListResponse>(fetchAllServiceListUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+    
   // POST Category
 
   public postCreateCategory = async (payload: ICreateCategoryPayload) => {

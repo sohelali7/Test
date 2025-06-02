@@ -27,6 +27,7 @@ export interface ProductFormData {
 }
 export interface ProductImageUploaderProps {
   onImageUpload: (image: string) => void;
+  onSelected?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 /**

@@ -25,8 +25,8 @@ export type TCategory = {
 export interface ICategoryResponse {
   status: boolean;
   message: string;
-  success: true;
-  data: TCategory[];
+ 
+data: TCategory[];
 }
 
 export type TSubCategory = {
@@ -510,21 +510,22 @@ export interface ICreateVendorServicesResponseData {
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
+  status: string;
+  vendorId: string;
   subservices: {
     name: string;
     image: string;
-  }[];
-  packages: {
-    name: string;
-    description: string;
-    rating: number;
-    duration: string;
-    price: number;
-    priceType: string;
-    image: string;
+    packages: {
+      name: string;
+      description: string;
+      rating: number;
+      duration: string;
+      price: number;
+      priceType: string;
+      image: string;
+    }[];
   }[];
 }
-
 export interface ICreateVendorServicesResponse {
   status: string;
   message: string;
@@ -532,14 +533,25 @@ export interface ICreateVendorServicesResponse {
 }
 
 export interface ICreateServicesPayload {
-  serviceName: string;
-  subCategory: boolean;
-  imageUrl: string;
-  subservices: {
+  vendorId?: string;
+  serviceName?: string;
+  subCategory?: boolean;
+  imageUrl?: string;
+  status?: string;
+  subservices?: {
     name: string;
     image: string;
+    packages?: {
+      name: string;
+      description: string;
+      rating: number;
+      duration: string;
+      price: number;
+      priceType: string;
+      image: string;
+    }[];
   }[];
-  packages: {
+  packages?: {
     name: string;
     description: string;
     rating: number;
@@ -547,8 +559,9 @@ export interface ICreateServicesPayload {
     price: number;
     priceType: string;
     image: string;
-  }[];
+  }[]; // ✅ Add this line
 }
+
 
 export interface ICreateVendorProductResponseData {
   orderNumber: string;
@@ -2148,7 +2161,7 @@ export type TAddVendorCustomerListResponseData = {
  * Interface representing the API response structure when adding a vendor product list.
  */
 export interface IAddVendorCustomerListResponse {
-  status: boolean;
+  status: string;
   message: string;
   data: TAddVendorCustomerListResponseData;
 }
@@ -2280,6 +2293,177 @@ export type TAddVendorProductResponseData = {
   shippingCharges: number;
   deliveryAvailable: boolean;
 };
+export interface IAdminChangePasswordPayload {
+  oldPassword: string;
+  newPassword: string;
+}
+
+export interface IAddToCartResponsePayload {
+  userId: string;
+  productId: string;
+  quantity: number;
+  action: string
+}
+
+export type TCartItemResponseData = {
+  categoryId: string;
+  subcategoryId: string;
+  profileImage: string;
+  address: string;
+  email: string;
+  name: string;
+  id: string;
+  productId: string;
+  productName: string;
+  updated_at: string;
+  supplier: string;
+  stockQuantity: number;
+  unitPrice: number;
+  totalValue: number;
+  status: string;
+  message: string;
+  category: {
+    toLowerCase(): unknown;
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+};
+
+export interface ICartItemResponse {
+  status: string;
+  message: string;
+  data: TCartItemResponseData;
+}
+
+export interface ICartResponse {
+  status: boolean;
+  message: string;
+  data: ICart;
+}
+export interface ICart{
+  cart:TCart[]
+}
+
+export type TCart = {
+  id: string
+  productName: string;
+  price: number
+  quantity: number
+  subtotal: number
+  image:string
+};
+
+export interface ISupportMessageResponsePayload {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+}
+
+// export type TSupportMessageResponseData = {
+//   categoryId: string;
+//   subcategoryId: string;
+//   profileImage: string;
+//   address: string;
+//   email: string;
+//   name: string;
+//   id: string;
+//   productId: string;
+//   productName: string;
+//   updated_at: string;
+//   supplier: string;
+//   stockQuantity: number;
+//   unitPrice: number;
+//   totalValue: number;
+//   status: string;
+//   message: string;
+//   category: {
+//     toLowerCase(): unknown;
+//     id: string;
+//     created_at: string;
+//     updated_at: string;
+//     name: string;
+//   };
+//   subcategory: {
+//     id: string;
+//     created_at: string;
+//     updated_at: string;
+//     name: string;
+//   };
+// };
+export interface ISupportMessageResponse {
+  status: string;
+  message: string;
+  data: TSupportMessageResponseData[];
+}
+
+export type TSupportMessageResponseData = {
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+};
+
+
+export type ServicesList = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  subservices: Subservice[];
+
+};
+export interface Subservice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  image: string;
+  packages: Package[];
+}
+
+export interface Package {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+}
+  
+/**
+ * This API response of all the category on the platform
+ */
+export interface IServicesListResponse {
+  status: boolean;
+  message: string;
+
+  data: ServicesList[];
+}
+
+/**
+ * This API response of all the category on the platform
+ */
+
+
 export interface ICreateBookingPayload {
   customerZipcode: string;
   customerId: string;
@@ -2398,4 +2582,58 @@ export interface IDeleteSubCategoryResponse {
   message: string;
   success: true;
   data: ICreateSubCategoryPayload;
+}
+
+//interface for update vendor and user 
+export interface IVendorUserUpdatePayload {
+  
+   fullName: string;
+  storeName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  photo: string;
+  status: string;
+  password: string;
+  confirmPassword?: string;
+  name: string;
+}
+
+export interface IVendorUserUpdateData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string | null;
+  name: string | null;
+  lastName: string | null;
+  fullName: string;
+  storeName?: string | null;
+  email: string;
+  phoneNumber: string;
+  businessType: string | null;
+  userType: string;
+  city: string | null;
+  country: string | null;
+  address: string;
+  registrationId: string | null;
+  businessLicense: string | null;
+  username: string | null;
+  role: string;
+  photo: string;
+  status: string;
+  isVendorApproved: boolean;
+  provider: string | null;
+  providerId: string | null;
+  authToken: string | null;
+  refreshToken: string | null;
+  isSocialLogin: boolean;
+  otp: string | null;
+  otpExpiresAt: string | null;
+  isOtpVerified: boolean;
+}
+
+export interface IVendorUserUpdateApiResponse {
+  status: string; // "success" or "error"
+  message: string;
+  data: IVendorUserUpdateData;
 }

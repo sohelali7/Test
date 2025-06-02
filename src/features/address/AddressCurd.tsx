@@ -9,19 +9,33 @@ import {
 import { IApiError } from "@/utils";
 import { useState } from "react";
 
+interface IAddress {
+  id: string;
+  name: string;
+  address: string;
+  phoneNumber: string;
+  cityName: string;
+  pincode: string;
+
+}
 export function AddressCurd() {
   //state for add address model open and close
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   //state for edit address data store
-  const [selectedAddress, setSelectedAddress] = useState(null);
+const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
 
   //functions for add address model open and close
   // Open Modal (for Add/Edit)
-  const handleOpenModal = (addressData = null) => {
+  const handleOpenModal = (addressData : IAddress | null) => {
     setSelectedAddress(addressData);
     setIsModalOpen(true);
   };
+
+  const handleAddOpenModel = ()=>{
+        setIsModalOpen(true);
+
+  }
   // Close Modal
   const handleCloseModal = () => {
     setIsModalOpen(false);
@@ -36,7 +50,7 @@ export function AddressCurd() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
  // Function to edit an address
- const editAddress = (addressData) => {
+ const editAddress = (addressData: IAddress | null) => {
   handleOpenModal(addressData); // Open modal with existing address data
 };
 
@@ -86,7 +100,7 @@ export function AddressCurd() {
             customeclass=""
             title="Add Address"
             variant="teal"
-            onClick={()=>handleOpenModal()}
+            onClick={()=>handleAddOpenModel()}
             heightClass="h-[3.2rem] w-[7rem] 2xl:h-[3vw] 2xl:w-[9vw] 2xl:pl-[1vw]"
           />
         </div>

@@ -17,7 +17,6 @@ export function PropertyMaintenance() {
   const { data, isLoading, isError } = useFetchServiceDetailsQuery(paramId);
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("useFetchServiceDetailsQuery", data?.subservices[0]?.packages[0]);
 
   const handleCleanService = (id: string) => {
     const body = [];

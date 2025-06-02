@@ -1,5 +1,5 @@
 
-import { Property } from "@/features/property";
+import { Property } from "@/features";
 import { Suspense } from "react";
 
 /**
