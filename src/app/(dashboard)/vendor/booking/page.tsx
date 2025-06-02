@@ -1,3 +1,4 @@
+"use client";
 import { MyBooking } from "@/features";
 
 /**

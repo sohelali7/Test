@@ -21,14 +21,14 @@ export interface ICreateVendorServicesResponseData {
     name: string;
     image: string;
   }[];
-  packages: {
-    name: string;
-    description: string;
-    rating: number;
-    duration: string;
-    price: number;
-    priceType: string;
-    image: string;
+  packages?: {
+    name?: string;
+    description?: string;
+    rating?: number;
+    duration?: string;
+    price?: number;
+    priceType?: string;
+    image?: string;
   }[];
 }
 
@@ -46,11 +46,11 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
     getValues,
     formState: { errors },
   } = useForm<ICreateServicesPayload>();
-const {activeSession} = useAuthStore()
-  const [productImage, setProductImage] = useState<string>('')
-  const [, setSubSeriveImage] = useState<string>('')
+  const { activeSession } = useAuthStore();
+  const [productImage, setProductImage] = useState<string>("");
+  const [, setSubSeriveImage] = useState<string>("");
   // const [packageImage, setPackageImage] = useState<string>('')
-  const [packageImage] = useState<string>('')
+  const [packageImage] = useState<string>("");
 
   useEffect(() => {
     if (editForm && editData) {
@@ -93,7 +93,6 @@ const {activeSession} = useAuthStore()
   const handleCreateSuccess = (data: ICreateVendorServicesResponse) => {
     toast.success(data.message);
     // onreset(); // Reset form after success
-    
   };
 
   /**
@@ -116,9 +115,9 @@ const {activeSession} = useAuthStore()
     const payload: ICreateServicesPayload = {
       vendorId: activeSession?.user?.id || "", // dynamically insert vendor id
       serviceName: getValues("serviceName"),
-      subCategory: true, // ✅ must be string not boolean
+      subCategory: true, //  must be string not boolean
       imageUrl: productImage,
-      status: "active", // ✅ required field, update based on your logic
+      status: "active", // required field, update based on your logic
       subservices: (formData.subservices ?? []).map((sub) => ({
         name: sub.name,
         image: sub.image,
@@ -133,7 +132,7 @@ const {activeSession} = useAuthStore()
         })),
       })),
     };
-    
+
     if (editForm && editData) {
       // 👇 Edit mode: update existing service
       // onUpdateVendorServices({ id: editData.id, payload });
@@ -143,12 +142,12 @@ const {activeSession} = useAuthStore()
     }
   };
 
-  const handleSetProductImage=(value:string)=>{
-    setProductImage(value)
-  }
-  const handleSubSeriveImage=(value:string)=>{
-    setSubSeriveImage(value)
-  }
+  const handleSetProductImage = (value: string) => {
+    setProductImage(value);
+  };
+  const handleSubSeriveImage = (value: string) => {
+    setSubSeriveImage(value);
+  };
   // const handleSetPackageImage=(value:string)=>{
   //   setPackageImage(value)
   // }
@@ -188,9 +187,7 @@ const {activeSession} = useAuthStore()
 
       <div className="my-2">
         <AddPackages
-          browserPackagesImage={(image: string) =>
-            handleSubSeriveImage(image)
-          }
+          browserPackagesImage={(image: string) => handleSubSeriveImage(image)}
           register={register}
           setValue={setValue}
           errors={errors}

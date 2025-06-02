@@ -20,9 +20,7 @@ import {
 
 interface IProductFilterSidebarProps {
   setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setAllProductFilter: React.Dispatch<
-    React.SetStateAction<IProductFilter | null>
-  >;
+  setAllProductFilter: React.Dispatch<React.SetStateAction<IProductFilter[]>>;
 }
 
 /**
@@ -67,12 +65,12 @@ export function ProductFilterSidebar({
   const { data: allProductFilter, ProductFilterRefetch } =
     useProductFilterQuery(filterProducts);
 
-
   useEffect(() => {
-    if (allProductFilter) {
-      setAllProductFilter(allProductFilter);
+    if (Array.isArray(allProductFilter)) {
+      setAllProductFilter([...allProductFilter]); // clone to ensure new reference
     }
-  }, [allProductFilter, setAllProductFilter]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allProductFilter]);
 
   const handleSearch = (filters: Record<string, string>) => {
     const result = Object?.entries(filters)

@@ -89,7 +89,13 @@ export function AddProductForm({
   const [selectImage, setSelectImage] = useState<string[]>(
     editData ? editData?.gallery : []
   );
-  const { handleSubmit, setValue } = useForm<ProductFormData>();
+  const {
+    setError,
+    clearErrors,
+    handleSubmit,
+    setValue,
+    formState: { errors },
+  } = useForm<ProductFormData>();
   const { data: brandData } = useVendorBrandQuery();
   const { data: categoryData, isLoading, isError } = useAllCategoryQuery();
   const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
@@ -149,6 +155,270 @@ export function AddProductForm({
     });
 
   const handleSave = () => {
+    let isValid = true;
+
+    // name validation
+    if (!formData.name || formData.name.trim() === "") {
+      setError("name", { type: "manual", message: "Product name is required" });
+      isValid = false;
+    } else {
+      clearErrors("name");
+    }
+
+    // description validation
+    if (!formData.description || formData.description.trim() === "") {
+      setError("description", {
+        type: "manual",
+        message: "Product description is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("description");
+    }
+
+    // sku validation
+    if (!formData.sku || formData.sku.trim() === "") {
+      setError("sku", { type: "manual", message: "SKU is required" });
+      isValid = false;
+    } else {
+      clearErrors("sku");
+    }
+
+    // price validation
+    if (!formData.price || Number(formData.price) <= 0) {
+      setError("price", { type: "manual", message: "Valid price is required" });
+      isValid = false;
+    } else {
+      clearErrors("price");
+    }
+
+    // discount validation (optional, example: discount can't be negative)
+    if (formData.discount < 0) {
+      setError("discount", {
+        type: "manual",
+        message: "Discount cannot be negative",
+      });
+      isValid = false;
+    } else {
+      clearErrors("discount");
+    }
+
+    // tax validation (optional, example: tax can't be negative)
+    if (formData.tax < 0) {
+      setError("tax", { type: "manual", message: "Tax cannot be negative" });
+      isValid = false;
+    } else {
+      clearErrors("tax");
+    }
+
+    // stockQuantity validation
+    if (formData.stockQuantity < 0) {
+      setError("stockQuantity", {
+        type: "manual",
+        message: "Stock quantity cannot be negative",
+      });
+      isValid = false;
+    } else {
+      clearErrors("stockQuantity");
+    }
+
+    // lowStockAlert validation
+    if (formData.lowStockAlert < 0) {
+      setError("lowStockAlert", {
+        type: "manual",
+        message: "Low stock alert cannot be negative",
+      });
+      isValid = false;
+    } else {
+      clearErrors("lowStockAlert");
+    }
+
+    // manageStock validation
+    if (!formData.manageStock || formData.manageStock.trim() === "") {
+      setError("manageStock", {
+        type: "manual",
+        message: "Manage stock field is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("manageStock");
+    }
+
+    // barcode validation
+    if (!formData.barcode || formData.barcode.trim() === "") {
+      setError("barcode", { type: "manual", message: "Barcode is required" });
+      isValid = false;
+    } else {
+      clearErrors("barcode");
+    }
+
+    // packagingType validation
+    if (!formData.packagingType || formData.packagingType.trim() === "") {
+      setError("packagingType", {
+        type: "manual",
+        message: "Packaging type is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("packagingType");
+    }
+
+    // shippingCharges validation
+    if (formData.shippingCharges < 0) {
+      setError("shippingCharges", {
+        type: "manual",
+        message: "Shipping charges cannot be negative",
+      });
+      isValid = false;
+    } else {
+      clearErrors("shippingCharges");
+    }
+
+    // deliveryAvailable validation
+    if (
+      !formData.deliveryAvailable ||
+      formData.deliveryAvailable.trim() === ""
+    ) {
+      setError("deliveryAvailable", {
+        type: "manual",
+        message: "Delivery availability is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("deliveryAvailable");
+    }
+
+    // gallery images validation
+    if (selectImage.length === 0) {
+      toast.error("At least one product image is required");
+      isValid = false;
+    }
+
+    // status validation
+    if (!formData.status || formData.status.trim() === "") {
+      setError("status", { type: "manual", message: "Status is required" });
+      isValid = false;
+    } else {
+      clearErrors("status");
+    }
+
+    // categoryId validation
+    if (!formData.categoryId || formData.categoryId.trim() === "") {
+      toast.error("Please select a valid category");
+      isValid = false;
+    }
+
+    // subcategoryId validation
+    if (!formData.subcategoryId || formData.subcategoryId.trim() === "") {
+      toast.error("Please select a valid subcategory");
+      isValid = false;
+    }
+
+    // finalPrice validation
+    if (!formData.finalPrice || formData.finalPrice.trim() === "") {
+      setError("finalPrice", {
+        type: "manual",
+        message: "Final price is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("finalPrice");
+    }
+
+    // weightDimension validation
+    if (!formData.weightDimension || formData.weightDimension.trim() === "") {
+      setError("weightDimension", {
+        type: "manual",
+        message: "Weight dimension is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("weightDimension");
+    }
+
+    // quantity validation
+    if (formData.quantity < 0) {
+      setError("quantity", {
+        type: "manual",
+        message: "Quantity cannot be negative",
+      });
+      isValid = false;
+    } else {
+      clearErrors("quantity");
+    }
+
+    // popularTags validation (at least one tag non-empty)
+    if (
+      !formData.popularTags ||
+      !Array.isArray(formData.popularTags) ||
+      formData.popularTags.length === 0 ||
+      formData.popularTags.some((tag) => tag.trim() === "")
+    ) {
+      setError("popularTags", {
+        type: "manual",
+        message: "At least one valid popular tag is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("popularTags");
+    }
+
+    // material validation
+    if (!formData.material || formData.material.trim() === "") {
+      setError("material", { type: "manual", message: "Material is required" });
+      isValid = false;
+    } else {
+      clearErrors("material");
+    }
+
+    // color validation
+    if (!formData.color || formData.color.trim() === "") {
+      setError("color", { type: "manual", message: "Color is required" });
+      isValid = false;
+    } else {
+      clearErrors("color");
+    }
+
+    // brandName validation
+    if (!formData.brandName || formData.brandName.trim() === "") {
+      setError("brandName", {
+        type: "manual",
+        message: "Brand name is required",
+      });
+      isValid = false;
+    } else {
+      clearErrors("brandName");
+    }
+
+    // variantPrices validation
+    if (formData.variantPrices < 0) {
+      setError("variantPrices", {
+        type: "manual",
+        message: "Variant prices cannot be negative",
+      });
+      isValid = false;
+    } else {
+      clearErrors("variantPrices");
+    }
+
+    // size validation
+    if (!formData.size || formData.size.trim() === "") {
+      setError("size", { type: "manual", message: "Size is required" });
+      isValid = false;
+    } else {
+      clearErrors("size");
+    }
+
+    // weight validation
+    if (!formData.weight || formData.weight.trim() === "") {
+      setError("weight", { type: "manual", message: "Weight is required" });
+      isValid = false;
+    } else {
+      clearErrors("weight");
+    }
+
+    if (!isValid) return;
+
     const payload: ProductFormData = {
       ...formData,
       price: Number(formData.price),
@@ -168,10 +438,9 @@ export function AddProductForm({
     if (editData) {
       // Update existing product
       onUpdateProducts({ id: id || "", payload });
-      console.log("payload:>>>>", payload);
+
       route.push("/admin/products");
     } else {
-      console.log("payload:>>>>", payload);
       // Create new product
       onCreateProduct(payload);
       route.push("/admin/products");
@@ -260,6 +529,7 @@ export function AddProductForm({
             handleSelectSubCategory={handleSelectSubCategory}
             tags={tags}
             setTags={setTags}
+            errors={errors}
           />
         </div>
 

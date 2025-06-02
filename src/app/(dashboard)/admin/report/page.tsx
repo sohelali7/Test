@@ -9,6 +9,7 @@
  *
  * @returns {JSX.Element} The rendered Reports component
  */
+"use client";
 
 import { Reports } from "@/features/admin";
 

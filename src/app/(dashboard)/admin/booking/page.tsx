@@ -1,3 +1,4 @@
+"use client";
 import { AdminBookings } from "@/features/admin/admin-bookiing/AdminBookings";
 
 /**

@@ -17,8 +17,8 @@ import * as XLSX from "xlsx";
 // Component: Displays recent orders in a table format
 export const AdminServices = () => {
   // const route = useRouter();
-  const [filters, setFilters] = useState({ search: "",status:"" });
-  const [selectedVendor, setSelectedVendor] = useState(""); // ✅ FIXED: Moved outside
+  const [filters, setFilters] = useState({ search: "", status: "", name: "" });
+  const [selectedVendor, setSelectedVendor] = useState(""); // FIXED: Moved outside
   const { isError, isLoading, data } = useAdminGetAllServicesQuery();
   const serviceData = useMemo(() => data ?? [], [data]);
   const hasNoData = !serviceData;
@@ -80,18 +80,16 @@ export const AdminServices = () => {
     }));
   };
 
-   const handleExport = () => {
-      const worksheet = XLSX.utils.json_to_sheet(filteredServices);
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-      XLSX.writeFile(workbook, "users.xlsx");
-    };
+  const handleExport = () => {
+    const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
+  };
 
   // const handleNavigate = () => {
   //   route.push("/admin/add-product");
   // };
-
- 
 
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">

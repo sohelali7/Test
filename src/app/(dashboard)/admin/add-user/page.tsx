@@ -1,3 +1,4 @@
+"use client";
 import { AddUser } from "@/features/admin";
 
 

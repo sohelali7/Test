@@ -13,6 +13,7 @@ import {
   // useServiceStore,
 } from "@/services";
 import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
 
 const paymentMethods = ["COD", "STRIPE"];
 
@@ -49,17 +50,17 @@ export function OrderSummary({ data, products, address, billing }: Props) {
   console.log("OrderSummary:products::", products);
 
   const handleCreateSuccess = (data: ICreateBookingResponseData) => {
-    console.log("Product Created Successfully:", data);
-    // setFormData(initialFormValues);
+    toast.success(data.message);
   };
-
+  
   const handleCreateError = (error: IApiError) => {
     console.error("Error creating product:", error);
+    toast.error(error.message);
   };
 
   const {
     //  onCreateBooking
-     } = useCreateAddBookingMutation({
+  } = useCreateAddBookingMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
   });
@@ -103,7 +104,6 @@ export function OrderSummary({ data, products, address, billing }: Props) {
     // onCreateBooking(payload);
     console.log("handleSubmit:::", payload, id);
   };
-
 
   return (
     <div className="p-4 rounded-lg border border-gray-300">

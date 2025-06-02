@@ -79,7 +79,6 @@ import {
   IUpdateAddressResponseData,
   IUpdateAddressPayload,
   IDashboardCountResponse,
-  IgetOrderhistoryDetailResponse,
   IDeleteSaveCardResponse,
   ICustomerSaveCardResponse,
   IPostCustomerSaveCardResponsePayload,
@@ -102,7 +101,6 @@ import {
   IAddVendorCustomerListResponse,
   IUpdateVendorCustomerListResponseListIdWithPayload,
   TAddVendorCustomerListResponseData,
-
   TUploadImagesToS3Response,
   ISendMailPayload,
   ICommonApiResponse,
@@ -117,7 +115,6 @@ import {
   IAddVendorProductResponse,
   ProductFormData,
   IAddToCartResponsePayload,
-  
   ICartItemResponse,
   ICartResponse,
   TSupportMessageResponseData,
@@ -138,7 +135,7 @@ import {
   ICreateBookingResponseData,
   ICreateBookingPayload,
   IAdmingetBookingDetailResponse,
-
+  IDeleteOrderResponse,
 } from "./types";
 
 import {
@@ -231,7 +228,6 @@ import {
   postCreateAddVendorUserUrl,
   deleteAdminVendorListUrl,
   putVendorCustomerListUrl,
-
   uploadImagesToS3Url,
   sendMailUrl,
   changePasswordUrl,
@@ -253,6 +249,7 @@ import {
   getCategoryDetailByIdUrl,
   createCategoryUrl,
   updateCategoryUrl,
+  deleteOrderUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1377,7 +1374,7 @@ export class CommunityClient extends ApiClient {
    */
 
   public fetchVendorOrderHistoryDetailsbyId = async (id: string) => {
-    const response = await this.get<IgetOrderhistoryDetailResponse>(
+    const response = await this.get<IgetOrderDetailResponse>(
       fetchVendorOrderHistoryDetailsbyIdUrl(id),
       {
         requiresAuth: false,
@@ -1420,6 +1417,7 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data;
   };
   /**
    * This delete all the previously raised for customer save Card .
@@ -1913,7 +1911,6 @@ change password for user
     return response?.data?.product;
   };
 
-
   public postAddToCart = async (payload: IAddToCartResponsePayload) => {
     const response = await this.post<
       ICartItemResponse,
@@ -1948,7 +1945,7 @@ change password for user
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data?.data;
+    return response?.data;
   };
 
   public postSupportMessage = async (
@@ -1982,16 +1979,19 @@ change password for user
   };
 
   public fetchAllServiceList = async () => {
-    const response = await this.get<IServicesListResponse>(fetchAllServiceListUrl(), {
-      requiresAuth: false,
-    });
+    const response = await this.get<IServicesListResponse>(
+      fetchAllServiceListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
 
     if (!response?.success) {
       throw response?.errorData;
     }
     return response?.data?.data;
   };
-    
+
   // POST Category
 
   public postCreateCategory = async (payload: ICreateCategoryPayload) => {
@@ -2088,6 +2088,16 @@ change password for user
       deleteSubCategoryUrl(id)
     );
 
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public deleteOrderById = async (id: string) => {
+    const response = await this.del<IDeleteOrderResponse>(deleteOrderUrl(id), {
+      requiresAuth: true,
+    });
     if (!response?.success) {
       throw response?.errorData;
     }

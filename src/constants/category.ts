@@ -1,5 +1,7 @@
 // import { StaticImageData } from "next/image";
 // import { ImageRegistry } from "./images-registry";
+
+"use client"
 import { AutomotiveServicesIcon, CarRental, CleaningServiceIcon, HealthService, HomeBeauty, LaundryService, MoversIcon, PetsGroomingService, PropertyIcon } from "@/features";
 import { PestControlAndDisinfectionService } from "@/features/icons/PestControlAndDisinfectionService";
 

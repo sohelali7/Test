@@ -99,6 +99,7 @@ export function StepThird({ onPrev }: StepThreeProps) {
         </div>
         <div className="flex flex-col gap-2 2xl:gap-[0.5vw] w-full">
           <InputField
+            customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
             label="Confirm Password"
             placeholder="Confirm Password"
             type="password"

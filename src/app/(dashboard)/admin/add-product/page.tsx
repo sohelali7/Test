@@ -1,3 +1,4 @@
+"use client";
 import { AddProductForm } from "@/features";
 /**
  * Page component for adding a new product.

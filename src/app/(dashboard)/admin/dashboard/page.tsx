@@ -1,5 +1,5 @@
 // Importing the AdminDashBoard component from the features folder
-
+"use client";
 import { AdminDashBoard } from "@/features/admin";
 
 

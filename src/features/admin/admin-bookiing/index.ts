@@ -1,1 +1,1 @@
-export {MyBookings} from "./AdminBookings"
+export { AdminBookings } from "./AdminBookings";

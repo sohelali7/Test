@@ -1,3 +1,4 @@
+"use client";
 import { AdminOrderManagement } from "@/features/admin";
 /**
  * Page component for order management.

@@ -1,6 +1,5 @@
 "use client";
 
-
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { SingleElectronic } from "@/constants";
@@ -11,8 +10,6 @@ import {
   useAuthStore,
   useClothingQuery,
 } from "@/services";
-
-
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
@@ -31,9 +28,9 @@ import { IApiError } from "@/utils";
  * - Responsive design using Tailwind CSS.
  */
 export function Clothing() {
-const router = useRouter()
-  const {activeSession} = useAuthStore()
-  console.log(activeSession,"activeSession")
+  const router = useRouter();
+  const { activeSession } = useAuthStore();
+  console.log(activeSession, "activeSession");
   const handleCreateSuccess = (data: ICartItemResponse) => {
     toast.success(data.message);
     // reset(); // Reset form after success
@@ -68,7 +65,7 @@ const router = useRouter()
     console.log("add to cart item--->>>", item.id);
     if (activeSession?.access_token) {
       const payload = {
-        userId: activeSession.user?.id ||"",
+        userId: activeSession.user?.id || "",
         productId: item.id || "",
         quantity: 1,
         action: "add",
@@ -168,4 +165,3 @@ const router = useRouter()
 // function onAddToCart(payload: { userId: string; productId: string; quantity: number; action: string; }) {
 //   throw new Error("Function not implemented.");
 // }
-

@@ -119,7 +119,7 @@ export function OrderTable({ paginatedProducts, RefetchGetOrder }: TableProps) {
 
                 <button
                   disabled={productDelete}
-                  onClick={() => handleDeleteProduct(item?.id)}
+                  onClick={() => handleDeleteProduct(item.id)}
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>

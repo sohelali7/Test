@@ -17,6 +17,7 @@ export function Product() {
   const [allProductFilter, setAllProductFilter] = useState<IProductFilter[]>(
     []
   );
+
   const [isFilterActive, setIsFilterActive] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [sortOption, setSortOption] = useState("latest");
@@ -86,8 +87,8 @@ export function Product() {
           >
             <ProductFilterSidebar
               setAllProductFilter={(filtered) => {
-                setAllProductFilter(filtered);
-                setIsFilterActive(true);
+                setAllProductFilter(filtered ?? []); // ✅ null fallback
+                setIsFilterActive((filtered ?? []).length > 0); // ✅ optional safety check
               }}
               setIsSidebarOpen={setIsSidebarOpen}
             />

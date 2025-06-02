@@ -8,7 +8,7 @@
  *
  * @returns {JSX.Element} - A page displaying the `WishListCard` component.
  */
-
+"use client";
 import { WishListCard } from "@/features"; // Importing the WishListCard component from the features directory.
 
 export default function WishListPage() {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { InputField, Dropdown } from "@/components";
 import { ProductFormData } from "@/services";
+import { FieldErrors } from "react-hook-form";
 
 /**
  * Props interface for GeneralInformation component.
@@ -19,6 +20,7 @@ interface GeneralInformationProps {
   tags: string[];
   setTags: React.Dispatch<React.SetStateAction<string[]>>;
   editData?: ProductFormData;
+  errors?: FieldErrors<ProductFormData>;
 }
 
 /**
@@ -36,6 +38,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
   tags,
   setTags,
   editData,
+  errors,
 }) => {
   const [inputValue, setInputValue] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>(
@@ -90,6 +93,9 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
         onChange={(e) => handleChange("name", e.target.value)}
         required
       />
+      {errors?.name && (
+        <p className="text-red-600 text-sm mt-1">{errors.name.message}</p>
+      )}
 
       {/* Category and Subcategory Dropdowns */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">

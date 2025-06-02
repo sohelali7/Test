@@ -1,3 +1,4 @@
+"use client";
 import { ProductManagement } from "@/features";
 
 
