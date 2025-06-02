@@ -2062,25 +2062,25 @@ export interface IAddVendorUserResponseData {
  * This API response Payload of  Data on the platform
  */
 export interface IPostAddCustomerUserResponsePayload {
-  fullName: string;
-  email: string;
-  phoneNumber: string;
-  address: string;
-  photo: string;
-  status: string;
-  password: string;
+  fullName?: string;
+  email?: string;
+  phoneNumber?: string;
+  address?: string;
+  photo?: string;
+  status?: string;
+  password?: string;
 }
 export interface IPostAddVendorUserResponsePayload {
-  fullName: string;
-  storeName: string;
-  email: string;
-  phoneNumber: string;
-  address: string;
-  photo: string;
-  status: string;
-  password: string;
+  fullName?: string;
+  storeName?: string;
+  email?: string;
+  phoneNumber?: string;
+  address?: string;
+  photo?: string;
+  status?: string;
+  password?: string;
   confirmPassword?: string;
-  name: string;
+  name?: string;
 }
 
 export interface IDeleteVendorListResponse {
