@@ -119,7 +119,7 @@ export function SignIn() {
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {
-      // router.push("/admin/dashboard");
+      router.push("/admin/dashboard");
     }
   }, [userRole, refresh, router]);
 

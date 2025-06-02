@@ -11,14 +11,19 @@ import { useParams } from "next/navigation";
  * @component
  */
 export default function FormInventoryPage() {
-  const { id } = useParams();
+  const params = useParams();
 
   // Directly assign since it's already a string
-  const inventoryId = id as string;
+  // const inventoryId = id as string;
+    const inventoryId = typeof params?.id === 'string' ? params.id : '';
 
-  // Fetch inventory details using the ID
-  const { isError, isLoading, data } =
-    useVendorInventorydetailsbyIdQuery(inventoryId);
+
+  // Only fetch if ID exists
+  const {
+    isError,
+    isLoading,
+    data
+  } = useVendorInventorydetailsbyIdQuery(inventoryId);
 
   // Determine if fallback content should be rendered
   const hasNoData = !data;
