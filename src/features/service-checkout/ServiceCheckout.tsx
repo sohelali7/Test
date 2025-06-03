@@ -13,6 +13,7 @@ interface Address {
   name: string;
   address: string;
   phone: string;
+  email: string;
 }
 export function ServiceCheckout() {
   const [address, setAddress] = useState<Address | null>(null);

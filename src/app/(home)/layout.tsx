@@ -4,7 +4,8 @@ import { Footer, Header, SupportDesk } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
 import { Categories } from "@/components/categories";
-
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const montserrat = Inter({
   subsets: ["latin"],
 });
@@ -26,6 +27,7 @@ export default function RootLayout({
           <Header />
           <Categories />
           {children}
+          <ToastContainer />
           <SupportDesk />
           <Footer />
         </body>

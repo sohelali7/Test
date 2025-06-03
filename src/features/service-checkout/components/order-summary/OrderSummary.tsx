@@ -10,10 +10,11 @@ import {
   IServiceData,
   IServiceItem,
   useCreateAddBookingMutation,
-  // useServiceStore,
+  useServiceStore,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const paymentMethods = ["COD", "STRIPE"];
 
@@ -22,6 +23,7 @@ interface Address {
   name: string;
   address: string;
   phone: string;
+  email: string;
 }
 type Props = {
   data: IServiceItem;
@@ -31,78 +33,81 @@ type Props = {
 };
 
 export function OrderSummary({ data, products, address, billing }: Props) {
-  // const { clearService } = useServiceStore();
+  const router = useRouter();
+  const { clearService } = useServiceStore();
   const [paymentMethod, setPaymentMethod] = useState("COD");
 
-  //  data use karna hai matchedPackage se fetch kara kr
+  const matchedPackage =
+    products?.subservices[0].packages.filter((pkg) =>
+      data?.packages?.includes(pkg.id)
+    ) || [];
 
-  // const matchedPackage =
-  //   products?.subservices.flatMap((sub) =>
-  //     sub.packages.filter((pkg) => data?.packages?.includes(pkg.id))
-  //   ) || [];
-
-  const matchedPackage = products?.subservices[0].packages.find((pkg) =>
-    data?.packages?.includes(pkg.id)
+  const totalServicePrice = matchedPackage?.reduce(
+    (acc, curr) => acc + Number(curr?.price || 0),
+    0
   );
-  const servicePrice = matchedPackage ? Number(matchedPackage.price) : 0;
-  console.log("matchedPackage:::", matchedPackage?.id);
-  console.log("OrderSummary:address::", matchedPackage);
-  console.log("OrderSummary:products::", products);
+
+  const packageID = matchedPackage?.map((items) => items?.id);
 
   const handleCreateSuccess = (data: ICreateBookingResponseData) => {
     toast.success(data.message);
+    router.push("/thankyou");
   };
-  
+
   const handleCreateError = (error: IApiError) => {
-    console.error("Error creating product:", error);
     toast.error(error.message);
   };
 
-  const {
-    //  onCreateBooking
-  } = useCreateAddBookingMutation({
+  const { onCreateBooking } = useCreateAddBookingMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
   });
 
-  const handleSubmit = (id: string) => {
+  const handleSubmit = async () => {
     const payload: ICreateBookingPayload = {
       addServiceId: billing?.addServiceId || "",
-
       customerZipcode: billing?.customerZipcode || "",
       customerId: address?.id?.toString() || "",
       customerName: address?.name || "",
-      customerEmail: billing?.customerEmail || "",
+      customerEmail: address?.email || "",
       customerPhone: address?.phone || "",
       customerAddress: address?.address || "",
 
       serviceName: products?.serviceName || "",
-      image: matchedPackage?.image || "",
+      image: matchedPackage[0]?.image || "",
 
       orderDate: billing?.orderDate || "",
       arrivalTime: billing?.arrivalTime || "",
-      serviceTime: matchedPackage?.duration || "",
+      serviceTime: matchedPackage[0]?.duration || "",
 
       numberOfBedrooms: billing?.numberOfBedrooms ?? 0,
       numberOfBathrooms: billing?.numberOfBathrooms ?? 0,
       frequency: billing?.frequency || "",
       note: billing?.note || "",
-
       status: billing?.status || "PENDING",
-
-      totalAmount:
-        typeof matchedPackage?.price === "number" ? matchedPackage.price : 0,
-      subtotal:
-        typeof matchedPackage?.price === "number" ? matchedPackage.price : 0,
-
+      totalAmount: totalServicePrice || 0,
+      subtotal: totalServicePrice || 0,
       paymentMethod: (paymentMethod as "COD" | "STRIPE") || "COD",
-
-      packages: matchedPackage?.id ? [matchedPackage.id] : [],
+      packages: packageID ?? [],
       subservices: billing?.subservices ?? [],
     };
 
-    // onCreateBooking(payload);
-    console.log("handleSubmit:::", payload, id);
+    //  Directly create booking for Cash on Delivery
+    if (paymentMethod === "COD") {
+      onCreateBooking(payload);
+      clearService();
+    }
+    //   //  Initiate Stripe payment flow (pseudo-code below)
+    // else if (paymentMethod === "STRIPE") {
+    //   const paymentSuccess = await handleStripePayment(payload.totalAmount);
+
+    //     // Only send payload if Stripe payment is successful
+    //   if (paymentSuccess) {
+    //     onCreateBooking(payload);
+    //   } else {
+    //     console.error("Payment failed. Booking not created.");
+    //   }
+    // }
   };
 
   return (
@@ -112,29 +117,31 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       </h2>
 
       {/* Show matched service package */}
-      {matchedPackage && (
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex flex-row justify-between items-center space-x-4">
-            <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
-              <Image
-                src={matchedPackage.image}
-                alt={matchedPackage.name}
-                width={200}
-                height={100}
-                className="object-contain w-full h-full"
-              />
-            </div>
-            <div className="flex flex-row items-center space-x-4">
+      {matchedPackage?.map((item) => {
+        return (
+          <div className="flex justify-between items-center mb-4" key={item.id}>
+            <div className="flex flex-row justify-between items-center space-x-4 w-full">
+              <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  width={200}
+                  height={100}
+                  className="object-contain w-full h-full"
+                />
+              </div>
+
               <h3 className="font-semibold text-[1rem] 2xl:text-[1.3vw]">
-                {matchedPackage.name}
+                {item.name}
               </h3>
-              <p className="text-[1rem] 2xl:text-[1.2vw] text-gray-600">
-                ${servicePrice.toFixed(2)}
+
+              <p className="text-[1rem] 2xl:text-[1.2vw] text-black font-semibold">
+                ${Number(item?.price)?.toFixed(2)}
               </p>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })}
 
       <div className="space-y-2">
         <div className="flex justify-between">
@@ -142,13 +149,13 @@ export function OrderSummary({ data, products, address, billing }: Props) {
             Subtotal:
           </span>
           <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
-            ${servicePrice.toFixed(2)}
+            ${Number(totalServicePrice).toFixed(2)}
           </span>
         </div>
         <hr />
         <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
           <span className="font-bold">Total:</span>
-          <span>${servicePrice.toFixed(2)}</span>
+          <span> ${Number(totalServicePrice).toFixed(2)}</span>
         </div>
       </div>
 
@@ -185,7 +192,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
         variant="teal"
         title="Check Out"
         widthClass="w-[100%] "
-        onClick={() => handleSubmit(matchedPackage?.id || "")}
+        onClick={() => handleSubmit()}
         leftIcon={
           <RiShoppingBag3Fill
             size={20}

@@ -13,6 +13,7 @@ interface Address {
   name: string;
   address: string;
   phone: string;
+  email: string;
 }
 
 interface Props {
@@ -33,6 +34,7 @@ export function SavedAddress({ setAddress }: Props) {
         name: user.name || "",
         address: user.address || "",
         phone: user.phoneNumber || "",
+        email: user.email || "",
       }
     : null;
 
@@ -126,6 +128,13 @@ export function SavedAddress({ setAddress }: Props) {
                   onChange={(e) => handleChange(e, "phone")}
                   className="border p-1 rounded w-full"
                 />
+                <InputField
+                  name=""
+                  type="text"
+                  value={editedData?.email}
+                  onChange={(e) => handleChange(e, "email")}
+                  className="border p-1 rounded w-full"
+                />
               </>
             ) : (
               <div className="flex items-start space-x-3">
@@ -146,6 +155,7 @@ export function SavedAddress({ setAddress }: Props) {
                     {address.address}
                   </p>
                   <p className="text-[1rem] 2xl:text-[1vw] ">{address.phone}</p>
+                  <p className="text-[1rem] 2xl:text-[1vw] ">{address.email}</p>
                 </div>
               </div>
             )}
