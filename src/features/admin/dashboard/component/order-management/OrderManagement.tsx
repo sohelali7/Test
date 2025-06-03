@@ -109,20 +109,22 @@ export function OrderManagement() {
   const orderHasNoData = !orderData || orderData.length === 0;
   const shouldRenderOrderFallback =
     isOrderLoading || isOrderError || orderHasNoData;
+    console.log(shouldRenderOrderFallback);
 
   // Booking ke liye loading, error aur no-data check
   const bookingHasNoData = !bookingData || bookingData.length === 0;
   const shouldRenderBookingFallback =
     isBookingLoading || isBookingError || bookingHasNoData;
+    console.log(shouldRenderBookingFallback);
 
   // selectedOption ke basis pe fallback component dikhana
-  if (selectedOption === "order" && shouldRenderOrderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  // if (selectedOption === "order" && shouldRenderOrderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
 
-  if (selectedOption === "booking" && shouldRenderBookingFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  // if (selectedOption === "booking" && shouldRenderBookingFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
 
   function filterStatus(status: string): void {
     setFilters((prev) => ({

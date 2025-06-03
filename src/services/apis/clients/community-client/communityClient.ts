@@ -10,7 +10,7 @@ import {
   IQuickLinkResponse,
   ISupportDeskResponse,
   IUltimateFashionResponse,
-  IWishListResponse,
+ 
   ILoginPayload,
   ICategoryResponse,
   ISubCategoryResponse,
@@ -136,6 +136,7 @@ import {
   ICreateCategoryResponse,
   IUpdateCategoryPayload,
   IUpdateCategoryResponse,
+  IWishListGetResponse,
 } from "./types";
 
 import {
@@ -585,7 +586,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of Wish List on the Asrae Marketplace.
    */
   public fetchWishList = async () => {
-    const response = await this.get<IWishListResponse>(fetchWishListUrl(), {
+    const response = await this.get<IWishListGetResponse>(fetchWishListUrl(), {
       requiresAuth: false,
     });
 

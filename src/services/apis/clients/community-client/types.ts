@@ -374,6 +374,7 @@ export type TClothingProduct = {
   popularTags: string[];
   offer: string;
   productQuantity?: number;
+  
 };
 /**
  * This API response of all the Clothing on the platform
@@ -2595,4 +2596,25 @@ export interface IVendorUserUpdateApiResponse {
   status: string; // "success" or "error"
   message: string;
   data: IVendorUserUpdateData;
+}
+
+export interface IWishListGetResponseData {
+  id: string;
+  product: {
+    id: string;
+    name: string;
+    rating: number;
+    isFavorite: boolean;
+    price: number;
+    finalPrice: number;
+
+    gallery: string[];
+  };
+}
+
+
+export interface IWishListGetResponse {
+  status: boolean;
+  message: string;
+  data: IWishListGetResponseData[];
 }

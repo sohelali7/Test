@@ -9,9 +9,13 @@ import { HeartIcon } from "@/features/icons";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
+  ICartItemResponse,
   ICreateWishListPayload,
   ICreateWishListResponseData,
+  IProductDetails,
+  TClothingProduct,
   useAddRemoveFavoriteMutation,
+  useAddToCartMutation,
   useAuthStore,
   useProductDetailsQuery,
 } from "@/services";
@@ -26,8 +30,49 @@ import { toast } from "react-toastify";
 export function ProductDetailsHero() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
+  console.log(activeSession, "activeSession");
   const { productId } = useParams<{ productId: string }>();
   const id = productId as string;
+
+
+
+
+
+
+
+   const handleCreateSuccess = (data: ICartItemResponse) => {
+      toast.success(data.message);
+      // reset(); // Reset form after success
+    };
+  
+   const handleCreateError = (error: IApiError) => {
+      toast.error(error.message);
+    };
+    const { onAddToCart } = useAddToCartMutation({
+      onSuccessCallback: handleCreateSuccess,
+      onErrorCallback: handleCreateError,
+    });
+  
+ const handleAddToCart = (item: TClothingProduct | IProductDetails) => {
+   console.log("add to cart item--->>>", item.id);
+   if (activeSession?.access_token) {
+     const payload = {
+       userId: activeSession.user?.id || "",
+       productId: item.id || "",
+       quantity: 1,
+       action: "add",
+     };
+     onAddToCart(payload);
+   } else {
+     // Redirect to login if needed
+     alert("Please log in to add items to your cart.");
+     router.push("/sign-in");
+   }
+ };
+
+
+
+
 
   const { isError, isLoading, data } = useProductDetailsQuery(id);
 
@@ -237,6 +282,7 @@ export function ProductDetailsHero() {
               customeclass=""
               variant="teal"
               title="Add to Cart"
+              onClick={() => handleAddToCart(product)}
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"
               leftIcon={
                 <RiShoppingBag3Fill
