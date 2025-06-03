@@ -1,4 +1,5 @@
 "use client";
+
 import { Table } from "@/components";
 import { vendorServiceData } from "@/constants";
 import Image from "next/image";
@@ -6,7 +7,7 @@ import { IoIosArrowForward } from "react-icons/io";
 
 //service details component
 export function ServiceDetails() {
-  // ✅ Calculate total subtotal correctly
+  //  Calculate total subtotal correctly
   const totalSubtotal = vendorServiceData.reduce(
     (sum, item) => sum + item.subtotal,
     0

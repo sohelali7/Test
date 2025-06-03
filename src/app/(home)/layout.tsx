@@ -10,8 +10,8 @@ const montserrat = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "asrae",
-  description: "This is asrae web app",
+  title: "Asrae",
+  description: "This is asrae market web app",
 };
 
 export default function RootLayout({

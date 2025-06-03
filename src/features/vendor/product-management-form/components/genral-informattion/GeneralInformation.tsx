@@ -112,6 +112,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             placeholder={selectedCategory || "Select category"} // use selected value as placeholder
           />
         </div>
+        {errors?.category && (
+          <p className="text-red-600 text-sm mt-1">
+            {errors?.category?.message}
+          </p>
+        )}
         <div>
           <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
             Sub Category
@@ -125,6 +130,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             placeholder={selectedSubCategory || "Select subcategory"}
           />
         </div>
+        {errors?.subcategory && (
+          <p className="text-red-600 text-sm mt-1">
+            {errors?.subcategory?.message}
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
@@ -157,6 +167,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             className="mt-2 w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
+        {errors?.popularTags && (
+          <p className="text-red-600 text-sm mt-1">
+            {errors?.popularTags?.message}
+          </p>
+        )}
       </div>
 
       {/* Brand and SKU Dropdowns */}
@@ -170,6 +185,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             onChange={(e) => handleChange("brandName", e.target.value)}
             required
           />
+          {errors?.brandName && (
+            <p className="text-red-600 text-sm mt-1">
+              {errors?.brandName?.message}
+            </p>
+          )}
         </div>
         <div>
           <InputField
@@ -180,6 +200,9 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             onChange={(e) => handleChange("sku", e.target.value)}
             required
           />
+          {errors?.sku && (
+            <p className="text-red-600 text-sm mt-1">{errors?.sku?.message}</p>
+          )}
         </div>
       </div>
 
@@ -196,6 +219,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           placeholder="Write your message"
           required
         />
+        {errors?.description && (
+          <p className="text-red-600 text-sm mt-1">
+            {errors?.description?.message}
+          </p>
+        )}
       </div>
     </div>
   );

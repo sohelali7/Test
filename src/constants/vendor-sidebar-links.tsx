@@ -1,7 +1,8 @@
-"use client"
+
 
 import { ReactNode } from "react";
 import { IconRegistry } from "./icons-registry";
+
 
 // sidebar constant data interface
 interface ISidebarLink {

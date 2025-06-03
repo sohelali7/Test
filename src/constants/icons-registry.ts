@@ -33,5 +33,5 @@ export const IconRegistry = {
   CoinsIcons,
   GmailIcon,
   CreditCardIcon,
-  InvoiceIcon
+  InvoiceIcon,
 };

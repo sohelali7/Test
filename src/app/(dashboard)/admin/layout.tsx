@@ -1,3 +1,4 @@
+"use client ";
 // Importing global CSS styles
 import "../../globals.css";
 
@@ -22,7 +23,7 @@ import { adminSidebarLinks } from "@/constants";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Asrae", // Page title
-  description: "This is carpet market web app", // Page description
+  description: "This is asrae market web app", // Page description
 };
 
 // Root layout for admin pages
