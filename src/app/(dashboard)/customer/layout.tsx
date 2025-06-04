@@ -21,7 +21,7 @@ const montserrat = Montserrat({
 
 export const metadata = {
   title: "Asrae",
-  description: "This is carpet market web app",
+  description: "This is asrae market web app",
 };
 
 export default function RootCustomerLayout({

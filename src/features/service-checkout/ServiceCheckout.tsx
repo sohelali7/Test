@@ -9,18 +9,15 @@ import {
 import { useState } from "react";
 
 interface Address {
-  id: number;
+  id: string;
   name: string;
   address: string;
   phone: string;
+  email: string;
 }
 export function ServiceCheckout() {
- const [address, setAddress] = useState<Address | null>(null);
+  const [address, setAddress] = useState<Address | null>(null);
   const [billing, setBilling] = useState<IServiceItem>({});
-
-  console.log("ServiceCheckout::address", address);
-  console.log("ServiceCheckout::billing", billing);
-
   const { items: data } = useServiceStore();
   const serviceId = data?.addServiceId;
 

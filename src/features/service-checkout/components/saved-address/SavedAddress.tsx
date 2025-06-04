@@ -9,10 +9,11 @@ import { RiEdit2Fill } from "react-icons/ri";
  * Interface representing an address entry.
  */
 interface Address {
-  id: number;
+  id: string;
   name: string;
   address: string;
   phone: string;
+  email: string;
 }
 
 interface Props {
@@ -29,10 +30,11 @@ export function SavedAddress({ setAddress }: Props) {
   // Convert user to Address if available
   const userAddress: Address | null = user
     ? {
-        id: 1,
+        id: user.id,
         name: user.name || "",
         address: user.address || "",
         phone: user.phoneNumber || "",
+        email: user.email || "",
       }
     : null;
 
@@ -42,13 +44,13 @@ export function SavedAddress({ setAddress }: Props) {
   );
 
   // State to track which address is currently being edited (by id).
-  const [editAddress, setEditAddress] = useState<number | null>(null);
+  const [editAddress, setEditAddress] = useState<string | null>(null);
 
   // State to hold the current edited data for the address.
   const [editedData, setEditedData] = useState<Address | null>(null);
 
   // State to track selected address id
-  const [selectedAddressId, setSelectedAddressId] = useState<number | null>(
+  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
     null
   );
 
@@ -83,7 +85,7 @@ export function SavedAddress({ setAddress }: Props) {
   };
 
   // Handle checkbox select
-  const handleCheckboxSelect = (id: number) => {
+  const handleCheckboxSelect = (id: string) => {
     setSelectedAddressId(id);
     const selected = addresses.find((a) => a.id === id);
     if (selected && setAddress) {
@@ -126,10 +128,18 @@ export function SavedAddress({ setAddress }: Props) {
                   onChange={(e) => handleChange(e, "phone")}
                   className="border p-1 rounded w-full"
                 />
+                <InputField
+                  name=""
+                  type="text"
+                  value={editedData?.email}
+                  onChange={(e) => handleChange(e, "email")}
+                  className="border p-1 rounded w-full"
+                />
               </>
             ) : (
               <div className="flex items-start space-x-3">
-                <InputField
+                {/* Replace only this InputField with native checkbox input */}
+                <input
                   name={`select-address-${address.id}`}
                   type="checkbox"
                   checked={selectedAddressId === address.id}
@@ -145,6 +155,7 @@ export function SavedAddress({ setAddress }: Props) {
                     {address.address}
                   </p>
                   <p className="text-[1rem] 2xl:text-[1vw] ">{address.phone}</p>
+                  <p className="text-[1rem] 2xl:text-[1vw] ">{address.email}</p>
                 </div>
               </div>
             )}

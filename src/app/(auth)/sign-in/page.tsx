@@ -13,7 +13,7 @@ export default function SignInPage() {
 
   useEffect(() => {
     if (userRole === "user") {
-      router.push("/customer/account");
+      router.push("/");
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {

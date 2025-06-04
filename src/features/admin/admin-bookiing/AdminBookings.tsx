@@ -46,7 +46,8 @@ export function AdminBookings() {
     return data.filter((product) => {
       // Search filter logic
       const matchesSearch = filters.search
-        ? product.customerName
+        ? product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
+          product.customerName
             ?.toLowerCase()
             .includes(filters.search.toLowerCase()) ||
           product.serviceName

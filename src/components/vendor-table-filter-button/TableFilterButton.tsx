@@ -5,14 +5,13 @@ import { Button, InputField, ToggleSwitch } from "@/components";
 
 interface FiltersProps {
   filters: {
-    Orderid?: string;
+    id?: string;
     Customer?: string;
     category?: string;
     products?: string;
     status?: string;
+    name: string;
     search: string;
-    name: string,
-    
   };
   showSwitch?: boolean; //  enable switch if needed
   switchOptions?: string[]; // pass options like ["Order", "Booking"]

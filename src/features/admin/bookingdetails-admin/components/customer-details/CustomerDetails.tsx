@@ -2,73 +2,69 @@
 
 import { useState } from "react";
 import { IconRegistry } from "@/constants";
-import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 import { formatDateTime } from "@/utils";
 import { HiOutlineUserAdd } from "react-icons/hi";
 import { ModalCard } from "@/components";
 import { DropdownModalContent } from "../dropdown-Modal-Content";
+import { TAdminGetBookingDetailsResponseData } from "@/services";
 
 interface CustomerDetailsProps {
-  customerdata: TVendorgetOrderHistroyDetailResponseData;
-  VendorMyBookingByIdRefetch: () => void;
+  data: TAdminGetBookingDetailsResponseData;
 }
 
-export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
-  // State for modal visibility
+export const CustomerDetails = ({ data }: CustomerDetailsProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  // State to store selected staff from dropdown
   const [selectedStaff, setSelectedStaff] = useState("");
 
-  // Open modal
   const handleAssignClick = () => {
     setIsModalOpen(true);
   };
 
-  // Close modal and reset selection
   const handleCancel = () => {
     setIsModalOpen(false);
     setSelectedStaff("");
   };
 
-  // Handle assign logic (you can call API here)
   const handleAssign = () => {
     console.log("Assigned to:", selectedStaff);
-    // TODO: call API to assign order to selected staff
     setIsModalOpen(false);
   };
 
-  // Return if no data
-  if (!customerdata) return <div>No customer details available</div>;
+  if (!data) return <div>No customer details available</div>;
+
+  console.log("vendor", data);
+
+  const orderItem = data;
+  const vendor = orderItem;
 
   return (
     <section>
-      {/* Main card container */}
       <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] xl:gap-[10rem] 2xl:gap-[10vw] items-baseline">
         {/* Left: Customer Info */}
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}
             <span className="font-semibold">
-              {customerdata?.orderItems[0].vendorId.name || "N/A"}
+              {vendor?.customerName || "N/A"}
             </span>
           </h2>
 
           {/* Email */}
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
             <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
-            {customerdata?.orderItems[0].vendorId.email || "N/A"}
+            {vendor?.customerEmail || "N/A"}
           </p>
 
           {/* Phone */}
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
             <IconRegistry.DashboardCallIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
-            {customerdata?.orderItems[0].vendorId.phoneNumber || "N/A"}
+            {vendor?.customerPhone || "N/A"}
           </p>
 
           {/* Address */}
           <p className="flex gap-2 2xl:gap-[0.5vw] text-[1rem] 2xl:text-[1.2vw] w-full md:w-[80%]">
             <IconRegistry.DashboardLocationIcon customSize="w-[1.8rem] 2xl:w-[2.1vw]" />
-            {customerdata?.orderItems[0].vendorId.address || "N/A"}
+            {vendor?.customerAddress || "N/A"}
           </p>
         </div>
 
@@ -78,17 +74,13 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
           <h2 className="text-center font-light text-[1rem] 2xl:text-[1.1vw]">
             Order Date:{" "}
             <span className="font-semibold">
-              Placed on:{" "}
-              {formatDateTime(
-                customerdata?.orderItems[0].vendorId.created_at,
-                "date"
-              ) || "N/A"}
+              Placed on: {formatDateTime(vendor?.created_at, "date") || "N/A"}
             </span>
           </h2>
 
           {/* Price */}
           <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">
-            AED {customerdata?.orderItems[0].price || "N/A"}
+            AED {vendor?.totalAmount || "N/A"}
           </p>
           <p className="font-light text-[1rem] 2xl:text-[1.1vw]">
             Total Amount

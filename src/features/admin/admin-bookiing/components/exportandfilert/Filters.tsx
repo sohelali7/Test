@@ -40,7 +40,7 @@ export function Filters({
         <select
           value={filters.status}
           onChange={(e) => filterStatus(e.target.value)}
-          className="border p-2 rounded"
+          className="border border-gray-300 px-2 py-[0.9rem] rounded-md"
         >
           <option value="">All Status</option>
           <option value="PENDING">Pending</option>

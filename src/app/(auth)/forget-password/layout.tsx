@@ -18,8 +18,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Stock Market",
-  description: "This is carpet market web app",
+  title: "Asrae",
+  description: "This is asrae market web app",
 };
 
 export default function RootLayout({

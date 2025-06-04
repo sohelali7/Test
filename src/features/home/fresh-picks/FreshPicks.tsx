@@ -18,7 +18,7 @@ export function FreshPicks() {
   const router = useRouter();
   // Fetch fresh picks data using a query hook
   const { isError, isLoading, data } = useFreshPicksQuery();
-  console.log("useFreshPicksQuery", data);
+  console.log("useFreshPicksQuery:::", data);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   if (!shouldRenderFallback) {

@@ -2,7 +2,7 @@ import { VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
 import {
-  TGetBookingByIdResponseData,
+  TAdminGetBookingDetailsResponseData,
   useUpdateBookingStatusMutation,
 } from "@/services";
 import { BiChevronDown } from "react-icons/bi";
@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 
 //interface for booking prop data
 interface IBookingDetailsProps {
-  data: TGetBookingByIdResponseData;
+  data: TAdminGetBookingDetailsResponseData;
   VendorMyBookingByIdRefetch: () => void;
 }
 

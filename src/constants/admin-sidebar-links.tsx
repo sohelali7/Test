@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
 import { IconRegistry } from "./icons-registry";
+import { ReactNode } from "react";
 
 // sidebar constant data interface
 interface ISidebarLink {

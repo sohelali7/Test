@@ -25,8 +25,8 @@ export type TCategory = {
 export interface ICategoryResponse {
   status: boolean;
   message: string;
- 
-data: TCategory[];
+
+  data: TCategory[];
 }
 
 export type TSubCategory = {
@@ -471,12 +471,6 @@ export interface IProductManagementListResponse {
   data: IProductManagementListResponseData[];
 }
 
-export interface Subservice {
-  id: string;
-  name: string;
-  image: string;
-}
-
 export interface Package {
   id: string;
   name: string;
@@ -563,7 +557,6 @@ export interface ICreateServicesPayload {
   }[]; // ✅ Add this line
 }
 
-
 export interface ICreateVendorProductResponseData {
   orderNumber: string;
   totalAmount: number;
@@ -632,13 +625,14 @@ export interface ILoginUserResponse {
   status: string;
   access_token: string;
   refresh_token: string;
+  user: TUserProfileResponseData;
 }
 /**
  * This LoginUser API response of all the IProduct on the platform
  */
 export interface ILoginUserResponseData {
   data: ILoginUserResponse;
-  profileData: TUserProfileResponseData;
+  // profileData: TUserProfileResponseData;
 }
 
 export type TVendorInventoryResponseData = {
@@ -1422,6 +1416,7 @@ export type TgetOrderDetailResponseData = {
   updated_at: string;
   orderNumber: string;
   totalAmount: number;
+  subtotal: number;
   orderStatus: string;
   paymentMethod: string;
   deliveryMethod: string;
@@ -1531,8 +1526,44 @@ export interface IDashboardCountResponse {
 /**
  * This API response of all the recent order on the platform
  */
+
+export interface TAdminGetBookingDetailsResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  orderId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  customerAddress: string;
+  serviceName: string;
+  orderDate: string;
+  status: string;
+  totalAmount: string;
+  arrivalTime: string;
+  serviceTime: string;
+  subtotal: string;
+  numberOfBedrooms: number;
+  numberOfBathrooms: number;
+  frequency: string;
+  paymentMethod: string;
+  note: string;
+  customerZipcode: string;
+  addservice: AddService;
+  subservices: Subservice[];
+  packages: Package[];
+  orderNumber: string;
+  orderStatus: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string;
+  deliveredAt: string;
+  customerId: IUserdetails;
+  orderItems: IOrderItem[];
+}
+
 export type TVendorgetOrderHistroyDetailResponseData = {
-  subtotal?: ReactNode;
+  subtotal: number;
   id: string;
   created_at: string;
   updated_at: string;
@@ -1548,14 +1579,47 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   customerId: IUserdetails;
   orderItems: IOrderItem[];
 };
+export interface AddService {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  serviceName: string;
+  addServiceId: string;
+  subCategory: boolean;
+  imageUrl: string;
+  status: string;
+  vendorId: string | null;
+  isDeleted: boolean;
+  vendor: string;
+}
+
+export interface Package {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  description: string;
+  rating: number;
+  duration: string;
+  price: string;
+  priceType: string;
+  image: string;
+  isDeleted: boolean;
+}
 
 /**
  * This API response of all the get Order history Detail Response on the platform
  */
+export interface IAdmingetBookingDetailResponse {
+  status: string;
+  message: string;
+  data: TAdminGetBookingDetailsResponseData[];
+}
+
 export interface IgetOrderhistoryDetailResponse {
   status: string;
   message: string;
-  data: TgetOrderDetailResponseData;
+  data: TAdminGetBookingDetailsResponseData[];
 }
 /**
  * This API response of all the delete save card on the platform
@@ -1640,13 +1704,6 @@ export interface IUserProfileResponse {
   message: string;
   data: TUserProfileResponseData;
 }
-
-export interface IUserProfileResponse {
-  status: boolean;
-  message: string;
-  data: TUserProfileResponseData;
-}
-
 export interface IAddService {
   id: string;
   created_at: string;
@@ -1655,14 +1712,6 @@ export interface IAddService {
   subCategory: boolean;
   imageUrl: string;
   status: string;
-}
-
-export interface ISubService {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  name: string;
-  image: string;
 }
 
 export type TOrderReportBookingCountResponseData = {
@@ -1770,7 +1819,7 @@ export interface IPackage {
 export interface IGetBookingByIdResponse {
   status: string;
   message: string;
-  data: TGetBookingByIdResponseData;
+  data: TGetBookingByIdResponseData[];
 }
 
 export interface IAdminRegistrationsListResponseData {
@@ -1918,7 +1967,7 @@ export interface IVendor {
   isVendorApproved: boolean;
 }
 
-export interface IPackage {
+export interface Ipackages {
   id: string;
   created_at: string;
   updated_at: string;
@@ -1937,7 +1986,7 @@ export interface ISubservice {
   updated_at: string;
   name: string;
   image: string;
-  packages: IPackage[];
+  packages: Ipackages[];
 }
 
 export interface IServiceData {
@@ -2035,11 +2084,6 @@ export interface IPackage {
 }
 
 //interface for get booking
-export interface IGetBookingByIdResponse {
-  status: string;
-  message: string;
-  data: TGetBookingByIdResponseData;
-}
 export interface IAddVendorUserResponse {
   status: boolean;
   message: string;
@@ -2255,7 +2299,7 @@ export interface IAddToCartResponsePayload {
   userId: string;
   productId: string;
   quantity: number;
-  action: string
+  action: string;
 }
 
 export type TCartItemResponseData = {
@@ -2301,17 +2345,17 @@ export interface ICartResponse {
   message: string;
   data: ICart;
 }
-export interface ICart{
-  cart:TCart[]
+export interface ICart {
+  cart: TCart[];
 }
 
 export type TCart = {
-  id: string
+  id: string;
   productName: string;
-  price: number
-  quantity: number
-  subtotal: number
-  image:string
+  price: number;
+  quantity: number;
+  subtotal: number;
+  image: string;
 };
 
 export interface ISupportMessageResponsePayload {
@@ -2367,7 +2411,6 @@ export type TSupportMessageResponseData = {
   message: string;
 };
 
-
 export type ServicesList = {
   id: string;
   created_at: string;
@@ -2378,7 +2421,6 @@ export type ServicesList = {
   imageUrl: string;
   status: string;
   subservices: Subservice[];
-
 };
 export interface Subservice {
   id: string;
@@ -2387,6 +2429,7 @@ export interface Subservice {
   name: string;
   image: string;
   packages: Package[];
+  isDeleted: boolean;
 }
 
 export interface Package {
@@ -2401,7 +2444,7 @@ export interface Package {
   priceType: string;
   image: string;
 }
-  
+
 /**
  * This API response of all the category on the platform
  */
@@ -2416,7 +2459,6 @@ export interface IServicesListResponse {
  * This API response of all the category on the platform
  */
 
-
 export interface ICreateBookingPayload {
   customerZipcode: string;
   customerId: string;
@@ -2424,26 +2466,19 @@ export interface ICreateBookingPayload {
   customerEmail: string;
   customerPhone: string;
   customerAddress: string;
-
   serviceName: string;
   image: string;
-
   orderDate: string;
   arrivalTime: string;
   serviceTime: string;
-
   numberOfBedrooms: number;
   numberOfBathrooms: number;
   frequency: string;
-
   note?: string;
-
   status: string;
   totalAmount: number;
   subtotal: number;
-
   paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
-
   subservices: string[]; // UUIDs
   packages: string[]; // UUIDs
   addServiceId: string; // UUID
@@ -2522,7 +2557,7 @@ export interface ICreateSubCategoryResponse {
   data: ICreateSubCategoryPayload;
 }
 
-// update sub category 
+// update sub category
 
 export interface IUpdateSubCategoryPayload {
   id: string;
@@ -2544,10 +2579,9 @@ export interface IDeleteSubCategoryResponse {
   data: ICreateSubCategoryPayload;
 }
 
-//interface for update vendor and user 
+//interface for update vendor and user
 export interface IVendorUserUpdatePayload {
-  
-   fullName: string;
+  fullName: string;
   storeName: string;
   email: string;
   phoneNumber: string;

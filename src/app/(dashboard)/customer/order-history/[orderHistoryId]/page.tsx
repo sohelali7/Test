@@ -1,5 +1,6 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
 import { OrderHistoryDetails } from "@/features";
 import { useVendorOrderHistoryDetailsQuery } from "@/services";
 import { useParams } from "next/navigation";

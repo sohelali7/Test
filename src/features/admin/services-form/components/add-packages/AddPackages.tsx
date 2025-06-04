@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { FiPlus, FiMinus } from 'react-icons/fi';
-import { UploadCloud } from 'lucide-react';
-import Image from 'next/image';
-import { Button } from '@/components';
+import { useState } from "react";
+import { FiPlus, FiMinus } from "react-icons/fi";
+import { UploadCloud } from "lucide-react";
+import Image from "next/image";
+import { Button } from "@/components";
 
 export function AddPackages() {
   /** State to manage the list of packages, each with an id and optional image */
@@ -17,10 +17,9 @@ export function AddPackages() {
 
   /** Function to remove a package by its id */
   const removePackage = (id: number) => {
-    setPackages(packages.filter(pkg => pkg.id !== id));
+    setPackages(packages.filter((pkg) => pkg.id !== id));
   };
 
-  
   // const handleImageChange = (event, id) => {
   //   const file = event.target.files[0];
   //   setPackages(packages.map(pkg => (pkg.id === id ? { ...pkg, image: file } : pkg)));
@@ -86,7 +85,13 @@ export function AddPackages() {
               </div>
               {/* Upload Button */}
               <div>
-                <Button customeclass='' title='Upload' variant='purple' widthClass='2xl:w-[10vw] w-[8rem]' heightClass='2xl:h-[3vw] h-[3rem]' />
+                <Button
+                  customeclass=""
+                  title="Upload"
+                  variant="purple"
+                  widthClass="2xl:w-[10vw] w-[8rem]"
+                  heightClass="2xl:h-[3vw] h-[3rem]"
+                />
               </div>
             </div>
           </div>
@@ -94,14 +99,23 @@ export function AddPackages() {
           {/* Package Details Form */}
           <div className="mb-4">
             <label className="block text-gray-600 mb-1">Service</label>
-            <input type="text" className="w-full border rounded-lg px-3 py-2" placeholder="Service Name" />
+            <input
+              type="text"
+              className="w-full border rounded-lg px-3 py-2"
+              placeholder="Service Name"
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-4 mb-4">
             {/* Cost Field (Read-Only) */}
             <div>
               <label className="block text-gray-600 mb-1">Cost</label>
-              <input type="text" className="w-full border rounded-lg px-3 py-2" value="$0" readOnly />
+              <input
+                type="text"
+                className="w-full border rounded-lg px-3 py-2"
+                value="$0"
+                readOnly
+              />
             </div>
             {/* Duration Dropdown */}
             <div>
@@ -114,8 +128,13 @@ export function AddPackages() {
 
           {/* Service Description Field */}
           <div>
-            <label className="block text-gray-600 mb-1">Service Description</label>
-            <textarea className="w-full border rounded-lg px-3 py-2" placeholder="Details"></textarea>
+            <label className="block text-gray-600 mb-1">
+              Service Description
+            </label>
+            <textarea
+              className="w-full border rounded-lg px-3 py-2"
+              placeholder="Details"
+            ></textarea>
           </div>
         </div>
       ))}

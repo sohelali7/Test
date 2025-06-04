@@ -1,17 +1,16 @@
-'use client';
+"use client";
 
 import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
-import {useVendorGetAccountQuery} from "@/services";
+import { useVendorGetAccountQuery } from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import { FaCamera } from "react-icons/fa";
 
-
 /**
  * AccountDetails Component
- * 
+ *
  * This component displays and allows the user to update their account details.
  * It fetches account information using `useVendorGetAccountQuery` and updates it using `useUpdateVendorAccountMutation`.
  *
@@ -24,7 +23,7 @@ export function AccountDetails() {
   const { isPending, onUpdateAccount } = useUpdateVendorAccountMutation({
     onSuccessCallback: (data) => {
       console.log("Account updated successfully:", data);
-      
+
       alert("Account updated successfully!");
     },
     onErrorCallback: (error) => {
@@ -37,7 +36,9 @@ export function AccountDetails() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
-  const [profileImage, setProfileImage] = useState<string | StaticImageData>("");
+  const [profileImage, setProfileImage] = useState<string | StaticImageData>(
+    ""
+  );
 
   // Populate form fields with fetched data
   useEffect(() => {
@@ -45,19 +46,17 @@ export function AccountDetails() {
       setName(data.name || "");
       setEmail(data.email || "");
       setAddress(data.address || "");
-    setProfileImage(data?.profileImage|| ImageRegistry.profile);
-
+      setProfileImage(data?.profileImage || ImageRegistry.profile);
     }
   }, [data]);
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-  const file = event.target.files?.[0];
-  if (file) {
-    const imageUrl = URL.createObjectURL(file);
-    setProfileImage(imageUrl);
-  }
-};
-
+    const file = event.target.files?.[0];
+    if (file) {
+      const imageUrl = URL.createObjectURL(file);
+      setProfileImage(imageUrl);
+    }
+  };
 
   const handleUpdateClick = () => {
     if (!name || !email || !address) {
@@ -83,37 +82,77 @@ export function AccountDetails() {
         disabled={isPending}
       />
       <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[2vw]">
-        <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">General Information</h2>
+        <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
+          General Information
+        </h2>
 
         <div className="flex flex-col items-center mb-4 relative">
           <div className="w-[6rem] h-[6rem] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
-            <Image src={profileImage} alt="Profile" width={100} height={100} className="w-full h-full object-contain rounded-full" />
+            <Image
+              src={profileImage}
+              alt="Profile"
+              width={100}
+              height={100}
+              className="w-full h-full object-contain rounded-full"
+            />
             <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer">
               <FaCamera size={25} className="text-purple-500" />
-              <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageChange}
+              />
             </label>
           </div>
         </div>
 
         <div>
           <label className="block text-gray-600">Full Name</label>
-          <InputField type="text" value={name} onChange={(e) => setName(e.target.value)} name="fullName" className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Enter your full name" required />
+          <InputField
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            name="fullName"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+            placeholder="Enter your full name"
+            required
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-gray-600">Email</label>
-            <InputField type="email" value={email} onChange={(e) => setEmail(e.target.value)} name="email" className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Enter your email" required />
+            <InputField
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              name="email"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+              placeholder="Enter your email"
+              required
+            />
           </div>
           <div>
             <label className="block text-gray-600">Mobile</label>
-            <Dropdown options={["+1", "+44", "+91", "+81"]} onSelect={(value) => console.log(value)} placeholder="Select country code" />
+            <Dropdown
+              options={["+1", "+44", "+91", "+81"]}
+              onSelect={(value) => console.log(value)}
+              placeholder="Select country code"
+            />
           </div>
         </div>
 
         <div>
           <label className="block text-gray-600">Address</label>
-          <textarea name="Address" value={address} onChange={(e) => setAddress(e.target.value)} className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Enter your address" required />
+          <textarea
+            name="Address"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+            placeholder="Enter your address"
+            required
+          />
         </div>
       </div>
     </div>

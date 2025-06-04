@@ -4,14 +4,15 @@ import { Footer, Header, SupportDesk } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
 import { Categories } from "@/components/categories";
-
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const montserrat = Inter({
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "asrae",
-  description: "This is asrae web app",
+  title: "Asrae",
+  description: "This is asrae market web app",
 };
 
 export default function RootLayout({
@@ -26,6 +27,7 @@ export default function RootLayout({
           <Header />
           <Categories />
           {children}
+          <ToastContainer />
           <SupportDesk />
           <Footer />
         </body>

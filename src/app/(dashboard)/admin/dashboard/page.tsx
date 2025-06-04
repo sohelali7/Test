@@ -1,5 +1,6 @@
 // Importing the AdminDashBoard component from the features folder
-
+"use client";
+// export const dynamic = 'force-dynamic';
 import { AdminDashBoard } from "@/features/admin";
 
 

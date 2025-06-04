@@ -1,12 +1,12 @@
 /**
  * OrderHistoryDetails Component
- * 
+ *
  * This component displays the order history details including order items,
  * billing and shipping addresses, order date, progress status, and total payment breakdown.
  *
  * @param {Object} props - Component props
  * @param {TgetOrderDetailResponseData} props.data - Order details data containing customer and order information
- * 
+ *
  * @returns {JSX.Element} - A component rendering order history details
  */
 
@@ -71,7 +71,7 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
               email={data.customerId.email}
               phone={data.customerId.phoneNumber}
             />
-            <div className="md:border-r"/>
+            <div className="md:border-r" />
             <AddressCard
               title={"Shipping Address"}
               name={data?.customerId?.name}

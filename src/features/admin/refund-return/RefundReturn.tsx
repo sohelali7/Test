@@ -8,17 +8,23 @@ import {
   VendorTablePagination,
 } from "@/components";
 import { useAdminRefundQuery } from "@/services";
-
+import * as XLSX from "xlsx";
 // Component: Displays recent orders in a table format
 
 export const RefundReturn = () => {
-  const { isError, isLoading, data, } = useAdminRefundQuery();
+  const { isError, isLoading, data } = useAdminRefundQuery();
   const refundData = data || [];
   const hasNoData = !refundData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   // State for filtering table data
-  const [filters, setFilters] = useState({ search: "" });
+  const [filters, setFilters] = useState({
+    search: "",
+    customer: "",
+    id: "",
+    status: "",
+    name: "",
+  });
 
   // State for pagination
   const [page, setPage] = useState(1);
@@ -60,16 +66,19 @@ export const RefundReturn = () => {
     }));
   };
 
-  // Function: Exports filtered data as JSON
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
+
+  // Export to Excel
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredServices, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
@@ -101,6 +110,7 @@ export const RefundReturn = () => {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
 
         {/* Table Component */}

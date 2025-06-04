@@ -176,7 +176,7 @@ export function Header() {
         >
           {/* userIcon*/}
           <div
-            className="flex justify-center items-center p-[0.5rem] mb-5 border rounded-md "
+            className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-5 border rounded-md "
             onClick={handleUserCondition}
           >
             {activeSession?.user?.role === "user" ? (
