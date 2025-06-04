@@ -32,7 +32,7 @@ export function ShoppingCart() {
 
 
 
-  const { isError, isLoading, data } = useAllCartListQuery();
+  const { isError, isLoading, data,cartRefetch } = useAllCartListQuery();
   const hasNoData = !data ;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
@@ -79,7 +79,10 @@ const productData = data.cart || []
       <div className="flex flex-col lg:flex-row gap-4 mt-6">
         {/* Shopping Cart and Coupon Section */}
         <div className="flex-1">
-          <ShoppingCartProduct products={productData} />
+          <ShoppingCartProduct
+            products={productData}
+            refetchAllCart={cartRefetch}
+          />
 
           {/* ✅ Only passing applyCoupon */}
           <ProductCouponCart applyCoupon={applyCoupon} />

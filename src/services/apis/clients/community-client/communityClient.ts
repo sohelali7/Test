@@ -137,6 +137,8 @@ import {
   ICreateBookingPayload,
   IAdmingetBookingDetailResponse,
   IDeleteOrderResponse,
+  ICreateBillingPayload,
+  ICreateBillingResponseData,
 } from "./types";
 
 import {
@@ -251,6 +253,7 @@ import {
   createCategoryUrl,
   updateCategoryUrl,
   deleteOrderUrl,
+  postCreateBillingUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1933,7 +1936,7 @@ change password for user
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data?.data;
+    return response?.data.data;
   };
   public postCreateBooking = async (payload: ICreateBookingPayload) => {
     const response = await this.post<
@@ -2099,6 +2102,20 @@ change password for user
     const response = await this.del<IDeleteOrderResponse>(deleteOrderUrl(id), {
       requiresAuth: true,
     });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public postCreateBilling = async (payload: ICreateBillingPayload) => {
+    const response = await this.post<
+      ICreateBillingResponseData,
+      ICreateBillingPayload
+    >(postCreateBillingUrl(), payload, {
+      requiresAuth: false,
+    });
+
     if (!response?.success) {
       throw response?.errorData;
     }

@@ -23,7 +23,7 @@ export function Header() {
     route.push("/");
   };
 
-  const { isError, isLoading, data } = useAllCartListQuery();
+  const {isError, isLoading, data } = useAllCartListQuery();
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
@@ -197,12 +197,13 @@ export function Header() {
               customeclass=""
               onClick={handleOnClick}
             />
+            {data.cart.length>0?
             <div
               className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[3.5rem]
                2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
             >
               {data?.cart.length}
-            </div>
+            </div>:null}
             <Button
               onClick={handleNavigate}
               value={data?.cart.length}

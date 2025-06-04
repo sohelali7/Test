@@ -14,11 +14,13 @@ import { useAddToCartMutation, useAuthStore, useCartStore } from "@/services";
 import Image from "next/image";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
+import { useRouter } from "next/navigation";
 
 // Props for the MyShoppingCartProduct component
 interface CartProductsProps {
   /** List of products in the cart */
   products: TCart[];
+  refetchAllCart:()=>void
   /** Function to update the products in the cart */
 }
 
@@ -31,10 +33,11 @@ interface CartProductsProps {
  * @param {(products: TCart[]) => void} setProducts - Function to update the product list.
  *
  */
-export function ShoppingCartProduct({ products }: CartProductsProps) {
+export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsProps) {
   const { items, removeItem, updateItemQuantity } = useCartStore();
 
   const { activeSession } = useAuthStore();
+  const router = useRouter()
   /**
    * Update the quantity of a product in the cart.
    *
@@ -45,12 +48,12 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
   const handleCreateSuccess = (data: ICartItemResponse) => {
     toast.success(data.message);
     // reset(); // Reset form after success
+    refetchAllCart();
   };
 
   const handleCreateError = (error: IApiError) => {
     toast.error(error.message);
   };
-  
 
   const handleRemoveToCart = (id: string) => {
     if (activeSession?.access_token) {
@@ -69,6 +72,10 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
     }
   };
 
+  const handleOnclick = () =>{
+    router.push("/")
+  }
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -80,8 +87,6 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
       {}
     )
   );
-
-
 
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
@@ -116,8 +121,6 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
     });
   };
 
-
-
   const { onAddToCart } = useAddToCartMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
@@ -146,6 +149,7 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
           headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
           data={products}
           renderCell={(item, header) => {
+            console.log("LLLLLLLLL", item);
             switch (header) {
               case "Product":
                 return (
@@ -192,7 +196,7 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
                 return (
                   <div className="flex justify-center items-center">
                     <MdOutlineCancel
-                      onClick={() => handleRemoveToCart(item.id)}
+                      onClick={() => handleRemoveToCart(item.productId)}
                       color="gray"
                       className=" w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] "
                     />
@@ -209,6 +213,7 @@ export function ShoppingCartProduct({ products }: CartProductsProps) {
           customeclass=""
           variant="secondary"
           title="Return to Shop"
+          onClick={handleOnclick}
           heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw]"
         />
       </div>
