@@ -39,6 +39,7 @@ export function ShoppingCart() {
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;
   }
+  
 
 
   /**

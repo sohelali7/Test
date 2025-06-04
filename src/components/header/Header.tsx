@@ -19,15 +19,12 @@ export function Header() {
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const { activeSession, removeSession } = useAuthStore();
 
-  const handleNavigate = () => {
-    route.push("/shopping-cart");
-  };
   const handleNavigateHome = () => {
     route.push("/");
   };
 
   const { isError, isLoading, data } = useAllCartListQuery();
-  const hasNoData = !data ;
+  const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
@@ -38,7 +35,7 @@ export function Header() {
   };
 
   // State to track the visibility of the mobile menu
-  
+
   const handleUserCondition = () => {
     if (activeSession?.user?.role === "user") {
       removeSession();
@@ -47,7 +44,13 @@ export function Header() {
       route.push("/sign-in"); // Redirect to login
     }
   };
-
+  const handleNavigate = () => {
+    if (data.cart.length > 0) {
+      route.push("/shopping-cart");
+    } else {
+      alert("Your Cart is Empty");
+    }
+  };
   return (
     <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
       {/* Main container of the header */}

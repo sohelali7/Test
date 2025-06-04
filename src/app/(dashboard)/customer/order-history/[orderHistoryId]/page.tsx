@@ -20,7 +20,7 @@ export default function VendorUpdateOrderHistoryDetailsPage() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <p className="text-center py-10">Loading or No data available...</p>;
   }
 
   return <OrderHistoryDetails data={data} />;
