@@ -2642,6 +2642,7 @@ export interface IWishListGetResponseData {
     isFavorite: boolean;
     price: number;
     finalPrice: number;
+    status:string
 
     gallery: string[];
   };
@@ -2666,12 +2667,12 @@ export interface ICreateBillingPayload {
     phone: string;
     addressLine1: string;
     addressLine2?: string;
-    city: string;
+    // city: string;
     state: string;
     postalCode: string;
     country: string;
   };
-  message: string;
+  // message: string;
   orderNote: string;
 }
 
