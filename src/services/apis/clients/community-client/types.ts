@@ -899,7 +899,7 @@ export type TMyBookingListResponseData = {
   customerName: string;
   serviceName: string;
   orderDate: string;
-  status: string;
+  status: "Accepted" | "Rejected" | "Pending" | string;
   totalAmount: number;
 };
 
@@ -1612,7 +1612,7 @@ export interface Package {
 export interface IAdmingetBookingDetailResponse {
   status: string;
   message: string;
-  data: TAdminGetBookingDetailsResponseData[];
+  data: TAdminGetBookingDetailsResponseData;
 }
 
 export interface IgetOrderhistoryDetailResponse {
@@ -2629,4 +2629,24 @@ export interface IVendorUserUpdateApiResponse {
   status: string; // "success" or "error"
   message: string;
   data: IVendorUserUpdateData;
+}
+export interface IUpdateOrderVendorPayload {
+  orderId: string;
+  vendorId: string;
+}
+
+export interface IUpdateOrderVendorResponse {
+  message: string;
+  success: true;
+  data: IUpdateOrderVendorPayload;
+}
+export interface IUpdateVendorPayload {
+  bookingId: string;
+  vendorId: string;
+}
+
+export interface IUpdateVendorResponse {
+  message: string;
+  success: true;
+  data: IUpdateVendorPayload;
 }

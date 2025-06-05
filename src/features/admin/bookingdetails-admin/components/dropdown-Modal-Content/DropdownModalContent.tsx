@@ -1,13 +1,17 @@
 import { Button, Dropdown } from "@/components";
 import {
+  IUpdateVendorResponse,
   TAdminVendorListResponseData,
   useAdminVendorListQuery,
+  useUpdateVendorMutation,
 } from "@/services";
+import { IApiError } from "@/utils";
 import { useState } from "react";
-// Make sure this path is correct
+import { toast } from "react-toastify";
 
 interface DropdownModalContentProps {
   selected: string;
+  bookingId: string;
   onChange: (value: string) => void;
   onCancel: () => void;
   onConfirm: () => void;
@@ -16,32 +20,59 @@ interface DropdownModalContentProps {
 export function DropdownModalContent({
   onChange,
   onCancel,
-  onConfirm,
+  bookingId,
 }: DropdownModalContentProps) {
-  const [selectedStaff, setSelectedStaff] = useState<string | null>(null);
+  const [selectedStaff, setSelectedStaff] = useState<string | null>(null); // name
+  const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null); // id
 
-  //  API Call to get vendor list
   const { isError, isLoading, data } = useAdminVendorListQuery();
-
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  //  Prepare dropdown data
+  const handleUpdateSuccess = (data: IUpdateVendorResponse) => {
+    toast.success(data.message);
+  };
+
+  const handleUpdateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { onUpdateVendor } = useUpdateVendorMutation({
+    onSuccessCallback: handleUpdateSuccess,
+    onErrorCallback: handleUpdateError,
+  });
+
+  // Prepare dropdown name list
   const vendorNames: string[] =
     data?.map((vendor: TAdminVendorListResponseData) => vendor.name) || [];
+
+  //  Final confirm click with vendor ID
+  const onConfirme = () => {
+    if (!selectedStaffId) return;
+
+    const payload = {
+      bookingId,
+      vendorId: selectedStaffId, // send ID not name
+    };
+    onUpdateVendor(payload); // Send payload with ID
+  };
+
+  const selectedVendor = data?.find(
+    (vendor: TAdminVendorListResponseData) => vendor.name === selectedStaff
+  );
+  setSelectedStaffId(selectedVendor?.id || null); // Save ID separately
 
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
-
   return (
     <div className="space-y-4">
       <Dropdown
         options={vendorNames}
         placeholder="Select Staff"
         onSelect={(value) => {
-          setSelectedStaff(value); // Local state set
-          onChange(value); // Parent ko inform karo
+          setSelectedStaff(value); // Save selected name
+          onChange(value); // Parent notify (not removed as per your request)
         }}
       />
 
@@ -57,7 +88,7 @@ export function DropdownModalContent({
         <Button
           variant="purple"
           title="Assign"
-          onClick={onConfirm}
+          onClick={onConfirme}
           widthClass="w-[8rem]"
           customeclass="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
           disabled={!selectedStaff}

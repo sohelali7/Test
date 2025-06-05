@@ -29,7 +29,10 @@ export function ServiceCheckout() {
   } = useFetchServiceDetailsQuery(serviceId ?? "");
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
+ 
+  if (shouldRenderFallback) {
+    return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
+  }
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">

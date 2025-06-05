@@ -131,11 +131,6 @@ export function AdminOrderManagement() {
   const shouldRenderFallback =
     isSelectedLoading || isSelectedError || hasNoData;
 
-  // Show loading or no data message
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
   return (
     <div className="bg-white rounded-lg shadow-md p-5 mt-5">
       {/* Heading */}
@@ -162,11 +157,13 @@ export function AdminOrderManagement() {
             paginatedProducts as TVendorOrderListResponseData[]
           }
           RefetchGetOrder={RefetchGetOrder}
+          shouldRenderFallback={shouldRenderFallback}
         />
       ) : (
         <BookingTable
           paginatedProducts={paginatedProducts as TMyBookingListResponseData[]}
           AdminCustomerListRefetch={RefetchMyBooking}
+          shouldRenderFallback={shouldRenderFallback}
         />
       )}
 

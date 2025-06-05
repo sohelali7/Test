@@ -15,9 +15,11 @@ interface CustomerDetailsProps {
 export const CustomerDetails = ({ data }: CustomerDetailsProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedStaff, setSelectedStaff] = useState("");
+  const [bookingId, setBookingID] = useState("");
 
-  const handleAssignClick = () => {
+  const handleAssignClick = (id: string) => {
     setIsModalOpen(true);
+    setBookingID(id);
   };
 
   const handleCancel = () => {
@@ -26,13 +28,10 @@ export const CustomerDetails = ({ data }: CustomerDetailsProps) => {
   };
 
   const handleAssign = () => {
-    console.log("Assigned to:", selectedStaff);
     setIsModalOpen(false);
   };
 
   if (!data) return <div>No customer details available</div>;
-
-  console.log("vendor", data);
 
   const orderItem = data;
   const vendor = orderItem;
@@ -89,7 +88,7 @@ export const CustomerDetails = ({ data }: CustomerDetailsProps) => {
           {/* Assign Order Button */}
           <div>
             <button
-              onClick={handleAssignClick}
+              onClick={() => handleAssignClick(vendor?.id)}
               className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
             >
               <span className="p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
@@ -110,6 +109,7 @@ export const CustomerDetails = ({ data }: CustomerDetailsProps) => {
         title="Assign Order"
       >
         <DropdownModalContent
+          bookingId={bookingId}
           selected={selectedStaff}
           onChange={setSelectedStaff}
           onCancel={handleCancel}

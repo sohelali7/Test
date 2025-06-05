@@ -58,10 +58,12 @@ export function OrderSummary({ data, products, address, billing }: Props) {
     toast.error(error.message);
   };
 
-  const { onCreateBooking } = useCreateAddBookingMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
+  const { isPending: isLoading, onCreateBooking } = useCreateAddBookingMutation(
+    {
+      onSuccessCallback: handleCreateSuccess,
+      onErrorCallback: handleCreateError,
+    }
+  );
 
   const handleSubmit = async () => {
     const payload: ICreateBookingPayload = {
@@ -193,6 +195,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
         title="Check Out"
         widthClass="w-[100%] "
         onClick={() => handleSubmit()}
+        disabled={isLoading}
         leftIcon={
           <RiShoppingBag3Fill
             size={20}

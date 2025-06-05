@@ -11,17 +11,20 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { IoEyeOutline } from "react-icons/io5";
 import { formatDate } from "@/services/apis/helpers";
+import { FaUserPlus } from "react-icons/fa";
 
 // Define prop types for the BookingTable component
 interface TableProps {
   paginatedProducts: TMyBookingListResponseData[]; // List of bookings to display
   AdminCustomerListRefetch: () => void; // Refetch function to refresh table data
+  shouldRenderFallback: boolean;
 }
 
 // BookingTable component definition
 export function BookingTable({
   paginatedProducts,
   AdminCustomerListRefetch,
+  shouldRenderFallback,
 }: TableProps) {
   const route = useRouter(); // Hook for navigation
 
@@ -78,6 +81,11 @@ export function BookingTable({
       data={paginatedProducts}
       // Define how each cell should be rendered based on header
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "Order Id":
             return item?.orderId;
@@ -95,7 +103,9 @@ export function BookingTable({
                     ? "text-green-500"
                     : item?.status === "Rejected"
                     ? "text-red-500"
-                    : "text-yellow-500"
+                    : item?.status === "Pending"
+                    ? "text-yellow-500"
+                    : "text-gray-400 "
                 }
               >
                 {item?.status}
@@ -118,6 +128,14 @@ export function BookingTable({
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
+                {item?.status === "Rejected" ? (
+                  <button
+                    disabled={productDelete} // Disable while deleting
+                    // onClick={() => handleDeleteProduct(item?.id)}
+                  >
+                    <FaUserPlus className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  </button>
+                ) : null}
               </div>
             );
         }

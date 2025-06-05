@@ -8,8 +8,7 @@ import {
   ProductTotalPayment,
 } from "./cart-components";
 // import { initialProducts, Product } from "@/constants";
-import {  useAllCartListQuery,} from "@/services";
-
+import { useAllCartListQuery } from "@/services";
 
 /**
  * ShoppingCart component manages the shopping cart functionality, including:
@@ -22,7 +21,7 @@ import {  useAllCartListQuery,} from "@/services";
 export function ShoppingCart() {
   // const {
   //   items,
- 
+
   //   // updateItemQuantity.
   // } = useCartStore();
   // State to manage products in the cart
@@ -30,16 +29,13 @@ export function ShoppingCart() {
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
 
-
-
   const { isError, isLoading, data } = useAllCartListQuery();
-  const hasNoData = !data ;
+  const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;
   }
-
 
   /**
    * Handles coupon application.
@@ -59,10 +55,10 @@ export function ShoppingCart() {
     (sum, p) => sum + p.price * (p.quantity || 1),
     0
   );
-const productData = data.cart || []
+  const productData = data.cart || [];
   // Calculate total price after discount
   const total: number = subtotal - subtotal * discount;
- console.log("yyyyyy",data.cart)
+  console.log("yyyyyy", data.cart);
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}

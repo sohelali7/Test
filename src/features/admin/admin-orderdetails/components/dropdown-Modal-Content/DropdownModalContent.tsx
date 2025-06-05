@@ -1,60 +1,85 @@
 import { Button, Dropdown } from "@/components";
 import {
+  IUpdateOrderVendorResponse,
   TAdminVendorListResponseData,
   useAdminVendorListQuery,
+  useUpdateOrderVendorMutation,
 } from "@/services";
+import { IApiError } from "@/utils";
+import { useState } from "react";
+import { toast } from "react-toastify";
 
-/**
- * Props for DropdownModalContent component.
- */
 interface DropdownModalContentProps {
-  selected: string; // Currently selected vendor (passed from parent)
-  onChange: (value: string) => void; // To update selected vendor in parent
-  onCancel: () => void; // Cancel button callback
-  onConfirm: () => void; // Confirm/Assign button callback
+  selected: string;
+  onChange: (value: string) => void;
+  onCancel: () => void;
+  onConfirm: () => void;
+  orderId: string;
 }
 
-/**
- * DropdownModalContent Component
- *
- * Renders a dropdown to select vendor and buttons to cancel or confirm the selection.
- */
 export function DropdownModalContent({
-  selected,
   onChange,
   onCancel,
-  onConfirm,
+  orderId,
 }: DropdownModalContentProps) {
-  //  Fetch vendor list via API
-  const { isError, isLoading, data } = useAdminVendorListQuery();
+  const [selectedStaff, setSelectedStaff] = useState<string | null>(null); // name
+  const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null); // id
 
-  //  Check if data is available or not
+  console.log("BookingId", orderId);
+
+  const { isError, isLoading, data } = useAdminVendorListQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  //  Prepare dropdown options (just vendor names as strings)
+  const handleUpdateSuccess = (data: IUpdateOrderVendorResponse) => {
+    toast.success(data.message);
+  };
+
+  const handleUpdateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { onUpdateOrdervendor } = useUpdateOrderVendorMutation({
+    onSuccessCallback: handleUpdateSuccess,
+    onErrorCallback: handleUpdateError,
+  });
+
+  // Prepare dropdown name list
   const vendorNames: string[] =
     data?.map((vendor: TAdminVendorListResponseData) => vendor.name) || [];
 
-  //  Show loading/error/no data state
+  //  Final confirm click with vendor ID
+  const onConfirme = () => {
+    if (!selectedStaffId) return;
+
+    const payload = {
+      orderId,
+      vendorId: selectedStaffId, // send ID not name
+    };
+    onUpdateOrdervendor(payload); // Send payload with ID
+  };
+
+  const selectedVendor = data?.find(
+    (vendor: TAdminVendorListResponseData) => vendor.name === selectedStaff
+  );
+  setSelectedStaffId(selectedVendor?.id || null); // Save ID separately
+  
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
-
   return (
-    <div className="space-y-4 border-t-2 border-gray-300">
-      {/*  Dropdown for selecting vendor */}
-      <div className="pt-4">
-        <label className="text-[0.8rem] 2xl:text-[0.8vw]">Select Vendor</label>
+    <div className="space-y-4">
+      <Dropdown
+        options={vendorNames}
+        placeholder="Select Staff"
+        onSelect={(value) => {
+          setSelectedStaff(value); // Save selected name
+          onChange(value); // Parent notify (not removed as per your request)
 
-        <Dropdown
-          options={vendorNames}
-          placeholder="Select"
-          onSelect={onChange} // Directly updates parent selected value
-        />
-      </div>
+          // Find matching vendor from data and get its id
+        }}
+      />
 
-      {/*  Buttons: Cancel and Confirm */}
       <div className="flex justify-center gap-3">
         <Button
           variant="btnbackgroundpurple"
@@ -67,10 +92,10 @@ export function DropdownModalContent({
         <Button
           variant="purple"
           title="Assign"
-          onClick={onConfirm}
+          onClick={onConfirme}
           widthClass="w-[8rem]"
           customeclass="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
-          disabled={!selected} // Disable Assign if nothing is selected
+          disabled={!selectedStaff}
         />
       </div>
     </div>

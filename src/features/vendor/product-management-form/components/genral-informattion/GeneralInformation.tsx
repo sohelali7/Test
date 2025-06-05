@@ -94,7 +94,9 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
         required
       />
       {errors?.name && (
-        <p className="text-red-600 text-sm mt-1">{errors.name.message}</p>
+        <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+          {errors.name.message}
+        </p>
       )}
 
       {/* Category and Subcategory Dropdowns */}
@@ -113,7 +115,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           />
         </div>
         {errors?.category && (
-          <p className="text-red-600 text-sm mt-1">
+          <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
             {errors?.category?.message}
           </p>
         )}
@@ -131,7 +133,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           />
         </div>
         {errors?.subcategory && (
-          <p className="text-red-600 text-sm mt-1">
+          <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
             {errors?.subcategory?.message}
           </p>
         )}
@@ -146,7 +148,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             {tags.map((tag, index) => (
               <div
                 key={index}
-                className="flex items-center bg-gray-200 text-sm px-3 py-1 rounded-full"
+                className="flex items-center bg-gray-200 text-sm 2xl:text-[1vw] px-3 py-1 rounded-full"
               >
                 <span>{tag}</span>
                 <button
@@ -166,12 +168,13 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             placeholder="Type a tag and press Enter"
             className="mt-2 w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
+
+          {errors?.popularTags && (
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+              {errors?.popularTags?.message}
+            </p>
+          )}
         </div>
-        {errors?.popularTags && (
-          <p className="text-red-600 text-sm mt-1">
-            {errors?.popularTags?.message}
-          </p>
-        )}
       </div>
 
       {/* Brand and SKU Dropdowns */}
@@ -186,7 +189,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             required
           />
           {errors?.brandName && (
-            <p className="text-red-600 text-sm mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
               {errors?.brandName?.message}
             </p>
           )}
@@ -201,7 +204,9 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             required
           />
           {errors?.sku && (
-            <p className="text-red-600 text-sm mt-1">{errors?.sku?.message}</p>
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+              {errors?.sku?.message}
+            </p>
           )}
         </div>
       </div>
@@ -220,7 +225,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           required
         />
         {errors?.description && (
-          <p className="text-red-600 text-sm mt-1">
+          <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
             {errors?.description?.message}
           </p>
         )}

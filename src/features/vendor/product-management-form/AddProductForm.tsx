@@ -140,12 +140,12 @@ export function AddProductForm({
   };
 
   const handleCreateSuccess = (data: TCreateProductResponseData) => {
-    console.log("Product Created Successfully:", data);
+    toast.success(data.message);
     setFormData(initialFormValues);
   };
 
   const handleCreateError = (error: IApiError) => {
-    console.error("Error creating product:", error);
+    toast.error(error.message);
   };
 
   const { isPending: isCreating, onCreateProduct } =
@@ -193,7 +193,7 @@ export function AddProductForm({
     }
 
     // discount validation (optional, example: discount can't be negative)
-    if (formData.discount < 0) {
+    if (formData.discount) {
       setError("discount", {
         type: "manual",
         message: "Discount cannot be negative",
@@ -204,7 +204,7 @@ export function AddProductForm({
     }
 
     // tax validation (optional, example: tax can't be negative)
-    if (formData.tax < 0) {
+    if (formData.tax) {
       setError("tax", { type: "manual", message: "Tax cannot be negative" });
       isValid = false;
     } else {
@@ -264,7 +264,7 @@ export function AddProductForm({
     }
 
     // shippingCharges validation
-    if (formData.shippingCharges < 0) {
+    if (formData.shippingCharges) {
       setError("shippingCharges", {
         type: "manual",
         message: "Shipping charges cannot be negative",
@@ -535,6 +535,7 @@ export function AddProductForm({
 
         <div className="my-2">
           <PricingDiscounts
+            errors={errors}
             price={formData.price}
             tax={formData.tax}
             discount={formData.discount}
@@ -554,6 +555,7 @@ export function AddProductForm({
             variantPrices={String(formData.variantPrices)}
             formData={formData}
             handleChange={handleChange}
+            errors={errors}
           />
         </div>
 
@@ -565,11 +567,16 @@ export function AddProductForm({
             formData={formData}
             setSelectBarImage={setSelectBarImage}
             selectBarImage={selectBarImage}
+            errors={errors}
           />
         </div>
 
         <div className="my-2">
-          <DeliveryPackaging formData={formData} handleChange={handleChange} />
+          <DeliveryPackaging
+            errors={errors}
+            formData={formData}
+            handleChange={handleChange}
+          />
         </div>
       </div>
     </div>

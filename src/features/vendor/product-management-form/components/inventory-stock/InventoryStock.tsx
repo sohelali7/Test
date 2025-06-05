@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ProductFormData, useUploadImagesToS3Mutation } from "@/services";
 
 import { useRef } from "react";
+import { FieldErrors } from "react-hook-form";
 
 interface InventoryStockProps {
   handleChange: (field: string, value: string | number | boolean) => void;
@@ -13,6 +14,7 @@ interface InventoryStockProps {
   formData?: ProductFormData;
   setSelectBarImage: React.Dispatch<React.SetStateAction<string>>;
   selectBarImage: string;
+  errors?: FieldErrors<ProductFormData>;
 }
 
 export const InventoryStock: React.FC<InventoryStockProps> = ({
@@ -22,6 +24,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
   formData,
   setSelectBarImage,
   selectBarImage,
+  errors,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   // Trigger hidden file input click
@@ -74,38 +77,51 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
 
       {/* Stock Quantity & Low Stock Alert */}
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <InputField
-          name="stockQuantity"
-          label="Stock Quantity"
-          type="text"
-          value={String(stockQuantity)}
-          placeholder="0"
-          onChange={(e) => {
-            const value = e.target.value;
-            if (/^\d*$/.test(value)) {
-              handleChange("stockQuantity", value === "" ? 0 : Number(value));
-            }
-          }}
-        />
-
-        <InputField
-          name="lowStockAlert"
-          label="Low Stock Alert"
-          type="text"
-          value={String(lowStockAlert)}
-          placeholder="0"
-          onChange={(e) => {
-            const value = e.target.value;
-            if (/^\d*$/.test(value)) {
-              handleChange("lowStockAlert", value === "" ? 0 : Number(value));
-            }
-          }}
-        />
+        <div>
+          <InputField
+            name="stockQuantity"
+            label="Stock Quantity"
+            type="text"
+            value={String(stockQuantity)}
+            placeholder="0"
+            onChange={(e) => {
+              const value = e.target.value;
+              if (/^\d*$/.test(value)) {
+                handleChange("stockQuantity", value === "" ? 0 : Number(value));
+              }
+            }}
+          />
+          {errors?.stockQuantity && (
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+              {errors.stockQuantity.message}
+            </p>
+          )}
+        </div>
+        <div>
+          <InputField
+            name="lowStockAlert"
+            label="Low Stock Alert"
+            type="text"
+            value={String(lowStockAlert)}
+            placeholder="0"
+            onChange={(e) => {
+              const value = e.target.value;
+              if (/^\d*$/.test(value)) {
+                handleChange("lowStockAlert", value === "" ? 0 : Number(value));
+              }
+            }}
+          />
+          {errors?.lowStockAlert && (
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+              {errors.lowStockAlert.message}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Manage Stock & Barcode/QR Code */}
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex items-center gap-2 w-full">
+        <div>
           <InputField
             name="manageStock"
             label="Manage Stock"
@@ -114,6 +130,11 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
             value={String(formData?.manageStock ?? "")}
             onChange={(e) => handleChange("manageStock", e.target.value)}
           />
+          {errors?.manageStock && (
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+              {errors.manageStock.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -158,6 +179,11 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
                 className="w-full border placeholder:text-blue-500  border-gray-500 rounded px-3 py-2 cursor-pointer"
               />
             </div>
+          )}
+          {errors?.barcode && (
+            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+              {errors.barcode.message}
+            </p>
           )}
         </div>
       </div>

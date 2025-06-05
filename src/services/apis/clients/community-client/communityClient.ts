@@ -136,6 +136,10 @@ import {
   ICreateBookingPayload,
   IAdmingetBookingDetailResponse,
   IDeleteOrderResponse,
+  IUpdateVendorPayload,
+  IUpdateVendorResponse,
+  IUpdateOrderVendorResponse,
+  IUpdateOrderVendorPayload,
 } from "./types";
 
 import {
@@ -250,6 +254,8 @@ import {
   createCategoryUrl,
   updateCategoryUrl,
   deleteOrderUrl,
+  updateAssignVendorUrl,
+  updateAssignOrderVendorUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2101,6 +2107,37 @@ change password for user
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data;
+  };
+
+  public updateAssignVendor = async (payload: IUpdateVendorPayload) => {
+    const response = await this.put<
+      IUpdateVendorResponse,
+      IUpdateVendorPayload
+    >(updateAssignVendorUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+  public updateAssignOrderVendor = async (
+    payload: IUpdateOrderVendorPayload
+  ) => {
+    const response = await this.put<
+      IUpdateOrderVendorResponse,
+      IUpdateOrderVendorPayload
+    >(updateAssignOrderVendorUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
     return response?.data;
   };
 }
