@@ -10,7 +10,6 @@ import {
   IQuickLinkResponse,
   ISupportDeskResponse,
   IUltimateFashionResponse,
-  IWishListResponse,
   ILoginPayload,
   ICategoryResponse,
   ISubCategoryResponse,
@@ -132,6 +131,7 @@ import {
   ICreateCategoryResponse,
   IUpdateCategoryPayload,
   IUpdateCategoryResponse,
+  IWishListGetResponse,
   ICreateBookingResponseData,
   ICreateBookingPayload,
   IAdmingetBookingDetailResponse,
@@ -140,6 +140,8 @@ import {
   IUpdateVendorResponse,
   IUpdateOrderVendorResponse,
   IUpdateOrderVendorPayload,
+  ICreateBillingPayload,
+  ICreateBillingResponseData,
 } from "./types";
 
 import {
@@ -254,8 +256,9 @@ import {
   createCategoryUrl,
   updateCategoryUrl,
   deleteOrderUrl,
-  updateAssignVendorUrl,
   updateAssignOrderVendorUrl,
+  postCreateBillingUrl,
+  updateAssignBookingVendorUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -591,7 +594,7 @@ export class CommunityClient extends ApiClient {
    * This fetches the list of Wish List on the Asrae Marketplace.
    */
   public fetchWishList = async () => {
-    const response = await this.get<IWishListResponse>(fetchWishListUrl(), {
+    const response = await this.get<IWishListGetResponse>(fetchWishListUrl(), {
       requiresAuth: false,
     });
 
@@ -1938,7 +1941,7 @@ change password for user
     if (!response?.success) {
       throw response?.errorData;
     }
-    return response?.data?.data;
+    return response?.data.data;
   };
   public postCreateBooking = async (payload: ICreateBookingPayload) => {
     const response = await this.post<
@@ -2114,7 +2117,7 @@ change password for user
     const response = await this.put<
       IUpdateVendorResponse,
       IUpdateVendorPayload
-    >(updateAssignVendorUrl(), payload, {
+    >(updateAssignBookingVendorUrl(), payload, {
       requiresAuth: false,
     });
 
@@ -2131,6 +2134,20 @@ change password for user
       IUpdateOrderVendorResponse,
       IUpdateOrderVendorPayload
     >(updateAssignOrderVendorUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+  public postCreateBilling = async (payload: ICreateBillingPayload) => {
+    const response = await this.post<
+      ICreateBillingResponseData,
+      ICreateBillingPayload
+    >(postCreateBillingUrl(), payload, {
       requiresAuth: false,
     });
 

@@ -51,7 +51,6 @@ export function OrderSummary({ data, products, address, billing }: Props) {
 
   const handleCreateSuccess = (data: ICreateBookingResponseData) => {
     toast.success(data.message);
-    router.push("/thankyou");
   };
 
   const handleCreateError = (error: IApiError) => {
@@ -97,6 +96,8 @@ export function OrderSummary({ data, products, address, billing }: Props) {
     //  Directly create booking for Cash on Delivery
     if (paymentMethod === "COD") {
       onCreateBooking(payload);
+     router.push("/thankyou");
+
       clearService();
     }
     //   //  Initiate Stripe payment flow (pseudo-code below)

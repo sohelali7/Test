@@ -110,6 +110,12 @@ export * from "./PropertyIcon"
 export * from "./PetsGroomingService"
 export * from "./AutomotiveServicesIcon"
 export * from "./UploadIcon"
-
+export * from "./CallingIcon"
+export * from "./CardIcon"
+export * from "./LocationIcon"
+export * from "./MessageIcon"
+export * from "./ShopIcon"
+export * from "./ReturnProductionIcon"
+// export * from "./RightCircleIcon"
 //admin icons
 export * from "./VendorIcon"

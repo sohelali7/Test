@@ -137,6 +137,10 @@ import Painting from "../../public/images/property/painting.png";
 import Appliance from "../../public/images/property/appliance.png";
 import Renovation from "../../public/images/property/renovation.png";
 import Handyman from "../../public/images/property/handyman.png";
+import RefundDetailsimage1 from "../../public/images/shopping-cart/Refund-Details-image1.png"
+import RefundDetailsimage2 from "../../public/images/shopping-cart/Refund-Details-image2.png";
+import RefundDetailsimage3 from "../../public/images/shopping-cart/Refund-Details-image3.png";
+
 
 export const ImageRegistry = {
   Loginscreen,
@@ -265,7 +269,7 @@ export const ImageRegistry = {
 
   /////vendor//////
   Ornament,
-/////////////////Property
+  /////////////////Property
   Electrical,
   Plumbing,
   Ac,
@@ -274,4 +278,7 @@ export const ImageRegistry = {
   Appliance,
   Renovation,
   Handyman,
+  RefundDetailsimage1,
+  RefundDetailsimage2,
+  RefundDetailsimage3,
 };

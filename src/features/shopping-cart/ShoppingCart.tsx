@@ -29,13 +29,16 @@ export function ShoppingCart() {
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
 
-  const { isError, isLoading, data } = useAllCartListQuery();
-  const hasNoData = !data;
+
+
+  const { isError, isLoading, data,cartRefetch } = useAllCartListQuery();
+  const hasNoData = !data ;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading offers...</div>;
   }
+  
 
   /**
    * Handles coupon application.
@@ -74,7 +77,10 @@ export function ShoppingCart() {
       <div className="flex flex-col lg:flex-row gap-4 mt-6">
         {/* Shopping Cart and Coupon Section */}
         <div className="flex-1">
-          <ShoppingCartProduct products={productData} />
+          <ShoppingCartProduct
+            products={productData}
+            refetchAllCart={cartRefetch}
+          />
 
           {/* ✅ Only passing applyCoupon */}
           <ProductCouponCart applyCoupon={applyCoupon} />

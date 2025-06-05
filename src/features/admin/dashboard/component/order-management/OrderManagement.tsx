@@ -105,10 +105,12 @@ export function OrderManagement() {
   const orderHasNoData = !orderData;
   const shouldRenderOrderFallback =
     isOrderLoading || isOrderError || orderHasNoData;
+  console.log(shouldRenderOrderFallback);
 
   const bookingHasNoData = !bookingData;
   const shouldRenderBookingFallback =
     isBookingLoading || isBookingError || bookingHasNoData;
+  console.log(shouldRenderBookingFallback);
 
   function filterStatus(status: string): void {
     setFilters((prev) => ({

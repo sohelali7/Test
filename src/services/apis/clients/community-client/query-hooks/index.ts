@@ -121,3 +121,5 @@ export { useDeleteSubCategoryMutation } from "./useDeleteSubCategoryMutation";
 export { useCreateAddBookingMutation } from "./useCreateAddBookingMutation";
 export { useUpdateVendorMutation } from "./useUpdateVendorMutation";
 export { useUpdateOrderVendorMutation } from "./useUpdateOrderVendorMutation";
+
+export { useCheckoutCreateBillingMutation } from "./useCheckoutCreateBillingMutation";

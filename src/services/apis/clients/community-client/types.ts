@@ -374,6 +374,7 @@ export type TClothingProduct = {
   popularTags: string[];
   offer: string;
   productQuantity?: number;
+  
 };
 /**
  * This API response of all the Clothing on the platform
@@ -2351,6 +2352,7 @@ export interface ICart {
 export type TCart = {
   id: string;
   productName: string;
+  productId:string
   price: number;
   quantity: number;
   subtotal: number;
@@ -2650,3 +2652,52 @@ export interface IUpdateVendorResponse {
   success: true;
   data: IUpdateVendorPayload;
 }
+
+export interface IWishListGetResponseData {
+  id: string;
+  product: {
+    id: string;
+    name: string;
+    rating: number;
+    isFavorite: boolean;
+    price: number;
+    finalPrice: number;
+
+    gallery: string[];
+  };
+}
+
+
+export interface IWishListGetResponse {
+  status: boolean;
+  message: string;
+  data: IWishListGetResponseData[];
+}
+
+
+export interface ICreateBillingPayload {
+  customerId: string;
+  paymentMethod: "COD" | "STRIPE" | string;
+  deliveryMethod: "STANDARD" | "EXPRESS" | string;
+  billingAddress: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    addressLine1: string;
+    addressLine2?: string;
+    city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
+  message: string;
+  orderNote: string;
+}
+
+//interface for add address api response
+export type ICreateBillingResponseData = {
+  status: string;
+  message: string;
+  data: ICreateBillingPayload;
+};
