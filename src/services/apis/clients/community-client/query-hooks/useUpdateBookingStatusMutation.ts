@@ -24,7 +24,7 @@ export const useUpdateBookingStatusMutation = ({
     networkMode: "always", // Even make calls when offline
     retry: false, // For Request, do not retry failed requests.
     mutationFn: ({ id, payload }: { id: string; payload: IUpdateBookingStatusPayload }) =>
-        COMMUNITY_CLIENT.updateBookingStatus(id, payload), // ✅ Fix: Explicitly pass `id` and `payload`
+        COMMUNITY_CLIENT.updateBookingStatus(id, payload), // Fix: Explicitly pass `id` and `payload`
       onSuccess: (response) => {
       onSuccessCallback(response);
     },

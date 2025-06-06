@@ -15,14 +15,12 @@ type BillingFormInputs = {
   zipCode: number;
   email: string;
   phoneNumber: number;
-  shipToDifferentAddress: boolean;
+  shipToDifferentAddress: string;
   message: string;
   country: string;
   state: string;
   deliveryMethod: string;
   orderNote:string
-
-
 };
 interface Address {
   id: string;

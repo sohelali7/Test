@@ -132,8 +132,9 @@ export const AdminServices = () => {
         <Table
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",
-            Services: "min-w-[15rem] 2xl:min-w-[15vw]",
+            Services: "min-w-[20rem] 2xl:min-w-[20vw]",
             Category: "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Sub Services": "min-w-[10rem] 2xl:min-w-[10vw]",
             Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
             Status: "min-w-[15rem] 2xl:min-w-[15vw]",
             Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -143,6 +144,7 @@ export const AdminServices = () => {
             "Id",
             "Services",
             "Category",
+            "Sub Services",
             "Duration",
             "Status",
             "Cost",
@@ -164,14 +166,14 @@ export const AdminServices = () => {
                         width={300}
                         height={300}
                       />
-                      <span className="font-semibold">
-                        {item?.subservices[0]?.name}
-                      </span>
+                      <span>{item?.subservices[0]?.name}</span>
                     </div>
                   </div>
                 );
               case "Category":
                 return item?.serviceName;
+              case "Sub Services":
+                return item?.subservices.length;
               case "Duration":
                 return item?.subservices[0]?.packages[0]?.duration;
               case "Status":
@@ -193,7 +195,10 @@ export const AdminServices = () => {
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
-                    <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                    <IoEyeOutline
+                      className="cursor-pointer text-gray-500 
+                     w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                    />
                     <FiEdit
                       // onClick={handleNavigate}
                       className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"

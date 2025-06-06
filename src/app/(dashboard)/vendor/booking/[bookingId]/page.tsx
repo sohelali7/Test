@@ -1,7 +1,6 @@
 "use client";
 
-
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 import { BookingDetails } from "@/features";
 import { useVendorMyBookingByIdQuery } from "@/services";
 import { useParams } from "next/navigation";

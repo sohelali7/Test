@@ -5,7 +5,7 @@ import {
   useUpdateBookingStatusMutation,
 } from "@/services";
 import Link from "next/link";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { IoEyeOutline } from "react-icons/io5";
 import { RxCross2 } from "react-icons/rx";
 import { toast } from "react-toastify";
@@ -42,12 +42,11 @@ export function TableComponent({
       toast.error(err?.message);
     },
   });
-  //  const route = useRouter(); // Hook for navigation
+  const route = useRouter(); // Hook for navigation
 
-
-  // const handleNavigate = (id: string) => {
-  //   route.push(`/admin/booking/${id}`);
-  // };
+  const handleNavigate = (id: string) => {
+    route.push(`/vendor/booking/${id}`);
+  };
   return (
     <>
       <Table
@@ -58,7 +57,7 @@ export function TableComponent({
           "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
           Status: "min-w-[8rem] 2xl:min-w-[8vw]",
           Total: "min-w-[8rem] 2xl:min-w-[8vw]",
-          Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+          Action: "min-w-[10rem] 2xl:min-w-[10vw]",
         }}
         headers={[
           "Order ID",
@@ -130,7 +129,7 @@ export function TableComponent({
                 <div className="flex justify-around items-center">
                   <IoEyeOutline
                     className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] "
-                    // onClick={() => handleNavigate(item.id)}
+                    onClick={() => handleNavigate(item.id)}
                   />
                   <button
                     disabled={isPending}

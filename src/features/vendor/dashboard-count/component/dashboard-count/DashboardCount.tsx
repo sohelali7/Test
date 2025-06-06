@@ -3,9 +3,15 @@ import Image from "next/image";
 import { CoinsIcons, OngoingIcon, OrdersIcon, TotalIcons } from "@/features";
 import { DashboardCountCard } from "@/components";
 import { ReactNode } from "react";
-import { IconRegistry, ImageRegistry, recentBooking } from "@/constants";
+import { IconRegistry } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
-import { useDashboardCountQuery } from "@/services";
+import {
+  useDashboardCountQuery,
+  useUpdateBookingStatusMutation,
+  useVendorMyBookingQuery,
+} from "@/services";
+import { formatNameDate, formatTime } from "@/services/apis/helpers";
+import { toast } from "react-toastify";
 
 //interface for dashboard count data
 interface IStat {
@@ -17,6 +23,40 @@ interface IStat {
 export function DashboardCount() {
   // Fetch dashboard count
   const { data } = useDashboardCountQuery();
+
+  const {
+    isError,
+    isLoading,
+    data: bookingData,
+    RefetchMyBooking,
+  } = useVendorMyBookingQuery();
+
+  // Memoize the productData to prevent unnecessary recalculations
+  const productData = bookingData ?? [];
+
+  const hasNoData = !productData;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  const { onUpdateBookingStatus, isPending } = useUpdateBookingStatusMutation({
+    onSuccessCallback: (response) => {
+      // Show toast with response message
+      toast.success(response?.message);
+      RefetchMyBooking(); // Refresh table data after status update
+    },
+    onErrorCallback: (err) => {
+      toast.error(err?.message);
+    },
+  });
+
+  // Inside DashboardCount component, add this function:
+  const handleStatusUpdate = (status: "Accepted" | "Rejected") => {
+    const id = productData[0]?.id;
+    const payload = {
+      status,
+    };
+    // Call the mutation function to update status, if available
+    onUpdateBookingStatus({ id, payload });
+  };
 
   //data for dashboard count
   const stats: IStat[] = [
@@ -67,7 +107,9 @@ export function DashboardCount() {
       icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
   ];
-
+  if (shouldRenderFallback) {
+    return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
+  }
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {/* heading title  */}
@@ -119,10 +161,10 @@ export function DashboardCount() {
             <div className="">
               <p className="font-light text-[1rem] 2xl:text-[1vw]">
                 Booking Date:
-              </p>{" "}
+              </p>
               <p className="font-semibold text-[1rem] 2xl:text-[1vw]">
-                {" "}
-                {recentBooking.bookingDate}
+                {formatNameDate(productData[0]?.orderDate)} |{" "}
+                {formatTime(productData[0]?.arrivalTime)}
               </p>
             </div>
           </div>
@@ -135,7 +177,7 @@ export function DashboardCount() {
                     Order Id:
                   </span>
                   <p className="font-semibold text-[0.9rem] 2xl:text-[0.9vw]">
-                    {recentBooking.orderId}
+                    {productData[0]?.orderId}
                   </p>
                 </div>
 
@@ -144,7 +186,7 @@ export function DashboardCount() {
                     Customer Name:
                   </span>
                   <p className="font-semibold text-[0.9rem] 2xl:text-[0.9vw]">
-                    {recentBooking.customerName}
+                    {productData[0]?.customerName}
                   </p>
                 </div>
               </div>
@@ -152,11 +194,11 @@ export function DashboardCount() {
               <div className="flex flex-col gap-[2rem] pt-[1rem] 2xl:pt-[1vw]">
                 <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
                   <IconRegistry.DashboardCallIcon customSize="w-[1.4rem] 2xl:w-[1.4vw]" />{" "}
-                  {recentBooking.phone}
+                  {productData[0]?.customerPhone}
                 </p>
                 <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
                   <IconRegistry.DashboardLocationIcon customSize="xl:w-[3rem] w-[2rem] 2xl:w-[3vw]" />{" "}
-                  {recentBooking.address}
+                  {productData[0]?.customerAddress}
                 </p>
               </div>
             </div>
@@ -167,69 +209,88 @@ export function DashboardCount() {
               </p>
 
               <div className="bg-cardGray p-2 rounded-md flex items-center gap-[0.5rem]">
-                {" "}
                 <div className="w-[4rem] 2xl:w-[5vw]">
-                  {" "}
                   <Image
-                    src={ImageRegistry.CleaningServices}
+                    src={productData[0]?.addservice.imageUrl}
                     className="w-full h-full object-fill rounded-md"
                     alt="service image"
+                    width={200}
+                    height={100}
                   />
                 </div>
                 <p className="font-medium text-[0.9rem] 2xl:text-[1vw]">
-                  {recentBooking.service}
+                  {productData[0]?.addservice.serviceName}
                 </p>
               </div>
-              <p className="font-medium mt-2 text-[1rem] 2xl:text-[1vw] 2xl:py-[0.5vw] py-[0.5rem]">
+              {/* <p className="font-medium mt-2 text-[1rem] 2xl:text-[1vw] 2xl:py-[0.5vw] py-[0.5rem]">
                 Packages Added:
-              </p>
-              {recentBooking.packages.map((pkg, i) => (
+              </p> */}
+              {/* {productData[0].packages.map((pkg, i) => (
                 <>
                   <div
                     key={i}
                     className="bg-cardGray p-2 rounded-md flex items-center gap-[0.5rem]"
                   >
-                    {" "}
                     <div className="w-[2.5rem] 2xl:w-[3.5vw]">
-                      {" "}
                       <Image
-                        src={ImageRegistry.CleaningServices}
+                        src={pkg.image}
                         className="w-full h-full object-fill rounded-md"
                         alt="service image"
                       />
                     </div>
-                    <p className="text-[0.9rem] 2xl:text-[1vw]">{pkg}</p>
+                    <p className="text-[0.9rem] 2xl:text-[1vw]">{pkg.name}</p>
                   </div>
                 </>
-              ))}
+              ))} */}
             </div>
             {/* Booking Details */}
             <div className="flex flex-col gap-[0.8rem]">
               <p className="text-[1.1rem] 2xl:text-[1.1vw] text-purple-600 font-semibold">
-                {recentBooking.amount}
+                {productData[0]?.totalAmount}
               </p>
               <p className="text-[1rem] 2xl:text-[1vw]">Total Amount</p>
               <p>
                 <span className="font-light text-[1rem] 2xl:text-[1vw]">
                   Status:
-                </span>{" "}
+                </span>
                 <span className="text-yellow-500 text-[1rem] 2xl:text-[1vw]">
-                  {recentBooking.status}
+                  <span
+                    className={`font-semibold ${
+                      productData[0]?.status === "Accepted"
+                        ? "text-green-500"
+                        : productData[0]?.status === "Rejected"
+                        ? "text-red-500"
+                        : productData[0]?.status === "Pending"
+                        ? "text-yellow-500"
+                        : "text-gray-400"
+                    }`}
+                  >
+                    {productData[0]?.status}
+                  </span>
                 </span>
               </p>
 
               {/* Action Buttons */}
               <div className="flex flex-col gap-2 mt-4 xl:w-[60%]">
-                <button className="bg-lightRed text-white py-2 px-4 rounded inline-flex items-center gap-2">
-                  <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] rounded-md">
-                    {" "}
-                    <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />{" "}
+                {/* Reject Button */}
+                <button
+                  disabled={isPending}
+                  onClick={() => handleStatusUpdate("Rejected")}
+                  className="bg-lightRed text-white py-2 px-4 rounded inline-flex items-center gap-2"
+                >
+                  <span className="backdrop-blur-sm p-[0.3rem] rounded-md">
+                    <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Reject</span>
                 </button>
-                <button className="bg-limeGreen text-white py-2  px-4  rounded inline-flex items-center gap-2">
-                  <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] rounded-md">
-                    {" "}
+
+                {/* Accept Button */}
+                <button
+                  disabled={isPending}
+                  onClick={() => handleStatusUpdate("Accepted")}
+                  className="bg-limeGreen text-white py-2  px-4  rounded inline-flex items-center gap-2"
+                >
+                  <span className="backdrop-blur-sm p-[0.3rem] rounded-md">
                     <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>
