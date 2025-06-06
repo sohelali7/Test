@@ -41,7 +41,7 @@ export function StepThird({ onPrev }: StepThreeProps) {
   const handleSuccessCallback = (data: ICommonApiResponse) => {
     toast.success(data?.message || "Password reset successfully");
     setTimeout(() => {
-      router.push("/");
+      router.push("/sign-in");
     }, 1000);
     removeEmail();
   };

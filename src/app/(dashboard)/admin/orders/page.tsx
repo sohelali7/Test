@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = 'force-dynamic';
 import { AdminOrderManagement } from "@/features/admin";
 /**
  * Page component for order management.

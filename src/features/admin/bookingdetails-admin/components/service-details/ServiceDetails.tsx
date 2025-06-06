@@ -2,6 +2,7 @@
 import { Table } from "@/components";
 // import { vendorServiceData } from "@/constants";
 import { TAdminGetBookingDetailsResponseData } from "@/services";
+import { formatDate } from "@/services/apis/helpers";
 import Image from "next/image";
 import { IoIosArrowForward } from "react-icons/io";
 
@@ -67,7 +68,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
                   </div>
                 );
               case "Date":
-                return item?.orderDate;
+                return formatDate(item?.orderDate);
               case "Arrival Time":
                 return item?.arrivalTime;
               case "Service Time":

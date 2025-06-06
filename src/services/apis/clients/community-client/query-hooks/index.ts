@@ -94,7 +94,6 @@ export { useAdminAddUserbyIdQuery } from "./useAdminAddUserbyIdQuery";
 export { useDeleteProductsMutation } from "./useDeleteProductsMutation";
 export { useUpdateVendorProductsMutation } from "./useUpdateVendorProductsMutation";
 
-
 export { useVendorProductdetailsbyIdQuery } from "./useVendorProductdetailsbyIdQuery";
 
 export { useAddToCartMutation } from "./useAddToCartMutation";
@@ -108,16 +107,19 @@ export { useGetAllSupportMessageQuery } from "./useGetAllSupportMessageQuery";
 export { useAdminGetAllServicesQuery } from "./useAdminGetAllServicesQuery";
 export { useUploadImagesToS3Mutation } from "./useUploadImagesToS3Mutation";
 
-
 // hooks for category
 export { useAllCategoryQuery } from "./useAllCategoryQuery";
-export {useCreateCategoryMutation} from "./useCreateCategoryMutation";
-export {useCategoryDetailQuery} from "./useCategoryDetailsQuery";
-export {useUpdateCategoryMutation} from "./useUpdateCategoryMutation";
-export {useDeleteCategoryMutation} from "./useDeleteCategoryMutation";
+export { useCreateCategoryMutation } from "./useCreateCategoryMutation";
+export { useCategoryDetailQuery } from "./useCategoryDetailsQuery";
+export { useUpdateCategoryMutation } from "./useUpdateCategoryMutation";
+export { useDeleteCategoryMutation } from "./useDeleteCategoryMutation";
 
 // hooks for sub category
-export {useCreateSubCategoryMutation} from './useCreateSubCategoryMutation';
-export {useUpdateSubCategoryMutation} from "./useUpdateSubCategoryMutation";
-export {useDeleteSubCategoryMutation} from "./useDeleteSubCategoryMutation"
+export { useCreateSubCategoryMutation } from "./useCreateSubCategoryMutation";
+export { useUpdateSubCategoryMutation } from "./useUpdateSubCategoryMutation";
+export { useDeleteSubCategoryMutation } from "./useDeleteSubCategoryMutation";
 export { useCreateAddBookingMutation } from "./useCreateAddBookingMutation";
+export { useUpdateVendorMutation } from "./useUpdateVendorMutation";
+export { useUpdateOrderVendorMutation } from "./useUpdateOrderVendorMutation";
+
+export { useCheckoutCreateBillingMutation } from "./useCheckoutCreateBillingMutation";

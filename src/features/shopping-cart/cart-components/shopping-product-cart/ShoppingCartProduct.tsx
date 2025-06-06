@@ -6,17 +6,22 @@ import { MdOutlineCancel } from "react-icons/md";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
 import { Button, Table } from "@/components";
-import { TCart } from "@/services/apis/clients/community-client/types";
-import { useCartStore } from "@/services";
+import {
+  ICartItemResponse,
+  TCart,
+} from "@/services/apis/clients/community-client/types";
+import { useAddToCartMutation, useAuthStore, useCartStore } from "@/services";
 import Image from "next/image";
-
+import { toast } from "react-toastify";
+import { IApiError } from "@/utils";
+import { useRouter } from "next/navigation";
 
 // Props for the MyShoppingCartProduct component
 interface CartProductsProps {
   /** List of products in the cart */
   products: TCart[];
+  refetchAllCart:()=>void
   /** Function to update the products in the cart */
- 
 }
 
 /**
@@ -28,11 +33,11 @@ interface CartProductsProps {
  * @param {(products: TCart[]) => void} setProducts - Function to update the product list.
  *
  */
-export function ShoppingCartProduct({
-  products,
- 
-}: CartProductsProps) {
-  const { items,removeItem, updateItemQuantity } = useCartStore();
+export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsProps) {
+  const { items, removeItem, updateItemQuantity } = useCartStore();
+
+  const { activeSession } = useAuthStore();
+  const router = useRouter()
   /**
    * Update the quantity of a product in the cart.
    *
@@ -40,7 +45,38 @@ export function ShoppingCartProduct({
    * @param {number} change - The change in quantity (positive or negative).
    */
 
-  const [,setQuantities] = useState<{
+  const handleCreateSuccess = (data: ICartItemResponse) => {
+    toast.success(data.message);
+    // reset(); // Reset form after success
+    refetchAllCart();
+  };
+
+  const handleCreateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const handleRemoveToCart = (id: string) => {
+    if (activeSession?.access_token) {
+      const payload = {
+        userId: activeSession.user?.id || "",
+        productId: id || "",
+        quantity: 1,
+        action: "remove",
+      };
+      console.log("Removing product payload:", payload);
+      onAddToCart(payload);
+    } else {
+      // Redirect to login if needed
+      alert("Please log in to add items to your cart.");
+      // router.push("/sign-in");
+    }
+  };
+
+  const handleOnclick = () =>{
+    router.push("/")
+  }
+
+  const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
     items?.reduce(
@@ -51,7 +87,7 @@ export function ShoppingCartProduct({
       {}
     )
   );
-  
+
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
       const currentQuantity = prevState[itemId]?.productQuantity || 0;
@@ -64,7 +100,7 @@ export function ShoppingCartProduct({
       };
     });
   };
-console.log("tttttttttt",products)
+
   const handleDecrement = (itemId: string) => {
     setQuantities((prevState) => {
       const currentQuantity = prevState[itemId]?.productQuantity || 0;
@@ -84,15 +120,20 @@ console.log("tttttttttt",products)
       };
     });
   };
+
+  const { onAddToCart } = useAddToCartMutation({
+    onSuccessCallback: handleCreateSuccess,
+    onErrorCallback: handleCreateError,
+  });
   /**
    * Remove a product from the cart.
    *
    * @param {string} id - The id of the product to remove.
    */
-  const removeProduct = (id: string) => {
-    removeItem(id);
-    console.log(products.filter((product) => product.id !== id));
-  };
+  // const removeProduct = (id: string) => {
+  //   removeItem(id);
+  //   console.log(products.filter((product) => product.id !== id));
+  // };
 
   return (
     <div>
@@ -108,6 +149,7 @@ console.log("tttttttttt",products)
           headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
           data={products}
           renderCell={(item, header) => {
+            console.log("LLLLLLLLL", item);
             switch (header) {
               case "Product":
                 return (
@@ -149,12 +191,12 @@ console.log("tttttttttt",products)
                   </div>
                 );
               case "Subtotal":
-                return `AED ${(item.price * (item.quantity))}`;
+                return `AED ${item.price * item.quantity}`;
               case "Action":
                 return (
                   <div className="flex justify-center items-center">
                     <MdOutlineCancel
-                      onClick={() => removeProduct(item.id)}
+                      onClick={() => handleRemoveToCart(item.productId)}
                       color="gray"
                       className=" w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] "
                     />
@@ -171,6 +213,7 @@ console.log("tttttttttt",products)
           customeclass=""
           variant="secondary"
           title="Return to Shop"
+          onClick={handleOnclick}
           heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw]"
         />
       </div>

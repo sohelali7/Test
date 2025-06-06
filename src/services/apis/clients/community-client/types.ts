@@ -374,6 +374,7 @@ export type TClothingProduct = {
   popularTags: string[];
   offer: string;
   productQuantity?: number;
+  
 };
 /**
  * This API response of all the Clothing on the platform
@@ -899,7 +900,7 @@ export type TMyBookingListResponseData = {
   customerName: string;
   serviceName: string;
   orderDate: string;
-  status: string;
+  status: "Accepted" | "Rejected" | "Pending" | string;
   totalAmount: number;
 };
 
@@ -1612,7 +1613,7 @@ export interface Package {
 export interface IAdmingetBookingDetailResponse {
   status: string;
   message: string;
-  data: TAdminGetBookingDetailsResponseData[];
+  data: TAdminGetBookingDetailsResponseData;
 }
 
 export interface IgetOrderhistoryDetailResponse {
@@ -2351,6 +2352,7 @@ export interface ICart {
 export type TCart = {
   id: string;
   productName: string;
+  productId:string
   price: number;
   quantity: number;
   subtotal: number;
@@ -2630,3 +2632,72 @@ export interface IVendorUserUpdateApiResponse {
   message: string;
   data: IVendorUserUpdateData;
 }
+export interface IUpdateOrderVendorPayload {
+  orderId: string;
+  vendorId: string;
+}
+
+export interface IUpdateOrderVendorResponse {
+  message: string;
+  success: true;
+  data: IUpdateOrderVendorPayload;
+}
+export interface IUpdateVendorPayload {
+  bookingId: string;
+  vendorId: string;
+}
+
+export interface IUpdateVendorResponse {
+  message: string;
+  success: true;
+  data: IUpdateVendorPayload;
+}
+
+export interface IWishListGetResponseData {
+  id: string;
+  product: {
+    id: string;
+    name: string;
+    rating: number;
+    isFavorite: boolean;
+    price: number;
+    finalPrice: number;
+
+    gallery: string[];
+  };
+}
+
+
+export interface IWishListGetResponse {
+  status: boolean;
+  message: string;
+  data: IWishListGetResponseData[];
+}
+
+
+export interface ICreateBillingPayload {
+  customerId: string;
+  paymentMethod: "COD" | "STRIPE" | string;
+  deliveryMethod: "STANDARD" | "EXPRESS" | string;
+  billingAddress: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    addressLine1: string;
+    addressLine2?: string;
+    city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
+  message: string;
+  orderNote: string;
+}
+
+//interface for add address api response
+export type ICreateBillingResponseData = {
+  status: string;
+  message: string;
+  data: ICreateBillingPayload;
+};

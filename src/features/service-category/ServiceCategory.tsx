@@ -19,6 +19,7 @@ export function ServiceCategory() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
+  
 
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {

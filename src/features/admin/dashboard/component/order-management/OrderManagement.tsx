@@ -29,7 +29,6 @@ export function OrderManagement() {
 
   const orderData = useMemo(() => orderListData || [], [orderListData]);
   const bookingData = useMemo(() => bookingListData || [], [bookingListData]);
-  
 
   //  Filter values stored in state
   const [filters, setFilters] = useState({
@@ -102,27 +101,16 @@ export function OrderManagement() {
     XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
     XLSX.writeFile(workbook, "users.xlsx");
   };
- 
-  //  Fallback logic alag-alag component ke liye
 
-  //  Order ke liye loading, error aur no-data check
-  const orderHasNoData = !orderData || orderData.length === 0;
+  const orderHasNoData = !orderData;
   const shouldRenderOrderFallback =
     isOrderLoading || isOrderError || orderHasNoData;
+  console.log(shouldRenderOrderFallback);
 
-  // Booking ke liye loading, error aur no-data check
-  const bookingHasNoData = !bookingData || bookingData.length === 0;
+  const bookingHasNoData = !bookingData;
   const shouldRenderBookingFallback =
     isBookingLoading || isBookingError || bookingHasNoData;
-
-  // selectedOption ke basis pe fallback component dikhana
-  if (selectedOption === "order" && shouldRenderOrderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
-  if (selectedOption === "booking" && shouldRenderBookingFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+  console.log(shouldRenderBookingFallback);
 
   function filterStatus(status: string): void {
     setFilters((prev) => ({
@@ -156,11 +144,13 @@ export function OrderManagement() {
             paginatedProducts as TVendorOrderListResponseData[]
           }
           RefetchGetOrder={RefetchGetOrder}
+          shouldRenderOrderFallback={shouldRenderOrderFallback}
         />
       ) : (
         <BookingTable
           paginatedProducts={paginatedProducts as TMyBookingListResponseData[]}
           AdminCustomerListRefetch={RefetchMyBooking}
+          shouldRenderBookingFallback={shouldRenderBookingFallback}
         />
       )}
 

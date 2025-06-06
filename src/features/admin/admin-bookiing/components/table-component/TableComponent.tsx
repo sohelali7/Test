@@ -8,14 +8,17 @@ import { IoEyeOutline } from "react-icons/io5"; // Eye icon for view action
 // Define props interface for the component
 interface TableProps {
   myBookingListProducts: TMyBookingListResponseData[]; // Data to show
-  MyBookingRefetch: () => void; 
-  shouldRenderFallback : boolean // Refetch function (though not used here)
+  MyBookingRefetch: () => void;
+  shouldRenderFallback: boolean; // Refetch function (though not used here)
 }
 
 /**
  * TableComponent - Displays a table of bookings with columns like Order ID, Customer, etc.
  */
-export function TableComponent({ myBookingListProducts,shouldRenderFallback }: TableProps) {
+export function TableComponent({
+  myBookingListProducts,
+  shouldRenderFallback,
+}: TableProps) {
   const route = useRouter(); // Next.js router
 
   // Handle navigation to booking details page when eye icon is clicked

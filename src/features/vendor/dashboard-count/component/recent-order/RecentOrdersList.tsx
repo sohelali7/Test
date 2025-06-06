@@ -12,7 +12,7 @@ import { formatDateTime } from "@/utils"; // Importing utility function to forma
 export const RecentOrdersList = () => {
   // Fetching recent orders from the API
   const { isError, isLoading, data } = useVendorGetRecentOrderQuery();
-  const productData = useMemo(() => data ?? [], [data]);// If data is null, assign an empty array
+  const productData = useMemo(() => data ?? [], [data]); // If data is null, assign an empty array
   const hasNoData = productData.length === 0; // Check if there are no orders
   const shouldRenderFallback = isLoading || isError || hasNoData; // Show fallback if loading, error, or no data
 
@@ -80,7 +80,7 @@ export const RecentOrdersList = () => {
 
   // If there is no data, show loading or empty message
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
   }
 
   function filterStatus(status: string): void {

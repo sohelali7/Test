@@ -70,7 +70,7 @@ export function TableComponent({
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
           return (
-            <p className="text-center py-10">Loading or no data available...</p>
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
         }
         switch (header) {

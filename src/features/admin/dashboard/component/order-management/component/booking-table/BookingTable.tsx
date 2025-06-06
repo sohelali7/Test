@@ -16,15 +16,16 @@ import { IApiError } from "@/utils";
 interface TableProps {
   paginatedProducts: TMyBookingListResponseData[]; // List of bookings to display
   AdminCustomerListRefetch: () => void; // Refetch function to refresh table data
+  shouldRenderBookingFallback: boolean;
 }
 
 // BookingTable component definition
 export function BookingTable({
   paginatedProducts,
-   AdminCustomerListRefetch,
-}:
-TableProps) {
-  const route = useRouter(); // Hook for navigation
+  AdminCustomerListRefetch,
+  shouldRenderBookingFallback,
+}: TableProps) {
+  const route = useRouter();
 
   // Delete handler that calls the mutation
   const handleDeleteProduct = (id: string) => {
@@ -44,7 +45,7 @@ TableProps) {
 
   // Use mutation hook with success and error callbacks
   const { isPending: productDelete, onDeleteBooking } =
-  useDeleteBookingMutation({
+    useDeleteBookingMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
@@ -64,7 +65,7 @@ TableProps) {
         "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
         Status: "min-w-[8rem] 2xl:min-w-[8vw]",
         Total: "min-w-[8rem] 2xl:min-w-[8vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[10rem] 2xl:min-w-[8vw]",
       }}
       // Table column headers
       headers={[
@@ -80,6 +81,11 @@ TableProps) {
       data={paginatedProducts}
       // Define how each cell should be rendered based on header
       renderCell={(item, header) => {
+        if (shouldRenderBookingFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "Order Id":
             return item?.orderId;
@@ -97,7 +103,9 @@ TableProps) {
                     ? "text-green-500"
                     : item?.status === "Rejected"
                     ? "text-red-500"
-                    : "text-yellow-500"
+                    : item?.status === "Pending"
+                    ? "text-yellow-500"
+                    : "text-gray-400 "
                 }
               >
                 {item?.status}
@@ -120,6 +128,7 @@ TableProps) {
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
+                
               </div>
             );
         }

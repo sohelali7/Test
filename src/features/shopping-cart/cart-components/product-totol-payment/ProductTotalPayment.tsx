@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components";
+import { useRouter } from "next/navigation";
 
 // Interface defining the props for the CartSummary component.
 interface CartSummaryProps {
@@ -27,11 +28,11 @@ export function ProductTotalPayment({
   discount,
   total,
 }: CartSummaryProps): JSX.Element {
-  // const router = useRouter();
+  const router = useRouter();
 
-  // const handleNavigation = () => {
-  //   router.push("./");
-  // };
+  const handleNavigation = () => {
+    router.push("/checkout-cart");
+  };
 
   return (
     <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">
@@ -87,7 +88,7 @@ export function ProductTotalPayment({
         variant="teal"
         title="Check out"
         widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"
-        // onClick={handleNavigation}
+        onClick={handleNavigation}
       />
     </div>
   );

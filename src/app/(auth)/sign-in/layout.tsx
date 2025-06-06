@@ -20,7 +20,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Asrae",
-  description: "This is carpet market web app",
+  description: "This is asrae market web app",
 };
 
 export default function RootLayout({

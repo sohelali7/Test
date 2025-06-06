@@ -7,8 +7,10 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 
-import { useProductListingQuery } from "@/services";
+import { useWishListQuery } from "@/services";
 import { useRouter } from "next/navigation";
+
+import { Heart, Eye } from "lucide-react";
 
 /**
  * Product component renders the product listing page
@@ -16,7 +18,7 @@ import { useRouter } from "next/navigation";
  */
 export function Wishlist() {
   const route = useRouter();
-
+  const [liked, setLiked] = useState(false);
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
@@ -25,11 +27,11 @@ export function Wishlist() {
   };
 
   // Fetch product listing data using custom hook
-  const { isError, isLoading, data } = useProductListingQuery();
-  const hasNoData = !data || data.length === 0;
+  const { isError, isLoading, data } = useWishListQuery();
+  const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log(data, "data>>>>>>>>>>>.");
+  console.log("data>>>>>>>>>>>.", data);
 
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
@@ -137,39 +139,58 @@ export function Wishlist() {
 
             {/* Products Grid */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 2xl:gap-[1vw]">
-              {paginatedProducts?.map((product) => (
+              {paginatedProducts?.map((item) => (
                 <div
-                  onClick={() => handleProduct(product.id)}
+                  onClick={() => handleProduct(item.id)}
                   // href={`/product/${product.id}`}
-                  key={product.id}
-                  className="border border-gray rounded-lg 2xl:rounded-[0.5vw] shadow-sm p-2 2xl:p-[0.5vw] 2xl:w-full md:w-full flex flex-col justify-center items-center "
+                  key={item.id}
+                  className=" relative border border-gray rounded-lg 2xl:rounded-[0.5vw] shadow-sm p-2 2xl:p-[0.5vw] 2xl:w-full md:w-full flex flex-col justify-center items-center "
                 >
                   {/* Product Image */}
                   <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
                     <Image
-                      src={product?.gallery?.[0]}
-                      alt={product?.name}
+                      src={item?.product?.gallery[0]}
+                      alt={""}
                       width={400}
                       height={400}
                       className="w-full h-auto object-cover rounded-lg 2xl:rounded-[0.5vw]"
                     />
                   </div>
+                  <div className="absolute  top-2 right-2 flex flex-col items-center gap-2">
+                    <button
+                      onClick={() => setLiked(!liked)}
+                      className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
+                    >
+                      <Heart
+                        size={20}
+                        className={`${
+                          item.product.isFavorite
+                            ? "fill-red-500 text-red-500"
+                            : "text-gray-500"
+                        }`}
+                      />
+                    </button>
+                    <button className="p-1 bg-white rounded-full shadow hover:scale-110 transition">
+                      <Eye size={20} className="text-gray-600" />
+                    </button>
+                  </div>
+
                   <div className="w-full">
                     <div className="flex justify-between items-end">
                       <div>
                         {/* Product Name */}
                         <h3 className="font-bold mt-2 2xl:mt-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
-                          {product.name}
+                          {item?.product?.name}
                         </h3>
                         {/* Product Rating */}
-                        <Rating rating={Math.round(product.rating)} />
+                        <Rating rating={Math.round(item?.product?.rating)} />
                         {/* Product Price Details */}
                         <div className="flex items-center gap-4 2xl:gap-[1vw]">
                           <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1vw]">
-                            {product.price}
+                            {item?.product?.price}
                           </p>
                           <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
-                            {product.originalPrice}
+                            {item?.product?.finalPrice}
                           </p>
                         </div>
                       </div>

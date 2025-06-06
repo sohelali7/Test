@@ -15,9 +15,14 @@ import { IoEyeOutline } from "react-icons/io5";
 interface TableProps {
   paginatedProducts: TVendorOrderListResponseData[];
   RefetchGetOrder: () => void;
+  shouldRenderFallback: boolean;
 }
 
-export function OrderTable({ paginatedProducts, RefetchGetOrder }: TableProps) {
+export function OrderTable({
+  paginatedProducts,
+  RefetchGetOrder,
+  shouldRenderFallback,
+}: TableProps) {
   const router = useRouter();
 
   const handleDeleteProduct = (id: string) => {
@@ -66,6 +71,11 @@ export function OrderTable({ paginatedProducts, RefetchGetOrder }: TableProps) {
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+        if (shouldRenderFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "Order ID":
             return item.orderNumber;

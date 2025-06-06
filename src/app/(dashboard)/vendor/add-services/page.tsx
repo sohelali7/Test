@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = 'force-dynamic';
 import { AddServicesForm } from "@/features/vendor/services-form";
 
 /**

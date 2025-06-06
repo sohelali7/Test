@@ -62,7 +62,7 @@ export function TableComponent({
     <Table
       headerStyles={{
         "Product ID": "min-w-[12rem] 2xl:min-w-[8vw]",
-        "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Product Name": "min-w-[20rem] 2xl:min-w-[18vw]",
         Category: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
         Price: "min-w-[10rem] 2xl:min-w-[15vw]",
@@ -85,9 +85,9 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-        if (shouldRenderFallback) {
+       if (shouldRenderFallback) {
           return (
-            <p className="text-center py-10">Loading or no data available...</p>
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
         }
         switch (header) {
