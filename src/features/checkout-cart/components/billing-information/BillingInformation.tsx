@@ -10,12 +10,13 @@ type BillingFormInputs = {
   zipCode: number;
   email: string;
   phoneNumber: number;
-  shipToDifferentAddress: boolean;
+  shipToDifferentAddress: string;
   message: string;
   country: string;
   state: string;
   deliveryMethod: string;
   orderNote:string
+  
 };
 
 interface Props {
@@ -142,10 +143,11 @@ export function BillingInformation({ setInfo }: Props) {
           <h2 className="text-[1rem] 2xl:text-[1.5vw] font-semibold mb-2">
             Additional Info
           </h2>
+          <label className="py-2">Order Note</label>
           <textarea
             placeholder="Notes about your order, e.g. special notes for delivery"
             className="w-full px-4 py-2 border rounded-md h-24 border-gray-500 focus:border-green-500 focus:ring-green-500 text-[1rem] 2xl:text-[1.1vw]"
-            {...register("message")}
+            {...register("orderNote")}
           />
         </div>
       </div>

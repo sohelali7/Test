@@ -46,7 +46,7 @@ export function WishList() {
                 <div className="flex items-center gap-2 2xl:gap-4">
                   <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
                     <Image
-                      src={item?.product?.image}
+                      src={item?.product?.gallery[0]}
                       alt={item.product.name}
                       width={200}
                       height={50}

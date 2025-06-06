@@ -12,6 +12,7 @@ import {
 } from "@/services";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
+import { useRouter } from "next/navigation";
 // import { useRouter } from "next/navigation";
 
 type BillingFormInputs = {
@@ -22,7 +23,7 @@ type BillingFormInputs = {
   zipCode: number;
   email: string;
   phoneNumber: number;
-  shipToDifferentAddress: boolean;
+  shipToDifferentAddress: string;
   message: string;
   country: string;
   state: string;
@@ -51,10 +52,8 @@ type Props = {
  * @returns {JSX.Element} The order summary component.
  */
 export function OrderSummary({ info, address }: Props) {
-  console.log("GGGGGG", info);
-  console.log("ooooooo--->>>", address);
   const [paymentMethod, setPaymentMethod] = useState("COD");
-  //  const router = useRouter();
+  const router = useRouter();
 
   const { isError, isLoading, data } = useAllCartListQuery();
   const hasNoData = !data?.cart;
@@ -71,12 +70,11 @@ export function OrderSummary({ info, address }: Props) {
   const handleCreateError = (error: IApiError) => {
     toast.error(error.message);
   };
-  // onCreateBilling const m ayega !!!
-  const {  } = useCheckoutCreateBillingMutation({
+
+  const { onCreateBilling } = useCheckoutCreateBillingMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
   });
-  console.log("Anu---->", orderData);
 
   const handleSubmit = async () => {
     const payload = {
@@ -96,12 +94,25 @@ export function OrderSummary({ info, address }: Props) {
         postalCode: info?.zipCode?.toString() || "",
       },
 
-      message: info?.message || "",
+      // message: info?.message || "",
       orderNote: info?.orderNote || "",
     };
 
-    console.log("Final Payload:", payload);
-    // await onCreateBilling(payload); // your API call here
+    if (paymentMethod === "COD") {
+      await onCreateBilling(payload);
+      router.push("/thankyou");
+    }
+    //   //  Initiate Stripe payment flow (pseudo-code below)
+    // else if (paymentMethod === "STRIPE") {
+    //   const paymentSuccess = await handleStripePayment(payload.totalAmount);
+
+    //     // Only send payload if Stripe payment is successful
+    //   if (paymentSuccess) {
+    //     onCreateBooking(payload);
+    //   } else {
+    //     console.error("Payment failed. Booking not created.");
+    //   }
+    // }
   };
 
   if (shouldRenderFallback) {
