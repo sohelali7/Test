@@ -1,5 +1,6 @@
 import { IconRegistry } from "@/constants";
 
+
 //payment details component
 export function PaymentDetails() {
   return (

@@ -1,10 +1,14 @@
-import { PropertyMaintenance } from "@/features";
+"use client";
 
+import { PropertyMaintenance } from "@/features";
+import { Suspense } from "react";
 
 export default function PropertyMaintenancesPage() {
   return (
     <main>
-      <PropertyMaintenance/>
+      <Suspense fallback={<div>Loading...</div>}>
+        <PropertyMaintenance/>
+      </Suspense>
     </main>
   );
 }

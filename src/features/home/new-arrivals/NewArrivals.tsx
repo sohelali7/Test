@@ -1,9 +1,15 @@
 "use client";
 import { Button, HeadingTitle, Rating } from "@/components";
-import { TNewArrival, useCartStore, useNewArrivalQuery } from "@/services";
+import {
+  TNewArrival,
+  useAuthStore,
+  useCartStore,
+  useNewArrivalQuery,
+} from "@/services";
 import Image from "next/image";
 import { NewArrivalsData } from "@/constants/new-arrivals-data";
 import { useState } from "react";
+// import { useRouter } from "next/navigation";
 
 /**
  * NewArrivals Component
@@ -19,7 +25,11 @@ import { useState } from "react";
  * - Renders a horizontally scrollable list of products.
  */
 export function NewArrivals() {
+  // const router = useRouter()
+  const { activeSession } = useAuthStore();
+  console.log(activeSession, "activeSession");
   const { addItem, items, updateItemQuantity } = useCartStore();
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -31,6 +41,20 @@ export function NewArrivals() {
       {}
     )
   );
+
+  //  const handleCreateSuccess = (data: ICartItemResponse) => {
+  //     toast.success(data.message);
+  //     // reset(); // Reset form after success
+  //   };
+
+  //  const handleCreateError = (error: IApiError) => {
+  //     toast.error(error.message);
+  //   };
+  //   const { onAddToCart } = useAddToCartMutation({
+  //     onSuccessCallback: handleCreateSuccess,
+  //     onErrorCallback: handleCreateError,
+  //   });
+
   const { isError, isLoading, data } = useNewArrivalQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -39,7 +63,25 @@ export function NewArrivals() {
     return <div className="text-center py-4">Loading offers...</div>;
   }
 
+  // const handleAddToCart = (item: TClothingProduct | TNewArrival) => {
+  //   console.log("add to cart item--->>>", item.id);
+  //   if (activeSession?.access_token) {
+  //     const payload = {
+  //       userId: activeSession.user?.id || "",
+  //       productId: item.id || "",
+  //       quantity: 1,
+  //       action: "add",
+  //     };
+  //     onAddToCart(payload);
+  //   } else {
+  //     // Redirect to login if needed
+  //     alert("Please log in to add items to your cart.");
+  //     router.push("/sign-in");
+  //   }
+  // };
+
   // Function to handle Add to Cart
+
   const handleAddToCart = (item: TNewArrival) => {
     const hashProductInCart = items.find((i) => i.id === item.id);
     if (hashProductInCart) {
@@ -74,22 +116,24 @@ export function NewArrivals() {
         {data?.map((product) => (
           <div
             key={product.id}
-            className="border rounded-lg shadow-sm p-2 flex flex-col items-center relative group "
+            className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
-             {product.discount != null && (
-            <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
-              <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
-                New
-              </h5>
-              <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
-                {product.discount} %
-              </span>
-            </div>
-             )}
-            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[20rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
+            {product.discount != null && (
+              <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
+                <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
+                  New
+                </h5>
+                <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
+                  {product?.discount} %
+                </span>
+              </div>
+            )}
+            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[17rem] lg:w-[16.5rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
               <Image
-                src={NewArrivalsData[0].image}
+                src={product?.gallery[0]}
                 alt={product.name}
+                width={150}
+                height={150}
                 className="object-cover w-full h-full"
               />
               <Button

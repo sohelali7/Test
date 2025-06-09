@@ -2,7 +2,7 @@ import { VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
 import {
-  TGetBookingByIdResponseData,
+  TAdminGetBookingDetailsResponseData,
   useUpdateBookingStatusMutation,
 } from "@/services";
 import { BiChevronDown } from "react-icons/bi";
@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 
 //interface for booking prop data
 interface IBookingDetailsProps {
-  data: TGetBookingByIdResponseData;
+  data: TAdminGetBookingDetailsResponseData;
   VendorMyBookingByIdRefetch: () => void;
 }
 
@@ -53,9 +53,11 @@ export const CustomerDetails = ({
               className={`font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2 ${
                 data?.status === "Pending"
                   ? "text-lightOrange"
-                  : data?.status === "Accepted"
+                  : data?.status === "Rejected"
                   ? "text-red-500"
-                  : "text-limeGreen"
+                  : data?.status === "Accepted"
+                  ? "text-limeGreen"
+                  : "text-gray-500"
               }`}
             >
               {data?.status}
@@ -124,8 +126,8 @@ export const CustomerDetails = ({
               }
               className="bg-lightRed text-white py-2 px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2"
             >
-              <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
-                <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[1vw]" />{" "}
+              <span className="backdrop-blur-sm p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
+                <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[1vw]" />
               </span>
               <span className="text-[0.9rem] 2xl:text-[1.1vw]">Reject</span>
             </button>
@@ -139,9 +141,8 @@ export const CustomerDetails = ({
               }
               className="bg-limeGreen text-white py-2  px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2"
             >
-              <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
-                {" "}
-                <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw]" />
+              <span className="backdrop-blur-sm p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
+                <WhiteSuccessIcon customSize="w-[0.9rem] 2xl:w-[1vw]" />
               </span>
               <span className="text-[0.9rem] 2xl:text-[1.1vw]">Accept</span>
             </button>

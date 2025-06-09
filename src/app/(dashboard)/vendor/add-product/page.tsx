@@ -1,3 +1,5 @@
+"use client";
+
 import { AddProductForm } from "@/features/vendor";
 
 /**

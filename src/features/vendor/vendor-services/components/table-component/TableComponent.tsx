@@ -1,6 +1,5 @@
-import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
-// import { IOrder } from "@/constants";
+
 import { FiEdit } from "react-icons/fi";
 import {
   IDeleteProductResponse,
@@ -11,12 +10,14 @@ import { IApiError } from "@/utils";
 import { MdDeleteOutline } from "react-icons/md";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { useState } from "react";
 
 // Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: IVendorServiceListResponseData[];
   VendorServiceListRefetch: () => void;
-  shouldRenderFallback: boolean
+  shouldRenderFallback: boolean;
 }
 
 export function TableComponent({
@@ -24,8 +25,7 @@ export function TableComponent({
   VendorServiceListRefetch,
   shouldRenderFallback,
 }: TableProps) {
-
-  const router = useRouter()
+  const router = useRouter();
 
   const handleDeleteProduct = (id: string) => {
     onDeleteService(id);
@@ -43,25 +43,59 @@ export function TableComponent({
     onErrorCallback: handleDeleteErrorCallback,
   });
 
-  const handleEditFormNavigate=(id:string)=>{
-    router.push(`/vendor/add-services/${id}`)
-  }
+  const handleEditFormNavigate = (id: string) => {
+    router.push(`/vendor/add-services/${id}`);
+  };
+  // ✅ Reusable utility function
+
+  const RenderVisibleAndMore = ({ namesString }: { namesString: string }) => {
+    const [show, setShow] = useState(false);
+    const names = namesString
+      .split(",")
+      .map((n) => n.trim())
+      .filter(Boolean);
+    const visible = names.slice(0, 1);
+    const hidden = names.slice(1);
+
+    return (
+      <span style={{ position: "relative" }}>
+        {visible.join(", ")}
+        {hidden.length > 0 && (
+          <>
+            <span
+              className="text-blue-500 cursor-pointer ml-1"
+              onClick={() => setShow(!show)}
+            >
+              + more
+            </span>
+            {show && (
+              <div className="absolute z-10 bottom-0 left-[12rem] p-2 w-[12rem] bg-white border rounded shadow text-sm 2xl:text-[1vw]">
+                {hidden.map((name, i) => (
+                  <div key={i}>{name}</div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </span>
+    );
+  };
 
   return (
     <Table
       headerStyles={{
-        ID: "min-w-[8rem] 2xl:min-w-[8vw]",
-        Service: "min-w-[14rem] 2xl:min-w-[15vw]",
+        Service: "min-w-[20rem] 2xl:min-w-[15vw]",
         "Sub Services": "min-w-[14rem] 2xl:min-w-[10vw]",
+        Packages: "min-w-[14rem] 2xl:min-w-[10vw]",
         Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
         Status: "min-w-[10rem] 2xl:min-w-[15vw]",
         Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
         Action: "min-w-[10rem] 2xl:min-w-[10vw]",
       }}
       headers={[
-        "ID",
         "Service",
         "Sub Services",
+        "Packages",
         "Duration",
         "Status",
         "Cost",
@@ -70,17 +104,41 @@ export function TableComponent({
       data={paginatedProducts}
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
-          return <p className="text-center py-10">Loading or no data available...</p>;
+          return (
+            <p className="text-center py-10">Loading or no data available...</p>
+          );
         }
         switch (header) {
-          case "ID":
-            return item.id;
           case "Service":
-            return item?.serviceName;
-          case "Sub Services":
-            return item?.subservices[0]?.name;
+            return (
+              <div className="flex flex-col">
+                <div className="flex items-center justify-around space-x-2">
+                  <Image
+                    src={item?.imageUrl}
+                    alt={item?.serviceName}
+                    className="w-12 h-12 rounded"
+                    width={300}
+                    height={300}
+                  />
+                  <span>{item?.serviceName}</span>
+                </div>
+              </div>
+            );
+          case "Sub Services": {
+            const subservices = item?.subservices || [];
+            const namesString = subservices.map((s) => s.name).join(", ");
+            return <RenderVisibleAndMore namesString={namesString} />;
+          }
+
+          case "Packages": {
+            //   .join(","); //   .map((items) => items.name) // return item.subservices[0]?.packages
+            const subservices = item.subservices[0]?.packages || [];
+            const namesString = subservices.map((s) => s.name).join(", ");
+            return <RenderVisibleAndMore namesString={namesString} />;
+          }
+
           case "Duration":
-            return item?.packages[0]?.duration;
+            return item?.subservices[0]?.packages[0]?.duration;
           case "Status":
             return (
               <span
@@ -96,13 +154,16 @@ export function TableComponent({
               </span>
             );
           case "Cost":
-            return `$${item?.packages[0]?.price}`;
+            return `AED${item?.subservices[0]?.packages[0]?.price}`;
 
           case "Action":
             return (
-              <div className="flex justify-around items-center">
-                <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
-                <FiEdit onClick={()=>handleEditFormNavigate(item.id)} className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              <div className="flex justify-center gap-2 items-center">
+                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
+                <FiEdit
+                  onClick={() => handleEditFormNavigate(item.id)}
+                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                />
                 <button
                   disabled={isPending}
                   onClick={() => handleDeleteProduct(item?.id)}

@@ -1,3 +1,5 @@
+"use client";
+export const dynamic = 'force-dynamic';
 import { AdminBookings } from "@/features/admin/admin-bookiing/AdminBookings";
 
 /**

@@ -6,6 +6,7 @@ import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
 import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
 import { useVendorGetRecentOrderQuery } from "@/services"; // Importing API hook for fetching recent orders
 import { formatDateTime } from "@/utils"; // Importing utility function to format dates
+import * as XLSX from "xlsx";
 
 // Component: Displays recent orders in a table format
 export const RecentOrdersList = () => {
@@ -68,15 +69,19 @@ export const RecentOrdersList = () => {
   };
 
   // Function: Exports filtered data as JSON
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
+
+  // Export to Excel
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
 
   // If there is no data, show loading or empty message
@@ -100,6 +105,7 @@ export const RecentOrdersList = () => {
         switchOptions={["Order", "Booking"]}
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val)}
+        filterStatus={filterStatus}
       />
 
       {/* Table Component */}

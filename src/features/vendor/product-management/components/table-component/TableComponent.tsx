@@ -1,15 +1,16 @@
-import { IoEyeOutline } from "react-icons/io5";
 import { Table } from "@/components";
 import { FiEdit } from "react-icons/fi";
 import { MdDeleteOutline } from "react-icons/md";
 import {
   IProductManagementListResponseData,
   IVendorDeleteProductResponse,
-  useVendorDeleteProductMutation,
+  useDeleteProductsMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { formatDate } from "@/services/apis/helpers";
 import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
 
 /**
  * Interface defining the props for the TableComponent.
@@ -18,8 +19,8 @@ import { toast } from "react-toastify";
 
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
-  VendorProductRefetch: () => void;
-  shouldRenderFallback: boolean
+  ProductManagementListRefetch: () => void;
+  shouldRenderFallback: boolean;
 }
 
 /**
@@ -30,15 +31,17 @@ interface TableProps {
  */
 export function TableComponent({
   paginatedProducts,
-  VendorProductRefetch,
-  shouldRenderFallback
+  ProductManagementListRefetch,
+  shouldRenderFallback,
 }: TableProps) {
+  const router = useRouter();
+
   const handleDeleteProduct = (id: string) => {
-    onDeleteProduct(id);
+    onDeleteProducts(id);
   };
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
     toast.success(data.message);
-    VendorProductRefetch();
+    ProductManagementListRefetch();
     // router.push("/vendor/product-management");
   };
 
@@ -46,17 +49,20 @@ export function TableComponent({
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteProduct } =
-    useVendorDeleteProductMutation({
+  const { isPending: productDelete, onDeleteProducts } =
+    useDeleteProductsMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
+  const handleUpdateForm = (id: string) => {
+    router.push(`/admin/add-product/${id}`);
+  };
 
   return (
     <Table
       headerStyles={{
         "Product ID": "min-w-[12rem] 2xl:min-w-[8vw]",
-        "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Product Name": "min-w-[20rem] 2xl:min-w-[18vw]",
         Category: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
         Price: "min-w-[10rem] 2xl:min-w-[15vw]",
@@ -79,12 +85,14 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-        if (shouldRenderFallback) {
-          return <p className="text-center py-10">Loading or no data available...</p>;
+       if (shouldRenderFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
         }
         switch (header) {
           case "Product ID":
-            return item?.id;
+            return item?.productId;
           case "Product Name":
             return item?.name;
           case "Category":
@@ -114,8 +122,10 @@ export function TableComponent({
           case "Action":
             return (
               <div className="flex justify-around items-center">
-                <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
-                <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
+                <div onClick={() => handleUpdateForm(item?.id)}>
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                </div>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
@@ -125,7 +135,6 @@ export function TableComponent({
               </div>
             );
           default:
-            return null;
         }
       }}
     />

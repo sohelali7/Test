@@ -1,15 +1,16 @@
 "use client";
 
 import { HeadingTitle } from "@/components/heading-title/HeadingTitle";
-import { useAllServicesQuery } from "@/services";
+import { useAllServicesQuery, useAuthStore, useServiceStore } from "@/services";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function ServiceCategory() {
+  const { activeSession } = useAuthStore();
   const [activeTab, setActiveTab] = useState("Account");
-  const route = useRouter()
-
+  const route = useRouter();
+  const { addItem } = useServiceStore();
   const { isError, isLoading, data } = useAllServicesQuery();
 
   const hasNoData = !data || data.length === 0;
@@ -18,12 +19,19 @@ export function ServiceCategory() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
-   
-  const handleNavigate = (id:string,subCategory: boolean ) => {
-    if (subCategory) {
-      route.push(`/property-maintenances?id=${id}`)
+  
+
+  const handleNavigate = (id: string, subCategory: boolean) => {
+    if (!activeSession) {
+      alert("Please log in to add items to your cart.");
+      route.push("/sign-in");
     } else {
-       route.push(`/cleaning-service?id=${id}`)
+      if (subCategory) {
+        addItem({ addServiceId: id });
+        route.push(`/property-maintenances?id=${id}`);
+      } else {
+        route.push(`/cleaning-service?id=${id}`);
+      }
     }
   };
 
@@ -45,10 +53,10 @@ export function ServiceCategory() {
             >
               <div className="bg-white p-[1rem] shadow-lg rounded-md">
                 <Image
-                  src={`/icons/${tab.imageUrl}`} // e.g., "account.svg"
+                  src={`/icons/${tab.imageUrl}`}
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
                   alt={""}
-                  width={100} 
+                  width={100}
                   height={100}
                   className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
                 />

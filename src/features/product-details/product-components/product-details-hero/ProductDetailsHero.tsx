@@ -9,16 +9,17 @@ import { HeartIcon } from "@/features/icons";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
+  ICartItemResponse,
   ICreateWishListPayload,
   ICreateWishListResponseData,
+  IProductDetails,
+  TClothingProduct,
   useAddRemoveFavoriteMutation,
+  useAddToCartMutation,
   useAuthStore,
   useProductDetailsQuery,
 } from "@/services";
-import {
-  useParams,
-  useRouter
-} from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 
@@ -29,17 +30,57 @@ import { toast } from "react-toastify";
 export function ProductDetailsHero() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
+  console.log(activeSession, "activeSession");
   const { productId } = useParams<{ productId: string }>();
   const id = productId as string;
+
+
+
+
+
+
+
+   const handleCreateSuccess = (data: ICartItemResponse) => {
+      toast.success(data.message);
+      // reset(); // Reset form after success
+    };
+  
+   const handleCreateError = (error: IApiError) => {
+      toast.error(error.message);
+    };
+    const { onAddToCart } = useAddToCartMutation({
+      onSuccessCallback: handleCreateSuccess,
+      onErrorCallback: handleCreateError,
+    });
+  
+ const handleAddToCart = (item: TClothingProduct | IProductDetails) => {
+   console.log("add to cart item--->>>", item.id);
+   if (activeSession?.access_token) {
+     const payload = {
+       userId: activeSession.user?.id || "",
+       productId: item.id || "",
+       quantity: 1,
+       action: "add",
+     };
+     onAddToCart(payload);
+   } else {
+     // Redirect to login if needed
+     alert("Please log in to add items to your cart.");
+     router.push("/sign-in");
+   }
+ };
+
+
+
+
 
   const { isError, isLoading, data } = useProductDetailsQuery(id);
 
   const product = data;
 
   const hasNoData = !product;
-
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback)
+  console.log(shouldRenderFallback);
 
   // State to manage selected imag
 
@@ -72,7 +113,7 @@ export function ProductDetailsHero() {
     const body: ICreateWishListPayload = {
       productId: id,
       action: action,
-    }
+    };
     onCreateWishList(body);
   };
 
@@ -241,6 +282,7 @@ export function ProductDetailsHero() {
               customeclass=""
               variant="teal"
               title="Add to Cart"
+              onClick={() => handleAddToCart(product)}
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"
               leftIcon={
                 <RiShoppingBag3Fill
@@ -256,7 +298,6 @@ export function ProductDetailsHero() {
               className="bg-[#e4f7f7] cursor-pointer rounded-full p-[0.8rem] 2xl:p-[1vw]"
               disabled={isPending}
               color={isFavorite ? "red" : "1dc4c4"}
-
             >
               <HeartIcon
                 fill="#1dc4c4"

@@ -2,9 +2,9 @@
 
 import { ChangeEvent, useEffect, useState } from "react";
 import Image from "next/image";
-import { IoMailOutline } from "react-icons/io5"; 
-import { CiLock } from "react-icons/ci"; 
-import { toast } from "react-toastify"; 
+import { IoMailOutline } from "react-icons/io5";
+import { CiLock } from "react-icons/ci";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 // Custom Components
@@ -41,8 +41,8 @@ export function SignIn() {
 
   // State for login error from API
   const [loginApiError, setLoginApiError] = useState<IApiError>();
-  const [userRole, setUserRole] = useState(""); 
-  const [refresh, setRefresh] = useState<boolean>(false); 
+  const [userRole, setUserRole] = useState("");
+  const [refresh, setRefresh] = useState<boolean>(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   // State to toggle password visibility
@@ -83,12 +83,13 @@ export function SignIn() {
 
   // On successful login, store session and redirect
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
+    console.log("ILoginUserResponseData,data",);
     addNewSession({
-      user: data.profileData,
+      user: data.data.user,
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
-    setUserRole(data?.profileData?.role); // Store user role for redirection
+    setUserRole(data?.data?.user?.role); // Store user role for redirection
     toast.success("Login successful !", {
       position: "top-right",
     });
@@ -106,9 +107,7 @@ export function SignIn() {
   };
 
   // Use mutation hook for login API
-  const {
-    submitLogin,
-  } = useLoginMutation({
+  const { submitLogin } = useLoginMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
@@ -120,11 +119,9 @@ export function SignIn() {
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {
-      router.push("/admin/dashboard");
+      // router.push("/admin/dashboard");
     }
-  }, [userRole, refresh]);
-
- 
+  }, [userRole, refresh, router]);
 
   return (
     <div className="flex h-screen w-full">

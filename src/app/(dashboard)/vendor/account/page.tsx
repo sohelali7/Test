@@ -1,4 +1,6 @@
-import { AccountDetails } from "@/features"
+"use client";
+
+import { AccountDetails } from "@/features";
 export default function AccountPage() {
-  return <AccountDetails/>
+  return <AccountDetails />;
 }

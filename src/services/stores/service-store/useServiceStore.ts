@@ -1,26 +1,48 @@
-import { createZustandStore } from "../../zustand"
+import { createZustandStore } from "../../zustand";
 
-import { IServiceState } from "./types"
+import { IServiceItem, IServiceState } from "./types";
 
 import {
   addItemCallback,
   loadPersistedServiceStore,
-  removeItemCallback,
-  updateItemQuantityCallback,
+  updateItemFieldCallback,
   clearServiceCallback,
 } from "./callbacks";
+
+const defaultItem: IServiceItem = {
+  id: "",
+  customerName: "",
+  customerEmail: "",
+  customerPhone: "",
+  customerAddress: "",
+  serviceName: "",
+  image: "",
+  orderDate: "",
+  status: "Pending",
+  totalAmount: 0,
+  arrivalTime: "",
+  serviceTime: "",
+  subtotal: 0,
+  numberOfBedrooms: 0,
+  numberOfBathrooms: 0,
+  frequency: "One-time",
+  paymentMethod: "CASH",
+  note: "",
+  subservices: [],
+  packages: [],
+  addServiceId: "",
+};
 
 /**
  * This tracks changes to the cart items and persists updates to local storage.
  */
 export const useServiceStore = createZustandStore<IServiceState>((set) => {
-  const localServiceData = loadPersistedServiceStore()
+  const localServiceData = loadPersistedServiceStore();
 
   return {
-    items: localServiceData?.items ?? [],
+    items: localServiceData?.items || defaultItem,
     addItem: addItemCallback(set),
-    removeItem: removeItemCallback(set),
-    updateItemQuantity: updateItemQuantityCallback(set),
+    updateItemQuantity: updateItemFieldCallback(set),
     clearService: clearServiceCallback(set),
-  }
-})
+  };
+});

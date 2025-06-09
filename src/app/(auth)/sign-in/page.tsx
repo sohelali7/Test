@@ -1,9 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, Suspense } from "react";
 import { useAuthStore } from "@/services";
 import { useRouter } from "next/navigation";
-import { SignIn } from "@/features/auth";
+
+const SignIn = dynamic(
+  () => import("@/features/auth/login/SignIn").then((mod) => mod.SignIn),
+  { ssr: false }
+);
 
 export default function SignInPage() {
   const router = useRouter();
@@ -13,7 +18,7 @@ export default function SignInPage() {
 
   useEffect(() => {
     if (userRole === "user") {
-      router.push("/customer/account");
+      router.push("/");
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {

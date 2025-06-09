@@ -5,12 +5,12 @@ import { services } from "@/constants";
 import { useAllServicesQuery } from "@/services";
 
 // import Image from "next/image";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function Services() {
   const [activeTab, setActiveTab] = useState("Account");
-  // const route = useRouter();
+  const route = useRouter();
   const { isError, isLoading, data } = useAllServicesQuery();
 
   const hasNoData = !data || data.length <= 0;
@@ -19,9 +19,10 @@ export function Services() {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-  // const handleServices = (id: string) => {
-  //   route.push(`/cleaning-service?id=${id}`);
-  // };
+  const handleServices = () => {
+    route.push(`/category`);
+    // route.push(`/cleaning-service?id=${id}`);
+  };
 
   return (
     <div className="bg-gray-100  px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
@@ -30,6 +31,7 @@ export function Services() {
           title="Services -"
           subtitle="What Service You Want Book"
           products={true}
+          onClick={handleServices}
         />
 
         {/* {shouldRenderFallback ? null : ( */}

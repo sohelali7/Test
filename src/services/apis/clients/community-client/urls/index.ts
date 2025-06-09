@@ -17,7 +17,6 @@ export const getLoginWithEmailAndPasswordToAzureB2CUrl = ({
 }: ILoginWithEmailAndPasswordUrlOptions) =>
   `https://${tenantName}.b2clogin.com/${tenantName}.onmicrosoft.com/oauth2/v2.0/token?p=${policyName}`;
 
-
 /**
  * Fetches the URL to retrieve featured products.
  * @returns {string} API endpoint for fetching featured products.
@@ -153,7 +152,7 @@ export const postCreateServicesUrl = () => "/services/add-service";
 export const postCreateVendorProductUrl = () => "/";
 
 /**
- * Fetches the URL to filter products by ID. 
+ * Fetches the URL to filter products by ID.
  * @param {string} id - The ID of the product filter.
  * @returns {string} API endpoint for filtering products.
  */
@@ -272,7 +271,7 @@ export const postCreateServiceUrl = () => "/";
  * Fetches the URL to add  product from the Create Product.
  * @returns {string} API endpoint for modifying the Create Product.
  */
-export const postCreateProductUrl = () => "/";
+export const postCreateProductUrl = () => "/products/create";
 
 /**
  * Fetches the URL to get a Booking product from the Booking Details.
@@ -298,8 +297,7 @@ export const fetchVendorRecentOrderListUrl = () => "/orders/recent-orders";
  * Fetches the URL to get a Booking product from the Recent Order.
  * @returns {string} API endpoint for modifying the Recent Order.
  */
-export const fetchVendorOrderDetailsbyIdUrl = (id: string) =>`/orders/${id}`;
-
+export const fetchVendorOrderDetailsbyIdUrl = (id: string) => `/orders/${id}`;
 
 /**
  * Fetches the URL to retrieve address .
@@ -307,20 +305,17 @@ export const fetchVendorOrderDetailsbyIdUrl = (id: string) =>`/orders/${id}`;
  */
 export const fetchAddressListUrl = (): string => "/addresses";
 
-
 /**
  * Fetches the URL to  remove a address from the address list.
  * @returns {string} API endpoint for modifying the address list.
  */
-export const deleteAddressUrl = (id: string): string =>
-  `/addresses/${id}`;
+export const deleteAddressUrl = (id: string): string => `/addresses/${id}`;
 
 //add address api endpoint
 export const postCreateAddressUrl = () => "/addresses/add";
 
 //update address api endpoint
-export const updateAddressUrl = (id: string): string =>
-  `/addresses/${id}`;
+export const updateAddressUrl = (id: string): string => `/addresses/${id}`;
 
 /**
  * Fetches the URL to retrieve dashboard count .
@@ -344,7 +339,7 @@ export const fetchCustomerSaveCardListUrl = () => "/cards";
  * Fetches the URL to remove a card from the Customer Save Card list.
  * @returns {string} API endpoint for modifying the Customer Save Card list.
  */
-export const deleteCustomerSaveCardUrl = (id: string) =>  `/cards/${id}`
+export const deleteCustomerSaveCardUrl = (id: string) => `/cards/${id}`;
 
 /**
  * Fetches the URL to add Credit card  from the save card.
@@ -356,7 +351,8 @@ export const fetchUserProfileUrl = () => "/getProfile";
 
 export const fetchAdminReportCountUrl = () => "/admin/report-count";
 
-export const fetchOrderReportBookingCountUrl = () => "/admin/report/order-booking";
+export const fetchOrderReportBookingCountUrl = () =>
+  "/admin/report/order-booking";
 
 export const fetchAdminVendorListUrl = () => "/admin/vendor-list";
 
@@ -393,16 +389,15 @@ export const uploadImagesToS3Url = () => "/users/uploadToS3";
  * Fetches the URL to  remove a product from the Vendor Inventory.
  * @returns {string} API endpoint for modifying the Vendor Inventory.
  */
-export const deleteServiceUrl = (id: string) =>
-  `/services/${id}`;
+export const deleteServiceUrl = (id: string) => `/services/${id}`;
 
-export const fetchServiceDetailsUrl = (id:string) => `/services/${id}`
+export const fetchServiceDetailsUrl = (id: string) => `/services/${id}`;
 
 //update booking status api endpoint
 export const updateBookingStatusUrl = (id: string): string =>
   `/services/bookings/${id}/status`;
 
-//get single booking by id 
+//get single booking by id
 export const getBookingByIdUrl = (id: string): string =>
   `/services/bookings/${id}`;
 
@@ -410,22 +405,26 @@ export const getBookingByIdUrl = (id: string): string =>
  * Fetches the URL to  remove a product from the Vendor Inventory.
  * @returns {string} API endpoint for modifying the Vendor Inventory.
  */
-export const deleteBookingUrl = (id: string) =>
-  `/services/bookings/${id}`;
+export const deleteBookingUrl = (id: string) => `/services/bookings/${id}`;
 
 /**
  * Fetches the URL to  remove a product from the Vendor Inventory.
  * @returns {string} API endpoint for modifying the Vendor Inventory.
  */
-export const deleteOrderUrl = (id: string) =>
-  `/orders/${id}`;
+export const deleteOrderUrl = (id: string) => `/orders/${id}`;
 
 export const postCreateAddVendorUserUrl = () => "/admin/add-user";
 
-export const deleteAdminVendorListUrl = (id: string) => `/admin/delete-user/${id}`;
+export const deleteAdminVendorListUrl = (id: string) =>
+  `/admin/delete-user/${id}`;
 
 export const putVendorCustomerListUrl = (id: string): string =>
   `/admin/update-user/${id}`;
+export const fetchVendorListUrl = () => "/admin/vendor-list";
+
+export const fetchAdminAddUserbyIdUrl = (id: string) => `/admin/get-user/${id}`;
+
+export const deleteProductsUrl = (id: string) => `/products/${id}`;
 
 /**
 forgot password send mail url
@@ -445,29 +444,46 @@ export const resetPasswordUrl = () => "/auth/reset-password";
 /**
  change password url for user
  */
- export const changePasswordUrl = () => "/users/changePassword";
+export const changePasswordUrl = () => "/users/changePassword";
 
+export const postAddToCartUrl = () => "/products/cart";
 
- // Category hooks.....
- export const fetchAllCategoryUrl = () => "/admin/categories"; //Get
- 
- export const createCategoryUrl = () => "/admin/categories"; //post
- 
- export const getCategoryDetailByIdUrl = (id: string) => `/admin/categories/${id}`;//get by id
- 
- export const updateCategoryUrl = (id: string) => `/admin/categories/${id}`;//put
- 
- export const deleteCategoryUrl = (id: string) => `/admin/categories/${id}`; //delete
+export const fetchAllCartUrl = () => "/products/getCart";
 
+export const postSupportMessageUrl = () => "/support";
 
+export const fetchAllServiceListUrl = () => "/services";
+export const putVendorProductUrl = (id: string): string => `/products/${id}`;
+export const fetchVendorPRoductDetailsbyIdUrl = (id: string) =>
+  `/products/${id}/details`;
+export const postCreateBookingUrl = () => "/services/bookings";
 
- // SubCategory hooks.....
- export const fetchAllSubCategoryUrl = () => "/admin/subcategories"; //Get
- 
- export const createSubCategoryUrl = () => "/admin/subcategories"; //post
- 
- export const fetchSingleSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`;//get by id
- 
- export const updateSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`;//put
- 
- export const deleteSubCategoryUrl = (id: string) => `/admin/subcategories/${id}`; //delete
+// Category hooks.....
+export const fetchAllCategoryUrl = () => "/admin/categories"; //Get
+
+export const createCategoryUrl = () => "/admin/categories"; //post
+
+export const getCategoryDetailByIdUrl = (id: string) =>
+  `/admin/categories/${id}`; //get by id
+
+export const updateCategoryUrl = (id: string) => `/admin/categories/${id}`; //put
+
+export const deleteCategoryUrl = (id: string) => `/admin/categories/${id}`; //delete
+
+// SubCategory hooks.....
+export const fetchAllSubCategoryUrl = () => "/admin/subcategories"; //Get
+
+export const createSubCategoryUrl = () => "/admin/subcategories"; //post
+
+export const fetchSingleSubCategoryUrl = (id: string) =>
+  `/admin/subcategories/${id}`; //get by id
+
+export const updateSubCategoryUrl = (id: string) =>
+  `/admin/subcategories/${id}`; //put
+
+export const deleteSubCategoryUrl = (id: string) =>
+  `/admin/subcategories/${id}`; //delete
+export const updateAssignBookingVendorUrl = () => `/services/bookings/assign-vendor`;
+export const updateAssignOrderVendorUrl = () => `orders/assign-order`;
+
+export const postCreateBillingUrl = () => "/orders/create-order";

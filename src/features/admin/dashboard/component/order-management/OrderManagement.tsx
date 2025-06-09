@@ -9,6 +9,7 @@ import {
   useVendorMyBookingQuery,
 } from "@/services";
 import { BookingTable, OrderTable } from "./component";
+import * as XLSX from "xlsx";
 
 export function OrderManagement() {
   // API calls for Order and Booking
@@ -26,8 +27,8 @@ export function OrderManagement() {
     RefetchMyBooking,
   } = useVendorMyBookingQuery();
 
-  const orderData = orderListData || [];
-  const bookingData = bookingListData || [];
+  const orderData = useMemo(() => orderListData || [], [orderListData]);
+  const bookingData = useMemo(() => bookingListData || [], [bookingListData]);
 
   //  Filter values stored in state
   const [filters, setFilters] = useState({
@@ -93,36 +94,29 @@ export function OrderManagement() {
   };
 
   //  Exporting filtered data as JSON file
+  // Export to Excel
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredData, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
 
-  //  Fallback logic alag-alag component ke liye
-
-  //  Order ke liye loading, error aur no-data check
-  const orderHasNoData = !orderData || orderData.length === 0;
+  const orderHasNoData = !orderData;
   const shouldRenderOrderFallback =
     isOrderLoading || isOrderError || orderHasNoData;
+  console.log(shouldRenderOrderFallback);
 
-  // Booking ke liye loading, error aur no-data check
-  const bookingHasNoData = !bookingData || bookingData.length === 0;
+  const bookingHasNoData = !bookingData;
   const shouldRenderBookingFallback =
     isBookingLoading || isBookingError || bookingHasNoData;
+  console.log(shouldRenderBookingFallback);
 
-  // selectedOption ke basis pe fallback component dikhana
-  if (selectedOption === "order" && shouldRenderOrderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
-  if (selectedOption === "booking" && shouldRenderBookingFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+  function filterStatus(status: string): void {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
   }
 
   return (
@@ -140,6 +134,7 @@ export function OrderManagement() {
         switchOptions={["order", "booking"]}
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val.toLowerCase())}
+        filterStatus={filterStatus}
       />
 
       {/*  Show table based on selection */}
@@ -149,11 +144,13 @@ export function OrderManagement() {
             paginatedProducts as TVendorOrderListResponseData[]
           }
           RefetchGetOrder={RefetchGetOrder}
+          shouldRenderOrderFallback={shouldRenderOrderFallback}
         />
       ) : (
         <BookingTable
           paginatedProducts={paginatedProducts as TMyBookingListResponseData[]}
           AdminCustomerListRefetch={RefetchMyBooking}
+          shouldRenderBookingFallback={shouldRenderBookingFallback}
         />
       )}
 

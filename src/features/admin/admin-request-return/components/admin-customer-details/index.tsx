@@ -1,2 +1,1 @@
-export { CustomerDetails } from "./AdminCustomerDetails";
-
+export { AdminCustomerDetails } from "./AdminCustomerDetails";

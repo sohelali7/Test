@@ -9,13 +9,13 @@ import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 /**
  * Props type definition for OrderDetails component.
  */
-interface OrderDetailsProps{
+interface OrderDetailsProps {
   /**
    * Order details data fetched from API.
    * This data includes customer, product, and payment details.
    */
   data: TVendorgetOrderHistroyDetailResponseData;
-};
+}
 
 /**
  * OrderDetails Component
@@ -70,7 +70,7 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
         <CustomerDetails customerdata={data} />
 
         {/* Product details section */}
-        <ProductDetails customerdata={data}/>
+        <ProductDetails customerdata={data} />
 
         {/* Payment details section */}
         <PaymentDetails />

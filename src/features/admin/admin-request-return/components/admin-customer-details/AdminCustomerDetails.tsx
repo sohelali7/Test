@@ -4,12 +4,11 @@ import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
 import { BiChevronDown } from "react-icons/bi";
 
 /*
-* this component use to customer details component 
-*/ 
+ * this component use to customer details component
+ */
 export const AdminCustomerDetails = () => {
   return (
     <section>
-      {" "}
       {/* header buttons and heading title */}
       <div className="flex flex-col md:flex-row justify-between mb-[0.6rem]">
         {/* heading title */}
@@ -18,30 +17,35 @@ export const AdminCustomerDetails = () => {
           breadcrumbs={[
             { label: "Dashboard", href: "#" },
             { label: "Request ID", href: "#" },
-            { label: "#R12345" }, 
+            { label: "#R12345" },
           ]}
         />
-         <div className="flex flex-col sm:flex-row sm:items-center items-end gap-[1rem] sm:gap-[1rem] 2xl:gap-[1vw]">
-      {/* Status Dropdown */}
-      <div className="flex items-center bg-white  px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] rounded-lg shadow-sm">
-        <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw]  font-medium">Status :</span>
-        <span className="text-lightOrange font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2">Pending</span>
-        <BiChevronDown className="xl:text-[1.5rem] text-[1.3rem] 2xl:text-[1.3vw] text-gray-400" />
-      </div>
+        <div className="flex flex-col sm:flex-row sm:items-center items-end gap-[1rem] sm:gap-[1rem] 2xl:gap-[1vw]">
+          {/* Status Dropdown */}
+          <div className="flex items-center bg-white  px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] rounded-lg shadow-sm">
+            <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw]  font-medium">
+              Status :
+            </span>
+            <span className="text-lightOrange font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2">
+              Pending
+            </span>
+            <BiChevronDown className="xl:text-[1.5rem] text-[1.3rem] 2xl:text-[1.3vw] text-gray-400" />
+          </div>
 
-      {/* Download Invoice Button */}
-      <button className="flex items-center justify-center bg-white shadow-sm px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw]  rounded-lg ">
-      <IconRegistry.InvoiceIcon customSize="xl:w-[1.3rem] xl:h-[1.3rem] w-[1rem] h-[1rem] 2xl:w-[1vw] 2xl:h-[1vw]"/>
-        <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] font-medium">Download Invoice</span>
-      </button>
-    </div>
+          {/* Download Invoice Button */}
+          <button className="flex items-center justify-center bg-white shadow-sm px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw]  rounded-lg ">
+            <IconRegistry.InvoiceIcon customSize="xl:w-[1.3rem] xl:h-[1.3rem] w-[1rem] h-[1rem] 2xl:w-[1vw] 2xl:h-[1vw]" />
+            <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] font-medium">
+              Download Invoice
+            </span>
+          </button>
+        </div>
       </div>
       {/* order details */}
       <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] 2xl:gap-[2vw] items-baseline">
         {/* customer info */}
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw] justify-center md:justify-start">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
-            {" "}
             Customer Name:{" "}
             <span className="font-semibold ">{recentBooking.customerName}</span>
           </h2>
@@ -82,7 +86,6 @@ export const AdminCustomerDetails = () => {
             </button>
             <button className="bg-limeGreen text-white py-2  px-6 2xl:py-[0.5vw] 2xl:px-[1.5vw] rounded flex justify-center items-center gap-2">
               <span className="backdrop-blur-sm bg-white/20 p-[0.3rem] 2xl:p-[0.4vw] rounded-md">
-                {" "}
                 <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw]" />
               </span>
               <span className="text-[0.9rem] 2xl:text-[1.1vw]">Accept</span>

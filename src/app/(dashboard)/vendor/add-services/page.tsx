@@ -1,3 +1,5 @@
+"use client";
+
 import { AddServicesForm } from "@/features/vendor/services-form";
 
 /**

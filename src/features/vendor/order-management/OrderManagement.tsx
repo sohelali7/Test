@@ -19,7 +19,7 @@ export function OrderManagement() {
     //  RefetchGetOrder
      } =
   useVendorGetOrderQuery();
-  const productData = data ?? [];
+  const productData = useMemo(() => data ?? [], [data]);
   const hasNoData = productData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 

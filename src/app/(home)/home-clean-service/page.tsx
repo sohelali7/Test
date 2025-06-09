@@ -1,3 +1,5 @@
+"use client";
+
 import { HomeCleanServices } from "@/features";
 
 export default function HomeCleanServicePage() {

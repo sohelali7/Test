@@ -1,65 +1,79 @@
 "use client";
 import { CommonHero, Pagination, Rating } from "@/components";
-// import { ProductsData } from "@/constants";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
-// import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
-import { useProductListingQuery } from "@/services";
+import { IProductFilter, useProductListingQuery } from "@/services";
 import { useRouter } from "next/navigation";
 
-/**
- * Product component renders the product listing page
- * with filtering, sorting, and sidebar functionality.
- */
 export function Product() {
   const route = useRouter();
 
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
-  const handleProduct = (id: string) => {
-    route.push(`/product/${id}`);
-  };
+  const [allProductFilter, setAllProductFilter] = useState<IProductFilter[]>(
+    []
+  );
 
-  // Fetch product listing data using custom hook
+  const [isFilterActive, setIsFilterActive] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  const [sortOption, setSortOption] = useState("latest");
+
   const { isError, isLoading, data } = useProductListingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log(data, "data>>>>>>>>>>>.");
-
-  // State to manage sidebar visibility
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-
-  // Pagination logic
-  const paginatedProducts = useMemo(() => {
-    return data?.slice((page - 1) * pageSize, page * pageSize);
-  }, [data, page]);
-
-  const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
-
-  /**
-   * Toggles the visibility of the product filter sidebar.
-   */
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
   };
 
-  // Breadcrumbs for navigation hierarchy
   const breadcrumbs = [
     { label: "Categories", href: "#" },
     { label: "Vegetables" },
   ];
+
+  const sortedProducts = useMemo(() => {
+    const productsToSort = isFilterActive
+      ? [...allProductFilter]
+      : [...(data ?? [])];
+
+    switch (sortOption) {
+      case "price-asc":
+        return productsToSort.sort((a, b) => Number(a.price) - Number(b.price));
+      case "price-desc":
+        return productsToSort.sort((a, b) => Number(b.price) - Number(a.price));
+      case "latest":
+        return productsToSort.sort(
+          (a, b) =>
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        );
+      case "popular":
+        return productsToSort.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+      default:
+        return productsToSort;
+    }
+  }, [sortOption, data, allProductFilter, isFilterActive]);
+
+  const paginatedProducts = useMemo(() => {
+    if (isFilterActive) return sortedProducts;
+    return sortedProducts.slice((page - 1) * pageSize, page * pageSize);
+  }, [sortedProducts, page, isFilterActive]);
+
+  const totalPages = Math.ceil((sortedProducts.length ?? 0) / pageSize);
+
+  const handleProduct = (id: string) => {
+    route.push(`/product/${id}`);
+  };
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
   return (
     <div>
-      {/* Hero section with breadcrumbs */}
       <CommonHero breadcrumbs={breadcrumbs} />
       <div className="p-6 relative">
         <div className="flex md:space-x-6">
@@ -71,15 +85,20 @@ export function Product() {
                 : "lg:translate-x-0 translate-x-[-100%]"
             } `}
           >
-            <ProductFilterSidebar setIsSidebarOpen={setIsSidebarOpen} />
+            <ProductFilterSidebar
+              setAllProductFilter={(filtered) => {
+                setAllProductFilter(filtered ?? []); // ✅ null fallback
+                setIsFilterActive((filtered ?? []).length > 0); // ✅ optional safety check
+              }}
+              setIsSidebarOpen={setIsSidebarOpen}
+            />
           </div>
 
-          {/* Main product listing area */}
+          {/* Main Product Area */}
           <div className="flex flex-col w-full">
+            {/* short price */}
             <div className="flex md:flex-row flex-col gap-4 items-center justify-between w-full px-2 py-2 space-x-4 sm:space-x-8 my-2">
-              {/* Sorting Dropdown */}
               <div className="flex justify-between items-center space-x-3 w-full">
-                {/* Sidebar Toggle Button for Mobile View */}
                 <BiMenuAltRight
                   size={30}
                   className="cursor-pointer flex lg:hidden mt-5"
@@ -95,6 +114,8 @@ export function Product() {
                   <select
                     id="sort"
                     name="sort"
+                    value={sortOption}
+                    onChange={(e) => setSortOption(e.target.value)}
                     className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
                   >
                     <option value="latest">Latest</option>
@@ -105,51 +126,46 @@ export function Product() {
                 </div>
               </div>
 
-              {/* Display Results Count */}
               <div className="text-[0.9rem] 2xl:text-[0.9vw] font-medium text-gray-700 whitespace-nowrap">
-                <span>{data?.length ?? 0} Results Found</span>
+                <span>{sortedProducts.length} Results Found</span>
               </div>
             </div>
 
-            {/* Products Grid */}
+            {/* Product Grid */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
-              {paginatedProducts?.map((product) => (
+              {paginatedProducts.map((product) => (
                 <div
-                  onClick={() => handleProduct(product.id)}
-                  // href={`/product/${product.id}`}
                   key={product.id}
-                  className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center "
+                  onClick={() => handleProduct(product.id)}
+                  className="border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center cursor-pointer"
                 >
-                  {/* Product Image */}
-                  <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
-                    <Image
-                      src={product?.gallery?.[0]}
-                      alt={product?.name}
-                      width={400}
-                      height={400}
-                      className="w-full h-auto object-cover rounded-lg"
-                    />
+                  <div className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] flex justify-center items-center ">
+                    {product.gallery?.[0] && (
+                      <Image
+                        src={product.gallery[0]}
+                        alt={product.name}
+                        width={400}
+                        height={400}
+                        className="w-full h-auto object-cover rounded-lg"
+                      />
+                    )}
                   </div>
                   <div className="w-full">
                     <div className="flex justify-between items-end">
                       <div>
-                        {/* Product Name */}
                         <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
                           {product.name}
                         </h3>
-                        {/* Product Rating */}
                         <Rating rating={Math.round(product.rating)} />
-                        {/* Product Price Details */}
                         <div className="flex items-center gap-4 2xl:gap-5">
                           <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
-                            {product.price}
+                            ₹{product.price}
                           </p>
                           <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
-                            {product.originalPrice}
+                            ₹{product.originalPrice}
                           </p>
                         </div>
                       </div>
-                      {/* Add to Cart Button */}
                       <div className="rounded-full bg-skyBlue p-2">
                         <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
                       </div>
@@ -158,8 +174,14 @@ export function Product() {
                 </div>
               ))}
             </div>
-            {/* Reusable Pagination Component */}
-            <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+
+            {!isFilterActive && (
+              <Pagination
+                page={page}
+                setPage={setPage}
+                totalPages={totalPages}
+              />
+            )}
           </div>
         </div>
       </div>

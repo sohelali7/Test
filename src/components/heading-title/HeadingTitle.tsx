@@ -5,8 +5,15 @@ interface HeadingTitleProps {
   title: string;
   subtitle: string;
   products: boolean;
+  onClick?: () => void; // Optional click handler
 }
-export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
+
+export function HeadingTitle({
+  title,
+  subtitle,
+  products,
+  onClick,
+}: HeadingTitleProps) {
   return (
     <div
       className={`${
@@ -14,7 +21,6 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
       }`}
     >
       <div>
-        {" "}
         <p
           className={`${
             products ? "text-left" : "text-center"
@@ -32,9 +38,12 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
       </div>
 
       <div>
-        {products ? (
-          <p className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 gap-1">
-            More Products{" "}
+        {products && onClick && (
+          <button
+            onClick={onClick}
+            className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 gap-1"
+          >
+            More Products
             <span>
               <ArrowRightIcon
                 customMargin={2}
@@ -43,9 +52,7 @@ export function HeadingTitle({ title, subtitle, products }: HeadingTitleProps) {
                 fill="#AF5AD0"
               />
             </span>
-          </p>
-        ) : (
-          ""
+          </button>
         )}
       </div>
     </div>

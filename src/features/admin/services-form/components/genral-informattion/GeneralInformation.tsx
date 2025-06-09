@@ -6,7 +6,7 @@ import { IGeneralInformationProps } from "@/constants/services";
 
 /**
  * GeneralInformation component for product details input form.
- * 
+ *
  * @param {GeneralInformationProps} props - Component props.
  */
 export const GeneralInformation: React.FC<IGeneralInformationProps> = ({

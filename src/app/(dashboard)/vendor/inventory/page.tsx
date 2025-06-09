@@ -1,3 +1,5 @@
+"use client";
+
 import { InventoryManagement } from "@/features";
 
 

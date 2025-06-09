@@ -1,7 +1,12 @@
 "use client";
 
+
+export const dynamic = 'force-dynamic';
 import { AdminOrderDetails } from "@/features/admin";
-import { TVendorgetOrderHistroyDetailResponseData, useVendorOrderDetailsQuery } from "@/services";
+import {
+  TVendorgetOrderHistroyDetailResponseData,
+  useVendorOrderDetailsQuery,
+} from "@/services";
 import { useParams } from "next/navigation";
 
 /**
@@ -25,6 +30,9 @@ export default function VendorOrderDetailsPage() {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-  return <AdminOrderDetails data={data as TVendorgetOrderHistroyDetailResponseData} />;
-
+  return (
+    <AdminOrderDetails
+      data={data as TVendorgetOrderHistroyDetailResponseData}
+    />
+  );
 }

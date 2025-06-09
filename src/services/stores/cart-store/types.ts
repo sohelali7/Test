@@ -16,10 +16,10 @@ export interface ICartItem {
   isApproved: boolean;
   status: string;
   isFeatured: boolean;
+  productQuantity?:number
   rating: number;
   popularTags: string[] | null;
   offer: string | null;
-  productQuantity?:number
 }
 
 export type TCart = ICartItem | TNewArrival | TClothingProduct

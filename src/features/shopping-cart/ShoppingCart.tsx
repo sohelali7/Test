@@ -8,7 +8,7 @@ import {
   ProductTotalPayment,
 } from "./cart-components";
 // import { initialProducts, Product } from "@/constants";
-import { TClothingProduct, useCartStore } from "@/services";
+import { TCart, useCartStore } from "@/services";
 
 /**
  * ShoppingCart component manages the shopping cart functionality, including:
@@ -21,11 +21,10 @@ import { TClothingProduct, useCartStore } from "@/services";
 export function ShoppingCart() {
   const {
     items,
- 
     // updateItemQuantity.
   } = useCartStore();
   // State to manage products in the cart
-  const [products, setProducts] = useState<TClothingProduct[]>(items);
+  const [products, setProducts] = useState<TCart[]>(items);
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
 
@@ -44,7 +43,7 @@ export function ShoppingCart() {
 
   // Calculate subtotal price
   const subtotal: number = items.reduce(
-    (sum, p) => sum + p.price * (p.productQuantity || 1),
+    (sum, p) => sum + Number(p.price) * Number(p.productQuantity || 1),
     0
   );
 

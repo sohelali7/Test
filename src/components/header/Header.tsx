@@ -7,26 +7,36 @@ import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
 import { useRouter } from "next/navigation";
-// import { useCartStore } from "@/services";
+import { useAuthStore, useCartStore } from "@/services";
+import { IoLogOutOutline } from "react-icons/io5";
 
 export function Header() {
-  // const { items } = useCartStore();
+  const { items } = useCartStore();
   const route = useRouter();
 
-  // const handleNavigate = () => {
-  //   route.push("/shopping-cart");
-  // };
   const handleNavigateHome = () => {
     route.push("/");
   };
+  const handleNavigate = () => {
+    route.push("/shopping-cart");
+  };
 
-  const handleOnClick= () =>{
-    route.push("/wishlist")
-  }
+  const handleOnClick = () => {
+    route.push("/wishlist");
+  };
 
   // State to track the visibility of the mobile menu
   const [isVisible, setIsVisible] = useState<boolean>(false);
+  const { activeSession, removeSession } = useAuthStore();
 
+  const handleUserCondition = () => {
+    if (activeSession?.user?.role === "user") {
+      removeSession();
+      route.push("/");
+    } else {
+      route.push("/sign-in"); // Redirect to login
+    }
+  };
   return (
     <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
       {/* Main container of the header */}
@@ -48,8 +58,11 @@ export function Header() {
         <div
           className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
         >
-          <div className="">
-            <select id="countries" className="asrae-input">
+          <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw] hidden md:flex">
+            <select
+              id="countries"
+              className="asrae-input 2xl:w-[11vw] 2xl:h-[3vw] text-[1rem] 2xl:text-[1vw]"
+            >
               <option defaultValue={"Dubai"}> Dubai</option>
               <option value="US">United States</option>
               <option value="CA">Canada</option>
@@ -145,38 +158,50 @@ export function Header() {
         <div
           className={`${
             isVisible ? "flex" : "hidden lg:flex"
-          } w-full h-full lg:w-auto lg:h-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
+          } w-full h-full lg:w-auto lg:h-auto items-center absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
         >
-          <Button
-            variant="white-outline"
-            leftIcon={<UserIcon />}
-            isIconOnly={true}
-            widthClass="w-10"
-            heightClass="h-10"
-            customeclass=''
-          />
-          <Button
-            variant="white-outline"
-            leftIcon={<HeartIcon />}
-            isIconOnly={true}
-            widthClass="w-10"
-            heightClass="h-10"
-           customeclass=''
-           onClick={handleOnClick}
-
-          />
+          {/* userIcon*/}
+          <div
+            className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-5 border rounded-md "
+            onClick={handleUserCondition}
+          >
+            {activeSession?.user?.role === "user" ? (
+              <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
+            ) : (
+              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            )}
+          </div>
           {/* Action Buttons (User, Wishlist, Cart) */}
 
-          <div>
+          <div className=" flex justify-center items-center mb-5 gap-4  ">
             <Button
+              variant="white-outline"
+              leftIcon={<HeartIcon />}
+              isIconOnly={true}
+              widthClass="w-10"
+              heightClass="h-10"
+              customeclass=""
+              onClick={handleOnClick}
+            />
+            {items?.length > 0 ? (
+              <div
+                className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[3.5rem]
+               2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
+              >
+                {items?.length}
+              </div>
+            ) : null}
+
+            <Button
+              onClick={handleNavigate}
+              value={items?.length}
+              customeclass="relative 2xl:h-[3vw]"
               variant="teal"
               title="Cart"
-              leftIcon={<UnionIcon customSize=''/>}
-              widthClass="w-25"
-              heightClass="h-10"
-              customeclass=''
+              leftIcon={
+                <UnionIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              }
             />
-            ;
           </div>
         </div>
         {/* Hamburger Menu (Mobile) */}

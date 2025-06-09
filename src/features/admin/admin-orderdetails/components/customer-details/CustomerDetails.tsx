@@ -19,10 +19,12 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
 
   // Local state to hold selected vendor from dropdown
   const [selectedVendor, setSelectedVendor] = useState<string>("");
+  const [orderId, setOrderID] = useState("");
 
   // Open modal
-  const handleAssignClick = () => {
+  const handleAssignClick = (id: string) => {
     setIsModalOpen(true);
+    setOrderID(id);
   };
 
   // Close modal + reset selected vendor
@@ -37,10 +39,6 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
       alert("Please select a vendor before assigning.");
       return;
     }
-
-    // You can place your API logic here
-    console.log("Assigned to:", selectedVendor);
-
     setIsModalOpen(false);
   };
 
@@ -51,8 +49,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
     <section>
       {/*  Main Customer Card */}
       <div className="bg-white rounded-lg shadow-md p-5 2xl:p-[1.25vw] flex md:flex-row flex-col gap-[2rem] xl:gap-[10rem] 2xl:gap-[10vw] items-baseline">
-
-        {/* 👤 Left: Customer Info */}
+        {/* Left: Customer Info */}
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}
@@ -98,12 +95,14 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
           <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">
             AED {customerdata?.orderItems[0].price || "N/A"}
           </p>
-          <p className="font-light text-[1rem] 2xl:text-[1.1vw]">Total Amount</p>
+          <p className="font-light text-[1rem] 2xl:text-[1.1vw]">
+            Total Amount
+          </p>
 
           {/*  Assign Order Button */}
           <div>
             <button
-              onClick={handleAssignClick}
+              onClick={() => handleAssignClick(customerdata?.id)}
               className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
             >
               <span className="p-[0.3rem] rounded-md">
@@ -125,6 +124,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
         height="h-[20rem]"
       >
         <DropdownModalContent
+          orderId={orderId}
           selected={selectedVendor}
           onChange={setSelectedVendor}
           onCancel={handleCancel}

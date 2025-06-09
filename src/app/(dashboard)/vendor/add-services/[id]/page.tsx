@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { AddServicesForm } from "@/features/vendor/services-form";
 import { useFetchServiceDetailsQuery } from "@/services";
@@ -11,7 +11,7 @@ import { useParams } from "next/navigation";
  * @returns {JSX.Element} The AddServicesForm component.
  */
 export default function AddServicesFormPage() {
-  const {id} = useParams();
+  const { id } = useParams();
   const { data } = useFetchServiceDetailsQuery(id as string);
   return <AddServicesForm editForm={true} editData={data} />;
 }

@@ -74,7 +74,7 @@ export function TableComponent({
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
           return (
-            <p className="text-center py-10">Loading or no data available...</p>
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
         }
         switch (header) {
@@ -112,9 +112,9 @@ export function TableComponent({
           case "Action":
             return (
               <div className="flex justify-around items-center">
-                <button onClick={() => handleUpdateForm(item?.id)}>
+                <div onClick={() => handleUpdateForm(item?.id)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                </button>
+                </div>
 
                 <button
                   disabled={productDelete}

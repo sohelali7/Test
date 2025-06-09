@@ -1,5 +1,5 @@
 // Import necessary dependencies and types
-import {  TAddVendorUserResponseData, useMutation } from "@/services";
+import { TAddVendorUserResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";

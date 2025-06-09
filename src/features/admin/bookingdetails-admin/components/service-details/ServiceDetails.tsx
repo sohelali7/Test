@@ -1,17 +1,17 @@
 "use client";
 import { Table } from "@/components";
-import { vendorServiceData } from "@/constants";
-import {TVendorgetOrderHistroyDetailResponseData } from "@/services";
+// import { vendorServiceData } from "@/constants";
+import { TAdminGetBookingDetailsResponseData } from "@/services";
+import { formatDate } from "@/services/apis/helpers";
 import Image from "next/image";
 import { IoIosArrowForward } from "react-icons/io";
 
 //interface for booking prop data
 interface IBookingDetailsProps {
-  data: TVendorgetOrderHistroyDetailResponseData; 
+  data: TAdminGetBookingDetailsResponseData[];
 }
 //service details component
 export function ServiceDetails({ data }: IBookingDetailsProps) {
-
   return (
     <section>
       {/* heading title */}
@@ -35,7 +35,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
             "Service Time",
             "Subtotal",
           ]}
-          data={vendorServiceData}
+          data={data}
           renderCell={(item, header) => {
             switch (header) {
               case "Service Name":
@@ -43,36 +43,40 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
                   <div className="flex flex-col">
                     <div className="flex items-center space-x-2">
                       <Image
-                        src={item?.image}
-                        alt={item.name}
+                        src={item?.subservices[0]?.image}
+                        alt={item.subservices[0]?.name}
+                        width={150}
+                        height={100}
                         className="w-12 h-12 rounded"
                       />
-                      <span className="font-semibold">{item.name}</span>
+                      <span className="font-semibold">
+                        {item.subservices[0]?.name}
+                      </span>
                     </div>
                     <div className="mt-2 text-left text-gray-600">
                       <strong className="block">Packages</strong>
-                      {item.packages.map((pkg, index) => (
+                      {item?.packages.map((pkg, index) => (
                         <div
                           key={index}
                           className="flex items-center space-x-2 text-gray-500"
                         >
                           <IoIosArrowForward className="w-4 h-4 2xl:w-[1vw] 2xl:h-[1vw] text-customLightPurple font-bold" />
-                          <span>{pkg}</span>
+                          <span>{pkg.name}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 );
               case "Date":
-                return item.date;
+                return formatDate(item?.orderDate);
               case "Arrival Time":
-                return item.arrivalTime;
+                return item?.arrivalTime;
               case "Service Time":
-                return item.serviceTime;
+                return item?.serviceTime;
               case "Subtotal":
                 return (
                   <div className="text-right font-semibold text-gray-800">
-                    ${item.subtotal.toFixed(2)}
+                    ${Number(item?.subtotal).toFixed(2)}
                   </div>
                 );
               default:
@@ -84,9 +88,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
         {/* ✅ Total Row */}
         <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
-          <span className="ml-4 text-gray-900">
-            ${data?.subtotal}
-          </span>
+          <span className="ml-4 text-gray-900">${data[0]?.subtotal}</span>
         </div>
       </div>
     </section>

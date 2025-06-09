@@ -1,10 +1,10 @@
 import React from "react";
 import { CustomerDetails, PaymentDetails, ServiceDetails } from "./components";
-import { TGetBookingByIdResponseData } from "@/services";
+import { TAdminGetBookingDetailsResponseData } from "@/services";
 
 // Interface for the props expected by BookingDetails component
 interface IBookingDetailsProps {
-  data: TGetBookingByIdResponseData; // Booking details data
+  data: TAdminGetBookingDetailsResponseData; // Booking details data
   VendorMyBookingByIdRefetch: () => void; // Refetch function to refresh data
 }
 
@@ -20,10 +20,11 @@ export function BookingDetails({
         data={data}
         VendorMyBookingByIdRefetch={VendorMyBookingByIdRefetch}
       />
-      {/* Service details section */}
-      <ServiceDetails data={data} />
 
-      {/* Payment details section */}
+      {/* Service-related booking info */}
+      <ServiceDetails data={[data]} />
+
+      {/* Payment and billing details */}
       <PaymentDetails data={data} />
     </div>
   );
