@@ -2663,8 +2663,8 @@ export interface IWishListGetResponseData {
     isFavorite: boolean;
     price: number;
     finalPrice: number;
-
     gallery: string[];
+    status: string
   };
 }
 

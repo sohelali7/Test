@@ -22,7 +22,7 @@ export function AdminDashBoard() {
   const { data: dashboardData } = AdminDashboardCountQuery();
   const { activeSession } = useAuthStore();
   const user = activeSession?.user;
-  // AdminDashBoard Component - Main dashboard view for admin
+  // AdminDashBoard Component 
   const stats: IStat[] = [
     {
       label: "Total Users",

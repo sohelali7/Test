@@ -1,6 +1,6 @@
-import { ReturnProduct } from "@/features/return-product/ReturnProduct";
+import { ReturnProduct } from "@/features/return-product";
 
 
 export default function ReturnProductPage() {
-  return <ReturnProduct/>
+  return <ReturnProduct />;
 }

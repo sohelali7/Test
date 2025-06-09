@@ -11,7 +11,7 @@ interface IBookingDetailsProps {
 }
 
 // Main component
-export function BookingDetails({ data }: IBookingDetailsProps) {
+export function AdminBookingDetails({ data }: IBookingDetailsProps) {
   // Prevent rendering if data is not valid
   if (!data || typeof data !== "object") {
     return <div>No booking data found.</div>;
