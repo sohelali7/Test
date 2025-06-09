@@ -1,6 +1,5 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
 import { Inventorys } from "@/features";
 import { useVendorInventorydetailsbyIdQuery } from "@/services";
 import { useParams } from "next/navigation";
