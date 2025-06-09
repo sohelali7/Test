@@ -1,5 +1,4 @@
-// "use client";
-export const dynamic = 'force-dynamic';
+"use client";
 import { AccountForm } from "@/features";
 
 export default function AccountPage() {

@@ -1,4 +1,4 @@
-// "use client";
+"use client";
 
 import { CleanServices } from "@/features";
 // import { useFetchServiceDetailsQuery } from "@/services";

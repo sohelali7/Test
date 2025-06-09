@@ -1,3 +1,5 @@
+"use client";
+
 import { ReturnProduct } from "@/features/return-product/ReturnProduct";
 
 

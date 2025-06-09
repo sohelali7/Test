@@ -1,5 +1,4 @@
-// "use client";
-export const dynamic = 'force-dynamic';
+"use client";
 import { SavedCard } from "@/features";
 
 export default function SavedCardPage() {
