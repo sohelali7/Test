@@ -9,8 +9,7 @@
  *
  * @returns {JSX.Element} The rendered Reports component
  */
-// "use client";
-export const dynamic = 'force-dynamic';
+"use client";
 import { Reports } from "@/features/admin";
 
 export default function ReportPage(): JSX.Element {

@@ -1,5 +1,5 @@
-// "use client";
-export const dynamic = 'force-dynamic';
+"use client";
+
 import { AddProductForm } from "@/features";
 /**
  * Page component for adding a new product.

@@ -1,7 +1,6 @@
 "use client";
 
 
-export const dynamic = 'force-dynamic';
 import { AdminOrderDetails } from "@/features/admin";
 import {
   TVendorgetOrderHistroyDetailResponseData,
