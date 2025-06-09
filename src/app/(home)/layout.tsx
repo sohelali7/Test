@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { ReactQueryProvider } from "@/services/react-query";
-import { Footer, Header, SupportDesk } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import { Categories } from "@/components/categories";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { ClientWrapper } from "./ClientWrapper";
+
 const montserrat = Inter({
   subsets: ["latin"],
 });
@@ -21,17 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ReactQueryProvider hasDevTools={false}>
-      <html lang="en">
-        <body className={`${montserrat.className}`}>
-          <Header />
-          <Categories />
-          {children}
-          <ToastContainer />
-          <SupportDesk />
-          <Footer />
-        </body>
-      </html>
-    </ReactQueryProvider>
+    <html lang="en">
+      <body className={`${montserrat.className}`}>
+        <ClientWrapper>{children}</ClientWrapper>
+      </body>
+    </html>
   );
 }
