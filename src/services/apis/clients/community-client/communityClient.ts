@@ -2114,7 +2114,7 @@ change password for user
   };
 
   public updateAssignVendor = async (payload: IUpdateVendorPayload) => {
-    const response = await this.put<
+    const response = await this.patch<
       IUpdateVendorResponse,
       IUpdateVendorPayload
     >(updateAssignBookingVendorUrl(), payload, {

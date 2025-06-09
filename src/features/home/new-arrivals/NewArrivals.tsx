@@ -1,12 +1,15 @@
 "use client";
 import { Button, HeadingTitle, Rating } from "@/components";
-import { ICartItemResponse, TClothingProduct, TNewArrival, useAddToCartMutation, useAuthStore, useNewArrivalQuery } from "@/services";
+import {
+  TNewArrival,
+  useAuthStore,
+  useCartStore,
+  useNewArrivalQuery,
+} from "@/services";
 import Image from "next/image";
 import { NewArrivalsData } from "@/constants/new-arrivals-data";
-// import { useState } from "react";
-import { IApiError } from "@/utils";
-import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
+// import { useRouter } from "next/navigation";
 
 /**
  * NewArrivals Component
@@ -22,39 +25,35 @@ import { useRouter } from "next/navigation";
  * - Renders a horizontally scrollable list of products.
  */
 export function NewArrivals() {
+  // const router = useRouter()
+  const { activeSession } = useAuthStore();
+  console.log(activeSession, "activeSession");
+  const { addItem, items, updateItemQuantity } = useCartStore();
 
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    items?.reduce(
+      (acc, item) => ({
+        ...acc,
+        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+      }),
+      {}
+    )
+  );
 
-  const router = useRouter()
-    const {activeSession} = useAuthStore()
-    console.log(activeSession,"activeSession")
-  // const { addItem, items, updateItemQuantity } = useCartStore();
+  //  const handleCreateSuccess = (data: ICartItemResponse) => {
+  //     toast.success(data.message);
+  //     // reset(); // Reset form after success
+  //   };
 
-  // const [, setQuantities] = useState<{
-  //   [key: string]: { productQuantity: number };
-  // }>(
-  //   items?.reduce(
-  //     (acc, item) => ({
-  //       ...acc,
-  //       [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
-  //     }),
-  //     {}
-  //   )
-  // );
-
- const handleCreateSuccess = (data: ICartItemResponse) => {
-    toast.success(data.message);
-    // reset(); // Reset form after success
-  };
-
- const handleCreateError = (error: IApiError) => {
-    toast.error(error.message);
-  };
-  const { onAddToCart } = useAddToCartMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
-
-
+  //  const handleCreateError = (error: IApiError) => {
+  //     toast.error(error.message);
+  //   };
+  //   const { onAddToCart } = useAddToCartMutation({
+  //     onSuccessCallback: handleCreateSuccess,
+  //     onErrorCallback: handleCreateError,
+  //   });
 
   const { isError, isLoading, data } = useNewArrivalQuery();
   const hasNoData = !data || data.length === 0;
@@ -64,46 +63,45 @@ export function NewArrivals() {
     return <div className="text-center py-4">Loading offers...</div>;
   }
 
-
-  const handleAddToCart = (item: TClothingProduct | TNewArrival) => {
-    console.log("add to cart item--->>>", item.id);
-    if (activeSession?.access_token) {
-      const payload = {
-        userId: activeSession.user?.id || "",
-        productId: item.id || "",
-        quantity: 1,
-        action: "add",
-      };
-      onAddToCart(payload);
-    } else {
-      // Redirect to login if needed
-      alert("Please log in to add items to your cart.");
-      router.push("/sign-in");
-    }
-  };
-
-
-  // Function to handle Add to Cart
-  // const handleAddToCart = (item: TNewArrival) => {
-  //   const hashProductInCart = items.find((i) => i.id === item.id);
-  //   if (hashProductInCart) {
+  // const handleAddToCart = (item: TClothingProduct | TNewArrival) => {
+  //   console.log("add to cart item--->>>", item.id);
+  //   if (activeSession?.access_token) {
+  //     const payload = {
+  //       userId: activeSession.user?.id || "",
+  //       productId: item.id || "",
+  //       quantity: 1,
+  //       action: "add",
+  //     };
+  //     onAddToCart(payload);
   //   } else {
-  //     handleIncrement(item.id);
-  //     addItem(item);
+  //     // Redirect to login if needed
+  //     alert("Please log in to add items to your cart.");
+  //     router.push("/sign-in");
   //   }
   // };
-  // const handleIncrement = (itemId: string) => {
-  //   setQuantities((prevState) => {
-  //     const currentQuantity = prevState[itemId]?.productQuantity || 0;
-  //     const newQuantity = currentQuantity + 1;
 
-  //     updateItemQuantity(itemId, newQuantity);
-  //     return {
-  //       ...prevState,
-  //       [itemId]: { productQuantity: newQuantity },
-  //     };
-  //   });
-  // };
+  // Function to handle Add to Cart
+
+  const handleAddToCart = (item: TNewArrival) => {
+    const hashProductInCart = items.find((i) => i.id === item.id);
+    if (hashProductInCart) {
+    } else {
+      handleIncrement(item.id);
+      addItem(item);
+    }
+  };
+  const handleIncrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = currentQuantity + 1;
+
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
+  };
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">

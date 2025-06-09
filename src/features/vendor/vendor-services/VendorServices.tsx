@@ -4,6 +4,7 @@ import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorServiceListQuery } from "@/services";
 import { useRouter } from "next/navigation";
+import * as XLSX from "xlsx";
 
 /**
  * VendorServices Component
@@ -41,21 +42,21 @@ export function VendorServices() {
    *
    * @returns {Array} Filtered service data
    */
-  const filteredProducts = useMemo(() => {
-    return serviceData.filter((product) =>
-      filters.search
-        ? product?.serviceName
-            .toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          product?.subservices[0]?.name
-            ?.toLowerCase()
-            .includes(filters.search.toLowerCase()) ||
-          product?.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-          product?.subservices[0]?.packages[0]?.price.includes(
-            filters.search
-          )
-        : true
-    );
+  const filteredServices = useMemo(() => {
+    const searchTerm = filters.search?.toLowerCase() || "";
+    const statusFilter = filters.status?.toLowerCase() || "";
+
+    return serviceData.filter((service) => {
+      const matchesSearch = searchTerm
+        ? service?.serviceName?.toLowerCase().includes(searchTerm)
+        : true;
+
+      const matchesStatus = statusFilter
+        ? service?.status?.toLowerCase() === statusFilter
+        : true;
+
+      return matchesSearch && matchesStatus;
+    });
   }, [serviceData, filters]);
 
   /**
@@ -64,11 +65,11 @@ export function VendorServices() {
    * @returns {Array} Paginated service data
    */
   const paginatedProducts = useMemo(() => {
-    return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
-  }, [filteredProducts, page]);
+    return filteredServices.slice((page - 1) * pageSize, page * pageSize);
+  }, [filteredServices, page]);
 
   // Calculate total pages
-  const totalPages = Math.ceil(filteredProducts.length / pageSize);
+  const totalPages = Math.ceil(filteredServices.length / pageSize);
 
   /**
    * Handles filter input changes.
@@ -87,16 +88,18 @@ export function VendorServices() {
    * Exports the filtered products as a JSON file.
    */
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+    XLSX.writeFile(workbook, "users.xlsx");
   };
- 
+
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
   const handleNavigate = () => {
     route.push("/vendor/add-services");
   };
@@ -114,6 +117,7 @@ export function VendorServices() {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
         <TableComponent
           paginatedProducts={paginatedProducts}

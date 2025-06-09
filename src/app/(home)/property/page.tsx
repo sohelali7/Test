@@ -1,3 +1,4 @@
+"use client";
 
 import { Property } from "@/features";
 import { Suspense } from "react";

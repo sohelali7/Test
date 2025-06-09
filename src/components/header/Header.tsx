@@ -7,34 +7,27 @@ import { RxCross1 } from "react-icons/rx";
 import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
 import { Button } from "../button";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/services";
+import { useAuthStore, useCartStore } from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
-import { useAllCartListQuery } from "@/services/apis/clients/community-client/query-hooks/useAllCartListQuery";
-// import { useCartStore } from "@/services";
 
 export function Header() {
-  // const { items } = useCartStore();
+  const { items } = useCartStore();
   const route = useRouter();
-  // State to track the visibility of the mobile menu
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-  const { activeSession, removeSession } = useAuthStore();
 
   const handleNavigateHome = () => {
     route.push("/");
   };
+  const handleNavigate = () => {
+    route.push("/shopping-cart");
+  };
 
-  const {isError, isLoading, data } = useAllCartListQuery();
-  const hasNoData = !data;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-
-  if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading offers...</div>;
-  }
   const handleOnClick = () => {
     route.push("/wishlist");
   };
 
   // State to track the visibility of the mobile menu
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const { activeSession, removeSession } = useAuthStore();
 
   const handleUserCondition = () => {
     if (activeSession?.user?.role === "user") {
@@ -42,13 +35,6 @@ export function Header() {
       route.push("/");
     } else {
       route.push("/sign-in"); // Redirect to login
-    }
-  };
-  const handleNavigate = () => {
-    if (data.cart.length > 0) {
-      route.push("/shopping-cart");
-    } else {
-      alert("Your Cart is Empty");
     }
   };
   return (
@@ -197,16 +183,18 @@ export function Header() {
               customeclass=""
               onClick={handleOnClick}
             />
-            {data.cart.length>0?
-            <div
-              className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[3.5rem]
+            {items?.length > 0 ? (
+              <div
+                className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[3.5rem]
                2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
-            >
-              {data?.cart.length}
-            </div>:null}
+              >
+                {items?.length}
+              </div>
+            ) : null}
+
             <Button
               onClick={handleNavigate}
-              value={data?.cart.length}
+              value={items?.length}
               customeclass="relative 2xl:h-[3vw]"
               variant="teal"
               title="Cart"

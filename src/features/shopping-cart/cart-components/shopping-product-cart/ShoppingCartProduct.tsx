@@ -1,80 +1,28 @@
 "use client";
 
 import { useState } from "react";
-// import Image from "next/image";
+import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
 import { Button, Table } from "@/components";
-import {
-  ICartItemResponse,
-  TCart,
-} from "@/services/apis/clients/community-client/types";
-import { useAddToCartMutation, useAuthStore, useCartStore } from "@/services";
-import Image from "next/image";
-import { toast } from "react-toastify";
-import { IApiError } from "@/utils";
+import { TCart, useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
 
 // Props for the MyShoppingCartProduct component
 interface CartProductsProps {
   /** List of products in the cart */
   products: TCart[];
-  refetchAllCart:()=>void
   /** Function to update the products in the cart */
+  setProducts: (products: TCart[]) => void;
 }
 
-/**
- * MyShoppingCartProduct component displays the products in the shopping cart,
- * allowing the user to update the quantity, remove products, and see a breakdown
- * of product details such as price, quantity, and subtotal.
- *
- * @param {TCart[]} products - The list of products in the cart.
- * @param {(products: TCart[]) => void} setProducts - Function to update the product list.
- *
- */
-export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsProps) {
+export function ShoppingCartProduct({
+  products,
+  setProducts,
+}: CartProductsProps) {
+  const router = useRouter();
   const { items, removeItem, updateItemQuantity } = useCartStore();
-
-  const { activeSession } = useAuthStore();
-  const router = useRouter()
-  /**
-   * Update the quantity of a product in the cart.
-   *
-   * @param {string} id - The id of the product to update.
-   * @param {number} change - The change in quantity (positive or negative).
-   */
-
-  const handleCreateSuccess = (data: ICartItemResponse) => {
-    toast.success(data.message);
-    // reset(); // Reset form after success
-    refetchAllCart();
-  };
-
-  const handleCreateError = (error: IApiError) => {
-    toast.error(error.message);
-  };
-
-  const handleRemoveToCart = (id: string) => {
-    if (activeSession?.access_token) {
-      const payload = {
-        userId: activeSession.user?.id || "",
-        productId: id || "",
-        quantity: 1,
-        action: "remove",
-      };
-      console.log("Removing product payload:", payload);
-      onAddToCart(payload);
-    } else {
-      // Redirect to login if needed
-      alert("Please log in to add items to your cart.");
-      // router.push("/sign-in");
-    }
-  };
-
-  const handleOnclick = () =>{
-    router.push("/")
-  }
 
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
@@ -82,7 +30,7 @@ export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsPr
     items?.reduce(
       (acc, item) => ({
         ...acc,
-        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
+        [item.id]: { productQuantity: 1 },
       }),
       {}
     )
@@ -108,7 +56,7 @@ export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsPr
 
       if (newQuantity === 0) {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { [itemId]: _, ...rest } = prevState; // Remove the key when quantity is 0
+        const { [itemId]: _, ...rest } = prevState;
         removeItem(itemId);
         updateItemQuantity(itemId, 0);
         return rest;
@@ -121,68 +69,73 @@ export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsPr
     });
   };
 
-  const { onAddToCart } = useAddToCartMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
-  /**
-   * Remove a product from the cart.
-   *
-   * @param {string} id - The id of the product to remove.
-   */
-  // const removeProduct = (id: string) => {
-  //   removeItem(id);
-  //   console.log(products.filter((product) => product.id !== id));
-  // };
+  const removeProduct = (id: string) => {
+    removeItem(id);
+    setProducts(products.filter((product) => product.id !== id));
+  };
+
+  // Original headers object array
+  const tableHeaders = [
+    { label: "Product", key: "Product", sortable: false },
+    { label: "Price", key: "Price", sortable: false },
+    { label: "Quantity", key: "Quantity", sortable: false },
+    { label: "Subtotal", key: "Subtotal", sortable: false },
+    { label: "Action", key: "Action", sortable: false },
+  ];
+
+  // String keys array for Table component
+  const tableHeaderKeys = tableHeaders.map((header) => header.key);
+  const handleOnclick = () => {
+    router.push("/");
+  };
 
   return (
     <div>
       <div className="flex flex-col md:flex-row gap-4 ">
         <Table
           headerStyles={{
-            Product: "min-w-[14rem] 2xl: min-w-[20vw]",
-            Price: "min-w-[10rem] 2xl: min-w-[12vw]",
-            Quantity: "min-w-[10rem] 2xl: min-w-[14vw]",
-            Subtotal: "min-w-[12rem]2xl: min-w-[12vw]",
-            Action: "min-w-[6rem] 2xl: min-w-[8vw]",
+            Product: "min-w-[14rem] 2xl:min-w-[20vw]",
+            Price: "min-w-[10rem] 2xl:min-w-[12vw]",
+            Quantity: "min-w-[10rem] 2xl:min-w-[14vw]",
+            Subtotal: "min-w-[12rem] 2xl:min-w-[12vw]",
+            Action: "min-w-[6rem] 2xl:min-w-[8vw]",
           }}
-          headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
-          data={products}
+          headers={tableHeaderKeys}
+          data={items}
           renderCell={(item, header) => {
-            console.log("LLLLLLLLL", item);
             switch (header) {
               case "Product":
                 return (
                   <div className="flex items-center gap-2 2xl:gap-4">
-                    <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
+                    <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
                       <Image
-                        src={item?.image[0]}
-                        alt={item.image}
+                        src={item.gallery[0]}
+                        alt={item.name}
                         width={200}
                         height={50}
                         className="w-full h-full"
                       />
                     </div>
-                    {item.productName}
+                    {item.name}
                   </div>
                 );
               case "Price":
-                return `${item.price}`;
+                return `${Number(item.price).toFixed(2)}`;
               case "Quantity":
                 return (
-                  <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full ">
+                  <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full">
                     <div
-                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
+                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
                       onClick={() => handleDecrement(item.id)}
                       aria-label="Decrease"
                     >
-                      <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
+                      <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                     </div>
-                    <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw] ">
-                      {item.quantity}
+                    <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
+                      {item?.productQuantity}
                     </div>
                     <div
-                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem]  rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
+                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
                       onClick={() => handleIncrement(item.id)}
                       aria-label="Increase"
                     >
@@ -191,14 +144,17 @@ export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsPr
                   </div>
                 );
               case "Subtotal":
-                return `AED ${item.price * item.quantity}`;
+                return `AED ${(
+                  Number(item.price) * Number(item.productQuantity || 1)
+                ).toFixed(2)}`;
+
               case "Action":
                 return (
                   <div className="flex justify-center items-center">
                     <MdOutlineCancel
-                      onClick={() => handleRemoveToCart(item.productId)}
+                      onClick={() => removeProduct(item.id)}
                       color="gray"
-                      className=" w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] "
+                      className="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]"
                     />
                   </div>
                 );
@@ -208,13 +164,13 @@ export function ShoppingCartProduct({ products, refetchAllCart }: CartProductsPr
           }}
         />
       </div>
-      <div className="flex justify-center items-center py-[1rem] border-b border-x border-gray ">
+      <div className="flex justify-center items-center py-[1rem] border-b border-x border-gray">
         <Button
           customeclass=""
           variant="secondary"
           title="Return to Shop"
-          onClick={handleOnclick}
           heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw]"
+          onClick={handleOnclick}
         />
       </div>
     </div>

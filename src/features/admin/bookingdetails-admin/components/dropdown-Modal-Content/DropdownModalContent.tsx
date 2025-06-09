@@ -6,7 +6,7 @@ import {
   useUpdateVendorMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 interface DropdownModalContentProps {
@@ -21,6 +21,7 @@ export function DropdownModalContent({
   onChange,
   onCancel,
   bookingId,
+  onConfirm,
 }: DropdownModalContentProps) {
   const [selectedStaff, setSelectedStaff] = useState<string | null>(null); // name
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null); // id
@@ -49,19 +50,22 @@ export function DropdownModalContent({
   //  Final confirm click with vendor ID
   const onConfirme = () => {
     if (!selectedStaffId) return;
-
     const payload = {
       bookingId,
       vendorId: selectedStaffId, // send ID not name
     };
+    console.log("payload::",payload)
     onUpdateVendor(payload); // Send payload with ID
+    onConfirm();
   };
 
-  const selectedVendor = data?.find(
-    (vendor: TAdminVendorListResponseData) => vendor.name === selectedStaff
-  );
-  setSelectedStaffId(selectedVendor?.id || null); // Save ID separately
-
+  // ADD this instead:
+  useEffect(() => {
+    const selectedVendor = data?.find(
+      (vendor: TAdminVendorListResponseData) => vendor.name === selectedStaff
+    );
+    setSelectedStaffId(selectedVendor?.id || null);
+  }, [selectedStaff, data]);
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }

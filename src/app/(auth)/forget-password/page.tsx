@@ -1,15 +1,19 @@
-import { ForgetPassword } from "@/features/auth";
+"use client";
+
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
+
+const ForgetPassword = dynamic(
+  () => import("@/features/auth").then((mod) => mod.ForgetPassword),
+  { ssr: false }
+);
 
 export default function ForgetPasswordPage() {
-  const goBack = () => {
-    // Use your router here, e.g.:
-    // router.back() if you're using Next.js router
-    window.history.back();
+  const router = useRouter();
+  
+  const handleGoBack = () => {
+    router.back();
   };
 
-  return (
-    <div>
-      <ForgetPassword goBack={goBack} />
-    </div>
-  );
+  return <ForgetPassword goBack={handleGoBack} />;
 }

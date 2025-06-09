@@ -25,7 +25,6 @@ export function ServiceCategory() {
     if (!activeSession) {
       alert("Please log in to add items to your cart.");
       route.push("/sign-in");
-      return;
     } else {
       if (subCategory) {
         addItem({ addServiceId: id });

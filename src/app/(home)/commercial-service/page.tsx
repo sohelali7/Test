@@ -1,3 +1,5 @@
+"use client";
+
 import { CommercialCleaningService } from "@/features";
 import { Suspense } from "react";
 

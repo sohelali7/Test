@@ -11,6 +11,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { useState } from "react";
 
 // Define Table Props with Product Type
 interface TableProps {
@@ -45,11 +46,45 @@ export function TableComponent({
   const handleEditFormNavigate = (id: string) => {
     router.push(`/vendor/add-services/${id}`);
   };
+  // ✅ Reusable utility function
+
+  const RenderVisibleAndMore = ({ namesString }: { namesString: string }) => {
+    const [show, setShow] = useState(false);
+    const names = namesString
+      .split(",")
+      .map((n) => n.trim())
+      .filter(Boolean);
+    const visible = names.slice(0, 1);
+    const hidden = names.slice(1);
+
+    return (
+      <span style={{ position: "relative" }}>
+        {visible.join(", ")}
+        {hidden.length > 0 && (
+          <>
+            <span
+              className="text-blue-500 cursor-pointer ml-1"
+              onClick={() => setShow(!show)}
+            >
+              + more
+            </span>
+            {show && (
+              <div className="absolute z-10 bottom-0 left-[12rem] p-2 w-[12rem] bg-white border rounded shadow text-sm 2xl:text-[1vw]">
+                {hidden.map((name, i) => (
+                  <div key={i}>{name}</div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </span>
+    );
+  };
 
   return (
     <Table
       headerStyles={{
-        Service: "min-w-[14rem] 2xl:min-w-[15vw]",
+        Service: "min-w-[20rem] 2xl:min-w-[15vw]",
         "Sub Services": "min-w-[14rem] 2xl:min-w-[10vw]",
         Packages: "min-w-[14rem] 2xl:min-w-[10vw]",
         Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
@@ -70,14 +105,14 @@ export function TableComponent({
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
           return (
-            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+            <p className="text-center py-10">Loading or no data available...</p>
           );
         }
         switch (header) {
           case "Service":
             return (
               <div className="flex flex-col">
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center justify-around space-x-2">
                   <Image
                     src={item?.imageUrl}
                     alt={item?.serviceName}
@@ -85,17 +120,22 @@ export function TableComponent({
                     width={300}
                     height={300}
                   />
-                  <span className="font-semibold">{item?.serviceName}</span>
+                  <span>{item?.serviceName}</span>
                 </div>
               </div>
             );
-          case "Sub Services":
-            return item?.subservices?.length ? item.subservices[0].name : "N/A";
-          case "Packages":
-            return item?.subservices?.length &&
-              item.subservices[0]?.packages?.length
-              ? item.subservices[0].packages[0].name
-              : "N/A";
+          case "Sub Services": {
+            const subservices = item?.subservices || [];
+            const namesString = subservices.map((s) => s.name).join(", ");
+            return <RenderVisibleAndMore namesString={namesString} />;
+          }
+
+          case "Packages": {
+            //   .join(","); //   .map((items) => items.name) // return item.subservices[0]?.packages
+            const subservices = item.subservices[0]?.packages || [];
+            const namesString = subservices.map((s) => s.name).join(", ");
+            return <RenderVisibleAndMore namesString={namesString} />;
+          }
 
           case "Duration":
             return item?.subservices[0]?.packages[0]?.duration;

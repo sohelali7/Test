@@ -1,9 +1,14 @@
 "use client";
 
-import {  Suspense, useEffect } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, Suspense } from "react";
 import { useAuthStore } from "@/services";
 import { useRouter } from "next/navigation";
-import { SignIn } from "@/features/auth";
+
+const SignIn = dynamic(
+  () => import("@/features/auth/login/SignIn").then((mod) => mod.SignIn),
+  { ssr: false }
+);
 
 export default function SignInPage() {
   const router = useRouter();

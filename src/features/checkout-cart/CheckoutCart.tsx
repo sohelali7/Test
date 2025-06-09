@@ -21,9 +21,6 @@ type BillingFormInputs = {
   state: string;
   deliveryMethod: string;
   orderNote:string
-
-
-
 };
 interface Address {
   id: string;

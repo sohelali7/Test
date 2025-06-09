@@ -88,6 +88,7 @@ export type TNewArrival = {
   gallery: string;
   rating: number;
   discount: string;
+  productQuantity:number
 };
 
 export interface INewArrivalResponse {
@@ -374,7 +375,6 @@ export type TClothingProduct = {
   popularTags: string[];
   offer: string;
   productQuantity?: number;
-  
 };
 /**
  * This API response of all the Clothing on the platform
@@ -901,13 +901,13 @@ export type TMyBookingListResponseData = {
   serviceName: string;
   orderDate: string;
   status: "Accepted" | "Rejected" | "Pending" | string;
-  totalAmount: number;
+  totalAmount: string;
 };
 
 export interface IMyBookingListResponse {
   status: boolean;
   message: string;
-  data: TMyBookingListResponseData[];
+  data: TAdminGetBookingDetailsResponseData[];
 }
 
 export interface ICreateVendorAccountPayload {
@@ -1500,6 +1500,7 @@ export type IUpdateAddressResponseData = {
  * This API response of dashboard count get api Response
  */
 export type TDashboardCountResponseData = {
+  id:string
   totalEarnings: number;
   totalProducts: number;
   totalOrders: number;
@@ -1538,7 +1539,7 @@ export interface TAdminGetBookingDetailsResponseData {
   customerAddress: string;
   serviceName: string;
   orderDate: string;
-  status: string;
+  status: "Accepted" | "Rejected" | "Pending" | string;
   totalAmount: string;
   arrivalTime: string;
   serviceTime: string;
@@ -2009,7 +2010,7 @@ export interface IServiceDetailsResponse {
 
 //Update Booking Status Payload Interface
 export type IUpdateBookingStatusPayload = {
-  status: string;
+  status: "Accepted" | "Rejected" ;
 };
 
 //interface for update booking status api response
@@ -2352,7 +2353,7 @@ export interface ICart {
 export type TCart = {
   id: string;
   productName: string;
-  productId:string
+  productId: string;
   price: number;
   quantity: number;
   subtotal: number;
@@ -2662,12 +2663,11 @@ export interface IWishListGetResponseData {
     isFavorite: boolean;
     price: number;
     finalPrice: number;
-    status:string
-
+    image: string;
+    status: string
     gallery: string[];
   };
 }
-
 
 export interface IWishListGetResponse {
   status: boolean;
@@ -2675,9 +2675,8 @@ export interface IWishListGetResponse {
   data: IWishListGetResponseData[];
 }
 
-
 export interface ICreateBillingPayload {
-  customerId: string;
+ customerId: string;
   paymentMethod: "COD" | "STRIPE" | string;
   deliveryMethod: "STANDARD" | "EXPRESS" | string;
   billingAddress: {
@@ -2695,6 +2694,7 @@ export interface ICreateBillingPayload {
   // message: string;
   orderNote: string;
 }
+
 
 //interface for add address api response
 export type ICreateBillingResponseData = {
