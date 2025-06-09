@@ -8,7 +8,7 @@
  *
  * @returns {JSX.Element} - A page displaying the `WishListCard` component.
  */
-"use client";
+// "use client";
 export const dynamic = 'force-dynamic';
 import { WishListCard } from "@/features"; // Importing the WishListCard component from the features directory.
 

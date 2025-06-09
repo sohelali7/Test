@@ -1,4 +1,3 @@
-"use client ";
 // Importing global CSS styles
 import "../../globals.css";
 
