@@ -30,17 +30,17 @@ export function NewArrivals() {
   console.log(activeSession, "activeSession");
   const { addItem, items, updateItemQuantity } = useCartStore();
 
+
   const [, setQuantities] = useState<{
-    [key: string]: { productQuantity: number };
-  }>(
-    items?.reduce(
-      (acc, item) => ({
-        ...acc,
-        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
-      }),
-      {}
-    )
-  );
+  [key: string]: { productQuantity: number };
+}>(
+  Array.isArray(items)
+    ? items.reduce((acc, item) => {
+        acc[item.id] = { productQuantity: 1 };
+        return acc;
+      }, {} as { [key: string]: { productQuantity: number } })
+    : {}
+);
 
   //  const handleCreateSuccess = (data: ICartItemResponse) => {
   //     toast.success(data.message);
