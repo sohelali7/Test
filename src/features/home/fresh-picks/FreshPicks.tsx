@@ -27,8 +27,10 @@ export function FreshPicks() {
 
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, discount, image } = SingleFreshPics;
+
   const handleMoreProduct = () => {
-    router.push(`/product${data} `);
+    router.push(`/product`);
+    // router.push(`/product${data}`);
   };
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">

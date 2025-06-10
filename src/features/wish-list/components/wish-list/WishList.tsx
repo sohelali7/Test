@@ -32,10 +32,10 @@ export function WishList() {
       {/* Table Component displaying wishlist items */}
       <Table
         headerStyles={{
-          "PRODUCTS": "min-w-[14rem] 2xl: min-w-[20vw]",
-          "PRICE": "min-w-[10rem] 2xl: min-w-[12vw]",
+          PRODUCTS: "min-w-[14rem] 2xl: min-w-[20vw]",
+          PRICE: "min-w-[10rem] 2xl: min-w-[12vw]",
           "STOCK STATUS": "min-w-[15rem] 2xl: min-w-[14vw]",
-          "Action": "min-w-[12rem] 2xl: min-w-[8vw]",
+          Action: "min-w-[12rem] 2xl: min-w-[8vw]",
         }}
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
         data={data}
@@ -46,7 +46,7 @@ export function WishList() {
                 <div className="flex items-center gap-2 2xl:gap-4">
                   <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
                     <Image
-                      src={item?.product?.image}
+                      src={item?.product?.gallery[0] ?? "/fallback-image.png"}
                       alt={item.product.name}
                       width={200}
                       height={50}
@@ -62,9 +62,7 @@ export function WishList() {
               return (
                 <div
                   className={`text-[1.2rem] 2xl:text-[1.5vw] px-2 py-1 rounded-lg w-[9rem] 2xl:w-[11vw] ${
-                    item?.product?.status
-                      ? "text-green-600" 
-                      : "text-red-500" 
+                    item?.product?.status ? "text-green-600" : "text-red-500"
                   }`}
                 >
                   {item?.product?.status ? "In Stock" : "Out of Stock"}

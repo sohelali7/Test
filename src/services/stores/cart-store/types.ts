@@ -16,13 +16,14 @@ export interface ICartItem {
   isApproved: boolean;
   status: string;
   isFeatured: boolean;
-  productQuantity?:number
+  stockQuantity?: number;
   rating: number;
-  popularTags: string[] | null;
+  popularTags?: string[] | null;
   offer: string | null;
+  vendorId: string;
 }
 
-export type TCart = ICartItem | TNewArrival | TClothingProduct
+export type TCart = ICartItem | TNewArrival | TClothingProduct;
 
 /**
  * Represents the structure of the cart's state that can be persisted.

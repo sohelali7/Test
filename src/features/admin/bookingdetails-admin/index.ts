@@ -1,1 +1,1 @@
-export * from './BookingDetails'
+export {AdminBookingDetails} from './AdminBookingDetails'
