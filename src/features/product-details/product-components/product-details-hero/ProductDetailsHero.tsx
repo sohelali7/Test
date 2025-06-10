@@ -9,14 +9,13 @@ import { HeartIcon } from "@/features/icons";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
-  ICartItemResponse,
   ICreateWishListPayload,
   ICreateWishListResponseData,
-  IProductDetails,
-  TClothingProduct,
+  TCart,
+  // TClothingProduct,
   useAddRemoveFavoriteMutation,
-  useAddToCartMutation,
   useAuthStore,
+  useCartStore,
   useProductDetailsQuery,
 } from "@/services";
 import { useParams, useRouter } from "next/navigation";
@@ -29,58 +28,19 @@ import { toast } from "react-toastify";
 
 export function ProductDetailsHero() {
   const router = useRouter();
+  const { addItem } = useCartStore();
   const { activeSession } = useAuthStore();
-  console.log(activeSession, "activeSession");
   const { productId } = useParams<{ productId: string }>();
   const id = productId as string;
-
-
-
-
-
-
-
-   const handleCreateSuccess = (data: ICartItemResponse) => {
-      toast.success(data.message);
-      // reset(); // Reset form after success
-    };
-  
-   const handleCreateError = (error: IApiError) => {
-      toast.error(error.message);
-    };
-    const { onAddToCart } = useAddToCartMutation({
-      onSuccessCallback: handleCreateSuccess,
-      onErrorCallback: handleCreateError,
-    });
-  
- const handleAddToCart = (item: TClothingProduct | IProductDetails) => {
-   console.log("add to cart item--->>>", item.id);
-   if (activeSession?.access_token) {
-     const payload = {
-       userId: activeSession.user?.id || "",
-       productId: item.id || "",
-       quantity: 1,
-       action: "add",
-     };
-     onAddToCart(payload);
-   } else {
-     // Redirect to login if needed
-     alert("Please log in to add items to your cart.");
-     router.push("/sign-in");
-   }
- };
-
-
-
-
 
   const { isError, isLoading, data } = useProductDetailsQuery(id);
 
   const product = data;
+  // console.log("vednorID", product?.vendorId?.id);
 
   const hasNoData = !product;
+
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
 
   // State to manage selected imag
 
@@ -92,7 +52,6 @@ export function ProductDetailsHero() {
 
   // Calculate subtotal price
   const subtotal: number = productData?.price || 1 * productData.quantity;
-  console.log(subtotal);
 
   // Function to update quantity with min limit of 1
   const updateQuantity = (change: number) => {
@@ -131,6 +90,35 @@ export function ProductDetailsHero() {
     onSuccessCallback: handleFavouriteSuccessCallback,
     onErrorCallback: handleFavouriteErrorCallback,
   });
+
+  const handleAddToCart = () => {
+    if (!activeSession) {
+      alert("Please log in to add items to your cart.");
+      router.push("/sign-in");
+    } else {
+      const cartItem: TCart = {
+        id: product?.id as string,
+        vendorId: product?.vendorId as unknown as string,
+        created_at: product?.created_at as string,
+        updated_at: product?.updated_at as string,
+        name: product?.name as string,
+        description: product?.description as string,
+        price: product?.price as number,
+        quantity: productData?.quantity as number,
+        discount: product?.discount as number,
+        gallery: product?.gallery || [],
+        isApproved: product?.isApproved as boolean,
+        status: product?.status as string,
+        isFeatured: product?.isFeatured as boolean,
+        stockQuantity: product?.stockQuantity as number, // optional field
+        rating: product?.rating as number,
+        offer: (product?.offer as string) || "",
+      };
+      addItem(cartItem);
+      router.push("/shopping-cart");
+      toast.success("Item added to cart!");
+    }
+  };
 
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
@@ -265,7 +253,7 @@ export function ProductDetailsHero() {
               <AiOutlineMinus className="text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]   bg-gray-300 rounded-full" />
             </div>
             <div className="text-[1rem] 2xl:text-[1.2vw] px-1 2xl:px-[1vw]">
-              {product?.quantity}
+              {subtotal}
             </div>
             <div
               onClick={() => updateQuantity(1)}
@@ -277,13 +265,17 @@ export function ProductDetailsHero() {
           </div>
 
           {/* Add to Cart Button */}
+
           <div className="flex flex-row justify-center items-center space-x-2">
             <Button
               customeclass=""
               variant="teal"
-              title="Add to Cart"
-              onClick={() => handleAddToCart(product)}
+              title={
+                product.stockQuantity === 0 ? "Out of Stock" : "Add to Cart"
+              }
+              disabled={product.stockQuantity === 0}
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"
+              onClick={handleAddToCart}
               leftIcon={
                 <RiShoppingBag3Fill
                   fill="#ffff"
