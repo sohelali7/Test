@@ -1,7 +1,5 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
-
 import { AddServicesForm } from "@/features/vendor/services-form";
 import { useFetchServiceDetailsQuery } from "@/services";
 import { useParams } from "next/navigation";

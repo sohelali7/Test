@@ -1,6 +1,5 @@
 "use client";
 
-export const dynamic = "force-dynamic";
 import { BookingDetails } from "@/features";
 import { useVendorMyBookingByIdQuery } from "@/services";
 import { useParams } from "next/navigation";
@@ -20,7 +19,7 @@ export default function BookingDetailsPage() {
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
-  console.log("useVendorMyBookingByIdQuery::", data);
+
   return (
     <BookingDetails
       data={data}

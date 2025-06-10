@@ -31,8 +31,6 @@ export function Wishlist() {
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  console.log("data>>>>>>>>>>>.", data);
-
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 

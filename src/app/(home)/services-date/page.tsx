@@ -1,3 +1,5 @@
+"use client";
+
 import { ServicesDate } from "@/features";
 import { Suspense } from "react";
 

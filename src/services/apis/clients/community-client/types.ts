@@ -2682,6 +2682,8 @@ export interface IWishListGetResponseData {
     isFavorite: boolean;
     price: number;
     finalPrice: number;
+    image: string;
+    status: string
     gallery: string[];
   };
 }
