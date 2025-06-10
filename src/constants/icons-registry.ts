@@ -1,1 +1,37 @@
-export const IconRegistry = {};
+import {
+  CalendarIcon,
+  CoinsIcons,
+  CreditCardIcon,
+  DashboardCallIcon,
+  DashboardIcon,
+  DashboardLocationIcon,
+  GmailIcon,
+  InventoryIcon,
+  InvoiceIcon,
+  Notification,
+  OrdersIcon,
+  PolygonIcon,
+  ProductIcon,
+  ServicesIcon,
+  SidebarSettingIcon,
+  SidebarSupportIcon,
+} from "@/features";
+
+export const IconRegistry = {
+  DashboardIcon,
+  OrdersIcon,
+  CalendarIcon,
+  ProductIcon,
+  InventoryIcon,
+  SidebarSupportIcon,
+  SidebarSettingIcon,
+  ServicesIcon,
+  Notification,
+  PolygonIcon,
+  DashboardCallIcon,
+  DashboardLocationIcon,
+  CoinsIcons,
+  GmailIcon,
+  CreditCardIcon,
+  InvoiceIcon,
+};

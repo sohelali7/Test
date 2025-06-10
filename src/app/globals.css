@@ -32,6 +32,16 @@ body {
   width: 0;
 }
 
+/* styles/globals.css ya app/globals.css me */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
 
 
 
@@ -69,4 +79,14 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   width: 100%;
+}
+
+
+.card-image{
+  background-image: url("../../public/images/vendor/dashboard/Ornament.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: overlay;
+
 }

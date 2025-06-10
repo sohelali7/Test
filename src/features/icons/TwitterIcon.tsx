@@ -4,6 +4,7 @@ type TTwitterIconProps = {
   width?: number;
   height?: number;
   fill?: string;
+  customSize?: string;
 };
 
 /**
@@ -11,9 +12,11 @@ type TTwitterIconProps = {
  * A Twitter icon with a single main path for the bird logo.
  */
 export function TwitterIcon({
+  customSize = "", 
   width = 24,
   height = 24,
   fill = "white",
+  
 }: TTwitterIconProps) {
   return (
     <svg
@@ -21,6 +24,7 @@ export function TwitterIcon({
       height={height}
       viewBox="0 0 18 16"
       fill="none"
+      className={customSize}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path

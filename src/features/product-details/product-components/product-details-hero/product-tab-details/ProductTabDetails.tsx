@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ImageRegistry } from "@/constants";
 import { Button } from "@/components";
 import { tabData } from "@/constants/product-tab-details";
+import { PriceIcon, ProductLeafIcon } from "@/features/icons";
 // import { PriceTagIcon } from "@/features/icons";
 /**
  * ProductTabDetails Component
@@ -71,25 +72,32 @@ export function ProductTabDetails() {
                 className="rounded-lg w-full h-full"
               />
             </div>
-            <Button />
+            <Button customeclass="" />
           </div>
-          <div className="grid grid-cols-1 md:m-5">
-            <div className="border rounded-lg flex items-center p-4 gap-8 flex-col md:flex-row">
-              <div>
-                <span className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold">
-                  64% Discount
-                </span>
-                <p className="text-priceColor text-[1.2rem] 2xl:text-[1.2vw]">
-                  Save your 64% money with us
-                </p>
+          <div className="grid grid-cols-1">
+            <div className="border rounded-lg flex items-start flex-col xl:flex-row py-4 gap-3 pl-2">
+              <div className="flex flex-row justify-center items-center ">
+                <PriceIcon customSize="w-[3rem] h-[3rem] 2xl:w-[4vw] 2xl:h-[3vw]" />
+                <div className="flex flex-col justify-center items-start pl-1">
+                  <span className="text-[1rem] 2xl:text-[1.2vw] font-semibold">
+                    64% Discount
+                  </span>
+                  <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw] md:text-nowrap text-wrap">
+                    Save your 64% money with us
+                  </p>
+                </div>
               </div>
-              <div>
-                <span className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold">
-                  100% Organic
-                </span>
-                <p className="text-priceColor text-[1.2rem] 2xl:text-[1.2vw]">
-                  100% Organic Vegetables
-                </p>
+
+              <div className="flex flex-row justify-center items-center">
+                <ProductLeafIcon customSize="w-[2.5rem] h-[2.5rem] 2xl:w-[4vw] 2xl:h-[3vw]" />
+                <div className="flex flex-col justify-center items-start pl-2">
+                  <span className="text-[1rem] 2xl:text-[1.2vw] font-semibold">
+                    100% Organic
+                  </span>
+                  <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw] text-nowrap">
+                    100% Organic Vegetables
+                  </p>
+                </div>
               </div>
             </div>
           </div>

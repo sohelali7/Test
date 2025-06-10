@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components";
+import { useRouter } from "next/navigation";
 
 // Interface defining the props for the CartSummary component.
 interface CartSummaryProps {
@@ -27,11 +28,11 @@ export function ProductTotalPayment({
   discount,
   total,
 }: CartSummaryProps): JSX.Element {
-  // const router = useRouter();
+  const router = useRouter();
 
-  // const handleNavigation = () => {
-  //   router.push("./");
-  // };
+  const handleNavigation = () => {
+    router.push("/checkout-cart");
+  };
 
   return (
     <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">
@@ -45,7 +46,7 @@ export function ProductTotalPayment({
           Subtotal:
         </span>
         <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold">
-          ${subtotal.toFixed(2)}
+          AED {subtotal.toFixed(2)}
         </span>
       </p>
 
@@ -66,7 +67,7 @@ export function ProductTotalPayment({
             Discount:
           </span>
           <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold ">
-            - ${(subtotal * discount).toFixed(2)}
+            - AED {(subtotal * discount).toFixed(2)}
           </span>
         </p>
       )}
@@ -77,16 +78,17 @@ export function ProductTotalPayment({
           Total:
         </span>
         <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold ">
-          ${total.toFixed(2)}
+         AED {total.toFixed(2)}
         </span>
       </p>
 
       {/* Checkout Button */}
       <Button
+      customeclass=""
         variant="teal"
         title="Check out"
         widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"
-        // onClick={handleNavigation}
+        onClick={handleNavigation}
       />
     </div>
   );

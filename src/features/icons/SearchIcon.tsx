@@ -5,6 +5,7 @@ type TSearchIconProps = {
   height?: number;
   stroke?: string;
   strokeWidth?: number;
+  customSize?:string
 };
 
 /**
@@ -12,6 +13,7 @@ type TSearchIconProps = {
  * A circle with a diagonal line through it, with customizable width, height, stroke, and strokeWidth.
  */
 export function SearchIcon({
+  customSize="",
   width = 24,
   height = 24,
   stroke = "white", // default stroke color is white
@@ -19,6 +21,7 @@ export function SearchIcon({
 }: TSearchIconProps) {
   return (
     <svg
+    className={customSize}
       width={width}
       height={height}
       viewBox="0 0 24 24"

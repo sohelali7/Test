@@ -4,8 +4,8 @@ import { ReactNode } from "react";
 export interface SidebarLink {
   path: string;
   name: string;
-  blueIcon: ReactNode;
-  blackIcon: ReactNode;
+  blueIcon?: ReactNode;
+  hoverIcon?: ReactNode;
 }
 
 export interface ISidebarLayoutProps {
@@ -15,39 +15,39 @@ export interface ISidebarLayoutProps {
 
 export const sidebarLinks = [
   {
-    path: "/admin/account",
+    path: "/customer/account",
     name: "Account",
-    blueIcon: <UserIcon stroke="#0000"/>,
-    blackIcon: <UserIcon stroke="#0000"/>,
+    blueIcon: <UserIcon stroke="#0000" />,
+    hoverIcon: <UserIcon stroke="#0000" />,
   },
   {
-    path: "/admin/order-history",
+    path: "/customer/order-history",
     name: "Order History",
     blueIcon: <UserIcon />,
-    blackIcon: <UserIcon />,
+    hoverIcon: <UserIcon />,
   },
   {
-    path: "/admin/wishlist",
+    path: "/customer/wishlist",
     name: "Wishlist",
     blueIcon: <HeartIcon />,
-    blackIcon: <HeartIcon />,
+    hoverIcon: <HeartIcon />,
   },
   {
-    path: "/admin/address",
+    path: "/customer/address",
     name: "Address",
     blueIcon: <UserIcon />,
-    blackIcon: <UserIcon />,
+    hoverIcon: <UserIcon />,
   },
   {
-    path: "/admin/saved-card",
+    path: "/customer/saved-card",
     name: "Saved Card",
     blueIcon: <UserIcon />,
-    blackIcon: <UserIcon />,
+    hoverIcon: <UserIcon />,
   },
   {
-    path: "/admin/logout",
+    path: "/customer/logout",
     name: "Log-out",
     blueIcon: <UserIcon />,
-    blackIcon: <UserIcon />,
+    hoverIcon: <UserIcon />,
   },
 ];

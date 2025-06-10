@@ -1,3 +1,5 @@
+import { ImageRegistry } from "./images-registry";
+
 export interface FilterOption {
     id: string;
     label: string;
@@ -16,7 +18,7 @@ export interface FilterOption {
   ];
   
   export const ProductRatings: FilterOption[] = [
-    { id: "5", label: "5.0 & up", rating: 5.1},
+    { id: "5", label: "5.0", rating: 5},
     { id: "4", label: "4.0 & up" , rating: 4.1},
     { id: "3", label: "3.0 & up" , rating: 3.1},
     { id: "2", label: "2.0 & up" , rating: 2.1},
@@ -36,4 +38,14 @@ export interface FilterOption {
     { id: "11", label: "Dinner" },
     { id: "12", label: "Breakfast" },
     { id: "13", label: "Fruit" },
+  ];
+
+
+  export const discountData = [
+    {
+      // discount: "79% Discount",
+      // description: "on your first order",
+      // linkText: "Shop Now",
+      imageSrc: ImageRegistry.banner,
+    },
   ];

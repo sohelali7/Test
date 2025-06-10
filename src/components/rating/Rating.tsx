@@ -1,4 +1,4 @@
-export const Rating = ({ rating }: { rating: number }) => {
+export const Rating = ({ rating }: { rating: number  }) => {
    
     return (
       <div className="mt-1 flex items-center">

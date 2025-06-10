@@ -1,6 +1,7 @@
 import React from "react";
 
 type TPinterestIconProps = {
+  customSize?: string;
   width?: number;
   height?: number;
   fill?: string;
@@ -14,6 +15,7 @@ export function PinterestIcon({
   width = 24,
   height = 24,
   fill = "white",
+  customSize = "", 
 }: TPinterestIconProps) {
   return (
     <svg
@@ -21,6 +23,7 @@ export function PinterestIcon({
       height={height}
       viewBox="0 0 16 18"
       fill="none"
+      className={customSize}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path

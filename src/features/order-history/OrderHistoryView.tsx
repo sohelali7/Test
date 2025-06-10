@@ -1,41 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Table } from "@/components";
-import { ordersHistoryData, Order } from "@/constants";
-import { Pagination } from "./conponents";
+import { Pagination } from "./components";
+import { useRouter } from "next/navigation";
+import { IOrderHistory } from "@/services";
+import { useOrderHistoryQuery } from "@/services/apis/clients/community-client/query-hooks/useOrderHistoryQuery";
+import { formatDateTime } from "@/utils";
 
 /**
  * OrderHistoryView component renders the order history table with pagination.
  *
- * @returns JSX element for the order history table.
+ * @returns JSX element for the order history table.useOrderHistoryQuery
  */
 export function OrderHistoryView() {
-  const entriesPerPage: number = 5; // Maximum number of entries per page
+  const router = useRouter();
+  const entriesPerPage: number = 5;
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  /**
-   * Function to handle the color class based on order status.
-   *
-   * @param status The status of the order.
-   * @returns The color class for the status.
-   */
-  const handleStatusColor = (
-    status: "Pending" | "In Progress" | "Completed" | "Cancelled"
-  ): string => {
-    switch (status) {
-      case "Pending":
-        return "text-blue-500";
-      case "In Progress":
-        return "text-orange-500";
-      case "Completed":
-        return "text-green-500";
-      case "Cancelled":
-        return "text-red-500";
-      default:
-        return "";
-    }
-  };
+  const { isError, isLoading, data } = useOrderHistoryQuery();
+  const ordersHistoryData = data ?? [];
+  const hasNoData = !data || data.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+
+  // if (shouldRenderFallback) {
+  //   // return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
 
   // Calculate total pages
   const totalPages: number = Math.ceil(
@@ -43,10 +34,15 @@ export function OrderHistoryView() {
   );
 
   // Get data for the current page
-  const currentData: Order[] = ordersHistoryData.slice(
+  const currentData: IOrderHistory[] = ordersHistoryData?.slice(
     (currentPage - 1) * entriesPerPage,
     currentPage * entriesPerPage
   );
+
+  const handleNavigate = (orderHistoryId: string) => {
+    // Navigate to the next page
+    router.push(`/customer/order-history/${orderHistoryId}`);
+  };
 
   return (
     <div>
@@ -60,11 +56,11 @@ export function OrderHistoryView() {
            * Header styles for table columns.
            */
           headerStyles={{
-            orderId: "min-w-[14rem] 2xl:min-w-[20vw]",
-            date: "min-w-[10rem] 2xl:min-w-[12vw]",
-            total: "min-w-[10rem] 2xl:min-w-[14vw]",
-            status: "min-w-[12rem] 2xl:min-w-[12vw]",
-            action: "min-w-[6rem] 2xl:min-w-[8vw]",
+            orderId: "min-w-[14rem] 2xl:min-w-[14vw]",
+            Date: "min-w-[8rem] 2xl:min-w-[10vw]",
+            Total: "min-w-[8rem] 2xl:min-w-[8vw]",
+            Status: "min-w-[8rem] 2xl:min-w-[12vw]",
+            Action: "min-w-[5rem] 2xl:min-w-[8vw]",
           }}
           /**
            * Headers for the table.
@@ -78,27 +74,41 @@ export function OrderHistoryView() {
            * Function to render table cells based on column headers.
            */
           renderCell={(
-            item: Order,
+            item: IOrderHistory,
             header: string
           ): JSX.Element | string | null => {
             switch (header) {
               case "Order ID":
-                return item.orderId;
+                return item.orderNumber;
               case "Date":
-                return item.date;
+                return formatDateTime(item.created_at, "date");
+
               case "Total":
-                return `$ ${item.total}`;
+                return `AED${(+item.totalAmount || 0).toFixed(2)}`;
               case "Status":
                 return (
                   <span
-                    className={`font-medium ${handleStatusColor(item.status)}`}
+                    className={
+                      item?.paymentStatus === "Completed"
+                        ? "text-green-500"
+                        : item.paymentStatus === "Pending"
+                        ? "text-yellow-500"
+                        : item.paymentStatus === "In Progress"
+                        ? "text-green-300"
+                        : item.paymentStatus === "Cancelled"
+                        ? "text-red-500"
+                        : ""
+                    }
                   >
-                    {item.status}
+                    {item.paymentStatus}
                   </span>
                 );
               case "Action":
                 return (
-                  <p className="text-blue-500 hover:underline cursor-pointer">
+                  <p
+                    className="text-blue-500 hover:underline cursor-pointer"
+                    onClick={() => handleNavigate(item?.id)}
+                  >
                     View
                   </p>
                 );
@@ -119,4 +129,3 @@ export function OrderHistoryView() {
     </div>
   );
 }
-

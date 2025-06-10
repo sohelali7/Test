@@ -1,9 +1,266 @@
-import { useAuthStore } from "@/services/stores";
+// import { useAuthStore } from "@/services/stores";
 import { ApiClient } from "../../api-client";
 
-import { ILoginPayload, IProductsResponse } from "./types";
-import { fetchAllFeatureProductsUrl, fetchAllHandmadeCarpetProductsUrl, fetchAllNewArrivalsProductsUrl, fetchAllProductsUrl, fetchAllTrendingProductsUrl, fetchAllVintageCarpetProductsUrl } from "./urls";
+import {
+  IElectronicRangeResponse,
+  IInfoHomeResponse,
+  ILimitedEditionResponse,
+  INewArrivalResponse,
+  IOrderHistoryResponse,
+  IQuickLinkResponse,
+  ISupportDeskResponse,
+  IUltimateFashionResponse,
+  ILoginPayload,
+  ICategoryResponse,
+  ISubCategoryResponse,
+  IServicesResponse,
+  ISingleSubCategoryResponse,
+  ISubServicesResponse,
+  IPackagesResponse,
+  IFreshPicksResponse,
+  IProductListingResponse,
+  IProductDetailsResponse,
+  IProductFilterResponse,
+  IOfferResponse,
+  IClothingResponse,
+  IProductManagementListResponse,
+  IVendorServiceListResponse,
+  ICreateServicesPayload,
+  ICreateVendorServicesResponse,
+  ICreateVendorProductPayload,
+  ICreateVendorProductResponse,
+  ICreateWishListResponse,
+  ICreateWishListPayload,
+  IVendorInventoryResponse,
+  IVendorInventoryResponsePayload,
+  IDeleteProductResponse,
+  IUpdateInventoryResponsePayload,
+  ICreateProductCategoryPayload,
+  ICreateProductCategoryResponse,
+  ICreateSupportPayload,
+  IVendorSupportListResponse,
+  IVendorBrandListResponse,
+  ICreateSupportResponseData,
+  IVendorGetOrderListResponse,
+  IMyBookingListResponse,
+  ICreateServicePayload,
+  TCreateServiceResponseData,
+  TCreateProductResponseData,
+  IOrderDetailsListResponse,
+  IGetAddressListResponse,
+  ISavedCardListResponse,
+  ICreateVendorAccountPayload,
+  TCreateVendorAccountResponseData,
+  ICustomerCreateAccountPayload,
+  TCustomerCreateAccountResponseData,
+  ICustomerGetOrderHistoryListResponse,
+  ICustomerCreateAddressPayload,
+  TCustomerCreateAddressResponseData,
+  TCustomerCreateSavedCardResponseData,
+  ICustomerCreateSavedCardPayload,
+  IAddVendorAccountResponse,
+  IUpdateAccountResponsePayload,
+  IVendorDeleteProductResponse,
+  IVendorAccountResponse,
+  IUpdateCustomerAccountResponsePayload,
+  IAddCustomerAccountResponse,
+  IUpdateVendorProductListResponsePayload,
+  IAddVendorProductListResponse,
+  IGetBookingDetailsResponse,
+  IUpdateServicePayload,
+  IUpdateServiceResponseData,
+  IVendorRecentOrderListResponse,
+  IgetOrderDetailResponse,
+  ICustomerAddressResponse,
+  IDeleteAddressResponse,
+  ICreateAddressPayload,
+  ICreateAddressResponseData,
+  IUpdateAddressResponseData,
+  IUpdateAddressPayload,
+  IDashboardCountResponse,
+  IDeleteSaveCardResponse,
+  ICustomerSaveCardResponse,
+  IPostCustomerSaveCardResponsePayload,
+  ILoginUserResponse,
+  ICustomerSaveCardResponseData,
+  TVendorInventoryResponseData,
+  IUpdateVendorInventoryResponse,
+  ILoginUserResponseData,
+  IOrderReportBookingCountResponse,
+  IAdminVendorListResponse,
+  IAdminCustomerListResponse,
+  IAdminRegistrationsLisResponse,
+  IRefundListResponse,
+  IServiceDetailsResponse,
+  IPostAddVendorUserResponsePayload,
+  IAddVendorUserResponseData,
+  IUpdateBookingStatusPayload,
+  IUpdateBookingStatusResponseData,
+  IDeleteVendorListResponse,
+  IAddVendorCustomerListResponse,
+  IUpdateVendorCustomerListResponseListIdWithPayload,
+  TAddVendorCustomerListResponseData,
+  TUploadImagesToS3Response,
+  ISendMailPayload,
+  ICommonApiResponse,
+  IVerifyOtpPayload,
+  IResetPasswordPayload,
+  IAdminChangePasswordPayload,
+  IVendorGetListResponse,
+  IAddAdminUserResponse,
+  IUpdateVendorProductResponsePayload,
+  IPostAddCustomerUserResponsePayload,
+  ICreateProductResponse,
+  IAddVendorProductResponse,
+  ProductFormData,
+  IAddToCartResponsePayload,
+  ICartItemResponse,
+  ICartResponse,
+  TSupportMessageResponseData,
+  ISupportMessageResponsePayload,
+  ISupportMessageResponse,
+  IServicesListResponse,
+  IUpdateSubCategoryPayload,
+  IUpdateSubCategoryResponse,
+  IDeleteSubCategoryResponse,
+  ICreateSubCategoryPayload,
+  ICreateSubCategoryResponse,
+  IDeleteCategoryResponse,
+  ICreateCategoryDetailResponse,
+  ICreateCategoryPayload,
+  ICreateCategoryResponse,
+  IUpdateCategoryPayload,
+  IUpdateCategoryResponse,
+  IWishListGetResponse,
+  ICreateBookingResponseData,
+  ICreateBookingPayload,
+  IAdmingetBookingDetailResponse,
+  IDeleteOrderResponse,
+  IUpdateVendorPayload,
+  IUpdateVendorResponse,
+  IUpdateOrderVendorResponse,
+  IUpdateOrderVendorPayload,
+  ICreateBillingPayload,
+  ICreateBillingResponseData,
+} from "./types";
 
+import {
+  fetchAllCategoryUrl,
+  fetchAllSubCategoryUrl,
+  fetchAllFeatureProductsUrl,
+  // fetchAllOfferUrl,
+  fetchAllNewArrivalsProductsUrl,
+  fetchAllTrendingProductsUrl,
+  fetchElectronicRangeListUrl,
+  fetchInfoHomeListUrl,
+  fetchLimitedEditionListUrl,
+  fetchNewArrivalListUrl,
+  fetchOrderHistoryListUrl,
+  fetchQuickLinkListUrl,
+  fetchSupportDeskListUrl,
+  fetchUltimateFashionListUrl,
+  fetchWishListUrl,
+  fetchAllServicesUrl,
+  fetchSingleSubCategoryUrl,
+  fetchSubServicesUrl,
+  fetchPackagesUrl,
+  fetchFreshPicksListUrl,
+  fetchProductListingUrl,
+  fetchProductDetailsUrl,
+  fetchProductFilterUrl,
+  fetchAllOfferUrl,
+  fetchClothingListUrl,
+  fetchProductManagementListUrl,
+  fetchVendorServiceListUrl,
+  postCreateServicesUrl,
+  postCreateVendorProductUrl,
+  postAddRemoveWishListUrl,
+  fetchVendorInventoryUrl,
+  postVendorInventoryUrl,
+  deleteVendorInventoryUrl,
+  putVendorInventoryUrl,
+  fetchVendorInventoryDetailsbyIdUrl,
+  postAdminProductCategoryUrl,
+  loginUrl,
+  postCreateSupportUrl,
+  fetchVendorSupportListUrl,
+  fetchVendorBrandListUrl,
+  fetchVendorGetOrderListUrl,
+  fetchMyBookingListUrl,
+  postCreateServiceUrl,
+  postCreateProductUrl,
+  fetchOrderDetailsListUrl,
+  fetchGetAddressListUrl,
+  fetchSavedCardListUrl,
+  postVendorCreateAccountUrl,
+  fetchCustomerGetOrderHistoryListUrl,
+  postCreateCustomerAccountUrl,
+  postCreateCustomerAddressUrl,
+  postCreateCustomerSavedCardUrl,
+  putVendorAccountUrl,
+  deleteVendorProductUrl,
+  fetchGetVendorAccountUrl,
+  putCustomerAccountUrl,
+  putVendorProductListUrl,
+  // putVendorAccountUrl,
+  fetchBookingDetailsUrl,
+  updateBookingDetailsUrl,
+  postCreateAccountsUrl,
+  fetchVendorRecentOrderListUrl,
+  fetchVendorOrderDetailsbyIdUrl,
+  fetchAddressListUrl,
+  deleteAddressUrl,
+  postCreateAddressUrl,
+  updateAddressUrl,
+  fetchDashboardCountUrl,
+  deleteCustomerSaveCardUrl,
+  fetchCustomerSaveCardListUrl,
+  postCreateSaveCardUrl,
+  fetchUserProfileUrl,
+  fetchVendorOrderHistoryDetailsbyIdUrl,
+  fetchAdminReportCountUrl,
+  fetchOrderReportBookingCountUrl,
+  fetchAdminVendorListUrl,
+  fetchAdminCustomerListUrl,
+  adminDashboardCountUrl,
+  fetchAdminRegistrationsUrl,
+  fetchRefundListUrl,
+  fetchBookingListUrl,
+  deleteServiceUrl,
+  fetchServiceDetailsUrl,
+  updateBookingStatusUrl,
+  getBookingByIdUrl,
+  deleteBookingUrl,
+  postCreateAddVendorUserUrl,
+  deleteAdminVendorListUrl,
+  putVendorCustomerListUrl,
+  uploadImagesToS3Url,
+  sendMailUrl,
+  changePasswordUrl,
+  resetPasswordUrl,
+  fetchVendorListUrl,
+  fetchAdminAddUserbyIdUrl,
+  otpVerifyUrl,
+  putVendorProductUrl,
+  fetchVendorPRoductDetailsbyIdUrl,
+  postAddToCartUrl,
+  fetchAllCartUrl,
+  postSupportMessageUrl,
+  fetchAllServiceListUrl,
+  postCreateBookingUrl,
+  updateSubCategoryUrl,
+  deleteSubCategoryUrl,
+  createSubCategoryUrl,
+  deleteCategoryUrl,
+  getCategoryDetailByIdUrl,
+  createCategoryUrl,
+  updateCategoryUrl,
+  deleteOrderUrl,
+  updateAssignOrderVendorUrl,
+  postCreateBillingUrl,
+  updateAssignBookingVendorUrl,
+} from "./urls";
+import { IApiError } from "@/utils";
 /**
  * This is provides the API client methods for the application and routes.
  */
@@ -27,52 +284,100 @@ export class CommunityClient extends ApiClient {
     return this.classInstance;
   };
 
+  public fetchUserProfileList = async (token: string) => {
+    const response = await this.get<ILoginUserResponseData>(
+      fetchUserProfileUrl(),
+      {
+        accessToken: token,
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
   /**
    * This authenticates the user with the email and password provided
    */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   public userLogin = async (payload: ILoginPayload) => {
-    // TODO: Add our own login API
-    const { activeSession } = useAuthStore.getState();
-    return activeSession;
     /**
      * TODO: Check this API call example to call other API's
      */
-    // const response = await this.post<
-    //     ICustomerFeedbackResponse,
-    //     ICustomerFeedbackRequestPayload,
-    //     IServerResponseError
-    //   >(postCustomerFeedbackRequestUrl(), payload, {
-    //     requiresAuth: true,
-    //   });
+    const response = await this.post<
+      ILoginUserResponse,
+      ILoginPayload,
+      IApiError
+    >(loginUrl(), payload, {
+      requiresAuth: false,
+    });
 
-    //   if (!response?.success) {
-    //     throw response?.errorData;
-    //   }
+    if (!response?.success) {
+      throw response?.error;
+    }
+    const profileData = await this.fetchUserProfileList(
+      response.data.access_token
+    );
 
-    //   return response?.data?.data;
+    return { data: response?.data, profileData: profileData?.data };
   };
 
   /**
-   * This fetches the list of products on the carpet market platform.
+   * This fetches the list of category on the Asrae Marketplace.
    */
-  public fetchAllProducts = async () => {
-    const response = await this.get<IProductsResponse>(fetchAllProductsUrl(), {
+  public fetchAllCategory = async () => {
+    const response = await this.get<ICategoryResponse>(fetchAllCategoryUrl(), {
       requiresAuth: false,
     });
 
     if (!response?.success) {
       throw response?.errorData;
     }
-
     return response?.data?.data;
   };
 
   /**
-   * This fetches the list of products on the carpet market platform.
+   * This fetches the list of Sub-category on the Asrae Marketplace.
+   */
+
+  public fetchAllSubCategory = async () => {
+    const response = await this.get<ISubCategoryResponse>(
+      fetchAllSubCategoryUrl(),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  // /**
+  //  * This fetches the list of Sub-category on the Asrae Marketplace.
+  //  */
+  public fetchSingleSubCategory = async (id: string) => {
+    const response = await this.get<ISingleSubCategoryResponse>(
+      fetchSingleSubCategoryUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  /**
+   * This fetches the list of products on the Asrae Marketplace.
    */
   public fetchAllFeatureProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllFeatureProductsUrl(),
       {
         requiresAuth: false,
@@ -87,15 +392,12 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of handmade carpet products on the carpet market platform.
+   * This fetches the list of handmade carpet products on the Asrae Marketplace.
    */
-  public fetchAllHandmadeCarpetProducts = async () => {
-    const response = await this.get<IProductsResponse>(
-      fetchAllHandmadeCarpetProductsUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
+  public fetchAllOffer = async () => {
+    const response = await this.get<IOfferResponse>(fetchAllOfferUrl(), {
+      requiresAuth: false,
+    });
 
     if (!response?.success) {
       throw response?.errorData;
@@ -105,28 +407,10 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of vintage carpet products on the carpet market platform.
-   */
-  public fetchAllVintageCarpetProducts = async () => {
-    const response = await this.get<IProductsResponse>(
-      fetchAllVintageCarpetProductsUrl(),
-      {
-        requiresAuth: false,
-      }
-    );
-
-    if (!response?.success) {
-      throw response?.errorData;
-    }
-
-    return response?.data?.data;
-  };
-
-  /**
-   * This fetches the list of new arrivals products on the carpet market platform.
+   * This fetches the list of new arrivals products on the Asrae Marketplace.
    */
   public fetchAllNewArrivalsProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllNewArrivalsProductsUrl(),
       {
         requiresAuth: false,
@@ -141,10 +425,10 @@ export class CommunityClient extends ApiClient {
   };
 
   /**
-   * This fetches the list of trending products on the carpet market platform.
+   * This fetches the list of trending products on the Asrae Marketplace.
    */
   public fetchAllTrendingProducts = async () => {
-    const response = await this.get<IProductsResponse>(
+    const response = await this.get<ICategoryResponse>(
       fetchAllTrendingProductsUrl(),
       {
         requiresAuth: false,
@@ -157,8 +441,1723 @@ export class CommunityClient extends ApiClient {
 
     return response?.data?.data;
   };
-}
 
+  public fetchNewArrivalList = async () => {
+    const response = await this.get<INewArrivalResponse>(
+      fetchNewArrivalListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of fresh picks.
+   *
+   * @returns {Promise<IFreshPicksResponse['data']['data']>} A promise that resolves to the list of fresh picks.
+   * @throws Will throw an error if the response is unsuccessful.
+   */
+  public fetchFreshPicksList = async () => {
+    const response = await this.get<IFreshPicksResponse>(
+      fetchFreshPicksListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchElectronicRangeList = async () => {
+    const response = await this.get<IElectronicRangeResponse>(
+      fetchElectronicRangeListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Ultimate Fashion on the Asrae Marketplace.
+   */
+  public fetchUltimateFashionList = async () => {
+    const response = await this.get<IUltimateFashionResponse>(
+      fetchUltimateFashionListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  /**
+   * This fetches the list of Limited Edition on the Asrae Marketplace.
+   */
+  public fetchLimitedEditionList = async () => {
+    const response = await this.get<ILimitedEditionResponse>(
+      fetchLimitedEditionListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  /**
+   * This fetches the list of Support Desk on the Asrae Marketplace.
+   */
+  public fetchSupportDeskList = async () => {
+    const response = await this.get<ISupportDeskResponse>(
+      fetchSupportDeskListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  /**
+   * This fetches the list of Quick Link on the Asrae Marketplace.
+   */
+  public fetchQuickLinkList = async () => {
+    const response = await this.get<IQuickLinkResponse>(
+      fetchQuickLinkListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  /**
+   * This fetches the list of Info Home on the Asrae Marketplace.
+   */
+  public fetchInfoHomeList = async () => {
+    const response = await this.get<IInfoHomeResponse>(fetchInfoHomeListUrl(), {
+      requiresAuth: false,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Order History on the Asrae Marketplace.
+   */
+  public fetchOrderHistoryList = async () => {
+    const response = await this.get<IOrderHistoryResponse>(
+      fetchOrderHistoryListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Wish List on the Asrae Marketplace.
+   */
+  public fetchWishList = async () => {
+    const response = await this.get<IWishListGetResponse>(fetchWishListUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of All Services on the Asrae Marketplace.
+   */
+  public fetchAllServices = async () => {
+    const response = await this.get<IServicesResponse>(fetchAllServicesUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Sub-Services on the Asrae Marketplace.
+   */
+  public fetchSubServicesList = async (id: string) => {
+    const response = await this.get<ISubServicesResponse>(
+      fetchSubServicesUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Packages List on the Asrae Marketplace.
+   */
+  public fetchPackagesList = async (id: string) => {
+    const response = await this.get<IPackagesResponse>(fetchPackagesUrl(id), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchProductListing = async () => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductListingUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Clothing List on the Asrae Marketplace.
+   */
+  public fetchClothingList = async () => {
+    const response = await this.get<IClothingResponse>(fetchClothingListUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchProductDetails = async (id: string) => {
+    const response = await this.get<IProductDetailsResponse>(
+      fetchProductDetailsUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    console.log("data1", response?.data.product);
+    return response?.data.product;
+  };
+
+  public fetchProductFilter = async (id: string) => {
+    const response = await this.get<IProductFilterResponse>(
+      fetchProductFilterUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of product management items.
+   * @returns {Promise<IProductManagementListResponse>} A promise that resolves to the product management list.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public fetchProductManagementList = async () => {
+    const response = await this.get<IProductManagementListResponse>(
+      fetchProductManagementListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of vendor services.
+   * @returns {Promise<IVendorServiceListResponse>} A promise that resolves to the vendor service list.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public fetchVendorServiceList = async () => {
+    const response = await this.get<IVendorServiceListResponse>(
+      fetchVendorServiceListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Creates a new vendor service.
+   * @param {ICreateServicesPayload} payload - The data for creating a vendor service.
+   * @returns {Promise<ICreateVendorServicesResponse>} A promise that resolves to the created vendor service response.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public postCreateVendorServices = async (payload: ICreateServicesPayload) => {
+    const response = await this.post<
+      ICreateVendorServicesResponse,
+      ICreateServicesPayload
+    >(postCreateServicesUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * Creates a new vendor product.
+   * @param {ICreateVendorProductPayload} payload - The data for creating a vendor product.
+   * @returns {Promise<ICreateVendorProductResponse>} A promise that resolves to the created vendor product response.
+   * @throws Error if the API response is unsuccessful.
+   */
+  public postCreateVendorProduct = async (
+    payload: ICreateVendorProductPayload
+  ) => {
+    const response = await this.post<
+      ICreateVendorProductResponse,
+      ICreateVendorProductPayload
+    >(postCreateVendorProductUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  //  * This fetches all the previously raised user profile.
+  //  */
+  public postAdminProductCategory = async (
+    payload: ICreateProductCategoryPayload
+  ) => {
+    const response = await this.post<
+      ICreateProductCategoryResponse,
+      ICreateProductCategoryPayload
+    >(postAdminProductCategoryUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches all the previously raised user profile.
+   */
+  public postAddRemoveWishList = async (payload: ICreateWishListPayload) => {
+    const response = await this.post<
+      ICreateWishListResponse,
+      ICreateWishListPayload
+    >(postAddRemoveWishListUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data?.data;
+  };
+
+  public fetchVendorInventoryList = async () => {
+    const response = await this.get<IVendorInventoryResponse>(
+      fetchVendorInventoryUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches all the previously raised inventory.
+   */
+
+  public fetchVendorInventoryDetailsbyIdList = async (id: string) => {
+    const response = await this.get<IAddVendorAccountResponse>(
+      fetchVendorInventoryDetailsbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+  /**
+   * This fetches all the previously raised inventory.
+   */
+  public postVendorInventory = async (
+    payload: IVendorInventoryResponsePayload
+  ) => {
+    const response = await this.post<
+      TVendorInventoryResponseData,
+      IVendorInventoryResponsePayload
+    >(postVendorInventoryUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public postCreateSupport = async (payload: ICreateSupportPayload) => {
+    const response = await this.post<
+      ICreateSupportResponseData,
+      ICreateSupportPayload
+    >(postCreateSupportUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public putVendorInventorybyId = async ({
+    id,
+    payload,
+  }: IUpdateInventoryResponsePayload) => {
+    const response = await this.put<
+      IUpdateVendorInventoryResponse,
+      IVendorInventoryResponsePayload
+    >(putVendorInventoryUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public deleteInventoryById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteVendorInventoryUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  /**
+   * Fetches the list of vendor support items from the backend.
+   *
+   * @returns {Promise<IVendorSupportListResponse>} A promise resolving to the vendor support list data.
+   * @throws {any} Throws an error if the request fails or the response is not successful.
+   */
+  public fetchSupportList = async () => {
+    const response = await this.get<IVendorSupportListResponse>(
+      fetchVendorSupportListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of vendor brands from the backend.
+   *
+   * @returns {Promise<IVendorBrandListResponse>} A promise resolving to the vendor brand list data.
+   * @throws {any}
+   */
+  public fetchBrandList = async () => {
+    const response = await this.get<IVendorBrandListResponse>(
+      fetchVendorBrandListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  //////////////
+  public fetchGetOrderList = async () => {
+    const response = await this.get<IVendorGetOrderListResponse>(
+      fetchVendorGetOrderListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchMyBookingList = async () => {
+    const response = await this.get<IMyBookingListResponse>(
+      fetchMyBookingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postVendorCreateAccount = async (
+    payload: ICreateVendorAccountPayload
+  ) => {
+    const response = await this.post<
+      TCreateVendorAccountResponseData,
+      ICreateVendorAccountPayload
+    >(postVendorCreateAccountUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateService = async (payload: ICreateServicePayload) => {
+    const response = await this.post<
+      TCreateServiceResponseData,
+      ICreateServicePayload
+    >(postCreateServiceUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateProduct = async (payload: ProductFormData) => {
+    const response = await this.post<
+      TCreateProductResponseData,
+      ProductFormData
+    >(postCreateProductUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetchOrderDetailsList = async () => {
+    const response = await this.get<IOrderDetailsListResponse>(
+      fetchOrderDetailsListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetctBookingDetails = async () => {
+    const response = await this.get<IGetBookingDetailsResponse>(
+      fetchBookingDetailsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of customer addresses.
+   * @returns {Promise<IGetAddressListResponse>} A promise that resolves to the list of saved addresses.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+  public fetchGetAddressList = async () => {
+    const response = await this.get<IGetAddressListResponse>(
+      fetchGetAddressListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Fetches the list of saved customer cards.
+   * @returns {Promise<ISavedCardListResponse>} A promise that resolves to the saved card list data.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public fetchSavedCardList = async () => {
+    const response = await this.get<ISavedCardListResponse>(
+      fetchSavedCardListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Creates a new customer account with the provided payload.
+   * @param {ICustomerCreateAccountPayload} payload - The data required to create a new customer account.
+   * @returns {Promise<TCustomerCreateAccountResponseData>} A promise that resolves to the response data of the created account.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public postCreateCustomerAccount = async (
+    payload: ICustomerCreateAccountPayload
+  ) => {
+    const response = await this.post<
+      TCustomerCreateAccountResponseData,
+      ICustomerCreateAccountPayload
+    >(
+      postCreateCustomerAccountUrl(),
+      payload,
+
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public updateServices = async (payload: IUpdateServicePayload) => {
+    const response = await this.post<
+      IUpdateServiceResponseData,
+      IUpdateServicePayload
+    >(updateBookingDetailsUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * Fetches the order history list for a customer.
+   * @returns {Promise<ICustomerGetOrderHistoryListResponse>} A promise that resolves to the customer's order history list.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public fetchCustomerGetOrderHistoryList = async () => {
+    const response = await this.get<ICustomerGetOrderHistoryListResponse>(
+      fetchCustomerGetOrderHistoryListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * Adds a new customer address with the provided payload.
+   * @param {ICustomerCreateAddressPayload} payload - The data required to create a new customer address.
+   * @returns {Promise<TCustomerCreateAddressResponseData>} A promise that resolves to the response data of the added address.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public postAddCustomerAddress = async (
+    payload: ICustomerCreateAddressPayload
+  ) => {
+    const response = await this.post<
+      TCustomerCreateAddressResponseData,
+      ICustomerCreateAddressPayload
+    >(postCreateCustomerAddressUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public postCreateAccount = async (payload: ICreateVendorAccountPayload) => {
+    const response = await this.post<
+      TCreateVendorAccountResponseData,
+      ICreateVendorAccountPayload
+    >(postCreateAccountsUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * Creates and saves a customer's card with the provided payload.
+   * @param {ICustomerCreateSavedCardPayload} payload - The data required to create and save the customer's card.
+   * @returns {Promise<TCustomerCreateSavedCardResponseData>} A promise that resolves to the response data of the saved card.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public postCreateCustomerSavedCard = async (
+    payload: ICustomerCreateSavedCardPayload
+  ) => {
+    const response = await this.post<
+      TCustomerCreateSavedCardResponseData,
+      ICustomerCreateSavedCardPayload
+    >(postCreateCustomerSavedCardUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * Updates a vendor account with the provided payload.
+   * @param {IUpdateAccountResponsePayload} payload - The data to update the vendor account.
+   * @returns {Promise<IAddVendorAccountResponse>} A promise that resolves to the updated vendor account response.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public putVendorAccount = async (payload: IUpdateAccountResponsePayload) => {
+    const response = await this.put<
+      IAddVendorAccountResponse,
+      IUpdateAccountResponsePayload
+    >(putVendorAccountUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
+  /**
+   * This function delete product by Id
+   * @param id Type of string
+   * @returns Successfully message
+   */
+  public deleteProductById = async (id: string) => {
+    const response = await this.del<IVendorDeleteProductResponse>(
+      deleteVendorProductUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  /**
+   * This function fetches the list of vendor accounts.
+   * @returns {Promise<IVendorAccount[]>} A promise that resolves to the list of vendor accounts.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public fetchGetAccountList = async () => {
+    const response = await this.get<IVendorAccountResponse>(
+      fetchGetVendorAccountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchRecentOrderList = async () => {
+    const response = await this.get<IVendorRecentOrderListResponse>(
+      fetchVendorRecentOrderListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  /**
+   * This function updates a customer account with the provided payload.
+   * @param {IUpdateCustomerAccountResponsePayload} payload - The data to update the customer account.
+   * @returns {Promise<IAddCustomerAccountResponse>} A promise that resolves to the updated customer account response.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public putCustomerAccount = async (
+    payload: IUpdateCustomerAccountResponsePayload
+  ) => {
+    const response = await this.put<
+      IAddCustomerAccountResponse,
+      IUpdateCustomerAccountResponsePayload
+    >(putCustomerAccountUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  /**
+   * This function updates the vendor product list with the provided payload.
+   * @param {IUpdateVendorProductListResponsePayload} payload - The data to update the vendor product list.
+   * @returns {Promise<IAddVendorProductListResponse>} A promise that resolves to the updated vendor product list response.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+
+  public putVendorProductList = async (
+    payload: IUpdateVendorProductListResponsePayload
+  ) => {
+    const response = await this.put<
+      IAddVendorProductListResponse,
+      IUpdateVendorProductListResponsePayload
+    >(putVendorProductListUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  /**
+   * This fetches all the previously raised inventory.
+   */
+
+  public fetchVendorOrderDetailsbyId = async (id: string) => {
+    const response = await this.get<IgetOrderDetailResponse>(
+      fetchVendorOrderDetailsbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches all the previously raised for Vendor Order History Details by Id.
+   */
+
+  public fetchVendorOrderHistoryDetailsbyId = async (id: string) => {
+    const response = await this.get<IgetOrderDetailResponse>(
+      fetchVendorOrderHistoryDetailsbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of Address List on the Asrae Marketplace.
+   */
+
+  public fetchAddressList = async () => {
+    const response = await this.get<ICustomerAddressResponse>(
+      fetchAddressListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * delete customer address api url
+   */
+  public deleteCustomerAddressById = async (id: string) => {
+    const response = await this.del<IDeleteAddressResponse>(
+      deleteAddressUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+  /**
+   * This delete all the previously raised for customer save Card .
+   */
+  public deleteSaveCardById = async (id: string) => {
+    const response = await this.del<IDeleteSaveCardResponse>(
+      deleteCustomerSaveCardUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+  /**
+   * This fetches the list of Clothing List on the Asrae Marketplace.
+   */
+  public fetchSaveCardList = async () => {
+    const response = await this.get<ICustomerSaveCardResponse>(
+      fetchCustomerSaveCardListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
+  /**
+   * add customer address api url
+   */
+  public postCreateAddress = async (payload: ICreateAddressPayload) => {
+    const response = await this.post<
+      ICreateAddressResponseData,
+      ICreateAddressPayload
+    >(postCreateAddressUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public postCreateSaveCard = async (
+    payload: IPostCustomerSaveCardResponsePayload
+  ) => {
+    const response = await this.post<
+      ICustomerSaveCardResponseData,
+      IPostCustomerSaveCardResponsePayload
+    >(postCreateSaveCardUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  /**
+   * update customer address api url
+   */
+  public updateAddress = async (id: string, payload: IUpdateAddressPayload) => {
+    const response = await this.put<
+      IUpdateAddressResponseData,
+      IUpdateAddressPayload
+    >(
+      updateAddressUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+
+  public fetchDashboardCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      fetchDashboardCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+  ////////////////////admin///////////////////////////////////////
+  public adminDashboardCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      adminDashboardCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminReportCount = async () => {
+    const response = await this.get<IDashboardCountResponse>(
+      fetchAdminReportCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * This fetches the list of dashboard count on the Asrae Marketplace.
+   */
+  public fetchRegistrationsList = async () => {
+    const response = await this.get<IAdminRegistrationsLisResponse>(
+      fetchAdminRegistrationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminOrderReportBookingCount = async () => {
+    const response = await this.get<IOrderReportBookingCountResponse>(
+      fetchOrderReportBookingCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  /**
+   * update customer address api url
+   */
+  public updateBookingStatus = async (
+    id: string,
+    payload: IUpdateBookingStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateBookingStatusResponseData,
+      IUpdateBookingStatusPayload
+    >(
+      updateBookingStatusUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public fetchBookingDetailsByIdList = async (id: string) => {
+    const response = await this.get<IAdmingetBookingDetailResponse>(
+      getBookingByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchGetRefundList = async () => {
+    const response = await this.get<IRefundListResponse>(fetchRefundListUrl(), {
+      requiresAuth: false,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminVendorList = async () => {
+    const response = await this.get<IAdminVendorListResponse>(
+      fetchAdminVendorListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchAdminCustomerList = async () => {
+    const response = await this.get<IAdminCustomerListResponse>(
+      fetchAdminCustomerListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchGetBookingList = async () => {
+    const response = await this.get<IVendorGetOrderListResponse>(
+      fetchBookingListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public deleteServiceById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteServiceUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchServiceDetails = async (id: string) => {
+    const response = await this.get<IServiceDetailsResponse>(
+      fetchServiceDetailsUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public deleteBookingById = async (id: string) => {
+    const response = await this.del<IDeleteProductResponse>(
+      deleteBookingUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+  public postAddVendorUser = async (
+    payload:
+      | IPostAddVendorUserResponsePayload
+      | IPostAddCustomerUserResponsePayload
+  ) => {
+    const response = await this.post<
+      IAddVendorUserResponseData,
+      IPostAddVendorUserResponsePayload | IPostAddCustomerUserResponsePayload
+    >(postCreateAddVendorUserUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+
+  public deleteVendorListById = async (id: string) => {
+    const response = await this.del<IDeleteVendorListResponse>(
+      deleteAdminVendorListUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public putVendorCustomerList = async ({
+    id,
+    payload,
+  }: IUpdateVendorCustomerListResponseListIdWithPayload) => {
+    const response = await this.put<
+      IAddVendorCustomerListResponse,
+      TAddVendorCustomerListResponseData
+    >(putVendorCustomerListUrl(id), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public fetchVendorList = async () => {
+    const response = await this.get<IVendorGetListResponse>(
+      fetchVendorListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchAdminAddUserbyIdList = async (id: string) => {
+    const response = await this.get<IAddAdminUserResponse>(
+      fetchAdminAddUserbyIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public updateProducts = async ({
+    id,
+    payload,
+  }: IUpdateVendorProductResponsePayload) => {
+    const response = await this.put<IAddVendorProductResponse, ProductFormData>(
+      putVendorProductUrl(id),
+      payload,
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+  /**
+   * This function is used to make the API call to the server to upload the images
+   * to the S3 bucket and return an array of uploaded image URLs.
+   */
+  public uploadImagesToS3 = async (formData: FormData) => {
+    const response = await this.post<
+      TUploadImagesToS3Response,
+      FormData,
+      IApiError
+    >(uploadImagesToS3Url(), formData, {
+      requiresAuth: false,
+      headers: {
+        "Content-Type": "multipart/form-data", // Ensure the correct headers for form-data
+      },
+    });
+
+    // Handle error if the API call fails
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    // Return the array of uploaded image URLs
+    return response?.data?.data;
+  };
+
+  /**
+  forgot password sendMail
+   */
+  public sendMail = async (payload: ISendMailPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      ISendMailPayload,
+      IApiError
+    >(sendMailUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+  /**
+  forgot password otpVerify
+   */
+  public otpVerify = async (payload: IVerifyOtpPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IVerifyOtpPayload,
+      IApiError
+    >(otpVerifyUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+  /**
+  forgot password resetPassword
+   */
+  public resetPassword = async (payload: IResetPasswordPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IResetPasswordPayload,
+      IApiError
+    >(resetPasswordUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data;
+  };
+
+  /**
+change password for user
+*/
+  public changePassword = async (payload: IAdminChangePasswordPayload) => {
+    const response = await this.post<
+      ICommonApiResponse,
+      IAdminChangePasswordPayload,
+      IApiError
+    >(changePasswordUrl(), payload, {
+      requiresAuth: true,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+    return response?.data.data;
+  };
+  public fetchVendorProductDetailsbyId = async (id: string) => {
+    const response = await this.get<ICreateProductResponse>(
+      fetchVendorPRoductDetailsbyIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.product;
+  };
+
+  public postAddToCart = async (payload: IAddToCartResponsePayload) => {
+    const response = await this.post<
+      ICartItemResponse,
+      IAddToCartResponsePayload
+    >(postAddToCartUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchAllCart = async () => {
+    const response = await this.get<ICartResponse>(fetchAllCartUrl(), {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data.data;
+  };
+  public postCreateBooking = async (payload: ICreateBookingPayload) => {
+    const response = await this.post<
+      ICreateBookingResponseData,
+      ICreateBookingPayload
+    >(postCreateBookingUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public postSupportMessage = async (
+    payload: ISupportMessageResponsePayload
+  ) => {
+    const response = await this.post<
+      TSupportMessageResponseData,
+      ISupportMessageResponsePayload
+    >(postSupportMessageUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchAllSupportMessage = async () => {
+    const response = await this.get<ISupportMessageResponse>(
+      fetchAllServicesUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public fetchAllServiceList = async () => {
+    const response = await this.get<IServicesListResponse>(
+      fetchAllServiceListUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  // POST Category
+
+  public postCreateCategory = async (payload: ICreateCategoryPayload) => {
+    const response = await this.post<ICreateCategoryResponse>(
+      createCategoryUrl(),
+      payload,
+      { requiresAuth: false }
+    );
+
+    if (!response?.success) {
+      throw response;
+    }
+    return response?.data;
+  };
+
+  // get by id Category
+
+  public getCategoryDetailById = async (id: string) => {
+    const response = await this.get<ICreateCategoryDetailResponse>(
+      getCategoryDetailByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    const isMock = true;
+
+    if (!response?.success && !isMock) {
+      throw response?.errorData;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response;
+  };
+
+  // update category
+  public updateCategory = async ({ id, payload }: IUpdateCategoryPayload) => {
+    const response = await this.put<IUpdateCategoryResponse>(
+      updateCategoryUrl(id),
+      payload
+    );
+
+    if (!response?.success) {
+      throw response.error;
+    }
+    return response?.data;
+  };
+
+  // delete category
+  public deleteCategory = async (id: string) => {
+    const response = await this.del<IDeleteCategoryResponse>(
+      deleteCategoryUrl(id)
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  // Post Sub category
+  public createSubCategory = async (payload: ICreateSubCategoryPayload) => {
+    const response = await this.post<ICreateSubCategoryResponse>(
+      createSubCategoryUrl(),
+      payload,
+      { requiresAuth: false }
+    );
+
+    if (!response?.success) {
+      throw response;
+    }
+    return response?.data;
+  };
+  // update sub category
+
+  public updateSubCategory = async ({
+    id,
+    payload,
+  }: IUpdateSubCategoryPayload) => {
+    const response = await this.put<IUpdateSubCategoryResponse>(
+      updateSubCategoryUrl(id),
+      payload
+    );
+
+    if (!response?.success) {
+      throw response.error;
+    }
+    return response?.data;
+  };
+
+  // delete sub category
+  public deleteSubCategory = async (id: string) => {
+    const response = await this.del<IDeleteSubCategoryResponse>(
+      deleteSubCategoryUrl(id)
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public deleteOrderById = async (id: string) => {
+    const response = await this.del<IDeleteOrderResponse>(deleteOrderUrl(id), {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public updateAssignVendor = async (payload: IUpdateVendorPayload) => {
+    const response = await this.patch<
+      IUpdateVendorResponse,
+      IUpdateVendorPayload
+    >(updateAssignBookingVendorUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+  public updateAssignOrderVendor = async (
+    payload: IUpdateOrderVendorPayload
+  ) => {
+    const response = await this.put<
+      IUpdateOrderVendorResponse,
+      IUpdateOrderVendorPayload
+    >(updateAssignOrderVendorUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+  public postCreateBilling = async (payload: ICreateBillingPayload) => {
+    const response = await this.post<
+      ICreateBillingResponseData,
+      ICreateBillingPayload
+    >(postCreateBillingUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+}
 /**
  * This creates a new instance of the class. is th base Axios API client Class
  * wrapper for All User Accounts identity related requests like login, logout,

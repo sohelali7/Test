@@ -19,10 +19,10 @@ interface IDropdownProps {
 }
 
 export const Dropdown: React.FC<IDropdownProps> = ({
-    
   options,
   placeholder = "Select an option",
   onSelect,
+  
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -46,24 +46,24 @@ export const Dropdown: React.FC<IDropdownProps> = ({
     <div className="relative inline-block w-full">
       {/* Dropdown Button */}
       <button
-        className="w-full px-4 py-2 text-left border border-[#F4DF83] bg-transparent flex justify-between items-center"
+        className="w-full px-4 py-2 2xl:py-[0.7vw] text-left border rounded-lg bg-gray-100 mt-2 flex justify-between items-center text-[1rem] 2xl:text-[1vw]"
         onClick={toggleDropdown}
       >
         <span>{selected || placeholder}</span>
         {isOpen ? (
-          <FaChevronUp className="text-[#F4DF83]" />
+          <FaChevronUp className="text-[#9da4bf]" />
         ) : (
-          <FaChevronDown className="text-[#F4DF83]" />
+          <FaChevronDown className="text-[#000]" />
         )}
       </button>
 
       {/* Dropdown Options */}
       {isOpen && (
-        <ul className="absolute w-full mt-2 bg-goldenlite border border-[#F4DF83] rounded-md shadow-md z-10">
+        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10 h-[10rem] overflow-y-scroll scroll-smooth ">
           {options?.map((option, index) => (
             <li
               key={index}
-              className="px-4 py-2 cursor-pointer"
+              className="px-4 py-2 cursor-pointer bg-white"
               onClick={() => handleSelect(option)}
             >
               {option}

@@ -2,9 +2,9 @@ import { localStorageUtil } from "@/utils"
 
 import {
   IPersistCartStoreTargetState,
+  TCart,
   TSetCartState,
 } from "./types"
-import { ICreateProductPayload } from "@/services/apis/clients"
 
 /**
  * This tracks persisted cart state in local storage.
@@ -49,7 +49,7 @@ export const persistCartStore = (targetState: IPersistCartStoreTargetState) => {
  * Adds a new item to the cart and persists it.
  */
 export function addItemCallback(set: TSetCartState) {
-  return function addItem(newItem: ICreateProductPayload) {
+  return function addItem(newItem: TCart) {
     set((state) => {
       const updatedState = {
         items: [...state.items, newItem],
@@ -87,15 +87,17 @@ export function updateItemQuantityCallback(set: TSetCartState) {
     set((state) => {
       const updatedState = {
         items: state?.items?.map((item) =>
-          item.id === itemId ? { ...item, quantity } : item
+          item.id === itemId
+            ? { ...item, productQuantity: quantity } // Ensure productQuantity is updated
+            : item
         ),
-      }
-
-      persistCartStore(updatedState)
-
-      return updatedState
-    })
-  }
+      };
+  
+      persistCartStore(updatedState);
+  
+      return updatedState;
+    });
+  };
 }
 
 /**

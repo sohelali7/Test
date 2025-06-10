@@ -1,10 +1,11 @@
 import React from "react";
 
 type TCustomIconProps = {
-  width?: number;
-  height?: number;
+  // width?: number;
+  // height?: number;
   fill?: string;
   stroke?: string;
+  customSize?:string
 };
 
 /**
@@ -12,18 +13,20 @@ type TCustomIconProps = {
  * A custom SVG icon with structured paths.
  */
 export function PaymentIcon({
-  width = 24,
-  height = 24,
+  // width = 24,
+  // height = 24,
   fill = "green",
   stroke = "#fff",
+  customSize=""
 }: TCustomIconProps) {
   return (
     <svg
-      width={width}
-      height={height}
+      width=""
+      height=""
       viewBox="0 0 53 52"
       fill={fill}
       xmlns="http://www.w3.org/2000/svg"
+      className={customSize}
     >
       <path
         d="M51.9688 23.5625L46.2656 17.967V10.0413C46.2656 8.14033 44.6875 6.59198 42.75 6.59198H34.6875L28.9844 0.996462C28.2969 0.337264 27.4062 0 26.5 0C25.5938 0 24.7031 0.337264 24.0156 0.996462L18.3125 6.59198H10.25C8.3125 6.59198 6.73438 8.14033 6.73438 10.0413V17.967L1.03125 23.5625C-0.34375 24.8962 -0.34375 27.0884 1.03125 28.4375L6.73438 34.033V41.9434C6.73438 43.8443 8.3125 45.3927 10.25 45.3927H18.3125L24.0156 50.9882C24.7031 51.6627 25.5938 52 26.5 52C27.4062 52 28.2969 51.6627 28.9844 50.9882L34.6875 45.3927H42.75C44.6875 45.3927 46.2656 43.8443 46.2656 41.9434V34.033L51.9688 28.4375C53.3438 27.0884 53.3438 24.8962 51.9688 23.5625Z"

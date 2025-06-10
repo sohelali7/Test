@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../../globals.css";
+import { ToastContainer } from "react-toastify";
 import { ReactQueryProvider } from "@/services/react-query";
 
 /**
@@ -19,7 +20,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Asrae",
-  description: "This is carpet market web app",
+  description: "This is asrae market web app",
 };
 
 export default function RootLayout({
@@ -34,6 +35,7 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           {children}
+          <ToastContainer />
         </body>
       </html>
     </ReactQueryProvider>

@@ -1,0 +1,142 @@
+import { Table } from "@/components";
+import { FiEdit } from "react-icons/fi";
+import { MdDeleteOutline } from "react-icons/md";
+import {
+  IProductManagementListResponseData,
+  IVendorDeleteProductResponse,
+  useDeleteProductsMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
+import { formatDate } from "@/services/apis/helpers";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
+
+/**
+ * Interface defining the props for the TableComponent.
+ * @property {IProductManagementListResponseData[]} paginatedProducts - The list of products to be displayed in the table.
+ */
+
+interface TableProps {
+  paginatedProducts: IProductManagementListResponseData[];
+  ProductManagementListRefetch: () => void;
+  shouldRenderFallback: boolean;
+}
+
+/**
+ * TableComponent - A reusable table component for displaying product details.
+ *
+ * @param {TableProps} props - The properties object.
+ * @returns {JSX.Element} - The table component displaying product data.
+ */
+export function TableComponent({
+  paginatedProducts,
+  ProductManagementListRefetch,
+  shouldRenderFallback,
+}: TableProps) {
+  const router = useRouter();
+
+  const handleDeleteProduct = (id: string) => {
+    onDeleteProducts(id);
+  };
+  const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
+    toast.success(data.message);
+    ProductManagementListRefetch();
+    // router.push("/vendor/product-management");
+  };
+
+  const handleDeleteErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { isPending: productDelete, onDeleteProducts } =
+    useDeleteProductsMutation({
+      onSuccessCallback: handleDeleteSuccessCallback,
+      onErrorCallback: handleDeleteErrorCallback,
+    });
+  const handleUpdateForm = (id: string) => {
+    router.push(`/admin/add-product/${id}`);
+  };
+
+  return (
+    <Table
+      headerStyles={{
+        "Product ID": "min-w-[12rem] 2xl:min-w-[8vw]",
+        "Product Name": "min-w-[20rem] 2xl:min-w-[18vw]",
+        Category: "min-w-[15rem] 2xl:min-w-[15vw]",
+        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Price: "min-w-[10rem] 2xl:min-w-[15vw]",
+        "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Offers: "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Date Added": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Status: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+      }}
+      headers={[
+        "Product ID",
+        "Product Name",
+        "Category",
+        "Quantity",
+        "Price",
+        "Offers",
+        "Date Added",
+        "Status",
+        "Action",
+      ]}
+      data={paginatedProducts}
+      renderCell={(item, header) => {
+       if (shouldRenderFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
+        switch (header) {
+          case "Product ID":
+            return item?.productId;
+          case "Product Name":
+            return item?.name;
+          case "Category":
+            return item?.category?.name;
+          case "Quantity":
+            return item?.quantity;
+          case "Price":
+            return item?.price;
+          case "Offers":
+            return item?.discount;
+          case "Date Added":
+            return formatDate(item?.created_at);
+          case "Status":
+            return (
+              <span
+                className={
+                  item?.status === "Delivered"
+                    ? "text-green-500"
+                    : item?.status === "Cancelled"
+                    ? "text-red-500"
+                    : "text-yellow-500"
+                }
+              >
+                {item?.status}
+              </span>
+            );
+          case "Action":
+            return (
+              <div className="flex justify-around items-center">
+                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
+                <div onClick={() => handleUpdateForm(item?.id)}>
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                </div>
+                <button
+                  disabled={productDelete}
+                  onClick={() => handleDeleteProduct(item?.id)}
+                >
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                </button>
+              </div>
+            );
+          default:
+        }
+      }}
+    />
+  );
+}

@@ -1,0 +1,1 @@
+export {WishlistSidebar} from "./WishlistSidebar"

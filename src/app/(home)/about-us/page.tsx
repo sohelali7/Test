@@ -1,5 +1,7 @@
-import { AboutUsView } from "@/features";
+"use client";
+
+import { AboutUs } from "@/features";
 
 export default function AboutUsPage() {
-  return <AboutUsView />;
+  return <AboutUs />;
 }

@@ -1,0 +1,49 @@
+import { AddressCard } from "../address-card";
+
+/**
+ * Type definition for an address object.
+ */
+interface Address {
+  id: string;
+  name: string;
+  address: string;
+  phoneNumber: string;
+  cityName: string;
+  pincode: string;
+
+}
+
+/**
+ * Props for the AddressList component.
+ */
+interface AddressListProps {
+  /** Array of address objects */
+  data: Address[];
+  /** Function to handle editing an address */
+  onEdit: (data: Address | null) => void;
+  /** Function to handle deleting an address */
+  onDelete: (id: string) => void;
+}
+
+/**
+ * AddressList component renders a list of addresses with edit and delete actions.
+ *
+ */
+export function AddressList({
+  data,
+  onEdit, 
+  onDelete,
+}: AddressListProps): JSX.Element {
+  return (
+    <div className="space-y-4">
+      {data.map((items) => (
+        <AddressCard
+          key={items.id} // Using a unique ID instead of index for better React performance
+          address={items}
+          onEdit={() => onEdit(items)}
+          onDelete={() => onDelete(items.id)}
+        />
+      ))}
+    </div>
+  );
+}

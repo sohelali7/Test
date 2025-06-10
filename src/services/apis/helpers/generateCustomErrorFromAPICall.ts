@@ -17,6 +17,7 @@ export const sessionTimeoutError: IApiError = {
   status: false,
   statusCode: '419',
   type: 'SESSION_ERROR',
+  response: null
 };
 
 /**
@@ -40,6 +41,7 @@ export const generateCustomErrorFromAPICall = (error: AxiosError<IError>): IApiE
     success: false,
     status: error?.response?.data?.status || false,
     type: 'JS_TYPE_ERROR',
+    response: null
   };
 
   /**

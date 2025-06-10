@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { HeadingTitle } from "@/components";
 import {
-  MyShoppingCartProduct,
+  ShoppingCartProduct,
   ProductCouponCart,
   ProductTotalPayment,
 } from "./cart-components";
-import { initialProducts, Product } from "@/constants";
+// import { initialProducts, Product } from "@/constants";
+import { TCart, useCartStore } from "@/services";
 
 /**
  * ShoppingCart component manages the shopping cart functionality, including:
@@ -17,11 +18,13 @@ import { initialProducts, Product } from "@/constants";
  *
  * @returns JSX.Element representing the shopping cart page.
  */
-export function ShoppingCart(): JSX.Element {
+export function ShoppingCart() {
+  const {
+    items,
+    // updateItemQuantity.
+  } = useCartStore();
   // State to manage products in the cart
-  const [products, setProducts] = useState<Product[]>(initialProducts);
-  // State to store entered coupon code
-  const [coupon, setCoupon] = useState<string>("");
+  const [products, setProducts] = useState<TCart[]>(items);
   // State to store discount percentage
   const [discount, setDiscount] = useState<number>(0);
 
@@ -29,8 +32,8 @@ export function ShoppingCart(): JSX.Element {
    * Handles coupon application.
    * If the correct coupon code is entered, it applies a 30% discount.
    */
-  const applyCoupon = (): void => {
-    if (coupon === "FRENZY30") {
+  const applyCoupon = (enteredCoupon: string): void => {
+    if (enteredCoupon === "FRENZY30") {
       setDiscount(0.3);
     } else {
       alert("Invalid Coupon");
@@ -39,8 +42,8 @@ export function ShoppingCart(): JSX.Element {
   };
 
   // Calculate subtotal price
-  const subtotal: number = products.reduce(
-    (sum, p) => sum + p.price * p.quantity,
+  const subtotal: number = items.reduce(
+    (sum, p) => sum + Number(p.price) * Number(p.quantity || 1),
     0
   );
 
@@ -62,16 +65,10 @@ export function ShoppingCart(): JSX.Element {
       <div className="flex flex-col lg:flex-row gap-4 mt-6">
         {/* Shopping Cart and Coupon Section */}
         <div className="flex-1">
-          <MyShoppingCartProduct
-            products={products}
-            setProducts={setProducts}
-          />
+          <ShoppingCartProduct products={products} setProducts={setProducts} />
 
-          <ProductCouponCart
-            coupon={coupon}
-            setCoupon={setCoupon}
-            applyCoupon={applyCoupon}
-          />
+          {/* ✅ Only passing applyCoupon */}
+          <ProductCouponCart applyCoupon={applyCoupon} />
         </div>
 
         {/* Payment Summary Section */}

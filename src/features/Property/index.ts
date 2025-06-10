@@ -1,0 +1,2 @@
+export { Property } from './Property';
+

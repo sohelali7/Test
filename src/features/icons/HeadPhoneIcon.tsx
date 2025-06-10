@@ -1,9 +1,8 @@
 import React from "react";
 
 type TUserIconProps = {
-  width?: number;
-  height?: number;
   fill?: string;
+  customSize?: string;
 };
 
 /**
@@ -14,16 +13,15 @@ type TUserIconProps = {
  * @param {string} fill - Fill color of the icon (default: #1DC5C4)
  */
 export function HeadPhoneIcon({
-  width = 34,
-  height = 36,
-  fill = "#1DC5C4",
+  customSize = "", fill = "#1DC5C4",
 }: TUserIconProps) {
   return (
     <svg
-      width={width}
-      height={height}
-      viewBox="0 0 34 36"
-      fill="none"
+    width="" 
+    height=""
+    viewBox="0 0 40 40"
+    fill="none"
+    className={customSize}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path

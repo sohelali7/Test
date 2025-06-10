@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { ReactQueryProvider } from "@/services/react-query";
-import {  Footer, Header, SupportDesk } from "@/components";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import { Categories } from "@/components/categories";
-
+import { ClientWrapper } from "./ClientWrapper";
 
 const montserrat = Inter({
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "asrae",
-  description: "This is asrae web app",
+  title: "Asrae",
+  description: "This is asrae market web app",
 };
 
 export default function RootLayout({
@@ -21,16 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ReactQueryProvider hasDevTools={false}>
-      <html lang="en">
-        <body className={`${montserrat.className}`}>
-          <Header />
-          <Categories/>
-          {children}
-          <SupportDesk />
-          <Footer />
-        </body>
-      </html>
-    </ReactQueryProvider>
+    <html lang="en">
+      <body className={`${montserrat.className}`}>
+        <ClientWrapper>{children}</ClientWrapper>
+      </body>
+    </html>
   );
 }

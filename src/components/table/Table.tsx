@@ -1,64 +1,128 @@
-import React, { JSX } from "react";
+"use client";
 
-/**
- * Props for the Table component.
- */
-export interface TableProps<T> {
-  /** Array of column headers */
+import { useMemo, useState } from "react";
+
+// Table component props interface
+export interface ITableProps<T> {
   headers: string[];
-  /** Array of data objects to display in the table */
   data: T[];
-  /** Function to render each cell based on data and header */
   renderCell: (item: T, header: string) => React.ReactNode;
-  /** Optional styles or classes for specific headers */
   headerStyles?: { [header: string]: string };
+  sortable?: string[];
+  variant?: "normal" | "short";
+  columnKeyMap?: Record<string, keyof T>;
 }
 
-/**
- * Table component renders a dynamic table with customizable headers and rows.
- *
- * @template T - Type of the data displayed in the table.
- * @param {TableProps<T>} props - Props for the Table component.
- * @returns {JSX.Element} The rendered Table component.
- */
+// ✅ Generic Reusable Table Component
 export function Table<T>({
   headers,
   data,
   renderCell,
   headerStyles,
-}: TableProps<T>): JSX.Element {
+  sortable = [],
+  variant = "normal",
+  columnKeyMap = {},
+}: ITableProps<T>): JSX.Element {
+  const [sortedColumn, setSortedColumn] = useState<string | null>(null);
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+
+  const sortedData = useMemo(() => {
+    if (!sortedColumn) return [...data];
+
+    const dataKey = columnKeyMap[sortedColumn];
+    if (!dataKey) return [...data];
+
+    return [...data].sort((a, b) => {
+      const aValue = a[dataKey];
+      const bValue = b[dataKey];
+
+      // Number
+      if (typeof aValue === "number" && typeof bValue === "number") {
+        return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
+      }
+
+      // Date check
+      const aDate = new Date(aValue as string);
+      const bDate = new Date(bValue as string);
+      if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+        return sortOrder === "asc"
+          ? aDate.getTime() - bDate.getTime()
+          : bDate.getTime() - aDate.getTime();
+      }
+
+      // String
+      if (typeof aValue === "string" && typeof bValue === "string") {
+        return sortOrder === "asc"
+          ? aValue.localeCompare(bValue)
+          : bValue.localeCompare(aValue);
+      }
+
+      return 0;
+    });
+  }, [data, sortedColumn, sortOrder, columnKeyMap]);
+
+  const handleSort = (header: string) => {
+    if (!columnKeyMap[header]) return;
+
+    setSortOrder((prev) =>
+      sortedColumn === header ? (prev === "asc" ? "desc" : "asc") : "asc"
+    );
+    setSortedColumn(header);
+  };
   return (
-    <div className="table-container overflow-x-auto">
-      <table className={`min-w-full border border-lightGray rounded-lg `}>
-        <thead className={"bg-golden border-b-2 border-lightGray"}>
+    <div
+      className={`table-container overflow-x-auto rounded-xl ${
+        variant === "short"
+          ? "text-[1rem] 2xl:text-[1.2vw]"
+          : "text-[1rem] 2xl:text-[1.2vw]"
+      }`}
+    >
+      <table
+        className={`min-w-full border border-gray-300 rounded-lg ${
+          variant === "short"
+            ? "text-[1rem] 2xl:text-[1.2vw]"
+            : "text-[1rem] 2xl:text-[1.2vw]"
+        }`}
+      >
+        {/* Table Header */}
+        <thead className="bg-gray-100 border-b">
           <tr>
-            {headers?.map((header, index) => (
+            {headers.map((header, index) => (
               <th
                 key={index}
-                className={`px-4 py-3 text-center text-[1rem] 2xl:text-[1.2vw] 2xl:py-[1.5vw] sm:text-base  ${
+                onClick={() => handleSort(header)}
+                className={`px-3 2xl:px-4 py-2 2xl:py-3 text-center select-none font-semibold ${
                   headerStyles?.[header] || ""
+                } ${
+                  sortable.includes(header)
+                    ? "cursor-pointer hover:bg-gray-200"
+                    : ""
                 }`}
               >
                 {header}
+                {sortable.includes(header) && sortedColumn === header && (
+                  <span className="ml-1">
+                    {sortOrder === "asc" ? "▲" : "▼"}
+                  </span>
+                )}
               </th>
             ))}
           </tr>
         </thead>
+
+        {/* Table Body */}
         <tbody>
-          {data?.map((item, rowIndex) => (
+          {sortedData.map((item, rowIndex) => (
             <tr
               key={rowIndex}
-              className={`${
-                rowIndex !== data?.length - 1
-                  ? "border-b-2 border-lightGray"
+              className={
+                rowIndex !== sortedData.length - 1
+                  ? "border-b border-gray-200"
                   : ""
-              }`}
+              }
             >
-              {headers?.map((header, colIndex) => (
-                <td
-                  key={colIndex}
-                  className="text-center  px-4 py-3 text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw] "
-                >
+              {headers.map((header, colIndex) => (
+                <td key={colIndex} className="text-center px-3 py-2">
                   {renderCell(item, header)}
                 </td>
               ))}

@@ -1,8 +1,10 @@
 "use client";
-import React, { JSX } from "react";
+import React, { JSX, useState } from "react";
 import { Sidebar } from "@/components";
 import { ISidebarLayoutProps } from "@/constants";
-
+// import RootAdminLayout from "@/app/(dashboard)/admin/layout";
+import { RxCross1 } from "react-icons/rx";
+import { BiMenuAltRight } from "react-icons/bi";
 /**
  * SidebarLayout component renders a responsive layout with a toggleable sidebar.
  *
@@ -17,14 +19,48 @@ export function SidebarLayout({
   children,
   sidebarLinks,
 }: ISidebarLayoutProps): JSX.Element {
+  //state for toggle the visibility of the sidebar
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+
+  //function for toggle the visibility of the sidebar
+  const toggleSidebar = () => {
+    setIsSidebarOpen((prev) => !prev);
+  };
+
   return (
-    <div className="w-full flex gap-8 md:gap-[5vw]">
+    <div className="relative w-full flex ">
+      {/* Mobile Sidebar Toggle Button */}
+      <button
+        className="md:hidden absolute bottom-[53rem] left-2 z-50 p-2 bg-gray-800 text-white rounded-md"
+        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+      >
+        {isSidebarOpen ? (
+          <RxCross1
+            size={24}
+            className="text-xl flex lg:hidden cursor-pointer "
+          />
+        ) : (
+          <BiMenuAltRight
+            size={24}
+            className="cursor-pointer flex lg:hidden"
+            onClick={toggleSidebar}
+          />
+        )}
+      </button>
+      {/* Sidebar */}
       <div
-        className={`w-[80%] md:w-[50%] lg:w-[26%] xl:w-[20%] h-full z-40 transition-transform duration-300 ease-in-out scrollbar-none`}
+        className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[50%] 
+          lg:w-[26%] xl:w-[20%] h-full z-50 
+          transition-transform duration-300 ease-in-out scrollbar-none 
+          ${
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } md:translate-x-0 md:relative`}
       >
         <Sidebar sidebarLinks={sidebarLinks} />
       </div>
-      <div className="w-full lg:w-[75%] xl:w-[80%]">{children}</div>
+      {/* Main Content */}
+      <div className="w-full lg:w-[75%] xl:w-[80%] p-4">{children}</div>
+         
     </div>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
+import { Button } from "@/components";
 import { LimitedEditionData } from "@/constants/limited-edition";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface TimeLeft {
   hours: string;
@@ -18,9 +19,21 @@ export function LimitedEdition() {
   });
 
   useEffect(() => {
+    let offerEndTime: number;
+
+    // Check if we already have an offer end time in localStorage
+    const savedEndTime = localStorage.getItem("limitedOfferEndTime");
+
+    if (savedEndTime) {
+      offerEndTime = parseInt(savedEndTime, 10);
+    } else {
+      // First time visit, set the offer to end in 2 hours
+      offerEndTime = new Date().getTime() + 2 * 60 * 60 * 1000;
+      localStorage.setItem("limitedOfferEndTime", offerEndTime.toString());
+    }
+
     const countdown = setInterval(() => {
       const now = new Date().getTime();
-      const offerEndTime = new Date().setHours(new Date().getHours() + 2);
       const timeDifference = offerEndTime - now;
 
       if (timeDifference > 0) {
@@ -39,6 +52,12 @@ export function LimitedEdition() {
         });
       } else {
         clearInterval(countdown);
+        setTimeLeft({
+          hours: "00",
+          minutes: "00",
+          seconds: "00",
+        });
+        localStorage.removeItem("limitedOfferEndTime"); // optional: clear so next time it can restart
       }
     }, 1000);
 
@@ -48,7 +67,7 @@ export function LimitedEdition() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 bg-gray-900 text-white rounded-lg">
       {/* Image Section */}
-      <div className="relative w-full lg:w-[100%] h-[400px]">
+      <div className="relative w-full lg:w-[100%] h-[400px] 2xl:h-[30vw]">
         <Image
           src={LimitedEditionData.image}
           alt="Limited Edition Offer"
@@ -56,31 +75,42 @@ export function LimitedEdition() {
           fill
         />
       </div>
+
       {/* Content Section */}
       <div className="flex flex-col items-center lg:items-start gap-4 pb-4">
-        <p className="text-s">{LimitedEditionData.subtitle}</p>
-        <h2 className="text-3xl font-semibold">{LimitedEditionData.title}</h2>
-        <p className="text-lg">{LimitedEditionData.description}</p>
-        <p className="mt-4">{LimitedEditionData.text}</p>
+        <p className="text-[0.9rem] md:text-[1rem] 2xl:text-[1vw] text-skyBlue font-medium">
+          {LimitedEditionData.subtitle}
+        </p>
+        <h2 className="text-[1.8rem] md:text-[2rem] 2xl:text-[2vw] font-semibold">
+          {LimitedEditionData.title}
+        </h2>
+        <p className="text-[1rem] md:text-[1.2rem] 2xl:text-[1.2vw] font-light">
+          {LimitedEditionData.description}
+        </p>
+        <p className="text-[1rem] md:text-[0.9rem] 2xl:text-[1.1vw] font-light">
+          {LimitedEditionData.text}
+        </p>
+
         {/* Countdown Timer */}
         <div className="flex items-center gap-4">
-          <span className="bg-gray-800 text-white font-mono px-4 py-2 rounded-md border">
+          <span className="bg-gray-800 text-white text-[1rem] md:text-[0.9rem] 2xl:text-[1.2vw] font-mono px-4 py-2 rounded-md border">
             {timeLeft.hours}
           </span>
-          <span className="bg-gray-800 text-white font-mono px-4 py-2 rounded-md border">
+          <span className="bg-gray-800 text-white font-mono text-[1rem] md:text-[0.9rem] 2xl:text-[1.2vw] px-4 py-2 rounded-md border">
             {timeLeft.minutes}
           </span>
-          <span className="bg-gray-800 text-white font-mono px-4 py-2 rounded-md border">
-            {timeLeft.seconds}
-          </span>
-          <span className="bg-gray-800 text-white font-mono px-4 py-2 rounded-md border">
+          <span className="bg-gray-800 text-white font-mono text-[1rem] md:text-[0.9rem] 2xl:text-[1.2vw] px-4 py-2 rounded-md border">
             {timeLeft.seconds}
           </span>
         </div>
+
         {/* Action Button */}
-        <button className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg font-semibold transition w-[200px]">
-          Buy Now
-        </button>
+        <Button
+          customeclass=""
+          title="Buy Now"
+          variant="teal"
+          widthClass="2xl:w-[10vw]"
+        />
       </div>
     </div>
   );

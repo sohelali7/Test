@@ -1,6 +1,7 @@
 "use client";
 
 import { InputField } from "@/components";
+import { useAuthStore } from "@/services";
 import { useState } from "react";
 import { RiEdit2Fill } from "react-icons/ri";
 
@@ -8,50 +9,59 @@ import { RiEdit2Fill } from "react-icons/ri";
  * Interface representing an address entry.
  */
 interface Address {
-  id: number;
+  id: string;
   name: string;
   address: string;
   phone: string;
+  email: string;
 }
 
-/**
- * Initial list of addresses.
- */
-const initialAddresses: Address[] = [
-  {
-    id: 1,
-    name: "Dianne Russell",
-    address: "4140 Parker Rd. Allentown, New Mexico 31134",
-    phone: "+1 (555) 123-4567",
-  },
-];
+interface Props {
+  setAddress: (address: Address) => void; // Optional prop for parent communication
+}
 
 /**
  * SavedAddress component renders the list of saved addresses,
  * allows for in-place editing, and saving of updated address details.
  */
-export function SavedAddress() {
+export function SavedAddress({ setAddress }: Props) {
+  const { activeSession } = useAuthStore();
+  const user = activeSession?.user;
+
+  // Convert user to Address if available
+  const userAddress: Address | null = user
+    ? {
+        id: user.id,
+        name: user.name || "",
+        address: user.address || "",
+        phone: user.phoneNumber || "",
+        email: user.email || "",
+      }
+    : null;
+
   // State to store the list of addresses.
-  const [addresses, setAddresses] = useState(initialAddresses);
+  const [addresses, setAddresses] = useState<Address[]>(
+    userAddress ? [userAddress] : []
+  );
+
   // State to track which address is currently being edited (by id).
-  const [editAddress, setEditAddress] = useState<number | null>(null);
+  const [editAddress, setEditAddress] = useState<string | null>(null);
+
   // State to hold the current edited data for the address.
   const [editedData, setEditedData] = useState<Address | null>(null);
 
-  /**
-   * Initiates the edit mode for a selected address.
-   * @param address - The address object to be edited.
-   */
+  // State to track selected address id
+  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
+    null
+  );
+
+  // Start editing a specific address
   const handleAddressEdit = (address: Address) => {
     setEditAddress(address.id);
     setEditedData({ ...address });
   };
 
-  /**
-   * Handles changes to the input fields in edit mode.
-   * @param e - The change event from the input element.
-   * @param field - The field of the address object being updated.
-   */
+  // Handle field value changes during editing
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     field: keyof Address
@@ -61,15 +71,27 @@ export function SavedAddress() {
     }
   };
 
-  /**
-   * Saves the updated address details and exits edit mode.
-   */
+  // Save edited address data
   const handleSave = () => {
-    setAddresses(
-      addresses.map((addr) => (addr.id === editedData?.id ? editedData : addr))
-    );
+    if (editedData) {
+      setAddresses((prev) =>
+        prev.map((addr) => (addr.id === editedData.id ? editedData : addr))
+      );
+      if (selectedAddressId === editedData.id && setAddress) {
+        setAddress(editedData); // Send updated address
+      }
+    }
     setEditAddress(null);
     setEditedData(null);
+  };
+
+  // ✅ Handle checkbox select
+  const handleCheckboxSelect = (id: string) => {
+    setSelectedAddressId(id);
+    const selected = addresses.find((a) => a.id === id);
+    if (selected && setAddress) {
+      setAddress(selected); // ✅ Send selected address to parent
+    }
   };
 
   return (
@@ -108,10 +130,12 @@ export function SavedAddress() {
             ) : (
               // Render the address details when not in edit mode.
               <div className="flex items-start space-x-3">
-                {/* Checkbox for selecting the address (functionality can be extended) */}
+                {/* ✅ Checkbox with onChange handler */}
                 <InputField
                   name=""
                   type="checkbox"
+                  checked={selectedAddressId === address.id}
+                  onChange={() => handleCheckboxSelect(address.id)}
                   className="mt-1 mr-2 w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-purple-500"
                 />
 
@@ -130,7 +154,6 @@ export function SavedAddress() {
           </div>
           <div className="text-green-600 hover:text-green-800 flex items-center gap-2">
             {editAddress === address.id ? (
-              // Render save button when in edit mode.
               <button
                 onClick={handleSave}
                 className="text-blue-600 hover:text-blue-800"
@@ -138,7 +161,6 @@ export function SavedAddress() {
                 Save
               </button>
             ) : (
-              // Render edit icon for switching to edit mode.
               <RiEdit2Fill
                 size={18}
                 onClick={() => handleAddressEdit(address)}

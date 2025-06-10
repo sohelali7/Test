@@ -1,0 +1,323 @@
+"use client";
+import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
+import {
+  IAddVendorCustomerListResponse,
+  IPostAddVendorUserResponsePayload,
+  TAddVendorCustomerListResponseData,
+  TAddVendorUserResponseData,
+  TAdminAddUserResponseData,
+  TAdminCustomerListResponseData,
+  useAddVendorAndUserMutation,
+  useUpdateVendorCustomerListMutation,
+} from "@/services";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FaCamera } from "react-icons/fa";
+import { useForm } from "react-hook-form";
+import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
+import { IApiError } from "@/utils";
+// import { Route } from "lucide-react";
+
+export function AddUser({
+  editData,
+}: {
+  editData?: TAdminAddUserResponseData;
+}) {
+  const paramId = useSearchParams().get("selected") as string;
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [isFormInitialized, setIsFormInitialized] = useState(false);
+
+  const form = useForm<IPostAddVendorUserResponsePayload>({
+    defaultValues: {
+      name: "",
+      fullName: "",
+      storeName: "",
+      email: "",
+      phoneNumber: "",
+      address: "",
+      photo: "",
+      status: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  const { register, handleSubmit, setValue, watch, reset } = form;
+  const router = useRouter();
+
+  // Initialize form with edit data + set selected image from URL
+  useEffect(() => {
+    if (editData && !isFormInitialized) {
+      reset({
+        fullName: editData.fullName,
+        storeName: editData.storeName,
+        email: editData.email,
+        phoneNumber: editData.phoneNumber,
+        address: editData.address,
+        photo: editData.photo,
+        status: editData.status,
+        password: "",
+        confirmPassword: "",
+      });
+
+      if (editData.photo) {
+        fetch(editData.photo)
+          .then((res) => res.blob())
+          .then((blob) => {
+            const file = new File([blob], "existing-image.jpg", {
+              type: blob.type,
+            });
+            setSelectedImage(file);
+            setIsFormInitialized(true);
+          })
+          .catch(() => {
+            setIsFormInitialized(true);
+          });
+      } else {
+        setIsFormInitialized(true);
+      }
+    }
+  }, [editData, isFormInitialized, reset]);
+
+  const handleDropdownSelect = (value: string) => {
+    let status = "";
+    if (value === "Active") status = "Active";
+    if (value === "In Active") status = "inActive";
+    setValue("status", status);
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setSelectedImage(e.target.files[0]);
+    }
+  };
+
+  const handleSuccessCallback = (data: TAddVendorUserResponseData[]) => {
+    toast.success(data[0]?.message || "created successfully");
+  };
+
+  const handleErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+  
+  const handleUpdateSuccessCallback = (
+    data:
+      | TAddVendorCustomerListResponseData
+      | IAddVendorCustomerListResponse
+      | TAdminCustomerListResponseData
+  ) => {
+    if ("message" in data) {
+      toast.success(data.message || "Updated successfully");
+    } else {
+      toast.success("Updated successfully");
+    }
+  };
+  
+
+  const handleUpdateErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { onCreateAdminAddVendorUser } = useAddVendorAndUserMutation({
+    onSuccessCallback: handleSuccessCallback,
+    onErrorCallback: handleErrorCallback,
+  });
+
+  const { onUpdateVendorCustomerList } = useUpdateVendorCustomerListMutation({
+    onSuccessCallback: handleUpdateSuccessCallback,
+    onErrorCallback: handleUpdateErrorCallback,
+  });
+
+  const handleOnSubmit = (data: IPostAddVendorUserResponsePayload) => {
+    let vendorPayload = {};
+    if (editData) {
+      vendorPayload = {
+        fullName: data.fullName,
+        storeName: data?.storeName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+      };
+    } else {
+      vendorPayload = {
+        fullName: data.fullName,
+        storeName: data?.storeName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        password: data.password,
+        photo: selectedImage ? selectedImage.name : data?.photo || "",
+      };
+    }
+
+    let customerPayload = {};
+    if (editData) {
+      customerPayload = {
+        fullName: data.fullName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        password: data.password,
+        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+      };
+    } else {
+      customerPayload = {
+        fullName: data.fullName,
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        address: data.address,
+        status: data.status,
+        password: data.password,
+        photo: selectedImage ? selectedImage.name : data?.photo || "",
+      };
+    }
+
+    const payload = paramId === "Customer" ? customerPayload : vendorPayload;
+    if (!payload) {
+      return;
+    }
+    if (editData) {
+      onUpdateVendorCustomerList({ id: editData.id, payload });
+      router.push("/admin/manage-users");
+    } else {
+      onCreateAdminAddVendorUser(payload);
+      router.push("/admin/manage-users");
+    }
+  };
+
+  return (
+    <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
+      <VendorHeadingTitle
+        title={editData ? "Edit Seller" : "Add Seller"}
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin/dashboard" },
+          { label: editData ? "Edit Seller" : "Add Seller" },
+        ]}
+        showButton
+        buttonTitle={editData ? "Update" : "Save"}
+        onClick={handleSubmit(handleOnSubmit)}
+      />
+
+      <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[2vw]">
+        <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-6">
+          General Information
+        </h2>
+
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-[6rem] h-[6rem] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
+            {selectedImage ? (
+              <Image
+                src={URL.createObjectURL(selectedImage)}
+                alt="Profile"
+                width={100}
+                height={100}
+                className="w-full h-full object-cover rounded-full"
+              />
+            ) : (
+              <span className="text-gray-400">No Image</span>
+            )}
+            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer shadow-md">
+              <FaCamera size={20} className="text-purple-500" />
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageChange}
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label className="block text-gray-600">Full Name</label>
+            <InputField
+              type="text"
+              {...register("fullName", { required: true })}
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          {editData?.role === "user" || paramId === "Customer" ? null : (
+            <div>
+              <label className="block text-gray-600">Store Name</label>
+              <InputField
+                type="text"
+                {...register("storeName", { required: true })}
+                placeholder="Enter Store Name"
+              />
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label className="block text-gray-600">Email</label>
+            <InputField
+              type="email"
+              {...register("email", { required: true })}
+              placeholder="Enter your email"
+            />
+          </div>
+          <div>
+            <label className="block text-gray-600">Mobile</label>
+            <InputField
+              type="tel"
+              {...register("phoneNumber", { required: true })}
+              placeholder="Enter your mobile number"
+            />
+          </div>
+        </div>
+
+        {editData ? null : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label className="block text-gray-600">Password</label>
+              <InputField
+                type="password"
+                {...register("password")}
+                placeholder="Enter your Password"
+              />
+            </div>
+            <div>
+              <label className="block text-gray-600">Confirm Password</label>
+              <InputField
+                type="password"
+                {...register("confirmPassword", {
+                  validate: (value) =>
+                    value === watch("password") || "Passwords do not match",
+                })}
+                placeholder="Enter your Confirm Password"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="mb-6">
+          <label className="block text-gray-600">Address</label>
+          <textarea
+            {...register("address", { required: true })}
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+            placeholder="Enter your address"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-gray-600">Status</label>
+            <Dropdown
+              options={["Active", "In Active"]}
+              onSelect={handleDropdownSelect}
+              placeholder="Select Status"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
