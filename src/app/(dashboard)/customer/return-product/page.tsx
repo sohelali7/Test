@@ -1,4 +1,6 @@
-import { ReturnProduct } from "@/features/return-product";
+"use client";
+
+import { ReturnProduct } from "@/features/return-product/ReturnProduct";
 
 
 export default function ReturnProductPage() {
