@@ -87,6 +87,7 @@ export type TNewArrival = {
   name: string;
   description: string;
   price: number;
+  originalPrice: number;
   quantity: number;
   discount: number;
   gallery: string[];
@@ -2683,7 +2684,7 @@ export interface IWishListGetResponseData {
     price: number;
     finalPrice: number;
     image: string;
-    status: string
+    status: string;
     gallery: string[];
   };
 }
