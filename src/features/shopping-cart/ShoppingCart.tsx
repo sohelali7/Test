@@ -43,7 +43,7 @@ export function ShoppingCart() {
 
   // Calculate subtotal price
   const subtotal: number = items.reduce(
-    (sum, p) => sum + Number(p.price) * Number(p.productQuantity || 1),
+    (sum, p) => sum + Number(p.price) * Number(p.quantity || 1),
     0
   );
 

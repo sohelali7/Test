@@ -20,7 +20,7 @@ type BillingFormInputs = {
   country: string;
   state: string;
   deliveryMethod: string;
-  orderNote:string
+  orderNote: string;
 };
 interface Address {
   id: string;
@@ -32,21 +32,6 @@ interface Address {
 export function CheckoutCart() {
   const [address, setAddress] = useState<Address | null>(null);
   const [info, setInfo] = useState<BillingFormInputs | null>(null);
-  // console.log("ppppppppp---->", address);
-  // console.log("dddddddddd--->", info);
-  // const [billing, setBilling] = useState<IServiceItem>({});
-  // const { items: data } = useServiceStore();
-  // const serviceId = data?.addServiceId;
-
-  // Call hook only if serviceId is available
-  // const {
-  //   data: services,
-  //   isLoading,
-  //   isError,
-  // } = useFetchServiceDetailsQuery();
-  // const hasNoData = !data;
-  // const shouldRenderFallback = isLoading || isError || hasNoData;
-  // console.log(shouldRenderFallback);
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">

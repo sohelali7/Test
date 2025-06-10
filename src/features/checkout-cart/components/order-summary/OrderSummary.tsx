@@ -56,10 +56,11 @@ export function OrderSummary({ info, address }: Props) {
 
   const { items, clearCart } = useCartStore();
   const orderData = items;
+  // console.log("orderData", orderData[0].vendorId[0].id);
 
   const subtotal = orderData?.reduce(
     (acc, product) =>
-      acc + Number(product.price) * Number(product.productQuantity || 1),
+      acc + Number(product.price) * Number(product.quantity || 1),
     0
   );
 
@@ -73,7 +74,7 @@ export function OrderSummary({ info, address }: Props) {
     toast.error(error.message);
   };
 
-  const { onCreateBilling } = useCheckoutCreateBillingMutation({
+  const { onCreateBilling, isPending } = useCheckoutCreateBillingMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
   });
@@ -83,6 +84,7 @@ export function OrderSummary({ info, address }: Props) {
       customerId: address?.id?.toString() || "",
       paymentMethod: (paymentMethod as "COD" | "STRIPE") || "COD",
       deliveryMethod: info?.deliveryMethod || "STANDARD",
+      orderNote: info?.orderNote || "",
 
       billingAddress: {
         firstName: info?.firstName || "",
@@ -95,9 +97,14 @@ export function OrderSummary({ info, address }: Props) {
         state: info?.state || "",
         postalCode: info?.zipCode?.toString() || "",
       },
-      // message: info?.message || "",
-      orderNote: info?.orderNote || "",
+      orderItems: orderData.map((item) => ({
+        quantity: item.quantity,
+        price: item.price,
+        productId: item.id,
+        vendorId: item.vendorId,
+      })),
     };
+    // console.log("onCreateBilling",payload)
     if (paymentMethod === "COD") {
       onCreateBilling(payload);
     }
@@ -141,7 +148,7 @@ export function OrderSummary({ info, address }: Props) {
                 className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap 
               text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold "
               >
-                {item?.name} x {item?.productQuantity}
+                {item?.name} x {item?.quantity}
               </div>
               <div className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw]">
                 ${Number(item.price).toFixed(2)}
@@ -208,6 +215,7 @@ export function OrderSummary({ info, address }: Props) {
         title="Check Out"
         onClick={() => handleSubmit()}
         widthClass="w-[100%] "
+        disabled={isPending}
         leftIcon={
           <RiShoppingBag3Fill
             size={20}

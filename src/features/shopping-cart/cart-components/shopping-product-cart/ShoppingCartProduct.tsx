@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+// import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
@@ -107,13 +107,13 @@ const [, setQuantities] = useState<{
                 return (
                   <div className="flex items-center gap-2 2xl:gap-4">
                     <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
-                      <Image
-                        src={item.gallery[0]}
+                      {/* <Image
+                        src={item?.gallery[0]}
                         alt={item.name}
                         width={200}
                         height={50}
                         className="w-full h-full"
-                      />
+                      /> */}
                     </div>
                     {item.name}
                   </div>
@@ -131,7 +131,7 @@ const [, setQuantities] = useState<{
                       <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                     </div>
                     <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
-                      {item?.productQuantity}
+                      {item?.quantity}
                     </div>
                     <div
                       className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
@@ -144,7 +144,7 @@ const [, setQuantities] = useState<{
                 );
               case "Subtotal":
                 return `AED ${(
-                  Number(item.price) * Number(item.productQuantity || 1)
+                  Number(item.price) * Number(item.quantity || 1)
                 ).toFixed(2)}`;
 
               case "Action":

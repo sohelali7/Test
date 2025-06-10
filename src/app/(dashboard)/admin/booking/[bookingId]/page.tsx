@@ -1,7 +1,7 @@
 "use client";
 
 
-import { BookingDetails } from "@/features/admin";
+import { AdminBookingDetails } from "@/features";
 import { useVendorMyBookingByIdQuery } from "@/services";
 import { useParams } from "next/navigation";
 
@@ -21,7 +21,7 @@ export default function BookingDetailsPage() {
   }
 
   return (
-    <BookingDetails
+    <AdminBookingDetails
       data={data}
       VendorMyBookingByIdRefetch={VendorMyBookingByIdRefetch}
     />

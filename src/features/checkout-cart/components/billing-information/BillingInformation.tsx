@@ -15,8 +15,7 @@ type BillingFormInputs = {
   country: string;
   state: string;
   deliveryMethod: string;
-  orderNote:string
-  
+  orderNote: string;
 };
 
 interface Props {
