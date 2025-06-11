@@ -11,7 +11,7 @@ type Props = {
   register: UseFormRegister<ICreateServicesPayload>;
   setValue: UseFormSetValue<ICreateServicesPayload>;
   errors: FieldErrors<ICreateServicesPayload>;
-  browserSubServiceImage: (image: string) => void;
+  browserSubServiceImage: (image: string, index: number) => void;
 };
 
 export const SubService: React.FC<Props> = ({
@@ -19,48 +19,51 @@ export const SubService: React.FC<Props> = ({
   errors,
   browserSubServiceImage,
 }) => {
-  const [packages, setPackages] = useState([{ id: 1, image: "" }]);
+  const [subservice, setSubservice] = useState([{ id: 1, image: "" }]);
 
-  const addPackage = () => {
-    setPackages([...packages, { id: packages.length + 1, image: "" }]);
+  const addSubservice = () => {
+    setSubservice([...subservice, { id: subservice.length + 1, image: "" }]);
   };
 
-  const removePackage = (id: number) => {
-    setPackages(packages.filter((pkg) => pkg.id !== id));
+  const removeSubservice = (id: number) => {
+    setSubservice(subservice.filter((subservice) => subservice.id !== id));
   };
 
   return (
     <>
-      {packages.map((pkg, index) => (
-        <div key={pkg.id} className="shadow-lg rounded-lg bg-white p-4 mb-4">
-          <div className="flex justify-between items-center  pb-2 mb-4"></div>
-          <h2 className="text-lg font-semibold mb-4">Sub Service</h2>
+      {subservice.map((items, index) => (
+        <div key={items.id} className="shadow-lg rounded-lg bg-white p-4 mb-4">
+          <div className="flex justify-between items-center  pb-2 mb-4">
+            <h2 className="text-lg font-semibold mb-4">Sub Service</h2>
 
-          <div className="flex space-x-2">
-            {packages.length > 1 ? (
+            <div className="flex space-x-2">
+              {subservice.length > 1 ? (
+                <button
+                  type="button"
+                  onClick={() => removeSubservice(items.id)}
+                  className="bg-purple-200 text-white p-2 rounded-md hover:bg-purple-600"
+                >
+                  <FiMinus />
+                </button>
+              ) : (
+                <div /> // empty div to maintain space
+              )}
+
               <button
                 type="button"
-                onClick={() => removePackage(pkg.id)}
-                className="bg-purple-200 text-white p-2 rounded-md hover:bg-purple-600"
+                onClick={addSubservice}
+                className="bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600"
               >
-                <FiMinus />
+                <FiPlus />
               </button>
-            ) : (
-              <div /> // empty div to maintain space
-            )}
-
-            <button
-              type="button"
-              onClick={addPackage}
-              className="bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600"
-            >
-              <FiPlus />
-            </button>
+            </div>
           </div>
 
           {/* Upload Image */}
           <div className="my-2">
-            <ProductImages onImageUpload={browserSubServiceImage} />
+            <ProductImages
+              onImageUpload={(image) => browserSubServiceImage(image, index)}
+            />
             {errors?.subservices?.[index]?.image && (
               <p className="text-red-500 text-sm">
                 {errors.subservices[index].image?.message}

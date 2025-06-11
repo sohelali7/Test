@@ -2038,7 +2038,7 @@ change password for user
 
   // update category
   public updateCategory = async ({ id, payload }: IUpdateCategoryPayload) => {
-    const response = await this.put<IUpdateCategoryResponse>(
+    const response = await this.patch<IUpdateCategoryResponse>(
       updateCategoryUrl(id),
       payload
     );

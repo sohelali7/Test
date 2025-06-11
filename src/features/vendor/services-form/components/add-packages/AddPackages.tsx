@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { FiPlus, FiMinus } from "react-icons/fi";
-import { UseFormSetValue, UseFormRegister, FieldErrors } from "react-hook-form";
-// import { ICreateVendorServicesResponseData } from "@/services";
+import { UseFormRegister, FieldErrors } from "react-hook-form";
 import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
 import { ProductImages } from "../product-image";
 import { InputField } from "@/components";
@@ -11,25 +10,30 @@ import { ICreateServicesPayload } from "@/services";
 
 type Props = {
   register: UseFormRegister<ICreateServicesPayload>;
-  setValue: UseFormSetValue<ICreateServicesPayload>;
   errors: FieldErrors<ICreateServicesPayload>;
-  browserPackagesImage: (image: string) => void;
+  browserPackagesImage: (
+    image: string,
+    subIndex: number,
+    pkgIndex: number
+  ) => void;
 };
 
 export function AddPackages({ register, errors, browserPackagesImage }: Props) {
-  const [packages, setPackages] = useState([{ id: 1, image: "" }]);
-  const [, setProductImage] = useState<string>("");
+  const [packages, setPackages] = useState([{ id: 1 }]);
 
   const { onUploadImages } = useUploadImagesToS3Mutation({
     onSuccessCallback: (uploadedUrls) => {
-      setProductImage(uploadedUrls[0]);
+      const imageUrl = uploadedUrls[0];
+      const lastIndex = packages.length - 1;
+      browserPackagesImage(imageUrl, 0, lastIndex); // subIndex = 0 for now
     },
     onErrorCallback: (err) => {
       console.error("Error uploading images:", err.message);
     },
   });
 
-  const processFiles = (files: File[]) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const processFiles = (files: File[], index: number) => {
     const validImages = files.filter((file) => file.type.startsWith("image/"));
     const exceededSize = validImages.some(
       (file) => file.size > 1 * 1024 * 1024
@@ -49,15 +53,18 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
     }
   };
 
-  const handleBrowseFiles = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const handleBrowseFiles = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    index: number
+  ): void => {
     if (e.target.files) {
       const selectedFiles = Array.from(e.target.files);
-      processFiles(selectedFiles);
+      processFiles(selectedFiles, index);
     }
   };
 
   const addPackage = () => {
-    setPackages([...packages, { id: packages.length + 1, image: "" }]);
+    setPackages([...packages, { id: packages.length + 1 }]);
   };
 
   const removePackage = (id: number) => {
@@ -94,36 +101,36 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
 
           <div className="my-2">
             <ProductImages
-              onImageUpload={browserPackagesImage}
-              onSelected={handleBrowseFiles}
+              onImageUpload={(image) => {
+                browserPackagesImage(image, 0, index); // subIndex = 0
+              }}
+              onSelected={(e) => handleBrowseFiles(e, index)}
             />
           </div>
 
-          {/* Service Name */}
           <div className="mb-4">
             <InputField
               type="text"
               label="Service"
-              {...register(`subservices.${index}.packages.${index}.name`, {
+              {...register(`subservices.0.packages.${index}.name`, {
                 required: "Service name is required",
               })}
               className="w-full border rounded-lg px-3 py-2"
               placeholder="Service Name"
             />
-            {errors?.subservices?.[index]?.packages?.[index]?.name && (
+            {errors?.subservices?.[0]?.packages?.[index]?.name && (
               <p className="text-red-500 text-sm">
-                {errors.subservices[index]?.packages?.[index]?.name?.message}
+                {errors.subservices[0]?.packages?.[index]?.name?.message}
               </p>
             )}
           </div>
 
-          {/* Cost & Duration */}
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
               <InputField
                 type="number"
                 label="Cost"
-                {...register(`subservices.${index}.packages.${index}.price`, {
+                {...register(`subservices.0.packages.${index}.price`, {
                   required: "Cost is required",
                   pattern: {
                     value: /^\d+(\.\d{1,2})?$/,
@@ -133,9 +140,9 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
                 className="w-full border rounded-lg px-3 py-2"
                 placeholder="$0"
               />
-              {errors?.subservices?.[index]?.packages?.[index]?.price && (
+              {errors?.subservices?.[0]?.packages?.[index]?.price && (
                 <p className="text-red-500 text-sm">
-                  {errors.subservices[index]?.packages?.[index]?.price?.message}
+                  {errors.subservices[0]?.packages?.[index]?.price?.message}
                 </p>
               )}
             </div>
@@ -143,12 +150,9 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
             <div>
               <label className="block text-gray-600 mb-1">Duration</label>
               <select
-                {...register(
-                  `subservices.${index}.packages.${index}.duration`,
-                  {
-                    required: "Duration is required",
-                  }
-                )}
+                {...register(`subservices.0.packages.${index}.duration`, {
+                  required: "Duration is required",
+                })}
                 className="w-full border rounded-lg px-3 py-2"
               >
                 <option value="">Select</option>
@@ -156,38 +160,28 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
                 <option value="1hr">1 Hour</option>
                 <option value="2hr">2 Hours</option>
               </select>
-              {errors?.subservices?.[index]?.packages?.[index]?.duration && (
+              {errors?.subservices?.[0]?.packages?.[index]?.duration && (
                 <p className="text-red-500 text-sm">
-                  {
-                    errors.subservices[index]?.packages?.[index]?.duration
-                      ?.message
-                  }
+                  {errors.subservices[0]?.packages?.[index]?.duration?.message}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Description */}
           <div className="mb-4">
             <label className="block text-gray-600 mb-1">
               Service Description
             </label>
             <textarea
-              {...register(
-                `subservices.${index}.packages.${index}.description`,
-                {
-                  required: "Description is required",
-                }
-              )}
+              {...register(`subservices.0.packages.${index}.description`, {
+                required: "Description is required",
+              })}
               className="w-full border rounded-lg px-3 py-2"
               placeholder="Details"
             />
-            {errors?.subservices?.[index]?.packages?.[index]?.description && (
+            {errors?.subservices?.[0]?.packages?.[index]?.description && (
               <p className="text-red-500 text-sm">
-                {
-                  errors.subservices[index]?.packages?.[index]?.description
-                    ?.message
-                }
+                {errors.subservices[0]?.packages?.[index]?.description?.message}
               </p>
             )}
           </div>
