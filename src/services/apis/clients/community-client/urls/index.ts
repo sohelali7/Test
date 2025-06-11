@@ -371,7 +371,7 @@ export const fetchAdminRegistrationsUrl = () => "/admin/vendor-list";
  * Fetches the URL to get product from the Vendor Get Order List.
  * @returns {string} API endpoint for modifying the Vendor Get Order List.
  */
-export const fetchRefundListUrl = () => "/admin/refunds";
+export const fetchRefundListUrl = () => "/admin";
 /**
  * Fetches the URL to get product from the Vendor Get Order List.
  * @returns {string} API endpoint for modifying the Vendor Get Order List.
@@ -487,3 +487,7 @@ export const updateAssignBookingVendorUrl = () => `/services/bookings/assign-ven
 export const updateAssignOrderVendorUrl = () => `orders/assign-order`;
 
 export const postCreateBillingUrl = () => "/orders/create-order";
+
+export const postCustomerRefundUrl = () => "/admin/refund-request";
+
+export const fetchMyRefundListByIdUrl = (id: string) => `/admin/${id}`;

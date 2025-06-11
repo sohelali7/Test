@@ -1,87 +1,155 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import AshraeLogo from "../../../public/images/home/asrae-logo.png";
-import { SlMenu } from "react-icons/sl";
-import { RxCross1 } from "react-icons/rx";
-import { HeartIcon, SearchIcon, UnionIcon, UserIcon } from "@/features/icons";
-import { Button } from "../button";
 import { useRouter } from "next/navigation";
+import AshraeLogo from "../../../public/images/home/asrae-logo.png";
+import {
+  DeliverTOIcon,
+  HeartIcon,
+  SearchIcon,
+  UnionIcon,
+  UserIcon,
+} from "@/features/icons";
+import { Button } from "../button";
+import { ChevronDownIcon } from "lucide-react";
 import { useAuthStore, useCartStore } from "@/services";
-import { IoLogOutOutline } from "react-icons/io5";
 
 export function Header() {
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
+  const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
+  
   const { items } = useCartStore();
-  const route = useRouter();
+  const router = useRouter();
 
-  const handleNavigateHome = () => {
-    route.push("/");
-  };
-  const handleNavigate = () => {
-    route.push("/shopping-cart");
-  };
-
-  const handleOnClick = () => {
-    route.push("/wishlist");
-  };
-
-  // State to track the visibility of the mobile menu
-  const [isVisible, setIsVisible] = useState<boolean>(false);
   const { activeSession, removeSession } = useAuthStore();
+  
+  const countries = [
+    { label: "Dubai1 20300", value: "Dubai" },
+    { label: "United States", value: "US" },
+    { label: "Canada", value: "CA" },
+    { label: "France", value: "FR" },
+    { label: "Germany", value: "DE" },
+  ];
 
-  const handleUserCondition = () => {
+  const [selected, setSelected] = useState(countries[0]);
+ 
+  
+  
+
+  const handleNavigateHome = () => router.push("/");
+ 
+  const handleWishlistClick = () => router.push("/wishlist");
+
+  const handleUserClick = () => {
     if (activeSession?.user?.role === "user") {
       removeSession();
-      route.push("/");
+      router.push("/");
     } else {
-      route.push("/sign-in"); // Redirect to login
+      router.push("/sign-in");
     }
   };
+
+  const handleNavigate = () => {
+    if (items.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+    router.push("/shopping-cart");
+  };
+
+  const toggleCategoryDropdown = () =>
+    setIsCategoryDropdownOpen((prev) => !prev);
+
+  const toggleCountryDropdown = () =>
+    setIsLocationDropdownOpen((prev) => !prev);
+
+  const handleCountrySelect = (
+    country: React.SetStateAction<{ label: string; value: string }>
+  ) => {
+    setSelected(country);
+    setIsLocationDropdownOpen(false);
+  };;
+
+  
+
   return (
-    <header className="bg-customPurple header-main w-full px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] ">
-      {/* Main container of the header */}
-      <div className="flex justify-between items-center ">
-        {/* Logo Section */}
-        <div
-          className="w-[10rem] lg:w-[12vw] cursor-pointer "
-          onClick={handleNavigateHome}
-        >
-          <Image
-            src={AshraeLogo}
-            alt="carpet-market-logo"
-            className="w-full h-full"
-          />
-        </div>
-
-        {/* Hamburger Menu */}
-
-        <div
-          className={`hidden lg:flex duration-300 flex-col lg:flex-row max-lg:top-full max-lg:left-0 max-lg:py-6 max-md:px-4 max-lg:px-10 max-lg:z-20 max-lg:w-full max-lg:shadow-xl max-lg:bg-backgroundlinear gap-4 lg:gap-[2vw]`}
-        >
-          <div className="w-full lg:w-[22%] lg:px-[0vw] px-[2vw] hidden md:flex">
-            <select
-              id="countries"
-              className="asrae-input 2xl:w-[11vw] 2xl:h-[3vw] text-[1rem] 2xl:text-[1vw]"
-            >
-              <option defaultValue={"Dubai"}> Dubai</option>
-              <option value="US">United States</option>
-              <option value="CA">Canada</option>
-              <option value="FR">France</option>
-              <option value="DE">Germany</option>
-            </select>
+    <div className="p-4 bg-customPurple relative lg:flex lg:justify-around 2xl:justify-between">
+      {/* Logo + Hamburger */}
+      <div className="lg:flex sm:gap-5 gap-16 2xl:gap-[8vw]">
+        <div className="flex justify-between items-center">
+          <div
+            className="w-[10rem] lg:w-[12vw] cursor-pointer"
+            onClick={handleNavigateHome}
+          >
+            <Image
+              src={AshraeLogo}
+              alt="carpet-market-logo"
+              className="w-full h-full"
+            />
           </div>
 
-          <div className="flex ">
-            <button
-              id="dropdown-button"
-              data-dropdown-toggle="dropdown"
-              className="flex-shrink-0 z-10 inline-flex items-center py-2 px-4 text-sm font-medium text-center text-gray-900 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 focus:ring-4 focus:outline-none focus:ring-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700 dark:text-white dark:border-gray-600"
-              type="button"
+          <div className="lg:hidden">
+            {/* Hamburger icon */}
+            <svg
+              className="w-6 h-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              All categories{" "}
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Deliver To Dropdown */}
+        <div className="relative hidden lg:block ">
+          <div
+            className="flex mt-4 2xl:mt-5  items-center gap-2 bg-customPurple  text-white px-2 lg:py-1 2xl:py-[0.3vw]  border rounded-lg cursor-pointer 2xl:gap-[0.6vw]"
+            onClick={toggleCountryDropdown}
+          >
+            <div className="h-6 w-6 2xl:h-[1.6vw] 2xl:w-[1.6vw]">
+              <DeliverTOIcon customSize="h-full w-full" />
+            </div>
+            <div>
+              <p className="text-[0.8rem] 2xl:text-[0.8vw] text-white">Deliver to</p>
+              <p className="text-[0.8rem] 2xl:text-[0.8vw] font-semibold text-white whitespace-nowrap">
+                {selected.label}
+              </p>
+            </div>
+            <ChevronDownIcon size={24} className="ml-2" />
+          </div>
+
+          {isLocationDropdownOpen && (
+            <ul className="absolute z-20 mt-1 w-full bg-white rounded-md shadow-lg max-h-60 overflow-auto ring-1 ring-black ring-opacity-5 focus:outline-none">
+              {countries.map((country) => (
+                <li
+                  key={country.value}
+                  onClick={() => handleCountrySelect(country)}
+                  className="cursor-pointer px-4 py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 hover:bg-gray-100"
+                >
+                  {country.label}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Category Dropdown + Search */}
+        <div className="lg:flex relative mt-4 w-full 2xl:w-full h-12 2xl:h-[3vw] hidden 2xl:text-[1vw] 2xl:mt-6">
+          <div>
+            <button
+              onClick={toggleCategoryDropdown}
+              className="whitespace-nowrap items-center py-2 px-4 text-[1rem] 2xl:text-[1vw] font-medium text-gray-900 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white dark:border-gray-600 flex h-full"
+            >
+              All categories
               <svg
-                className="w-2.5 h-2.5 ms-2.5"
-                aria-hidden="true"
+                className="w-2.5 h-2.5 2xl:w-[1vw] 2xl:h-[1vw] ml-2"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 10 6"
@@ -91,135 +159,134 @@ export function Header() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
-                  d="m1 1 4 4 4-4"
+                  d="M1 1l4 4 4-4"
                 />
               </svg>
             </button>
-            <div
-              id="dropdown"
-              className="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700"
-            >
-              <ul
-                className="py-2 text-sm text-gray-700 dark:text-gray-200"
-                aria-labelledby="dropdown-button"
-              >
-                <li>
-                  <button
-                    type="button"
-                    className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Mockups
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Templates
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Design
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Logos
-                  </button>
-                </li>
-              </ul>
-            </div>
-            <div className="relative w-full">
-              <input
-                type="search"
-                id="search-dropdown"
-                className="block p-2.5 w-[25vw] sm:w-[50vw] md:w-[40vw] lg:w-[30vw] xl:w-[25vw] z-20  text-gray-900 bg-gray-50 rounded-e-lg border-s-gray-50 border-s-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-s-gray-700  dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500 focus:outline-none"
-                placeholder="Search anything"
-                required
-              />
-              <button
-                type="submit"
-                className="absolute top-0 m-1 p-1 end-0 text-white bg-purple-700 rounded border border-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-800"
-              >
-                <SearchIcon />
-                <span className="sr-only">Search</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div
-          className={`${
-            isVisible ? "flex" : "hidden lg:flex"
-          } w-full h-full lg:w-auto lg:h-auto items-center absolute left-0 top-[5rem] lg:top-[0.7rem] pt-10 lg:pt-0 bg-black lg:bg-transparent lg:relative justify-around gap-3 z-10`}
-        >
-          {/* userIcon*/}
-          <div
-            className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-5 border rounded-md "
-            onClick={handleUserCondition}
-          >
-            {activeSession?.user?.role === "user" ? (
-              <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
-            ) : (
-              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+
+            {isCategoryDropdownOpen && (
+              <div className="absolute z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
+                <ul className="py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200">
+                  {["Mockups", "Templates", "Design", "Logos"].map((item) => (
+                    <li key={item}>
+                      <button className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">
+                        {item}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
-          {/* Action Buttons (User, Wishlist, Cart) */}
 
-          <div className=" flex justify-center items-center mb-5 gap-4  ">
-            <Button
-              variant="white-outline"
-              leftIcon={<HeartIcon />}
-              isIconOnly={true}
-              widthClass="w-10"
-              heightClass="h-10"
-              customeclass=""
-              onClick={handleOnClick}
+          <div className="relative w-full mt-0">
+            <input
+              type="search"
+              className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white h-full"
+              placeholder="Search anything"
             />
-            {items?.length > 0 ? (
-              <div
-                className="flex absolute z-50 justify-center items-center w-[1.5rem] right-[2.5rem] md:right-[2rem] lg:right-[1rem] xl:right-[0rem] bottom-[3.5rem]
-               2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[2vw] bg-teal-300 rounded-full text-white"
-              >
-                {items?.length}
-              </div>
-            ) : null}
-
-            <Button
-              onClick={handleNavigate}
-              value={items?.length}
-              customeclass="relative 2xl:h-[3vw]"
-              variant="teal"
-              title="Cart"
-              leftIcon={
-                <UnionIcon customSize="w-[1rem] h-[1rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-              }
-            />
+            <button
+              type="submit"
+              className="absolute top-[0.4rem] right-[0.4rem] text-white bg-purple-700 p-2 2xl:p-[0.7vw] rounded hover:bg-purple-800"
+            >
+              <SearchIcon customSize="w-[1.2rem] 2xl:w-[1.2vw] h-[1.2rem] 2xl:h-[1.2vw]" />
+              <span className="sr-only">Search</span>
+            </button>
           </div>
         </div>
-        {/* Hamburger Menu (Mobile) */}
-
-        {isVisible ? (
-          <RxCross1
-            size={24}
-            className="text-xl flex lg:hidden text-white cursor-pointer"
-            onClick={() => setIsVisible(false)}
-          />
-        ) : (
-          <SlMenu
-            size={24}
-            className="text-xl flex lg:hidden cursor-pointer text-white"
-            onClick={() => setIsVisible(true)}
-          />
-        )}
       </div>
-    </header>
+
+      {/* Action Buttons */}
+      <div className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3 z-10 flex justify-end 2xl:mt-2">
+        <Button
+          variant="white-outline"
+          leftIcon={<UserIcon customSize="h-full w-full" />}
+          isIconOnly
+          widthClass="w-10 2xl:w-[3vw] 2xl:p-3"
+          heightClass="h-10 2xl:h-[3vw]"
+          onClick={handleUserClick}
+          customeclass=""
+        />
+        <Button
+          variant="white-outline"
+          leftIcon={<HeartIcon />}
+          isIconOnly
+          widthClass="w-10 2xl:w-[3vw]"
+          heightClass="h-10 2xl:h-[3vw]"
+          onClick={handleWishlistClick}
+          customeclass=""
+        />
+              {items?.length > 0 && (
+          <div className="absolute right-10 bottom-10 w-6 h-6 flex items-center justify-center bg-teal-300 text-white rounded-full">
+            {items.length}
+          </div>
+              )}
+
+        <Button
+          variant="teal"
+          title="Cart"
+          leftIcon={<UnionIcon customSize="h-full w-full" />}
+          widthClass="w-25"
+          heightClass="h-10 2xl:h-[3vw] 2xl:p-3"
+          onClick={handleNavigate}
+          customeclass=""
+        />
+
+        
+      </div>
+
+      {/* Mobile Search Section */}
+      <div className="relative w-full h-12 lg:hidden flex mt-24">
+        <div>
+          <button
+            onClick={toggleCategoryDropdown}
+            className="whitespace-nowrap items-center py-2 px-4 text-[1rem] 2xl:text-[1vw] font-medium text-gray-900 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white dark:border-gray-600 flex h-full"
+          >
+            All categories
+            <svg
+              className="w-2.5 h-2.5 ml-2"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 10 6"
+            >
+              <path
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M1 1l4 4 4-4"
+              />
+            </svg>
+          </button>
+          {isCategoryDropdownOpen && (
+            <div className="absolute top-full left-0 z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
+              <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
+                {["Mockups", "Templates", "Design", "Logos"].map((item) => (
+                  <li key={item}>
+                    <button className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">
+                      {item}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        <div className="relative w-full h-full order-2">
+          <input
+            type="search"
+            className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white h-full"
+            placeholder="Search anything"
+          />
+          <button
+            type="submit"
+            className="absolute top-[0.4rem] right-[0.4rem] text-white bg-purple-700 p-2 rounded hover:bg-purple-800"
+          >
+            <SearchIcon customSize="w-[1.2rem] h-[1.2rem]" />
+            <span className="sr-only">Search</span>
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -45,8 +45,16 @@ export const vendorSidebarLinks: ISidebarLink[] = [
     path: "/vendor/products",
     grayIcon: <IconRegistry.ProductIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />,
   },
+   {
+      id:6,
+      name: "Refund & Return",
+      path: "/vendor/refund-return",
+      grayIcon: (
+        <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      ),
+    },
   {
-    id:6,
+    id:7,
     name: "Inventory",
     path: "/vendor/inventory",
     grayIcon: (
@@ -54,7 +62,7 @@ export const vendorSidebarLinks: ISidebarLink[] = [
     ),
   },
   {
-    id:7,
+    id:8,
     name: "Support",
     path: "/vendor/support",
     grayIcon: (
@@ -62,7 +70,7 @@ export const vendorSidebarLinks: ISidebarLink[] = [
     ),
   },
   {
-    id:8,
+    id:9,
     name: "Settings",
     path: "/vendor/account",
     grayIcon: (
