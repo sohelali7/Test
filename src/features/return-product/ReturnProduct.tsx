@@ -81,7 +81,7 @@ export function ReturnProduct({ data }: refundSummaryprops) {
   //   setIsSubmitted(true);
   //   onSubmit(formData)
   // }
-  const onSubmit = async (formData: OrderFormInputs) => {
+  const onSubmit = async () => {
     const payload = {
       customerId: data.customerId.id,
       productId: data.orderItems[0].productId.id,
@@ -91,11 +91,11 @@ export function ReturnProduct({ data }: refundSummaryprops) {
       subtotal: data.subtotal ?? 0,
       // discountAmount: data.discountAmount ?? 0,
       shippingCharges: 0,
-      totalRefundAmount: formData.totalRefundAmount ?? data.totalAmount,
+      totalRefundAmount: getValues().totalRefundAmount ?? data.totalAmount,
       reason: getValues().reason,
       additionalComments: comments,
       preferredResolution: getValues().preferredResolution,
-      refundMethod: formData.refundMethod || "Refund",
+      refundMethod: getValues().refundMethod || "Refund",
       receiptUrl: productImage || "",
       imageUrls: [productImage],
       customerEmail: data.customerId.email,
