@@ -8,14 +8,14 @@ import {
   Instagram,
   LimitedEdition,
   NewArrivals,
-  OfferCategories,
+  // OfferCategories,
   Services
 } from "@/features";
 
 export default function HomePage() {
   return (
     <main>
-      <OfferCategories />
+      {/* <OfferCategories /> */}
       <HeroSection />
       <Services/>
       <FreshPicks />
