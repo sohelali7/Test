@@ -74,7 +74,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   const handleCreateSuccess = (data: ICreateVendorServicesResponse) => {
     toast.success(data.message);
     router.push("/vendor/services");
-    reset()
+    reset();
   };
 
   const handleCreateError = (error: IApiError) => {
