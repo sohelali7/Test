@@ -1,17 +1,23 @@
 import { Button, Dropdown, InputField } from "@/components";
 import {
   ICreateCategoryResponse,
+  IUpdateSubCategoryResponse,
+  TCategory,
+  TSubCategory,
   useAllCategoryQuery,
   useCreateSubCategoryMutation,
+  useUpdateSubCategoryMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
 interface DropdownModalContentProps {
   onCancel: () => void;
   onConfirm: () => void;
+  editSubCategoryData?: TSubCategory | null;
+  singleSubCategoryRefetch: () => void;
 }
 
 interface FormData {
@@ -21,55 +27,101 @@ interface FormData {
 export function DropdownModalContent({
   onCancel,
   onConfirm,
+  editSubCategoryData,
+  singleSubCategoryRefetch,
 }: DropdownModalContentProps) {
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<FormData>();
-
+  } = useForm<FormData>({
+    defaultValues: {
+      name: editSubCategoryData?.name || "",
+    },
+  });
+ 
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
+  const [selectedCategoryName, setSelectedCategoryName] = useState<string>("");
+
+  const { data: categoryListData } = useAllCategoryQuery();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const categoryData = (categoryListData as TCategory[]) || [];
+
+  const categoryNewData = categoryData.map((item) => item?.name);
+
+  useEffect(() => {
+    if (editSubCategoryData && categoryData.length > 0) {
+      const matchedCategory = categoryData.find(
+        (cat) => cat.id === editSubCategoryData.categoryId.id
+      );
+      if (matchedCategory) {
+        setSelectedCategoryId(matchedCategory.id);
+        setSelectedCategoryName(matchedCategory.name);
+      }
+    }
+  }, [editSubCategoryData, categoryData]);
 
   const handleUpdateSuccess = (data: ICreateCategoryResponse) => {
-    toast.success(data.message || "Category created successfully!");
-    // Reset form after success
+    toast.success(data.message || "Sub Category created successfully!");
     reset();
-    // Close the modal after success
     onConfirm();
+    singleSubCategoryRefetch();
   };
 
   const handleUpdateError = (error: IApiError) => {
     toast.error(error.message);
   };
 
-  const { data: categoryListData } = useAllCategoryQuery();
-
-  const categoryData = categoryListData || [];
-
-  const categoryNewData = categoryData?.map((item) => item?.name);
-
   const { onCreateSubCategory, isPending } = useCreateSubCategoryMutation({
     onSuccessCallback: handleUpdateSuccess,
     onErrorCallback: handleUpdateError,
   });
 
+  const handleUpdateSubCategorySuccess = (data: IUpdateSubCategoryResponse) => {
+    toast.success(data.message || "Sub Category Updated successfully!");
+    reset();
+    onConfirm();
+    singleSubCategoryRefetch();
+  };
+
+  const handleUpdateSubCategoryError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { onEditSubCategory } = useUpdateSubCategoryMutation({
+    onSuccessCallback: handleUpdateSubCategorySuccess,
+    onErrorCallback: handleUpdateSubCategoryError,
+  });
+
   const handleSelectCategory = (value: string) => {
-    const selected = categoryData?.find((item) => item.name === value);
+    const selected = categoryData.find((item) => item.name === value);
     if (selected) {
       setSelectedCategoryId(selected.id);
+      setSelectedCategoryName(selected.name);
     }
   };
 
-  // On form submit
   const onConfirme = (formData: FormData) => {
     const payload = {
-      name: formData.name, // use formData from react-hook-form
+      name: formData.name,
       categoryId: selectedCategoryId,
     };
 
-    // API call
-    onCreateSubCategory(payload);
+    if (!selectedCategoryId) {
+      toast.error("Please select a category.");
+      return;
+    }
+
+    if (editSubCategoryData) {
+      const body = {
+        id: editSubCategoryData.id,
+        payload: payload,
+      };
+      onEditSubCategory(body);
+    } else {
+      onCreateSubCategory(payload);
+    }
   };
 
   return (
@@ -78,11 +130,11 @@ export function DropdownModalContent({
         <Dropdown
           options={categoryNewData}
           placeholder="Category"
+          selected={selectedCategoryName}
           onSelect={handleSelectCategory}
         />
       </div>
 
-      {/* Sub Category Name Input */}
       <div>
         <label className="block text-black mb-1 2xl:text-[1vw]">
           Sub Category Name
@@ -112,9 +164,11 @@ export function DropdownModalContent({
         <Button
           type="submit"
           variant="purple"
-          title="Add Category"
+          title={
+            editSubCategoryData ? "Update Sub Category" : "Add Sub Category"
+          }
           disabled={isPending}
-          widthClass="w-[8rem] 2xl:w-[10vw]"
+          widthClass="w-[12rem] 2xl:w-[10vw]"
           customeclass="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
         />
       </div>

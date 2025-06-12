@@ -9,7 +9,7 @@ import {
 } from "@/components";
 
 import * as XLSX from "xlsx";
-import { useAllCategoryQuery, useSubCategoryQuery } from "@/services";
+import { TSubCategory, useSubCategoryQuery } from "@/services";
 import { DropdownModalContent } from "./components/dropdown-Modal-Content";
 
 export const AdminSubCategory = () => {
@@ -25,20 +25,9 @@ export const AdminSubCategory = () => {
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
-  const { data: categoryListData } = useAllCategoryQuery();
-  const categoryData = categoryListData || [];
-
-  
   const { data: SubcategoryListData, singleSubCategoryRefetch } =
     useSubCategoryQuery();
   const subCategoryData = SubcategoryListData || [];
-
-  // Extract just id and name for table's parent category mapping
-  const mappedCategories = categoryData.map((cat) => ({
-    id: cat.id,
-    name: cat.name,
-  }));
-  console.log("categoryListData", mappedCategories);
 
   const finalFilteredProducts = subCategoryData.filter((product) => {
     const matchesSearch = filters.search
@@ -73,13 +62,20 @@ export const AdminSubCategory = () => {
   const handleExport = () => {
     const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Category");
-    XLSX.writeFile(workbook, "Category.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "SubCategory");
+    XLSX.writeFile(workbook, "Sub Category.xlsx");
   };
 
   // Modal control states
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editsSubCategory, setEditSubCategory] = useState<TSubCategory | null>(
+    null
+  );
 
+  const handleAddSubCategory = () => {
+    setEditSubCategory(null);
+    handleOpenModal();
+  };
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
@@ -92,6 +88,10 @@ export const AdminSubCategory = () => {
     setIsModalOpen(false);
   };
 
+  const handleEditCategory = (value: TSubCategory) => {
+    setEditSubCategory(value);
+    handleOpenModal();
+  };
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       {/* Heading and Button */}
@@ -108,7 +108,7 @@ export const AdminSubCategory = () => {
             customeclass=""
             variant="purple"
             title="Add SubCategory"
-            onClick={handleOpenModal}
+            onClick={handleAddSubCategory}
           />
         </div>
       </div>
@@ -123,9 +123,9 @@ export const AdminSubCategory = () => {
         />
 
         <SubCategoryTable
+          onEditSubCategory={handleEditCategory}
           paginatedProducts={paginatedProducts}
           singleSubCategoryRefetch={singleSubCategoryRefetch}
-          categoryList={mappedCategories}
         />
 
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
@@ -139,7 +139,12 @@ export const AdminSubCategory = () => {
         height="h-[18rem] 2xl:h-[18vw]"
         width="w-[30rem] 2xl:w-[30vw]"
       >
-        <DropdownModalContent onCancel={handleCancel} onConfirm={handleClose} />
+        <DropdownModalContent
+          editSubCategoryData={editsSubCategory}
+          onCancel={handleCancel}
+          onConfirm={handleClose}
+          singleSubCategoryRefetch={singleSubCategoryRefetch}
+        />
       </ModalCard>
     </div>
   );

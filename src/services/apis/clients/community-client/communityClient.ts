@@ -2080,7 +2080,7 @@ change password for user
     id,
     payload,
   }: IUpdateSubCategoryPayload) => {
-    const response = await this.put<IUpdateSubCategoryResponse>(
+    const response = await this.patch<IUpdateSubCategoryResponse>(
       updateSubCategoryUrl(id),
       payload
     );

@@ -28,7 +28,7 @@ export function DropdownModalContent({
   categoryRefetch,
 }: DropdownModalContentProps) {
   const {
-    register,
+    register, 
     handleSubmit,
     formState: { errors },
     reset,

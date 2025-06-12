@@ -16,13 +16,13 @@ import { toast } from "react-toastify";
 interface TableProps {
   paginatedProducts: TSubCategory[];
   singleSubCategoryRefetch: () => void;
-  categoryList: { id: string; name: string }[]; // category list from parent
+  onEditSubCategory: (item: TSubCategory) => void;
 }
 
 export function SubCategoryTable({
   paginatedProducts,
   singleSubCategoryRefetch,
-  categoryList,
+  onEditSubCategory,
 }: TableProps) {
   // const [editVendorId, setEditVendorId] = useState<string | null>(null);
   // const [editName, setEditName] = useState<string>("");
@@ -52,8 +52,10 @@ export function SubCategoryTable({
   const handleDeleteProduct = (id: string) => {
     onDeleteCategory(id);
   };
-
-  console.log("CategoryList:", categoryList);
+  const handleUpdateForm = (item: TSubCategory) => {
+    // route.push(`/admin/add-user/${id}`);
+    onEditSubCategory(item);
+  };
 
   return (
     <Table
@@ -66,9 +68,6 @@ export function SubCategoryTable({
       headers={["Id", "Sub Category", "Parent Category", "Action"]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-        console.log("categoryId:", item.categoryId);
-        console.log("SubCategory:", item.id);
-
         switch (header) {
           case "Id":
             return item.id;
@@ -82,9 +81,7 @@ export function SubCategoryTable({
           case "Action":
             return (
               <div className="flex justify-around items-center gap-2">
-                <button
-                // onClick={() => handleUpdateForm(item.id)}
-                >
+                <button onClick={() => handleUpdateForm(item)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-6 h-6" />
                 </button>
                 <button
