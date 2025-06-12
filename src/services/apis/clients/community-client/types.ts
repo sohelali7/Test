@@ -25,16 +25,24 @@ export type TCategory = {
 export interface ICategoryResponse {
   status: boolean;
   message: string;
-
   data: TCategory[];
 }
 
-export type TSubCategory = {
-  categoryId: string;
+export interface Category {
   id: string;
+  created_at: string;
+  updated_at: string;
   name: string;
-  length: number;
-};
+}
+
+export interface TSubCategory {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  categoryId: Category;
+}
+
 /**
  * This API response of all the category on the platform
  */
@@ -2520,9 +2528,8 @@ export interface ICreateCategoryPayload {
 }
 
 export interface ICreateCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: ICreateCategoryPayload;
 }
 
@@ -2550,18 +2557,15 @@ export interface IUpdateCategoryPayload {
 }
 
 export interface IUpdateCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: IUpdateCategoryPayload;
 }
 
 // delete category
 export interface IDeleteCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
-  data: ICreateCategoryPayload;
 }
 
 // Sub Categories...................
@@ -2573,9 +2577,8 @@ export interface ICreateSubCategoryPayload {
 }
 
 export interface ICreateSubCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: ICreateSubCategoryPayload;
 }
 

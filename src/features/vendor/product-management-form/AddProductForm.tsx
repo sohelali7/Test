@@ -103,7 +103,9 @@ export function AddProductForm({
   );
 
   const brandOptions = brandData?.map((item) => item.name) || [];
+  
   const categoryOptions = categoryData?.map((item) => item.name) || [];
+
   const subCategoryOptions =
     fetchedSingleSubCategoryData?.map((item) => item.name) || [];
 

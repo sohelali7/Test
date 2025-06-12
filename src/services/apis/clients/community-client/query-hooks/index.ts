@@ -1,4 +1,3 @@
-export { useSubCategoryQuery } from "./useSubCategoryQuery";
 export { useSingleSubCategoryQuery } from "./useSingleSubCategoryQuery";
 export { useAllServicesQuery } from "./useAllServicesQuery";
 export { useAllNewArrivalsProductsQuery } from "./useAllNewArrivalsProductsQuery";
@@ -115,6 +114,7 @@ export { useUpdateCategoryMutation } from "./useUpdateCategoryMutation";
 export { useDeleteCategoryMutation } from "./useDeleteCategoryMutation";
 
 // hooks for sub category
+export { useSubCategoryQuery } from "./useSubCategoryQuery";
 export { useCreateSubCategoryMutation } from "./useCreateSubCategoryMutation";
 export { useUpdateSubCategoryMutation } from "./useUpdateSubCategoryMutation";
 export { useDeleteSubCategoryMutation } from "./useDeleteSubCategoryMutation";

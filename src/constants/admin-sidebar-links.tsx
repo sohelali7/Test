@@ -58,6 +58,22 @@ export const adminSidebarLinks: ISidebarLink[] = [
   },
   {
     id:8,
+    name: "Category",
+    path: "/admin/category",
+    grayIcon: (
+      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+    ),
+  },
+  {
+    id:9,
+    name: "SubCategory",
+    path: "/admin/subcategory",
+    grayIcon: (
+      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+    ),
+  },
+  {
+    id:10,
     name: "Report",
     path: "/admin/report",
     grayIcon: (
@@ -65,7 +81,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     ),
   },
   {
-    id:9,
+    id:11,
     name: "Refund & Return",
     path: "/admin/refund-return",
     grayIcon: (
@@ -73,7 +89,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     ),
   },
   {
-    id:10,
+    id:12,
     name: "Support",
     path: "/admin/",
     grayIcon: (
@@ -81,7 +97,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     ),
   },
   {
-    id:11,
+    id:13,
     name: "Settings",
     path: "/admin/",
     grayIcon: (

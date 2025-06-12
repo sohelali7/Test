@@ -6,6 +6,8 @@ export * from "./services-form";
 export * from "./refund-return";
 export * from "./add-user";
 
+export * from "./category";
+export * from "./sub-category";
 export * from "./reports";
 export * from "./admin-order-management";
 export * from "./admin-orderdetails";

@@ -12,6 +12,7 @@ import {
   useAuthStore,
   useCreateVendorServicesMutation,
 } from "@/services";
+import { useRouter } from "next/navigation";
 
 export interface ICreateVendorServicesResponseData {
   serviceName: string;
@@ -20,15 +21,15 @@ export interface ICreateVendorServicesResponseData {
   subservices: {
     name: string;
     image: string;
-  }[];
-  packages?: {
-    name?: string;
-    description?: string;
-    rating?: number;
-    duration?: string;
-    price?: number;
-    priceType?: string;
-    image?: string;
+    packages: {
+      name?: string;
+      description?: string;
+      rating?: number;
+      duration?: string;
+      price?: number;
+      priceType?: string;
+      image?: string;
+    }[];
   }[];
 }
 
@@ -44,67 +45,42 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
     setValue,
     reset,
     getValues,
+    // watch,
     formState: { errors },
   } = useForm<ICreateServicesPayload>();
   const { activeSession } = useAuthStore();
+  const router = useRouter();
   const [productImage, setProductImage] = useState<string>("");
-  const [, setSubSeriveImage] = useState<string>("");
-  // const [packageImage, setPackageImage] = useState<string>('')
-  const [packageImage] = useState<string>("");
 
   useEffect(() => {
     if (editForm && editData) {
-      // EDIT MODE: Load existing data
       reset({
         serviceName: editData.serviceName,
         subCategory: editData.subCategory,
         imageUrl: editData.imageUrl,
         subservices: editData.subservices,
-        packages: editData.packages,
       });
     } else {
-      // ADD MODE: Reset to empty form
       reset({
         serviceName: "",
         subCategory: false,
         imageUrl:
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQABqQIdskCD9BK0I81EbVfV9tTz320XvJ35A&s",
         subservices: [],
-        packages: [
-          {
-            name: "",
-            description: "",
-            rating: 0,
-            duration: "",
-            price: 0,
-            priceType: "",
-            image: "",
-          },
-        ],
       });
     }
   }, [editForm, editData, reset]);
 
-  /**
-   * Handle successful inventory creation.
-   *
-   * @param {TVendorInventoryResponseData} data - The response data after successful creation.
-   */
   const handleCreateSuccess = (data: ICreateVendorServicesResponse) => {
     toast.success(data.message);
-    // onreset(); // Reset form after success
+    router.push("/vendor/services");
+    reset();
   };
 
-  /**
-   * Handle inventory creation error.
-   *
-   * @param {IApiError} error - The error response from the API.
-   */
   const handleCreateError = (error: IApiError) => {
     toast.error(error.message);
   };
 
-  // Create inventory mutation
   const { isPending: isCreating, onCreateVendorServices } =
     useCreateVendorServicesMutation({
       onSuccessCallback: handleCreateSuccess,
@@ -113,44 +89,45 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
   const onSubmit = (formData: ICreateServicesPayload) => {
     const payload: ICreateServicesPayload = {
-      vendorId: activeSession?.user?.id || "", // dynamically insert vendor id
+      vendorId: activeSession?.user?.id || "",
       serviceName: getValues("serviceName"),
-      subCategory: true, //  must be string not boolean
+      subCategory: true,
       imageUrl: productImage,
-      status: "active", // required field, update based on your logic
+      status: "active",
       subservices: (formData.subservices ?? []).map((sub) => ({
         name: sub.name,
         image: sub.image,
-        packages: (formData.packages ?? []).map((pkg) => ({
+        packages: (sub.packages ?? []).map((pkg) => ({
           name: pkg.name,
           description: pkg.description,
           rating: 4.5,
           duration: pkg.duration,
           price: Number(pkg.price),
           priceType: "flat",
-          image: packageImage,
+          image: pkg.image,
         })),
       })),
     };
 
-    if (editForm && editData) {
-      // 👇 Edit mode: update existing service
-      // onUpdateVendorServices({ id: editData.id, payload });
-    } else {
-      // 👇 Add mode: create new service
-      onCreateVendorServices(payload);
-    }
+    // console.log("\u{1F50D} Payload to be submitted:", payload);
+    onCreateVendorServices(payload);
   };
 
   const handleSetProductImage = (value: string) => {
     setProductImage(value);
   };
-  const handleSubSeriveImage = (value: string) => {
-    setSubSeriveImage(value);
+
+  const handleSubSeriveImage = (value: string, index: number) => {
+    setValue(`subservices.${index}.image`, value);
   };
-  // const handleSetPackageImage=(value:string)=>{
-  //   setPackageImage(value)
-  // }
+
+  const handleSetPackageImage = (
+    value: string,
+    subIndex: number,
+    pkgIndex: number
+  ) => {
+    setValue(`subservices.${subIndex}.packages.${pkgIndex}.image`, value);
+  };
 
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
@@ -168,17 +145,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
       <div className="my-2">
         <GeneralInformation
-          browserImage={(image: string) => handleSetProductImage(image)}
-          register={register}
-          setValue={setValue}
-          errors={errors}
-        />
-      </div>
-      <div className="my-2">
-        <SubService
-          browserSubServiceImage={(image: string) =>
-            handleSubSeriveImage(image)
-          }
+          browserImage={handleSetProductImage}
           register={register}
           setValue={setValue}
           errors={errors}
@@ -186,11 +153,21 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
       </div>
 
       <div className="my-2">
-        <AddPackages
-          browserPackagesImage={(image: string) => handleSubSeriveImage(image)}
+        <SubService
+          browserSubServiceImage={handleSubSeriveImage}
           register={register}
           setValue={setValue}
           errors={errors}
+        />
+      </div>
+
+      <div className="my-2 space-y-4">
+        <AddPackages
+          register={register}
+          errors={errors}
+          browserPackagesImage={(image, subIndex, pkgIndex) => {
+            handleSetPackageImage(image, subIndex, pkgIndex);
+          }}
         />
       </div>
     </div>

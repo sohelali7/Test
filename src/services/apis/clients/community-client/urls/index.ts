@@ -483,7 +483,8 @@ export const updateSubCategoryUrl = (id: string) =>
 
 export const deleteSubCategoryUrl = (id: string) =>
   `/admin/subcategories/${id}`; //delete
-export const updateAssignBookingVendorUrl = () => `/services/bookings/assign-vendor`;
+export const updateAssignBookingVendorUrl = () =>
+  `/services/bookings/assign-vendor`;
 export const updateAssignOrderVendorUrl = () => `orders/assign-order`;
 
 export const postCreateBillingUrl = () => "/orders/create-order";
