@@ -142,6 +142,9 @@ import {
   IUpdateOrderVendorPayload,
   ICreateBillingPayload,
   ICreateBillingResponseData,
+  ICustomerRefundResponsePayload,
+  TCustomerRefundResponseData,
+  IMyRefundListResponse,
 } from "./types";
 
 import {
@@ -259,6 +262,8 @@ import {
   updateAssignOrderVendorUrl,
   postCreateBillingUrl,
   updateAssignBookingVendorUrl,
+  postCustomerRefundUrl,
+  fetchMyRefundListByIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2156,6 +2161,36 @@ change password for user
     }
 
     return response?.data;
+  };
+
+  public postCustomerRefund = async (
+    payload: ICustomerRefundResponsePayload
+  ) => {
+    const response = await this.post<
+      TCustomerRefundResponseData,
+      ICustomerRefundResponsePayload
+    >(postCustomerRefundUrl(), payload, {
+      requiresAuth: true,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public fetchRefundDetailsByIdList = async (id: string) => {
+    const response = await this.get<IMyRefundListResponse>(
+      fetchMyRefundListByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
   };
 }
 /**

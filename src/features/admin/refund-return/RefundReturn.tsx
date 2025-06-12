@@ -16,6 +16,7 @@ export const RefundReturn = () => {
   const refundData = data || [];
   const hasNoData = !refundData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log("eeeeeeeee--->",refundData)
 
   // State for filtering table data
   const [filters, setFilters] = useState({
@@ -31,23 +32,19 @@ export const RefundReturn = () => {
   const pageSize = 5; // Number of items per page
 
   // Filtering data based on search input
-  const filteredServices = useMemo(
-    () =>
-      refundData.filter((items) =>
-        filters.search
-          ? items?.customer?.name
-              ?.toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            items?.product?.name
-              ?.toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            items.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            items.created_at.includes(filters.search)
-          : true
-      ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filters]
-  );
+  const filteredServices =
+    filters.search.trim() === ""
+      ? refundData
+      : refundData.filter((items) => {
+          const search = filters.search.toLowerCase();
+          return (
+            items?.customer?.name?.toLowerCase().includes(search) ||
+            items?.product?.name?.toLowerCase().includes(search) ||
+            items?.id?.toLowerCase().includes(search) ||
+            items?.created_at?.toLowerCase()?.includes(search)
+          );
+        });
+
 
   // Paginating the filtered data
   const paginatedProducts = useMemo(
@@ -90,7 +87,7 @@ export const RefundReturn = () => {
     Status: "status",
     "Refund Method": "refundMethod",
   };
-
+  console.log("ppp", paginatedProducts);
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -125,7 +122,7 @@ export const RefundReturn = () => {
             "Request Date": "min-w-[10rem] 2xl:min-w-[15vw]",
             Status: "min-w-[10rem] 2xl:min-w-[15vw]",
             "Refund Method": "min-w-[15rem] 2xl:min-w-[10vw]",
-            Action: "min-w-[8rem] 2xl:min-w-[10vw]",
+            Action: "min-w-[10rem] 2xl:min-w-[10vw]",
           }}
           headers={[
             "Request Id",
@@ -149,7 +146,9 @@ export const RefundReturn = () => {
           ]}
           data={paginatedProducts}
           // Rendering table cells dynamically based on column header
+          
           renderCell={(item, header) => {
+            console.log(item)
             if (shouldRenderFallback) {
               return (
                 <p className="text-center py-10">
@@ -160,43 +159,82 @@ export const RefundReturn = () => {
             switch (header) {
               case "Request Id":
                 return item.id;
+
               case "Customer":
                 return item?.customer?.name;
+
               case "Product Name":
                 return item?.product?.name;
+
               case "Reason":
                 return item?.reason;
+
               case "Request Date":
-                return item?.requestDate;
+                return item?.requestDate
+                  ? new Date(item.requestDate)
+                      .toLocaleDateString("en-GB")
+                      .replaceAll("/", "-")
+                  : "-";
+
               case "Status":
                 return (
                   <span
                     className={
-                      item.status === "Active"
-                        ? "text-green-500"
-                        : item.status === "In Active"
+                      item.status === "Approved"
+                        ? "text-blue-500"
+                        : item.status === "Rejected"
                         ? "text-red-500"
-                        : "text-yellow-500"
+                        : item.status === "Refunded"
+                        ? "text-green-600"
+                        : item.status === "Pending"
+                        ? "text-yellow-500"
+                        :""
                     }
                   >
                     {item.status}
                   </span>
                 );
+
               case "Refund Method":
                 return item?.refundMethod;
+
               case "Action":
-                return (
-                  <div className="flex justify-around items-center">
-                    {/* View Order Button */}
-                    <span className="text-customLightPurple text-[1rem] 2xl:text-[1vw] underline cursor-pointer ">
+                if (item.status === "Rejected") {
+                  return (
+                    <span className="text-customLightPurple text-[1rem] 2xl:text-[1vw] underline cursor-pointer">
                       View Details
                     </span>
-                    {/* Edit Order Button */}
-                  </div>
-                );
+                  );
+                }
+
+                if (item.status === "Approved") {
+                  return (
+                    <span className="text-purple-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer">
+                      Process Refund
+                    </span>
+                  );
+                }
+
+                if (item.status === "Refunded") {
+                  return (
+                    <span className="text-green-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer">
+                      Download Receipt
+                    </span>
+                  );
+                }
+
+                if (item.status === "Pending") {
+                  return (
+                    <span className="text-purple-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer">
+                      Process Refund
+                    </span>
+                  );
+                }
+
               default:
                 return null;
             }
+            
           }}
         />
 

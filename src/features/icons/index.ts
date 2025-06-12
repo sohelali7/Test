@@ -119,3 +119,4 @@ export * from "./ReturnProductionIcon"
 // export * from "./RightCircleIcon"
 //admin icons
 export * from "./VendorIcon"
+export * from "./DeliveryTOIcon"
