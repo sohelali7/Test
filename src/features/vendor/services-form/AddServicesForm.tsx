@@ -3,25 +3,30 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { VendorHeadingTitle } from "@/components";
-import { AddPackages, GeneralInformation, SubService } from "./components";
+import { GeneralInformation, SubService } from "./components";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import {
   ICreateServicesPayload,
   ICreateVendorServicesResponse,
+  IUpdateVendorServiceResponseData,
   useAuthStore,
   useCreateVendorServicesMutation,
+  useUpdateVendorServicesMutation,
 } from "@/services";
 import { useRouter } from "next/navigation";
 
 export interface ICreateVendorServicesResponseData {
+  id?: string;
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
   subservices: {
+    id?: string;
     name: string;
     image: string;
     packages: {
+      id?: string;
       name?: string;
       description?: string;
       rating?: number;
@@ -45,9 +50,10 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
     setValue,
     reset,
     getValues,
-    // watch,
+    control,
     formState: { errors },
   } = useForm<ICreateServicesPayload>();
+
   const { activeSession } = useAuthStore();
   const router = useRouter();
   const [productImage, setProductImage] = useState<string>("");
@@ -66,7 +72,23 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
         subCategory: false,
         imageUrl:
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQABqQIdskCD9BK0I81EbVfV9tTz320XvJ35A&s",
-        subservices: [],
+        subservices: [
+          {
+            name: "",
+            image: "",
+            packages: [
+              {
+                name: "",
+                description: "",
+                rating: 0,
+                duration: "",
+                price: 0,
+                priceType: "flat",
+                image: "",
+              },
+            ],
+          },
+        ],
       });
     }
   }, [editForm, editData, reset]);
@@ -87,17 +109,35 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
       onErrorCallback: handleCreateError,
     });
 
+  const handleUpdateSuccess = (data: IUpdateVendorServiceResponseData) => {
+    toast.success(data.message);
+    router.push("/vendor/services");
+    reset();
+  };
+
+  const handleUpdateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { isPending: isUpdate, onUpdateServices } =
+    useUpdateVendorServicesMutation({
+      onSuccessCallback: handleUpdateSuccess,
+      onErrorCallback: handleUpdateError,
+    });
   const onSubmit = (formData: ICreateServicesPayload) => {
+    const formStatus = getValues("status");
     const payload: ICreateServicesPayload = {
       vendorId: activeSession?.user?.id || "",
       serviceName: getValues("serviceName"),
-      subCategory: true,
+      subCategory: getValues("subCategory"),
       imageUrl: productImage,
-      status: "active",
+      status: formStatus,
       subservices: (formData.subservices ?? []).map((sub) => ({
+        id: editData?.subservices[0].id as string,
         name: sub.name,
         image: sub.image,
         packages: (sub.packages ?? []).map((pkg) => ({
+          id: editData?.subservices[0].packages[0].id as string,
           name: pkg.name,
           description: pkg.description,
           rating: 4.5,
@@ -108,9 +148,14 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
         })),
       })),
     };
+    if (editData) {
+      // console.log("payload", { id: editData.id as string, payload });
 
-    // console.log("\u{1F50D} Payload to be submitted:", payload);
-    onCreateVendorServices(payload);
+      onUpdateServices({ id: editData.id as string, payload });
+    } else {
+      // console.log("payload", payload);
+      onCreateVendorServices(payload);
+    }
   };
 
   const handleSetProductImage = (value: string) => {
@@ -128,23 +173,24 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   ) => {
     setValue(`subservices.${subIndex}.packages.${pkgIndex}.image`, value);
   };
-
+  // console.log("editData?.imageUrl", editData?.imageUrl);
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle
-        title="Add Service"
+        title={editData ? "Update Service" : "Add Service"}
         breadcrumbs={[
           { label: "Dashboard", href: "/vendor" },
           { label: "Add Service" },
         ]}
         showButton={true}
-        buttonTitle="Save"
+        buttonTitle={editData ? "update" : "Save"}
         onClick={handleSubmit(onSubmit)}
-        disabled={isCreating}
+        disabled={editData ? isUpdate : isCreating}
       />
 
       <div className="my-2">
         <GeneralInformation
+          showImage={editData ? editData?.imageUrl : ""}
           browserImage={handleSetProductImage}
           register={register}
           setValue={setValue}
@@ -154,20 +200,13 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
       <div className="my-2">
         <SubService
-          browserSubServiceImage={handleSubSeriveImage}
           register={register}
+          control={control}
+          errors={errors}
           setValue={setValue}
-          errors={errors}
-        />
-      </div>
-
-      <div className="my-2 space-y-4">
-        <AddPackages
-          register={register}
-          errors={errors}
-          browserPackagesImage={(image, subIndex, pkgIndex) => {
-            handleSetPackageImage(image, subIndex, pkgIndex);
-          }}
+          getValues={getValues} // yeh zarur bhejo
+          browserSubServiceImage={handleSubSeriveImage}
+          browserPackagesImage={handleSetPackageImage}
         />
       </div>
     </div>

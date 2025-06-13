@@ -9,14 +9,14 @@ import {
 } from "@/components";
 import { IoEyeOutline } from "react-icons/io5";
 import { FiEdit } from "react-icons/fi";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useAdminGetAllServicesQuery, useGetVendorListQuery } from "@/services";
 import Image from "next/image";
 import * as XLSX from "xlsx";
 
 // Component: Displays recent orders in a table format
 export const AdminServices = () => {
-  // const route = useRouter();
+  const router = useRouter();
   const [filters, setFilters] = useState({ search: "", status: "", name: "" });
   const [selectedVendor, setSelectedVendor] = useState(""); // FIXED: Moved outside
   const { isError, isLoading, data } = useAdminGetAllServicesQuery();
@@ -55,7 +55,9 @@ export const AdminServices = () => {
 
     return serviceData.filter((service) => {
       const matchesSearch = searchTerm
-        ? service?.addServiceId?.toLowerCase().includes(searchTerm)
+        ? service?.addServiceId?.toLowerCase().includes(searchTerm) ||
+          service?.serviceName?.toLowerCase().includes(searchTerm) ||
+          service?.subservices[0]?.name.toLowerCase().includes(searchTerm)
         : true;
 
       const matchesStatus = statusFilter
@@ -83,14 +85,13 @@ export const AdminServices = () => {
   const handleExport = () => {
     const worksheet = XLSX.utils.json_to_sheet(filteredServices);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Services");
+    XLSX.writeFile(workbook, "Services.xlsx");
   };
 
-  // const handleNavigate = () => {
-  //   route.push("/admin/add-product");
-  // };
-
+  const handleEditFormNavigate = (id: string) => {
+    router.push(`/admin/services/${id}`);
+  };
   return (
     <div className="bg-gray-50 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw] ">
       {/* heading title and buttons */}
@@ -200,7 +201,7 @@ export const AdminServices = () => {
                      w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                     />
                     <FiEdit
-                      // onClick={handleNavigate}
+                      onClick={() => handleEditFormNavigate(item.id)}
                       className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                     />
                   </div>

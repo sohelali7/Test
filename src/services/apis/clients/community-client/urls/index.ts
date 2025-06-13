@@ -282,7 +282,7 @@ export const fetchBookingDetailsUrl = () => "/";
  * Fetches the URL to get a Booking product from the Booking Details.
  * @returns {string} API endpoint for modifying the Booking Details.
  */
-export const updateBookingDetailsUrl = () => "/";
+export const updateVendorServiceUrl = (id: string) => `/services/${id}`;
 /**
  * Fetches the URL to get a Booking product from the Booking Details.
  * @returns {string} API endpoint for modifying the Booking Details.

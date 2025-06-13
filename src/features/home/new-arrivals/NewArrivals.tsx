@@ -9,7 +9,7 @@ import {
 import Image from "next/image";
 import { NewArrivalsData } from "@/constants/new-arrivals-data";
 import { useState } from "react";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 /**
  * NewArrivals Component
@@ -25,7 +25,7 @@ import { useState } from "react";
  * - Renders a horizontally scrollable list of products.
  */
 export function NewArrivals() {
-  // const router = useRouter()
+  const router = useRouter();
   const { activeSession } = useAuthStore();
   console.log(activeSession, "activeSession");
   const { addItem, items, updateItemQuantity } = useCartStore();
@@ -83,11 +83,16 @@ export function NewArrivals() {
   // Function to handle Add to Cart
 
   const handleAddToCart = (item: TNewArrival) => {
-    const hashProductInCart = items.find((i) => i.id === item.id);
-    if (hashProductInCart) {
+    if (!activeSession) {
+      alert("Please log in to add items to your cart.");
+      router.push("/sign-in");
     } else {
-      handleIncrement(item.id);
-      addItem(item);
+      const hashProductInCart = items.find((i) => i.id === item.id);
+      if (hashProductInCart) {
+      } else {
+        handleIncrement(item.id);
+        addItem(item);
+      }
     }
   };
   const handleIncrement = (itemId: string) => {

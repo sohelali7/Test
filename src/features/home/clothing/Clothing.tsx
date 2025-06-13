@@ -49,8 +49,6 @@ export function Clothing() {
     return <div className="text-center py-4">Loading offers...</div>;
   }
 
-  // Function to handle Add to Cart
-
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       alert("Please log in to add items to your cart.");

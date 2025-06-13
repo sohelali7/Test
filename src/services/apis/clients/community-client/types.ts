@@ -562,9 +562,11 @@ export interface ICreateServicesPayload {
   imageUrl?: string;
   status?: string;
   subservices?: {
+    id: string;
     name: string;
     image: string;
     packages?: {
+      id: string;
       name: string;
       description: string;
       rating: number;
@@ -582,7 +584,7 @@ export interface ICreateServicesPayload {
     price: number;
     priceType: string;
     image: string;
-  }[]; // ✅ Add this line
+  }[];
 }
 
 export interface ICreateVendorProductResponseData {
@@ -2729,4 +2731,14 @@ export type ICreateBillingResponseData = {
   status: string;
   message: string;
   data: ICreateBillingPayload;
+};
+
+export interface IUpdateVendorSreviceResponsePayload {
+  id: string;
+  payload: ICreateServicesPayload;
+}
+export type IUpdateVendorServiceResponseData = {
+  status: string;
+  message: string;
+  data: ICreateServicesPayload;
 };

@@ -67,8 +67,6 @@ import {
   IUpdateVendorProductListResponsePayload,
   IAddVendorProductListResponse,
   IGetBookingDetailsResponse,
-  IUpdateServicePayload,
-  IUpdateServiceResponseData,
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
   ICustomerAddressResponse,
@@ -142,6 +140,8 @@ import {
   IUpdateOrderVendorPayload,
   ICreateBillingPayload,
   ICreateBillingResponseData,
+  IUpdateVendorServiceResponseData,
+  IUpdateVendorSreviceResponsePayload,
 } from "./types";
 
 import {
@@ -204,7 +204,6 @@ import {
   putVendorProductListUrl,
   // putVendorAccountUrl,
   fetchBookingDetailsUrl,
-  updateBookingDetailsUrl,
   postCreateAccountsUrl,
   fetchVendorRecentOrderListUrl,
   fetchVendorOrderDetailsbyIdUrl,
@@ -259,6 +258,7 @@ import {
   updateAssignOrderVendorUrl,
   postCreateBillingUrl,
   updateAssignBookingVendorUrl,
+  updateVendorServiceUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1142,11 +1142,14 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public updateServices = async (payload: IUpdateServicePayload) => {
-    const response = await this.post<
-      IUpdateServiceResponseData,
-      IUpdateServicePayload
-    >(updateBookingDetailsUrl(), payload, {
+  public updateServices = async ({
+    id,
+    payload,
+  }: IUpdateVendorSreviceResponsePayload) => {
+    const response = await this.put<
+      IUpdateVendorServiceResponseData,
+      ICreateServicesPayload
+    >(updateVendorServiceUrl(id), payload, {
       requiresAuth: false,
     });
 
