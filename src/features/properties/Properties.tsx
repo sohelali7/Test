@@ -32,7 +32,7 @@ const services: Service[] = [
  *
  * @returns {JSX.Element} The rendered Property component.
  */
-export function Property(): JSX.Element {
+export function Properties(): JSX.Element {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 p-5">
       {service.map((items, index) => (
