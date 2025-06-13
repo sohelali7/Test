@@ -26,17 +26,16 @@ export function Clothing() {
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
 
-  const [, setQuantities] = useState<{
-    [key: string]: { productQuantity: number };
-  }>(
-    items?.reduce(
-      (acc, item) => ({
-        ...acc,
-        [item.id]: { productQuantity: 1 }, // Include productQuantity in each item
-      }),
-      {}
-    )
-  );
+ const [, setQuantities] = useState<{
+  [key: string]: { productQuantity: number };
+}>(
+  Array.isArray(items)
+    ? items.reduce((acc, item) => {
+        acc[item.id] = { productQuantity: 1 };
+        return acc;
+      }, {} as { [key: string]: { productQuantity: number } })
+    : {}
+);
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;

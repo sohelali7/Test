@@ -90,7 +90,6 @@ export function SavedAddress({ setAddress }: Props) {
     setSelectedAddressId(id);
     const selected = addresses.find((a) => a.id === id);
     if (selected && setAddress) {
-      console.log("Selected address data:", selected); // ✅ Console log for confirmation
       setAddress(selected); // ✅ Send selected address to parent
     }
   };

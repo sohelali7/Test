@@ -21,6 +21,7 @@ import {
   ProgressBar,
 } from "./components";
 import { formatDateTime } from "@/utils";
+import { ReturnProduct } from "../return-product";
 
 interface CustomerDetailsProps {
   data: TgetOrderDetailResponseData;
@@ -44,6 +45,7 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
   const total: number = subtotal - subtotal * discount;
 
   if (!data) return <div>No customer details available</div>;
+  console.log("kkkkkkk----->",data)
   return (
     <div className="pb-[15rem] 2xl:pb-[15vw]">
       <div className="w-full bg-white p-4 md:p-6 rounded-lg shadow-lg">
@@ -90,6 +92,7 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
             />
           </div>
         </div>
+        <ReturnProduct data={data} />
       </div>
     </div>
   );

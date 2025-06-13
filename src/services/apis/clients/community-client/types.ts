@@ -794,6 +794,7 @@ export interface IVendorBrandListResponse {
  * This API response of all the IUserdetails on the platform
  */
 export interface IUserdetails {
+  billingAddress: string;
   id: string;
   orderNumber: string;
   category: string;
@@ -866,6 +867,7 @@ export interface IProduct {
  * This API response of all the IOrderItem on the platform
  */
 export interface IOrderItem {
+  productName: string;
   id: string;
   orderDate: string;
   created_at: string;
@@ -2742,3 +2744,163 @@ export type IUpdateVendorServiceResponseData = {
   message: string;
   data: ICreateServicesPayload;
 };
+
+export interface ICustomerRefundResponsePayload {
+  customerId: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  pricePerUnit: number;
+  subtotal: number;
+  // discountAmount: number;
+  shippingCharges: number;
+  totalRefundAmount: number;
+  reason: string;
+  additionalComments: string;
+  preferredResolution: string
+  refundMethod:  string;
+  // receiptUrl: string;
+  imageUrls: string[];
+  customerEmail: string;
+  customerPhoneNumber: string;
+  billingAddress: string;
+  shippingAddress: string;
+  paymentMethod: string;
+  orderPlacedDate: string;
+  requestDate?: string;
+}
+
+//interface for add address api response
+export type TCustomerRefundResponseData = {
+  status: string;
+  message: string;
+  data: ICustomerRefundResponsePayload;
+};
+
+export interface IMyRefundListResponse {
+  status: boolean;
+  message: string;
+  data: TCustomerGetRefundDetailsResponseData;
+}
+
+export interface TCustomerGetRefundDetailsResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  orderId: string;
+  productName: string;
+  quantity: number;
+  pricePerUnit: number;
+  subtotal: number;
+  discountAmount: number;
+  shippingCharges: number;
+  totalRefundAmount: number;
+  reason: string;
+  additionalComments: string;
+  preferredResolution: "Refund" | "Replacement";
+  requestDate: string;
+  status: "Pending" | "Approved" | "Rejected" | string;
+  refundMethod: "Original Payment Method" | "Store Credit" | string;
+  receiptUrl: string;
+  imageUrls: string[];
+  customerEmail: string;
+  customerPhoneNumber: string;
+  billingAddress: string;
+  shippingAddress: string;
+  paymentMethod: string;
+  orderPlacedDate: string;
+  customer: Customer;
+  product: Product;
+  order: Order;
+}
+
+export interface Customer {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  userId: string | null;
+  name: string;
+  lastName: string | null;
+  fullName: string | null;
+  storeName: string | null;
+  email: string;
+  phoneNumber: string;
+  businessType: string | null;
+  userType: string;
+  city: string;
+  country: string;
+  address: string;
+  registrationId: string | null;
+  businessLicense: string | null;
+  username: string;
+  role: string;
+  photo: string;
+  status: string;
+  isVendorApproved: boolean;
+  provider: string | null;
+  providerId: string | null;
+  authToken: string | null;
+  refreshToken: string | null;
+  isSocialLogin: boolean;
+  otp: string | null;
+  otpExpiresAt: string | null;
+  isOtpVerified: boolean;
+}
+
+export interface Product {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  productId: string | null;
+  name: string;
+  description: string;
+  sku: string | null;
+  price: number;
+  discount: number | null;
+  tax: number | null;
+  finalPrice: number | null;
+  weightDimension: string | null;
+  stockQuantity: number | null;
+  quantity: number | null;
+  lowStockAlert: number | null;
+  manageStock: boolean;
+  barcode: string | null;
+  weight: number | null;
+  length: number | null;
+  material: string | null;
+  color: string | null;
+  width: number | null;
+  height: number | null;
+  packagingType: string | null;
+  shippingCharges: number | null;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string[] | null;
+  isFavorite: boolean;
+  brandName: string | null;
+  type: string | null;
+  variantPrices: string // define this more precisely if known
+  size: string | null;
+}
+
+export interface Order {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  orderNumber: string;
+  totalAmount: number | null;
+  orderStatus: string;
+  paymentMethod: string;
+  deliveryMethod: string;
+  paymentStatus: string;
+  message: string | null;
+  orderDate: string;
+  deliveredAt: string | null;
+  paymentIntentId: string | null;
+  orderNote: string | null;
+  billingAddress: string; // define if needed
+}

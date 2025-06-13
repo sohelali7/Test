@@ -1,6 +1,5 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
 import { AddUser } from "@/features/admin";
 import { useAdminAddUserbyIdQuery,} from "@/services";
 import { useParams} from "next/navigation";

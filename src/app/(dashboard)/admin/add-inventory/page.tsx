@@ -1,6 +1,5 @@
 "use client";
-export const dynamic = "force-dynamic";
-import { Inventorys } from "@/features/inventorys";
+import { Inventorys } from "@/features";
 
 /**
  * Page component for adding a new product.
