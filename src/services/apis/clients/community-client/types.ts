@@ -885,6 +885,7 @@ export interface TVendorOrderListResponseData {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
+  billingAddress:string
 }
 
 export interface IVendorGetOrderListResponse {
@@ -1433,7 +1434,8 @@ export interface IVendorRecentOrderListResponse {
  * This API response of all the recent order on the platform
  */
 export type TgetOrderDetailResponseData = {
-  id: string;
+  
+  id:string
   created_at: string;
   updated_at: string;
   orderNumber: string;
@@ -1448,6 +1450,17 @@ export type TgetOrderDetailResponseData = {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
+  billingAddress: {
+    fullName: string;
+     email: string;
+    phone: string;
+    addressLine1: string;
+    addressLine2?: string;
+    // city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
 };
 
 /**
@@ -1601,6 +1614,7 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
+  
 };
 export interface AddService {
   id: string;
@@ -2732,6 +2746,7 @@ export type ICreateBillingResponseData = {
 
 
 export interface ICustomerRefundResponsePayload {
+  id?:string
   customerId: string;
   productId: string;
   productName: string;

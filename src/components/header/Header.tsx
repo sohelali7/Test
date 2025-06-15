@@ -73,7 +73,7 @@ export function Header() {
   
 
   return (
-    <div className="p-4 bg-customPurple relative lg:flex lg:justify-around 2xl:justify-between">
+    <div className="p-4 bg-customPurple relative lg:flex lg:justify-between 2xl:justify-between">
       {/* Logo + Hamburger */}
       <div className="lg:flex sm:gap-5 gap-16 2xl:gap-[8vw]">
         <div className="flex justify-between items-center">
