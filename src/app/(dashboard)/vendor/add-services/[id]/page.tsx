@@ -7,7 +7,7 @@ import {
   useFetchServiceDetailsQuery,
 } from "@/services";
 import { useParams } from "next/navigation";
-// ✅ Adjust path if needed
+// Adjust path if needed
 
 export default function AddServicesFormPage() {
   const { id } = useParams();

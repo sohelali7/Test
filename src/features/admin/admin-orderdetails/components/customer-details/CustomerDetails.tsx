@@ -41,7 +41,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
     }
     setIsModalOpen(false);
   };
-
+  const vendor = customerdata?.orderItems[0]?.vendorId;
   //  Fallback if no data is provided
   if (!customerdata) return <div>No customer details available</div>;
 
@@ -54,26 +54,26 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}
             <span className="font-semibold">
-              {customerdata?.orderItems[0].vendorId.name || "N/A"}
+              {vendor?.name || "N/A"}
             </span>
           </h2>
 
           {/*  Email */}
           <p className="flex gap-2 text-[1rem] 2xl:text-[1.2vw]">
             <IconRegistry.GmailIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
-            {customerdata?.orderItems[0].vendorId.email || "N/A"}
+            {vendor?.email || "N/A"}
           </p>
 
           {/*  Phone */}
           <p className="flex gap-2 text-[1rem] 2xl:text-[1.2vw]">
             <IconRegistry.DashboardCallIcon customSize="w-[1.4rem] 2xl:w-[1.7vw]" />
-            {customerdata?.orderItems[0].vendorId.phoneNumber || "N/A"}
+            {vendor?.phoneNumber || "N/A"}
           </p>
 
           {/*  Address */}
           <p className="flex gap-2 text-[1rem] 2xl:text-[1.2vw] w-full md:w-[80%]">
             <IconRegistry.DashboardLocationIcon customSize="w-[1.8rem] 2xl:w-[2.1vw]" />
-            {customerdata?.orderItems[0].vendorId.address || "N/A"}
+            {vendor?.address || "N/A"}
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
             <span className="font-semibold">
               Placed on:{" "}
               {formatDateTime(
-                customerdata?.orderItems[0].vendorId.created_at,
+                vendor?.created_at,
                 "date"
               ) || "N/A"}
             </span>

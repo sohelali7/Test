@@ -149,11 +149,8 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
       })),
     };
     if (editData) {
-      // console.log("payload", { id: editData.id as string, payload });
-
       onUpdateServices({ id: editData.id as string, payload });
     } else {
-      // console.log("payload", payload);
       onCreateVendorServices(payload);
     }
   };
@@ -173,7 +170,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   ) => {
     setValue(`subservices.${subIndex}.packages.${pkgIndex}.image`, value);
   };
-  // console.log("editData?.imageUrl", editData?.imageUrl);
+
   return (
     <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
       <VendorHeadingTitle

@@ -98,22 +98,27 @@ export function ProductDetailsHero() {
     } else {
       const cartItem: TCart = {
         id: product?.id as string,
-        vendorId: product?.vendorId as unknown as string,
+        vendorId: product?.vendorId?.id as string, // ✅ just string
         created_at: product?.created_at as string,
         updated_at: product?.updated_at as string,
         name: product?.name as string,
         description: product?.description as string,
         price: product?.price as number,
+        productQuantity: product?.productQuantity as number,
         quantity: productData?.quantity as number,
         discount: product?.discount as number,
         gallery: product?.gallery || [],
         isApproved: product?.isApproved as boolean,
         status: product?.status as string,
         isFeatured: product?.isFeatured as boolean,
-        stockQuantity: product?.stockQuantity as number, // optional field
+        stockQuantity: product?.stockQuantity as number,
+        finalPrice: product?.price as number,
         rating: product?.rating as number,
         offer: (product?.offer as string) || "",
+        popularTags: product?.popularTags || [],
       };
+      // console.log(cartItem);
+
       addItem(cartItem);
       router.push("/shopping-cart");
       toast.success("Item added to cart!");
