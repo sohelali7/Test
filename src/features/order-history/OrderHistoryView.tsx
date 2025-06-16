@@ -82,7 +82,6 @@ export function OrderHistoryView() {
                 return item.orderNumber;
               case "Date":
                 return formatDateTime(item.created_at, "date");
-
               case "Total":
                 return `AED${(+item.totalAmount || 0).toFixed(2)}`;
               case "Status":

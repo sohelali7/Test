@@ -1,8 +1,7 @@
-import {  TCreateVendorAccountResponseData, useMutation } from "@/services";
+import { IUpdateVendorServiceResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
-
 
 /**
  * This is to track the Account Create mutation keys in react query cache.
@@ -10,7 +9,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 const MUT_VENDOR_SERVICE_CREATE = "create-account-mutation-key";
 
 interface IUpdateVendorServicesOptions {
-  onSuccessCallback: (data: TCreateVendorAccountResponseData) => void;
+  onSuccessCallback: (data: IUpdateVendorServiceResponseData) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 
@@ -33,9 +32,7 @@ export const useUpdateVendorServicesMutation = ({
         errorTitle: "Error in useVendorCreateAccountMutation",
         message: error?.message,
       });
-
       onErrorCallback?.(err);
-
       return err;
     },
   });

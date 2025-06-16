@@ -10,6 +10,7 @@ export interface ICartItem {
   name: string;
   description: string;
   price: number;
+  productQuantity: number;
   quantity: number;
   discount: number;
   gallery: string[];
@@ -17,6 +18,7 @@ export interface ICartItem {
   status: string;
   isFeatured: boolean;
   stockQuantity?: number;
+  finalPrice: number;
   rating: number;
   popularTags?: string[] | null;
   offer: string | null;
@@ -52,5 +54,6 @@ export interface ICartState {
   addItem: (item: TCart) => void; // Method to add an item to the cart
   removeItem: (itemId: string) => void; // Method to remove an item by ID
   updateItemQuantity: (itemId: string, quantity: number) => void; // Method to update the quantity of an item
+  updateItemTotal: (itemId: string, finalPrice: number) => void; // Method to update the quantity of an item
   clearCart: () => void; // Method to clear all items in the cart
 }

@@ -22,7 +22,7 @@ export function Footer() {
     router.push("/privacy-policy");
   };
   return (
-    <footer className="bg-teal-900 text-white px-4 md:px-10 2xl:px-[6vw] py-[5vw]">
+    <footer className="bg-bgFooter text-white px-4 md:px-10 2xl:px-[6vw] py-[5vw]">
       <div className="flex flex-wrap xl:flex-nowrap justify-between gap-10">
         <div className="lg:w-[25%]">
           <div className="flex items-center space-x-2 mb-4 w-[70%] xl:w-[60%] 2xl:w-[50%]">
