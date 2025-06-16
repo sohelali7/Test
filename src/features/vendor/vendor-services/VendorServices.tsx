@@ -48,7 +48,8 @@ export function VendorServices() {
 
     return serviceData.filter((service) => {
       const matchesSearch = searchTerm
-        ? service?.serviceName?.toLowerCase().includes(searchTerm)
+        ? service?.serviceName?.toLowerCase().includes(searchTerm) ||
+          service?.subservices[0].name?.toLowerCase().includes(searchTerm)
         : true;
 
       const matchesStatus = statusFilter
@@ -90,8 +91,8 @@ export function VendorServices() {
   const handleExport = () => {
     const worksheet = XLSX.utils.json_to_sheet(filteredServices);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Services");
+    XLSX.writeFile(workbook, "Services.xlsx");
   };
 
   const filterStatus = (status: string) => {

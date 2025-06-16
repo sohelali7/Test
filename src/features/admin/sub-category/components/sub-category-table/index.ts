@@ -1,0 +1,1 @@
+export {SubCategoryTable} from "./SubCategoryTable"

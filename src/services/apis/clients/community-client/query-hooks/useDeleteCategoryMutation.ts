@@ -1,4 +1,4 @@
-import {  IDeleteCategoryResponse, useMutation } from "@/services";
+import { IDeleteCategoryResponse, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -12,7 +12,7 @@ interface IDeleteCategoryOptions {
   onSuccessCallback: (data: IDeleteCategoryResponse) => void;
   onErrorCallback?: (error: IApiError) => void;
 }
-  
+
 /**
  * This delete the category
  */

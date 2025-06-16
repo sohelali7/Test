@@ -40,7 +40,8 @@ const config: Config = {
         lightRed:"#FF7D7D",
         limeGreen:"#0BB42A",
         iconGray:"#C2C6CE",
-        lightOrange:"#FFA600"
+        lightOrange:"#FFA600",
+        bgFooter:'#003434'
       },
     },
   },

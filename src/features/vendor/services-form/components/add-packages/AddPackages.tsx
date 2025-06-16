@@ -1,90 +1,96 @@
 "use client";
 
-import { useState } from "react";
 import { FiPlus, FiMinus } from "react-icons/fi";
-import { UseFormSetValue, UseFormRegister, FieldErrors } from "react-hook-form";
-// import { ICreateVendorServicesResponseData } from "@/services";
-import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
+import {
+  UseFormRegister,
+  FieldErrors,
+  useFieldArray,
+  Control,
+  UseFormSetValue,
+  useWatch,
+} from "react-hook-form";
 import { ProductImages } from "../product-image";
 import { InputField } from "@/components";
 import { ICreateServicesPayload } from "@/services";
+import { useEffect } from "react";
 
 type Props = {
   register: UseFormRegister<ICreateServicesPayload>;
-  setValue: UseFormSetValue<ICreateServicesPayload>;
+  control: Control<ICreateServicesPayload>;
   errors: FieldErrors<ICreateServicesPayload>;
-  browserPackagesImage: (image: string) => void;
+  setValue: UseFormSetValue<ICreateServicesPayload>;
+  browserPackagesImage: (
+    image: string,
+    subIndex: number,
+    pkgIndex: number
+  ) => void;
+  subIndex: number;
 };
 
-export function AddPackages({ register, errors, browserPackagesImage }: Props) {
-  const [packages, setPackages] = useState([{ id: 1, image: "" }]);
-  const [, setProductImage] = useState<string>("");
-
-  const { onUploadImages } = useUploadImagesToS3Mutation({
-    onSuccessCallback: (uploadedUrls) => {
-      setProductImage(uploadedUrls[0]);
-    },
-    onErrorCallback: (err) => {
-      console.error("Error uploading images:", err.message);
-    },
+export function AddPackages({
+  register,
+  control,
+  errors,
+  setValue,
+  browserPackagesImage,
+  subIndex,
+}: Props) {
+  // ✅ Hydrate nested fields (important for edit)
+  useWatch({
+    control,
+    name: `subservices.${subIndex}.packages`,
   });
 
-  const processFiles = (files: File[]) => {
-    const validImages = files.filter((file) => file.type.startsWith("image/"));
-    const exceededSize = validImages.some(
-      (file) => file.size > 1 * 1024 * 1024
-    );
-
-    if (exceededSize) {
-      alert("File size exceeds the 1MB limit. Please select smaller files.");
-      return;
-    }
-
-    if (validImages.length > 0) {
-      const formData = new FormData();
-      validImages.forEach((file) => {
-        formData.append("gallery", file);
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: `subservices.${subIndex}.packages` as const,
+  });
+  useEffect(() => {
+    if (fields.length === 0) {
+      append({
+        id: "",
+        name: "",
+        price: 0,
+        duration: "",
+        description: "",
+        image: "",
+        rating: 0,
+        priceType: "flat",
       });
-      onUploadImages(formData);
     }
-  };
-
-  const handleBrowseFiles = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    if (e.target.files) {
-      const selectedFiles = Array.from(e.target.files);
-      processFiles(selectedFiles);
-    }
-  };
-
-  const addPackage = () => {
-    setPackages([...packages, { id: packages.length + 1, image: "" }]);
-  };
-
-  const removePackage = (id: number) => {
-    setPackages(packages.filter((pkg) => pkg.id !== id));
-  };
+  }, [fields, append]);
 
   return (
     <div>
-      {packages.map((pkg, index) => (
+      {fields.map((pkg, index) => (
         <div key={pkg.id} className="bg-white shadow-md rounded-lg p-4 mb-4">
+          {/* Header */}
           <div className="flex justify-between items-center pb-2 mb-4">
             <h2 className="text-lg font-semibold">Add Package</h2>
             <div className="flex space-x-2">
-              {packages.length > 1 ? (
+              {fields.length > 1 && (
                 <button
                   type="button"
-                  onClick={() => removePackage(pkg.id)}
+                  onClick={() => remove(index)}
                   className="bg-purple-200 text-white p-2 rounded-md hover:bg-purple-600"
                 >
                   <FiMinus />
                 </button>
-              ) : (
-                <div />
               )}
               <button
                 type="button"
-                onClick={addPackage}
+                onClick={() =>
+                  append({
+                    id: "",
+                    name: "",
+                    price: 0,
+                    duration: "",
+                    description: "",
+                    image: "",
+                    rating: 0,
+                    priceType: "flat",
+                  })
+                }
                 className="bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600"
               >
                 <FiPlus />
@@ -92,50 +98,67 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
             </div>
           </div>
 
+          {/* Image Upload */}
           <div className="my-2">
             <ProductImages
-              onImageUpload={browserPackagesImage}
-              onSelected={handleBrowseFiles}
+              showImage={pkg.image}
+              onImageUpload={(image) => {
+                browserPackagesImage(image, subIndex, index);
+                setValue(
+                  `subservices.${subIndex}.packages.${index}.image`,
+                  image
+                );
+              }}
             />
           </div>
 
-          {/* Service Name */}
+          {/* Name */}
           <div className="mb-4">
             <InputField
               type="text"
               label="Service"
-              {...register(`subservices.${index}.packages.${index}.name`, {
-                required: "Service name is required",
-              })}
+              {...register(
+                `subservices.${subIndex}.packages.${index}.name` as const,
+                { required: "Service name is required" }
+              )}
               className="w-full border rounded-lg px-3 py-2"
               placeholder="Service Name"
             />
-            {errors?.subservices?.[index]?.packages?.[index]?.name && (
+            {errors?.subservices?.[subIndex]?.packages?.[index]?.name && (
               <p className="text-red-500 text-sm">
-                {errors.subservices[index]?.packages?.[index]?.name?.message}
+                {
+                  errors.subservices?.[subIndex]?.packages?.[index]?.name
+                    ?.message
+                }
               </p>
             )}
           </div>
 
-          {/* Cost & Duration */}
+          {/* Price & Duration */}
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
               <InputField
                 type="number"
                 label="Cost"
-                {...register(`subservices.${index}.packages.${index}.price`, {
-                  required: "Cost is required",
-                  pattern: {
-                    value: /^\d+(\.\d{1,2})?$/,
-                    message: "Enter a valid cost (e.g., 100 or 100.50)",
-                  },
-                })}
+                {...register(
+                  `subservices.${subIndex}.packages.${index}.price` as const,
+                  {
+                    required: "Cost is required",
+                    pattern: {
+                      value: /^\d+(\.\d{1,2})?$/,
+                      message: "Enter valid cost (e.g., 100.00)",
+                    },
+                  }
+                )}
                 className="w-full border rounded-lg px-3 py-2"
                 placeholder="$0"
               />
-              {errors?.subservices?.[index]?.packages?.[index]?.price && (
+              {errors?.subservices?.[subIndex]?.packages?.[index]?.price && (
                 <p className="text-red-500 text-sm">
-                  {errors.subservices[index]?.packages?.[index]?.price?.message}
+                  {
+                    errors.subservices?.[subIndex]?.packages?.[index]?.price
+                      ?.message
+                  }
                 </p>
               )}
             </div>
@@ -144,10 +167,8 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
               <label className="block text-gray-600 mb-1">Duration</label>
               <select
                 {...register(
-                  `subservices.${index}.packages.${index}.duration`,
-                  {
-                    required: "Duration is required",
-                  }
+                  `subservices.${subIndex}.packages.${index}.duration` as const,
+                  { required: "Duration is required" }
                 )}
                 className="w-full border rounded-lg px-3 py-2"
               >
@@ -156,10 +177,10 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
                 <option value="1hr">1 Hour</option>
                 <option value="2hr">2 Hours</option>
               </select>
-              {errors?.subservices?.[index]?.packages?.[index]?.duration && (
+              {errors?.subservices?.[subIndex]?.packages?.[index]?.duration && (
                 <p className="text-red-500 text-sm">
                   {
-                    errors.subservices[index]?.packages?.[index]?.duration
+                    errors.subservices?.[subIndex]?.packages?.[index]?.duration
                       ?.message
                   }
                 </p>
@@ -169,23 +190,20 @@ export function AddPackages({ register, errors, browserPackagesImage }: Props) {
 
           {/* Description */}
           <div className="mb-4">
-            <label className="block text-gray-600 mb-1">
-              Service Description
-            </label>
+            <label className="block text-gray-600 mb-1">Description</label>
             <textarea
               {...register(
-                `subservices.${index}.packages.${index}.description`,
-                {
-                  required: "Description is required",
-                }
+                `subservices.${subIndex}.packages.${index}.description` as const,
+                { required: "Description is required" }
               )}
               className="w-full border rounded-lg px-3 py-2"
               placeholder="Details"
             />
-            {errors?.subservices?.[index]?.packages?.[index]?.description && (
+            {errors?.subservices?.[subIndex]?.packages?.[index]
+              ?.description && (
               <p className="text-red-500 text-sm">
                 {
-                  errors.subservices[index]?.packages?.[index]?.description
+                  errors.subservices?.[subIndex]?.packages?.[index]?.description
                     ?.message
                 }
               </p>

@@ -18,12 +18,10 @@ export function FreshPicks() {
   const router = useRouter();
   // Fetch fresh picks data using a query hook
   const { isError, isLoading, data } = useFreshPicksQuery();
-  
+
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  if (!shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+ 
 
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, discount, image } = SingleFreshPics;
@@ -32,6 +30,11 @@ export function FreshPicks() {
     router.push(`/product`);
     // router.push(`/product${data}`);
   };
+
+   if (!shouldRenderFallback) {
+    return <p className="text-center py-10">Loading or no data available...</p>;
+  }  
+
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}

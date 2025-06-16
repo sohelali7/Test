@@ -6,7 +6,6 @@ import { RiShoppingBag3Fill } from "react-icons/ri";
 import Image from "next/image";
 import {
   ICreateBillingResponseData,
-  // useAllCartListQuery,
   useCartStore,
   useCheckoutCreateBillingMutation,
 } from "@/services";
@@ -43,26 +42,33 @@ type Props = {
   address: Address | null;
 };
 
-/**
- * OrderSummary component displays a summary of the order, including the list
- * of products, subtotal, shipping information, and total cost. It also allows
- * the user to select a payment method and proceed to checkout.
- *
- * @returns {JSX.Element} The order summary component.
- */
 export function OrderSummary({ info, address }: Props) {
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const router = useRouter();
-
   const { items, clearCart } = useCartStore();
+
   const orderData = items;
-  // console.log("orderData", orderData[0].vendorId[0].id);
+  console.log("OrderSummaryitem", orderData);
 
   const subtotal = orderData?.reduce(
     (acc, product) =>
-      acc + Number(product.price) * Number(product.quantity || 1),
+      acc +
+      Math.round(Number(product.price)) * Number(product.productQuantity || 1),
     0
   );
+
+  // Total discount amount on all items
+  const discountAmount = items.reduce((sum, item) => {
+    const price = Number(item.price);
+    const quantity = item.productQuantity || 1;
+    const itemDiscountPercent = Number(item.discount) || 0;
+    const itemSubtotal = price * quantity;
+    const itemDiscount = (itemSubtotal * itemDiscountPercent) / 100;
+    return sum + itemDiscount;
+  }, 0);
+
+  // Final total after both discounts
+  const total = Math.round(subtotal - discountAmount);
 
   const handleCreateSuccess = (data: ICreateBillingResponseData) => {
     toast.success(data.message);
@@ -85,7 +91,6 @@ export function OrderSummary({ info, address }: Props) {
       paymentMethod: (paymentMethod as "COD" | "STRIPE") || "COD",
       deliveryMethod: info?.deliveryMethod || "STANDARD",
       orderNote: info?.orderNote || "",
-
       billingAddress: {
         firstName: info?.firstName || "",
         lastName: info?.lastName || "",
@@ -99,12 +104,15 @@ export function OrderSummary({ info, address }: Props) {
       },
       orderItems: orderData.map((item) => ({
         quantity: item.quantity,
-        price: item.price,
+        price: Math.round(Number(item.price)),
         productId: item.id,
-        vendorId: item.vendorId,
+        vendorId:
+          typeof item.vendorId === "string"
+            ? item.vendorId
+            : item.vendorId?.id || "",
       })),
     };
-    // console.log("onCreateBilling",payload)
+
     if (paymentMethod === "COD") {
       onCreateBilling(payload);
     }
@@ -126,7 +134,6 @@ export function OrderSummary({ info, address }: Props) {
         Order Summary
       </h2>
       <div className="space-y-2">
-        {/* Product List */}
         {items?.map((item) => (
           <div
             key={item.id}
@@ -144,12 +151,15 @@ export function OrderSummary({ info, address }: Props) {
               />
             </div>
             <div className="flex md:flex-row flex-col md:justify-between md:items-end justify-end items-end  md:w-full ">
-              <div
-                className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap 
-              text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold "
-              >
-                {item?.name} x {item?.quantity}
+              <div className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold gap-2 ">
+                <span>
+                  {item?.name?.length > 18
+                    ? `${item.name.substring(0, 18)}...`
+                    : item.name}
+                </span>
+                x <span>{item?.productQuantity}</span>
               </div>
+
               <div className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw]">
                 ${Number(item.price).toFixed(2)}
               </div>
@@ -177,11 +187,10 @@ export function OrderSummary({ info, address }: Props) {
         <hr />
         <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
           <span className="font-bold">Total:</span>
-          <span>${subtotal?.toFixed(2)}</span>
+          <span>${total?.toFixed(2)}</span>
         </div>
       </div>
 
-      {/* Payment Method */}
       <div className="mt-4">
         <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4">
           Payment Method
@@ -208,7 +217,6 @@ export function OrderSummary({ info, address }: Props) {
         </div>
       </div>
 
-      {/* Checkout Button */}
       <Button
         customeclass=""
         variant="teal"

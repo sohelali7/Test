@@ -25,16 +25,24 @@ export type TCategory = {
 export interface ICategoryResponse {
   status: boolean;
   message: string;
-
   data: TCategory[];
 }
 
-export type TSubCategory = {
-  categoryId: string;
+export interface Category {
   id: string;
+  created_at: string;
+  updated_at: string;
   name: string;
-  length: number;
-};
+}
+
+export interface TSubCategory {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  categoryId: Category;
+}
+
 /**
  * This API response of all the category on the platform
  */
@@ -88,18 +96,35 @@ export type TNewArrival = {
   description: string;
   price: number;
   originalPrice: number;
+  productQuantity: number;
   quantity: number;
   discount: number;
   gallery: string[];
   isApproved: boolean;
   status: string;
   isFeatured: boolean;
+  total: number;
   stockQuantity?: number;
   rating: number;
   popularTags: string[] | null;
   offer: string | null;
-  vendorId: string;
+  vendorId: Vendor;
 };
+
+export interface Vendor {
+  id: string;
+  name: string;
+  email: string;
+  phoneNumber: string;
+  username: string;
+  role: string;
+  status: string;
+  isVendorApproved: boolean;
+  city: string;
+  country: string;
+  address: string;
+  photo: string;
+}
 
 export interface INewArrivalResponse {
   status: boolean;
@@ -114,11 +139,94 @@ export interface IFreshPicksResponse {
   success: true;
   data: TNewArrival[];
 }
+
 export type TElectronic = {
-  id: number;
+  id: string;
+  created_at: string;
+  updated_at: string;
+  productId: string;
   name: string;
-  category: string;
-  gallery: string;
+  description: string;
+  sku: string;
+  price: number;
+  discount: string;
+  tax: number;
+  finalPrice: number;
+  weightDimension: string;
+  stockQuantity: number;
+  productQuantity: number;
+  quantity: number;
+  total: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  weight: number;
+  length: number | null;
+  material: string;
+  color: string;
+  width: number | null;
+  height: number | null;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string[];
+  isFavorite: boolean;
+  brandName: string;
+  type: string | null;
+  variantPrices: string;
+  size: string;
+
+  vendorId: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    userId: string | null;
+    name: string;
+    lastName: string | null;
+    fullName: string | null;
+    storeName: string | null;
+    email: string;
+    phoneNumber: string;
+    businessType: string | null;
+    userType: string;
+    city: string;
+    country: string;
+    address: string;
+    registrationId: string | null;
+    businessLicense: string | null;
+    username: string;
+    role: string;
+    photo: string;
+    status: string;
+    isVendorApproved: boolean;
+    provider: string | null;
+    providerId: string | null;
+    authToken: string | null;
+    refreshToken: string | null;
+    isSocialLogin: boolean;
+    otp: string;
+    otpExpiresAt: string;
+    isOtpVerified: boolean;
+  };
+
+  category: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
 };
 
 export interface IElectronicRangeResponse {
@@ -322,18 +430,20 @@ export type IProductDetails = {
   isFeatured: boolean;
   isFavorite: boolean;
   quantity: number;
+  productQuantity: number;
   status: string;
   updated_at: string;
   href: string;
   stockQuantity?: number;
-
   popularTags: string[] | null;
   offer: string | null;
-  vendorId: [
-    {
-      id: string;
-    }
-  ];
+
+  vendorId: {
+    id: string;
+    name: string;
+    email: string;
+    phoneNumber: string;
+  };
 };
 
 export interface IProductDetailsResponse {
@@ -384,6 +494,8 @@ export type TClothingProduct = {
   name: string;
   description: string;
   price: number;
+  productQuantity: number;
+  total: number;
   quantity: number;
   discount: number;
   gallery: string[];
@@ -396,9 +508,7 @@ export type TClothingProduct = {
   stockQuantity?: number;
   vendorId: string;
 };
-/**
- * This API response of all the Clothing on the platform
- */
+
 export interface IClothingResponse {
   status: boolean;
   message: string;
@@ -554,9 +664,11 @@ export interface ICreateServicesPayload {
   imageUrl?: string;
   status?: string;
   subservices?: {
+    id: string;
     name: string;
     image: string;
     packages?: {
+      id: string;
       name: string;
       description: string;
       rating: number;
@@ -574,7 +686,7 @@ export interface ICreateServicesPayload {
     price: number;
     priceType: string;
     image: string;
-  }[]; // ✅ Add this line
+  }[];
 }
 
 export interface ICreateVendorProductResponseData {
@@ -2536,9 +2648,8 @@ export interface ICreateCategoryPayload {
 }
 
 export interface ICreateCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: ICreateCategoryPayload;
 }
 
@@ -2566,18 +2677,15 @@ export interface IUpdateCategoryPayload {
 }
 
 export interface IUpdateCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: IUpdateCategoryPayload;
 }
 
 // delete category
 export interface IDeleteCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
-  data: ICreateCategoryPayload;
 }
 
 // Sub Categories...................
@@ -2589,9 +2697,8 @@ export interface ICreateSubCategoryPayload {
 }
 
 export interface ICreateSubCategoryResponse {
-  status: boolean;
+  status: string;
   message: string;
-  success: true;
   data: ICreateSubCategoryPayload;
 }
 
@@ -2744,6 +2851,15 @@ export type ICreateBillingResponseData = {
   data: ICreateBillingPayload;
 };
 
+export interface IUpdateVendorSreviceResponsePayload {
+  id: string;
+  payload: ICreateServicesPayload;
+}
+export type IUpdateVendorServiceResponseData = {
+  status: string;
+  message: string;
+  data: ICreateServicesPayload;
+};
 
 export interface ICustomerRefundResponsePayload {
   id?:string
@@ -2758,8 +2874,8 @@ export interface ICustomerRefundResponsePayload {
   totalRefundAmount: number;
   reason: string;
   additionalComments: string;
-  preferredResolution: string
-  refundMethod:  string;
+  preferredResolution: string;
+  refundMethod: string;
   // receiptUrl: string;
   imageUrls: string[];
   customerEmail: string;
@@ -2884,7 +3000,7 @@ export interface Product {
   isFavorite: boolean;
   brandName: string | null;
   type: string | null;
-  variantPrices: string // define this more precisely if known
+  variantPrices: string; // define this more precisely if known
   size: string | null;
 }
 

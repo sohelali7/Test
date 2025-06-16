@@ -67,8 +67,6 @@ import {
   IUpdateVendorProductListResponsePayload,
   IAddVendorProductListResponse,
   IGetBookingDetailsResponse,
-  IUpdateServicePayload,
-  IUpdateServiceResponseData,
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
   ICustomerAddressResponse,
@@ -142,6 +140,8 @@ import {
   IUpdateOrderVendorPayload,
   ICreateBillingPayload,
   ICreateBillingResponseData,
+  IUpdateVendorServiceResponseData,
+  IUpdateVendorSreviceResponsePayload,
   ICustomerRefundResponsePayload,
   TCustomerRefundResponseData,
   IMyRefundListResponse,
@@ -207,7 +207,6 @@ import {
   putVendorProductListUrl,
   // putVendorAccountUrl,
   fetchBookingDetailsUrl,
-  updateBookingDetailsUrl,
   postCreateAccountsUrl,
   fetchVendorRecentOrderListUrl,
   fetchVendorOrderDetailsbyIdUrl,
@@ -262,6 +261,7 @@ import {
   updateAssignOrderVendorUrl,
   postCreateBillingUrl,
   updateAssignBookingVendorUrl,
+  updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
 } from "./urls";
@@ -1147,11 +1147,14 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public updateServices = async (payload: IUpdateServicePayload) => {
-    const response = await this.post<
-      IUpdateServiceResponseData,
-      IUpdateServicePayload
-    >(updateBookingDetailsUrl(), payload, {
+  public updateServices = async ({
+    id,
+    payload,
+  }: IUpdateVendorSreviceResponsePayload) => {
+    const response = await this.put<
+      IUpdateVendorServiceResponseData,
+      ICreateServicesPayload
+    >(updateVendorServiceUrl(id), payload, {
       requiresAuth: false,
     });
 
@@ -2043,7 +2046,7 @@ change password for user
 
   // update category
   public updateCategory = async ({ id, payload }: IUpdateCategoryPayload) => {
-    const response = await this.put<IUpdateCategoryResponse>(
+    const response = await this.patch<IUpdateCategoryResponse>(
       updateCategoryUrl(id),
       payload
     );
@@ -2085,7 +2088,7 @@ change password for user
     id,
     payload,
   }: IUpdateSubCategoryPayload) => {
-    const response = await this.put<IUpdateSubCategoryResponse>(
+    const response = await this.patch<IUpdateSubCategoryResponse>(
       updateSubCategoryUrl(id),
       payload
     );

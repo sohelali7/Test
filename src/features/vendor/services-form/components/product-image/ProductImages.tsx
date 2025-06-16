@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { ProductImageUploaderProps } from "@/constants/services";
+// import { ProductImageUploaderProps } from "@/constants/services";
 import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
 import { UploadIcon } from "@/features/icons";
 
@@ -12,19 +12,24 @@ import { UploadIcon } from "@/features/icons";
  * @param {Object} props - Component props.
  * @param {function} props.onImageUpload - Callback function to handle the uploaded image.
  */
-
-
+type ProductImageUploaderProps = {
+  onImageUpload: (url: string) => void;
+  showImage?: string;
+};
 export const ProductImages: React.FC<ProductImageUploaderProps> = ({
-  onImageUpload
+  onImageUpload,
+  showImage,
 }) => {
-  const [productImage, setProductImage] = useState<string | null>(null);
+  const [productImage, setProductImage] = useState<string | null>(
+    showImage || null
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { onUploadImages } = useUploadImagesToS3Mutation({
     onSuccessCallback: (uploadedUrls) => {
       // Update the displayed images with the URLs returned from S3
       onImageUpload(uploadedUrls[0]);
-      setProductImage(uploadedUrls[0])
+      setProductImage(uploadedUrls[0]);
     },
     onErrorCallback: (err) => {
       console.error("Error uploading images:", err.message);
@@ -61,7 +66,7 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
 
   return (
     <div className=" rounded-lg bg-white p-4">
-      <div className="flex justify-between items-center border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
+      <div className="flex flex-col lg:flex-row justify-between items-center border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
         <div className="bg-[#E0F7FA] p-3 rounded-lg">
           <UploadIcon customSize="text-cyan-600 text-2xl" />
         </div>
@@ -89,7 +94,7 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
 
           {/* Div to Trigger File Input */}
           <div
-            className="bg-purple-200 px-4 py-2 rounded-lg text-purple-500 text-[1rem] 2xl:text-[1vw]"
+            className="bg-purple-200 px-4 py-2 cursor-pointer rounded-lg text-purple-500 text-[1rem] 2xl:text-[1vw]"
             onClick={() => fileInputRef.current?.click()} // Clicking input file
           >
             <span>Upload</span>
