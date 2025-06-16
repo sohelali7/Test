@@ -15,7 +15,7 @@ export const useSingleSubCategoryQuery = (id: string) => {
   const { data, isError, error, isLoading, isPending, refetch } =
     useQueryWithUserId({
       queryKey: [SINGLE_SUB_CATEGORY_QUERY_KEY, id],
-      queryFn: () => COMMUNITY_CLIENT.fetchSingleSubCategory(id), 
+      queryFn: () => COMMUNITY_CLIENT.fetchSingleSubCategory(id),
       networkMode: "always",
     });
 

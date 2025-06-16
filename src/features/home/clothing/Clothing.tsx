@@ -26,16 +26,16 @@ export function Clothing() {
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
 
- const [, setQuantities] = useState<{
-  [key: string]: { productQuantity: number };
-}>(
-  Array.isArray(items)
-    ? items.reduce((acc, item) => {
-        acc[item.id] = { productQuantity: 1 };
-        return acc;
-      }, {} as { [key: string]: { productQuantity: number } })
-    : {}
-);
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    Array.isArray(items)
+      ? items.reduce((acc, item) => {
+          acc[item.id] = { productQuantity: 1 };
+          return acc;
+        }, {} as { [key: string]: { productQuantity: number } })
+      : {}
+  );
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
@@ -48,8 +48,6 @@ export function Clothing() {
     return <div className="text-center py-4">Loading offers...</div>;
   }
 
-  // Function to handle Add to Cart
-
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       alert("Please log in to add items to your cart.");
@@ -57,9 +55,15 @@ export function Clothing() {
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
+        // already in cart
       } else {
         handleIncrement(item.id);
-        addItem(item);
+
+        addItem({
+          ...item,
+          vendorId:
+            typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
+        });
       }
     }
   };
@@ -81,6 +85,7 @@ export function Clothing() {
   const handleMoreProduct = () => {
     router.push("/product");
   };
+
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
