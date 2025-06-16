@@ -49,7 +49,7 @@ export function Categories() {
       {/* Horizontal scroll container */}
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (
-          <div className="flex gap-6 py-2 text-white lg:w-max flex-wrap">
+          <div className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap">
             {categoryData.map((category) => (
               <div key={category.id} className="relative">
                 {/* Category Button */}

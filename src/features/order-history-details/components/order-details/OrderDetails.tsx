@@ -32,6 +32,7 @@ export function OrderDetails({ orderItems, setOrderItems }: OrderDetailsProps) {
         headers={["Product", "Price", "Quantity", "Subtotal", "Action"]}
         data={orderItems}
         renderCell={(item, header) => {
+        console.log("lllllll---->>>",item.quantity)
           switch (header) {
             case "Product":
               return (

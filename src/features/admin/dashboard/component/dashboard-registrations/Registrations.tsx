@@ -27,7 +27,7 @@ export function Registrations() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[19vw] overflow-hidden xl:w-[42.2rem] 2xl:w-[60.2vw]">
+    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[19vw] overflow-hidden md:w-[43rem] lg:w-[21.2rem] xl:w-[42.5rem] 2xl:w-[60.2vw]">
       {/* Header section */}
       <div className="flex md:flex-row flex-col justify-between md:items-center">
         <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
