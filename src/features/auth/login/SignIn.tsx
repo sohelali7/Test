@@ -99,10 +99,13 @@ export function SignIn() {
   // On login failure, show error
   const handleErrorCallback = (error: IApiError) => {
     setLoginApiError(error);
+     const response = error.response as { data?: { message?: string } };
     if (error) {
-      toast.error(error?.message, {
-        position: "top-right",
-      });
+      const errMsg =
+        response?.data?.message ||
+        error?.message ||
+        "Login failed. Please try again.";
+      toast.error(errMsg);
     }
   };
 

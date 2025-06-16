@@ -134,7 +134,7 @@ export function NewArrivals() {
                 alt={product.name}
                 width={150}
                 height={150}
-                className="object-cover w-full h-full"
+                className="object-contain w-full h-full"
               />
               <Button
                 title="Add to Cart"
