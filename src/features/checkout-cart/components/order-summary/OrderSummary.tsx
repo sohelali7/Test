@@ -154,7 +154,7 @@ export function OrderSummary({ info, address }: Props) {
               <div className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold gap-2 ">
                 <span>
                   {item?.name?.length > 18
-                    ? `${item.name.substring(0, 18)}...`
+                    ? `${item.name.substring(0, 15)}...`
                     : item.name}
                 </span>
                 x <span>{item?.productQuantity}</span>

@@ -22,7 +22,7 @@ export function Header() {
   const { items } = useCartStore();
   const router = useRouter();
 
-  const { activeSession } = useAuthStore();
+  const { activeSession, removeSession } = useAuthStore();
 
   const countries = [
     { label: "Dubai1 20300", value: "Dubai" },
@@ -38,14 +38,13 @@ export function Header() {
 
   const handleWishlistClick = () => router.push("/wishlist");
 
-  // const handleUserClick = () => {
-  //   if (activeSession?.user?.role === "user") {
-  //     removeSession();
-  //     router.push("/");
-  //   } else {
-  //     router.push("/sign-in");
-  //   }
-  // };
+  const handleUserClick = () => {
+    if (activeSession?.user?.role === "user") {
+      removeSession();
+      router.push("/sign-in");
+    }
+    router.push("/sign-in");
+  };
 
   const handleNavigate = () => {
     if (items.length === 0) {
@@ -202,11 +201,16 @@ export function Header() {
 
       {/* Action Buttons */}
       <div className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3 z-10 flex justify-end 2xl:mt-2">
-        <div className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 border rounded-md ">
+        <div
+          className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-md"
+          onClick={handleUserClick}
+        >
           {activeSession?.user?.role === "user" ? (
-            <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
+            <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.8vw] 2xl:h-[1.8vw] text-white 2xl:m-2 " />
           ) : (
-            <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <div>
+              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
+            </div>
           )}
         </div>
         <Button

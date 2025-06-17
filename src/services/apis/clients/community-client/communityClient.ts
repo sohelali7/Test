@@ -264,6 +264,7 @@ import {
   updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
+  fetchProductFilterListingUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2184,6 +2185,20 @@ change password for user
   public fetchRefundDetailsByIdList = async (id: string) => {
     const response = await this.get<IMyRefundListResponse>(
       fetchMyRefundListByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  public fetchProductFilterListing = async (value:string) => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductFilterListingUrl(value),
       {
         requiresAuth: false,
       }
