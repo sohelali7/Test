@@ -1,8 +1,8 @@
 "use client";
 import { Table } from "@/components";
-import { TgetOrderDetailResponseData } from "@/services";
+import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
 interface CustomerDetailsProps {
-  customerdata: TgetOrderDetailResponseData;
+  customerdata: TVendorgetOrderHistroyDetailResponseData;
 }
 //product details component
 export function ProductDetails({ customerdata }: CustomerDetailsProps) {

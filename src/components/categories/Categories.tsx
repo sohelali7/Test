@@ -47,7 +47,7 @@ export function Categories() {
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (
-          <div className="flex gap-6 py-2 text-white lg:w-max flex-wrap">
+          <div className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap">
             {categoryData.map((category) => (
               <div key={category.id} className="relative">
                 <button

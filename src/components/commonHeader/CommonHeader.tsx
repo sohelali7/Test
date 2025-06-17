@@ -24,6 +24,11 @@ export const CommonHeader = () => {
     <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center justify-end px-6 gap-2">
       {/* Left Side - Notification Dropdown */}
       <NotificationDropdown />
+    {/* <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center lg:justify-end justify-start px-6 gap-2"> */}
+      {/* Left Side - Notification Icon */}
+      {/* <div className="flex items-center">
+        <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.7vw]" />
+      </div> */}
 
       {/* Right Side - Profile Section */}
       <div className="relative flex items-center gap-4 cursor-pointer">

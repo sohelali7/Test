@@ -36,7 +36,6 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
     });
     return Array.from(uniqueItems.values());
   });
-
   // State to store discount percentage (default: 0)
   const [discount] = useState<number>(0);
 
@@ -74,10 +73,10 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
           <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
             <AddressCard
               title={"Billing Address"}
-              name={data?.customerId?.name}
-              address={data.customerId.address}
-              email={data.customerId.email}
-              phone={data.customerId.phoneNumber}
+              name={data?.billingAddress.fullName}
+              address={data.billingAddress.addressLine1}
+              email={data.billingAddress.email}
+              phone={data.billingAddress.phone}
             />
             <div className="md:border-r" />
             <AddressCard
