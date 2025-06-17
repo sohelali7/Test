@@ -1726,6 +1726,7 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data;
   };
+
   public postAddVendorUser = async (
     payload:
       | IPostAddVendorUserResponsePayload

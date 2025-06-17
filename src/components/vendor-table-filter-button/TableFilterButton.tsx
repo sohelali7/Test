@@ -2,6 +2,7 @@ import { CiSearch } from "react-icons/ci";
 // import { IoFilterSharp } from "react-icons/io5";
 import { GoDownload } from "react-icons/go";
 import { Button, InputField, ToggleSwitch } from "@/components";
+import { MdOutlineFilterList } from "react-icons/md";
 
 interface FiltersProps {
   filters: {
@@ -13,11 +14,10 @@ interface FiltersProps {
     name: string;
     search: string;
   };
-  showSwitch?: boolean; //  enable switch if needed
-  switchOptions?: string[]; // pass options like ["Order", "Booking"]
+  showSwitch?: boolean;
+  switchOptions?: string[];
   selectedSwitch?: string;
   onSwitchChange?: (value: string) => void;
-
   handleFilterChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleExport: () => void;
   filterStatus: (status: string) => void;
@@ -35,7 +35,7 @@ export function TableFilterButton({
 }: FiltersProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mb-4 gap-4 items-center">
-      <div className=" flex flex-col md:flex-row items-center gap-4">
+      <div className="flex flex-col md:flex-row items-center gap-4">
         {/* Reusable Switch */}
         {showSwitch && switchOptions.length > 0 && (
           <ToggleSwitch
@@ -58,24 +58,33 @@ export function TableFilterButton({
           }
         />
       </div>
-      <div className="flex gap-2">
-        <select
-          value={filters.status}
-          onChange={(e) => filterStatus(e.target.value)}
-          className="border p-2 rounded"
-        >
-          <option value="">All Status</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-        </select>
 
+      <div className="flex gap-4 items-center">
+        {/* Custom styled select with icon */}
+        <div className="relative">
+          <select
+            value={filters.status}
+            onChange={(e) => filterStatus(e.target.value)}
+            className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
+          >
+            <option value="">Filter</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+
+          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+          </div>
+        </div>
+
+        {/* Export Button */}
         <Button
           customeclass="2xl:py-[0.4vw] py-[0.5rem]"
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
           rightIcon={
-            <GoDownload className="w-4 2xl:w-[4vw] h-4 2xl:h-[1.1vw]" />
+            <GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
           }
         />
       </div>

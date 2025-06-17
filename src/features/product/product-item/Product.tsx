@@ -68,9 +68,7 @@ export function Product() {
     route.push(`/product/${id}`);
   };
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
+
 
   return (
     <div>
@@ -132,6 +130,9 @@ export function Product() {
             </div>
 
             {/* Product Grid */}
+            {shouldRenderFallback ? (
+                <p className="text-center py-10">Loading or no data available...</p>
+              ) : (
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
               {paginatedProducts.map((product) => (
                 <div
@@ -174,6 +175,7 @@ export function Product() {
                 </div>
               ))}
             </div>
+              )}
 
             {!isFilterActive && (
               <Pagination

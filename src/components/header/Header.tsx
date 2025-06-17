@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import AshraeLogo from "../../../public/images/home/asrae-logo.png";
@@ -22,8 +22,9 @@ export function Header() {
   const { items } = useCartStore();
   const router = useRouter();
 
-  const { activeSession } = useAuthStore();
-
+  const { activeSession, removeSession } = useAuthStore();
+  const categoryRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
   const countries = [
     { label: "Dubai1 20300", value: "Dubai" },
     { label: "United States", value: "US" },
@@ -38,14 +39,13 @@ export function Header() {
 
   const handleWishlistClick = () => router.push("/wishlist");
 
-  // const handleUserClick = () => {
-  //   if (activeSession?.user?.role === "user") {
-  //     removeSession();
-  //     router.push("/");
-  //   } else {
-  //     router.push("/sign-in");
-  //   }
-  // };
+  const handleUserClick = () => {
+    if (activeSession?.user?.role === "user") {
+      removeSession();
+      router.push("/sign-in");
+    }
+    router.push("/sign-in");
+  };
 
   const handleNavigate = () => {
     if (items.length === 0) {
@@ -67,6 +67,29 @@ export function Header() {
     setSelected(country);
     setIsLocationDropdownOpen(false);
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        categoryRef.current &&
+        !categoryRef.current.contains(event.target as Node)
+      ) {
+        setIsCategoryDropdownOpen(false);
+      }
+      if (
+        locationRef.current &&
+        !locationRef.current.contains(event.target as Node)
+      ) {
+        setIsLocationDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+  
 
   return (
     <div className="p-4 bg-customPurple relative lg:flex lg:justify-around gap-3 2xl:justify-between">
@@ -104,7 +127,7 @@ export function Header() {
         </div>
 
         {/* Deliver To Dropdown */}
-        <div className="relative hidden lg:block ">
+        <div ref={locationRef} className="relative hidden lg:block ">
           <div
             className="flex mt-4 2xl:mt-5  items-center gap-2 bg-customPurple  text-white px-2 lg:py-1 2xl:py-[0.3vw]  border rounded-lg cursor-pointer 2xl:gap-[0.6vw]"
             onClick={toggleCountryDropdown}
@@ -139,7 +162,10 @@ export function Header() {
         </div>
 
         {/* Category Dropdown + Search */}
-        <div className="lg:flex relative bg-white rounded-lg mt-4 w-full 2xl:w-full h-12 2xl:h-[3vw] hidden 2xl:text-[1vw] 2xl:mt-6">
+        <div
+          ref={categoryRef}
+          className="lg:flex relative bg-white rounded-lg mt-4 w-full 2xl:w-full h-12 2xl:h-[3vw] hidden 2xl:text-[1vw] 2xl:mt-6"
+        >
           <div className="p-1">
             <button
               onClick={toggleCategoryDropdown}
@@ -202,11 +228,16 @@ export function Header() {
 
       {/* Action Buttons */}
       <div className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3 z-10 flex justify-end 2xl:mt-2">
-        <div className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 border rounded-md ">
+        <div
+          className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-md"
+          onClick={handleUserClick}
+        >
           {activeSession?.user?.role === "user" ? (
-            <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-white" />
+            <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.8vw] 2xl:h-[1.8vw] text-white 2xl:m-2 " />
           ) : (
-            <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <div>
+              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
+            </div>
           )}
         </div>
         <Button

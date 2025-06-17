@@ -11,36 +11,37 @@ import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
   ICreateWishListPayload,
   ICreateWishListResponseData,
+  IProductDetails,
   TCart,
   // TClothingProduct,
   useAddRemoveFavoriteMutation,
   useAuthStore,
   useCartStore,
-  useProductDetailsQuery,
+  // useProductDetailsQuery,
 } from "@/services";
-import { useParams, useRouter } from "next/navigation";
+import {  useRouter } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 
-// interface IProductCardProps {
-//   product: IProductDetails;
-// }
+interface IProductCardProps {
+  product: IProductDetails;
+}
 
-export function ProductDetailsHero() {
+export function ProductDetailsHero({ product }: IProductCardProps) {
   const router = useRouter();
   const { addItem } = useCartStore();
   const { activeSession } = useAuthStore();
-  const { productId } = useParams<{ productId: string }>();
-  const id = productId as string;
+  // const { productId } = useParams<{ productId: string }>();
+  // const id = productId as string;
 
-  const { isError, isLoading, data } = useProductDetailsQuery(id);
+  // const { isError, isLoading, data } = useProductDetailsQuery(id);
 
-  const product = data;
-  // console.log("vednorID", product?.vendorId?.id);
+  // const product = data;
+  // // console.log("vednorID", product?.vendorId?.id);
 
-  const hasNoData = !product;
+  // const hasNoData = !product;
 
-  const shouldRenderFallback = isLoading || isError || hasNoData;
+  // const shouldRenderFallback = isLoading || isError || hasNoData;
 
   // State to manage selected imag
 
@@ -70,7 +71,7 @@ export function ProductDetailsHero() {
     setIsFavorite((prev) => !prev);
     const action = isFavorite ? "remove" : "add";
     const body: ICreateWishListPayload = {
-      productId: id,
+      productId: product.id,
       action: action,
     };
     onCreateWishList(body);
@@ -125,10 +126,10 @@ export function ProductDetailsHero() {
     }
   };
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
+  console.log("ttttttt",product?.category?.name)
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
@@ -276,9 +277,9 @@ export function ProductDetailsHero() {
               customeclass=""
               variant="teal"
               title={
-                product.stockQuantity === 0 ? "Out of Stock" : "Add to Cart"
+                product?.stockQuantity === 0 ? "Out of Stock" : "Add to Cart"
               }
-              disabled={product.stockQuantity === 0}
+              disabled={product?.stockQuantity === 0}
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"
               onClick={handleAddToCart}
               leftIcon={
@@ -308,13 +309,13 @@ export function ProductDetailsHero() {
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Category:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.categories?.join(", ") ?? "N/A"}
+            {product?.category?.name ?? "N/A"}
           </span>
         </p>
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.tags?.join(", ") ?? "N/A"}
+            {productData?.tags?.join(", ") ?? "N/A"}  
           </span>
         </p>
       </div>

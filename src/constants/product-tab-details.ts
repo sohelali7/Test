@@ -2,17 +2,17 @@ import { Additional, Description, Reviews } from "@/features/product-details/pro
 
 export const tabData = [
   {
-    id: "description",
+    id: 1,
     title: "Descriptions",
     content: Description,
   },
   {
-    id: "additional-info",
+    id: 2,
     title: "Additional Information",
     content: Additional ,
   },
   {
-    id: "customer-feedback",
+    id: 3,
     title: "Customer Feedback",
     content: Reviews ,
   },

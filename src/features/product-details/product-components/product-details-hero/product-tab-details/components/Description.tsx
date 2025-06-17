@@ -1,11 +1,17 @@
 import { paragraphs } from "@/constants/description";
 import { list } from "@/constants/description";
 import { RightCircleIcon } from "@/features/icons";
+import { IProductDetails } from "@/services";
 
 // Final paragraph after the list
 const finalParagraph = `Cras et diam maximus, accumsan sapien et, sollicitudin velit. Nulla blandit eros non turpis lobortis iaculis at ut massa.`;
 
-export function Description() {
+
+interface IProductCardProps {
+  product: IProductDetails;
+}
+export function Description({ product }: IProductCardProps) {
+  console.log(product);
   return (
     <main className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
       {/* Container with responsive max-width */}

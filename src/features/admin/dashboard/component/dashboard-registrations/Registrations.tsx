@@ -27,7 +27,7 @@ export function Registrations() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[19vw] overflow-hidden md:w-[43rem] lg:w-[21.2rem] xl:w-[42.5rem] 2xl:w-[60.2vw]">
+    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[25vw] overflow-hidden md:w-[43rem] lg:w-[21.2rem] xl:w-[42.5rem] 2xl:w-[55.5vw]">
       {/* Header section */}
       <div className="flex md:flex-row flex-col justify-between md:items-center">
         <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
@@ -36,7 +36,7 @@ export function Registrations() {
       </div>
 
       {/* Scrollable Table */}
-      <div className="h-[20rem] overflow-y-auto pr-2 scroll-smooth">
+      <div className="h-[20rem] 2xl:h-[19vw] overflow-y-auto pr-2 scroll-smooth">
         <Table
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",

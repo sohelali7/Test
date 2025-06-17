@@ -414,7 +414,10 @@ export type IProductDetails = {
   price: number;
   oldPrice: number;
   discount: number;
+  weight:string
   stockStatus: string;
+  color:string
+  type:string
   sku: string;
   rating: number;
   review: number;
@@ -444,6 +447,20 @@ export type IProductDetails = {
     email: string;
     phoneNumber: string;
   };
+   category: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  }
+  
+   subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  }
+  
 };
 
 export interface IProductDetailsResponse {

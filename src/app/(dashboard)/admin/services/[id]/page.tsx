@@ -17,7 +17,7 @@ export default function AddServicesFormPage() {
   ): ICreateVendorServicesResponseData => ({
     id: data.id,
     status: data.status,
-    vendorId: data.vendorId.id,
+    vendorId: data.vendorId?.id || "",
     serviceName: data.serviceName,
     subCategory: data.subCategory,
     imageUrl: data.imageUrl,
