@@ -3,7 +3,7 @@
 import { VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants";
 import { useRouter } from "next/navigation";
-import { useNotificationsQuery } from '@/services';
+import { INotification, useNotificationsQuery } from '@/services';
 
 /**
  * Notifications Component
@@ -17,7 +17,7 @@ export function Notifications() {
   const router = useRouter();
   const { notifications, isLoading } = useNotificationsQuery();
 
-  const handleNotificationClick = (notification: any) => {
+  const handleNotificationClick = (notification: INotification) => {
     if (notification.type === 'booking') {
       router.push(`/vendor/bookings/${notification.metadata?.bookingId}`);
     }

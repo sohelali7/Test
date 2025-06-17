@@ -3015,6 +3015,7 @@ export interface INotificationMetadata {
   orderNumber: string;
   customerName: string | null;
   date?: string;
+  bookingId?: string;
 }
 
 // Notification object

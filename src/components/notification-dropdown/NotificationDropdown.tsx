@@ -10,7 +10,7 @@ export function NotificationDropdown() {
 
   const unreadCount = notifications?.filter((n: INotification) => n.status === "unread").length || 0;
 
-  const handleNotificationClick = (notification: any) => {
+  const handleNotificationClick = (notification: INotification) => {
     if (notification.type === 'booking') {
       router.push(`/vendor/bookings/${notification.metadata?.bookingId}`);
     }
