@@ -9,6 +9,7 @@ export const CommonHeader = () => {
   const router = useRouter();
   const { activeSession, removeSession } = useAuthStore();
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+
   const handleNavigation = () => {
     removeSession();
     router.push("/sign-in");
@@ -18,10 +19,15 @@ export const CommonHeader = () => {
     router.push("/add-user");
   };
 
+  //navigate to notification page
+    const handleNotification = () => {
+    router.push("/vendor/notification");
+  };
+
   return (
     <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center justify-end px-6 gap-2">
       {/* Left Side - Notification Icon */}
-      <div className="flex items-center">
+      <div className="flex items-center" onClick={handleNotification}>
         <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.7vw]" />
       </div>
 
