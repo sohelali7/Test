@@ -492,3 +492,9 @@ export const postCreateBillingUrl = () => "/orders/create-order";
 export const postCustomerRefundUrl = () => "/admin/refund-request";
 
 export const fetchMyRefundListByIdUrl = (id: string) => `/admin/${id}`;
+
+export const getNotificationsUrl = () => "/notifications"; //Get
+
+export const markAsReadNotificationUrl = () => "/notifications/read-all"; //mark as read notification
+
+export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//delete notification url

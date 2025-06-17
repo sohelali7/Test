@@ -3006,3 +3006,33 @@ export interface Order {
   orderNote: string | null;
   billingAddress: string; // define if needed
 }
+
+
+//notification types
+// Notification metadata
+export interface INotificationMetadata {
+  status: string;
+  orderNumber: string;
+  customerName: string | null;
+  date?: string;
+}
+
+// Notification object
+export interface INotification {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  type: string;
+  status: 'unread' | 'read';
+  title: string;
+  message: string;
+  link: string;
+  metadata: INotificationMetadata;
+  userId: string;
+}
+
+// Full API response format
+export interface INotificationsResponse {
+  status: 'success' | 'error';
+  data: INotification[];
+}

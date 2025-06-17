@@ -127,3 +127,7 @@ export { useCheckoutCreateBillingMutation } from "./useCheckoutCreateBillingMuta
 export { useCreateOrderRefundMutation } from "./useCreateOrderRefundMutation";
 
 export { useCustomerRefundDetailsByIdQuery } from "./useCustomerRefundDetailsByIdQuery";
+
+//notification get hook
+export { useNotificationsQuery } from "./useNotificationsQuery";
+

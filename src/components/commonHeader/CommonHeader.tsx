@@ -4,6 +4,7 @@ import { useAuthStore } from "@/services";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { NotificationDropdown } from "../notification/NotificationDropdown";
 
 export const CommonHeader = () => {
   const router = useRouter();
@@ -19,17 +20,10 @@ export const CommonHeader = () => {
     router.push("/add-user");
   };
 
-  //navigate to notification page
-    const handleNotification = () => {
-    router.push("/vendor/notification");
-  };
-
   return (
     <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center justify-end px-6 gap-2">
-      {/* Left Side - Notification Icon */}
-      <div className="flex items-center" onClick={handleNotification}>
-        <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.7vw]" />
-      </div>
+      {/* Left Side - Notification Dropdown */}
+      <NotificationDropdown />
 
       {/* Right Side - Profile Section */}
       <div className="relative flex items-center gap-4 cursor-pointer">
