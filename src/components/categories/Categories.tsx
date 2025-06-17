@@ -9,7 +9,7 @@ export function Categories() {
     null
   );
 
-  /* Fetching categories */
+  // Fetch all categories
   const {
     isError: isCategoryError,
     isLoading: isCategoryLoading,
@@ -20,7 +20,7 @@ export function Categories() {
   const categoryShouldRenderFallback =
     isCategoryLoading || isCategoryError || categoryHasNoData;
 
-  /* Fetching Single sub categories */
+  // Fetch single subcategory (you said only one comes from API)
   const {
     isError: isSubCategoryError,
     isLoading: isSubCategoryLoading,
@@ -28,8 +28,7 @@ export function Categories() {
     refetchSubCategory,
   } = useSingleSubCategoryQuery(selectedCategoryId || "");
 
-  const hasNoData =
-    !fetchedSingleSubCategoryData || fetchedSingleSubCategoryData.length === 0;
+  const hasNoData = !fetchedSingleSubCategoryData;
   const shouldRenderFallback =
     isSubCategoryLoading || isSubCategoryError || hasNoData;
 
@@ -46,13 +45,11 @@ export function Categories() {
 
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
-      {/* Horizontal scroll container */}
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (
           <div className="flex gap-6 py-2 text-white lg:w-max flex-wrap">
             {categoryData.map((category) => (
               <div key={category.id} className="relative">
-                {/* Category Button */}
                 <button
                   onClick={() => toggleDropdown(category.id)}
                   className="w-max flex items-center gap-2 lg:text-[1rem] 2xl:text-[1vw] text-[0.9rem] font-medium"
@@ -62,21 +59,23 @@ export function Categories() {
                 </button>
 
                 {/* Subcategory Dropdown */}
-                {openDropdownId === category.id && !shouldRenderFallback && (
-                  <ul
-                    className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
-                               shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
-                  >
-                    {fetchedSingleSubCategoryData?.map((subcategory) => (
-                      <li
-                        key={subcategory.id}
-                        className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
-                      >
-                        {subcategory.name}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {openDropdownId === category.id &&
+                  !shouldRenderFallback &&
+                  Array.isArray(fetchedSingleSubCategoryData) && (
+                    <ul
+                      className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
+                 shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
+                    >
+                      {fetchedSingleSubCategoryData.map((subCategory) => (
+                        <li
+                          key={subCategory.id}
+                          className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
+                        >
+                          {subCategory.name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
               </div>
             ))}
           </div>

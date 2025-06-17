@@ -5,10 +5,11 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
-import { IProductFilter, useProductListingQuery } from "@/services";
-import { useRouter } from "next/navigation";
+import { IProductFilter, useProductFilterListingQuery } from "@/services";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export function Product() {
+  const id = useSearchParams().get("category");
   const route = useRouter();
 
   const [page, setPage] = useState(1);
@@ -17,12 +18,14 @@ export function Product() {
   const [allProductFilter, setAllProductFilter] = useState<IProductFilter[]>(
     []
   );
-
   const [isFilterActive, setIsFilterActive] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [sortOption, setSortOption] = useState("latest");
 
-  const { isError, isLoading, data } = useProductListingQuery();
+  const { isError, isLoading, data } = useProductFilterListingQuery(
+    id as string
+  );
+
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
@@ -35,11 +38,14 @@ export function Product() {
     { label: "Vegetables" },
   ];
 
-  const sortedProducts = useMemo(() => {
-    const productsToSort = isFilterActive
-      ? [...allProductFilter]
-      : [...(data ?? [])];
+  // ✅ Step 1: Filtered products
+  const filteredProducts = useMemo(() => {
+    return isFilterActive ? allProductFilter : data ?? [];
+  }, [data, isFilterActive, allProductFilter]);
 
+  // ✅ Step 2: Sorted products
+  const sortedProducts = useMemo(() => {
+    const productsToSort = [...filteredProducts];
     switch (sortOption) {
       case "price-asc":
         return productsToSort.sort((a, b) => Number(a.price) - Number(b.price));
@@ -55,14 +61,14 @@ export function Product() {
       default:
         return productsToSort;
     }
-  }, [sortOption, data, allProductFilter, isFilterActive]);
+  }, [sortOption, filteredProducts]);
 
+  // ✅ Step 3: Paginate sorted data
   const paginatedProducts = useMemo(() => {
-    if (isFilterActive) return sortedProducts;
     return sortedProducts.slice((page - 1) * pageSize, page * pageSize);
-  }, [sortedProducts, page, isFilterActive]);
+  }, [sortedProducts, page]);
 
-  const totalPages = Math.ceil((sortedProducts.length ?? 0) / pageSize);
+  const totalPages = Math.ceil(sortedProducts.length / pageSize);
 
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
@@ -87,8 +93,8 @@ export function Product() {
           >
             <ProductFilterSidebar
               setAllProductFilter={(filtered) => {
-                setAllProductFilter(filtered ?? []); // ✅ null fallback
-                setIsFilterActive((filtered ?? []).length > 0); // ✅ optional safety check
+                setAllProductFilter(filtered ?? []);
+                setIsFilterActive((filtered ?? []).length > 0);
               }}
               setIsSidebarOpen={setIsSidebarOpen}
             />
@@ -96,7 +102,7 @@ export function Product() {
 
           {/* Main Product Area */}
           <div className="flex flex-col w-full">
-            {/* short price */}
+            {/* Sort */}
             <div className="flex md:flex-row flex-col gap-4 items-center justify-between w-full px-2 py-2 space-x-4 sm:space-x-8 my-2">
               <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
@@ -175,13 +181,8 @@ export function Product() {
               ))}
             </div>
 
-            {!isFilterActive && (
-              <Pagination
-                page={page}
-                setPage={setPage}
-                totalPages={totalPages}
-              />
-            )}
+            {/* Pagination */}
+            <Pagination page={page} setPage={setPage} totalPages={totalPages} />
           </div>
         </div>
       </div>

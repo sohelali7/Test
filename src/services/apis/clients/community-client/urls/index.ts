@@ -498,3 +498,6 @@ export const getNotificationsUrl = () => "/notifications"; //Get
 export const markAsReadNotificationUrl = () => "/notifications/read-all"; //mark as read notification
 
 export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//delete notification url
+
+export const fetchProductFilterListingUrl = (value: string) =>
+  `/products/productFilter?category=${value}`;

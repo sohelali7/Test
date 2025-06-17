@@ -266,6 +266,7 @@ import {
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
   getNotificationsUrl,
+  fetchProductFilterListingUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2210,6 +2211,22 @@ change password for user
 
     return response?.data.data
   }
+
+  
+  public fetchProductFilterListing = async (value:string) => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductFilterListingUrl(value),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
 }
 /**
  * This creates a new instance of the class. is th base Axios API client Class
