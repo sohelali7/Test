@@ -16,6 +16,7 @@ import { PriceRangeSidebar } from "../price-range-sidebar";
 interface IProductFilterSidebarProps {
   setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAllProductFilter: React.Dispatch<React.SetStateAction<IProductFilter[]>>;
+  defaultCategory: string;
 }
 
 // Tag interface for handling tag selection
@@ -27,6 +28,7 @@ interface ITag {
 export function ProductFilterSidebar({
   setIsSidebarOpen,
   setAllProductFilter,
+  defaultCategory,
 }: IProductFilterSidebarProps) {
   // Stores query string built from selected filters
   const [filterProducts, setFilterProducts] = useState("");
@@ -34,7 +36,9 @@ export function ProductFilterSidebar({
   // Stores selected values for category, rating, etc.
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string>
-  >({});
+  >({
+    category: defaultCategory,
+  });
 
   // Stores selected tag IDs for styling and tracking
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -54,6 +58,12 @@ export function ProductFilterSidebar({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allProductFilter]);
 
+  useEffect(() => {
+    if (defaultCategory) {
+      handleSearch({ ...selectedOptions, category: defaultCategory });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultCategory]);
   // Builds query string and triggers filter API
   const handleSearch = (filters: Record<string, string>) => {
     const extendedFilters = {
@@ -62,15 +72,18 @@ export function ProductFilterSidebar({
       maxPrice: String(maxPrice),
     };
 
-    // Convert filter object into query string format
+    // ✅ Check if min > max or invalid
+    if (Number(minPrice) > Number(maxPrice)) {
+      setAllProductFilter([]); // Don't show anything
+      return;
+    }
+
     const result = Object.entries(extendedFilters)
       .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
       .join("&");
 
-    // Set the query string for API
     setFilterProducts(result);
 
-    // Refetch API data with debounce
     setTimeout(() => {
       ProductFilterRefetch();
     }, 500);
@@ -138,6 +151,7 @@ export function ProductFilterSidebar({
                   type="radio"
                   value=""
                   name="list-radio"
+                  checked={selectedOptions["category"] === data.name}
                   onClick={() => handleSelect("category", data.name)}
                   className="w-4 h-4 2xl:w-[2vw] 2xl:h-[1.5vw] border-purple-600 focus:ring-purple-500"
                   style={{ accentColor: "#9333ea" }}

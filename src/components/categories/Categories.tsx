@@ -67,14 +67,16 @@ export function Categories() {
                     className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
                                shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
                   >
-                    {fetchedSingleSubCategoryData?.map((subcategory) => (
-                      <li
-                        key={subcategory.id}
-                        className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
-                      >
-                        {subcategory.name}
-                      </li>
-                    ))}
+                    {fetchedSingleSubCategoryData[0].subcategories.map(
+                      (subcategory) => (
+                        <li
+                          key={subcategory?.id}
+                          className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"
+                        >
+                          {subcategory.name}
+                        </li>
+                      )
+                    )}
                   </ul>
                 )}
               </div>

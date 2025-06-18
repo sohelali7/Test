@@ -18,22 +18,21 @@ export function FreshPicks() {
   const router = useRouter();
   // Fetch fresh picks data using a query hook
   const { isError, isLoading, data } = useFreshPicksQuery();
-
+  console.log("Fetch fresh picks data", data);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
- 
 
   // Destructure properties from the highlighted SingleFreshPics
-  const { sale, discount, image } = SingleFreshPics;
+  const { sale, image } = SingleFreshPics;
 
   const handleMoreProduct = () => {
     router.push(`/product`);
     // router.push(`/product${data}`);
   };
 
-   if (!shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }  
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading data...</p>;
+  }
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
@@ -49,13 +48,13 @@ export function FreshPicks() {
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 mb-6">
           {/* Featured Product */}
           <div className="bg-purple-50 relative border text-center flex flex-col items-center w-full xl:w-[280px] 2xl:w-[20vw] 2xl:h-[24vw] xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] ">
-            <div className="absolute top-2 inset-0 flex flex-col items-center justify-start">
-              <p className="font-semibold text-[1rem] 2xl:text-[1.2vw]">
+            <div className="absolute top-2 inset-0 flex flex-col items-center gap-[2rem] 2xl:gap-[2vw] justify-start">
+              <p className="font-semibold text-[1rem] 2xl:text-[1.2vw]  ">
                 {sale}
               </p>
-              <h1 className="text-teal-500 font-bold my-2 text-[32px]">
+              {/* <h1 className="text-teal-500 font-bold my-2 text-[32px]">
                 {discount}
-              </h1>
+              </h1> */}
               <Button
                 customeclass=""
                 variant="teal"

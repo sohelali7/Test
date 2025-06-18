@@ -11,11 +11,12 @@ export function Electronics() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   const handleMoreProduct = () => {
-    router.push("/product");
+    const id = "Electronics";
+    router.push(`/product?category=${id}`);
   };
 
   if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading Product...</div>;
+    return <div className="text-center py-4">Loading data...</div>;
   }
 
   return (
@@ -43,10 +44,8 @@ export function Electronics() {
             <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold pr-4">
               {data[0].name}
             </h2>
-            <a
-              className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]"
-            >
-              {data[0].category?.name || "N/A"} →
+            <a className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
+              →
             </a>
           </div>
         </div>
@@ -70,12 +69,14 @@ export function Electronics() {
               </div>
               <div className="p-2 flex text-start md:text-left">
                 <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold text-nowrap pr-4">
-                  {product.name}
+                  <span>
+                    {product?.name?.length > 18
+                      ? `${product.name.substring(0, 18)}...`
+                      : product.name}
+                  </span>
                 </h2>
-                <a
-                  className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]"
-                >
-                  {product.category?.name || "N/A"} →
+                <a className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
+                  →
                 </a>
               </div>
             </div>

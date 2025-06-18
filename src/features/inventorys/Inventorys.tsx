@@ -60,8 +60,11 @@ export function Inventorys({
   const { data: fetchedSingleSubCategoryData } = useSingleSubCategoryQuery(
     selectedCategoryId || ""
   );
+
   const subCategoryOptions =
-    fetchedSingleSubCategoryData?.map((item) => item.name) || [];
+    fetchedSingleSubCategoryData?.[0]?.subcategories?.map(
+      (item) => item.name
+    ) || [];
 
   /**
    * Handle successful inventory creation.

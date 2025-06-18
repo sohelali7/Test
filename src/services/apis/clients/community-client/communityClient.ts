@@ -92,7 +92,7 @@ import {
   IServiceDetailsResponse,
   IPostAddVendorUserResponsePayload,
   IAddVendorUserResponseData,
-  IUpdateBookingStatusPayload,
+  // IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
   IDeleteVendorListResponse,
   IAddVendorCustomerListResponse,
@@ -145,6 +145,8 @@ import {
   ICustomerRefundResponsePayload,
   TCustomerRefundResponseData,
   IMyRefundListResponse,
+  IUpdateBookingDeliveryStatusPayload,
+  IUpdateBookingStatusPayload,
 } from "./types";
 
 import {
@@ -264,6 +266,8 @@ import {
   updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
+  fetchProductFilterListingUrl,
+  updateBookingDeliveryStatusUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1607,13 +1611,9 @@ export class CommunityClient extends ApiClient {
     const response = await this.put<
       IUpdateBookingStatusResponseData,
       IUpdateBookingStatusPayload
-    >(
-      updateBookingStatusUrl(id), // `id` is correctly passed
-      payload,
-      {
-        requiresAuth: false,
-      }
-    );
+    >(updateBookingStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
 
     if (!response?.success) {
       throw response?.errorData;
@@ -2194,6 +2194,37 @@ change password for user
     }
 
     return response?.data?.data;
+  };
+  public fetchProductFilterListing = async (value: string) => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductFilterListingUrl(value),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+  public updateBookingDeliveryStatus = async (
+    id: string,
+    payload: IUpdateBookingDeliveryStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateBookingStatusResponseData,
+      IUpdateBookingDeliveryStatusPayload
+    >(updateBookingDeliveryStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
   };
 }
 /**
