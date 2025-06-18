@@ -73,7 +73,7 @@ export function Product() {
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
   };
-console.log(shouldRenderFallback)
+  console.log(shouldRenderFallback);
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
   // }

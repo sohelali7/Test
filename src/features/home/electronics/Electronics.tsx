@@ -16,7 +16,7 @@ export function Electronics() {
   };
 
   if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading Product...</div>;
+    return <div className="text-center py-4">Loading data...</div>;
   }
 
   return (

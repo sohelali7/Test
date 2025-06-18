@@ -46,7 +46,7 @@ export function Clothing() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading offers...</div>;
+    return <div className="text-center py-4">Loading data...</div>;
   }
 
   const handleAddToCart = (item: TClothingProduct) => {
