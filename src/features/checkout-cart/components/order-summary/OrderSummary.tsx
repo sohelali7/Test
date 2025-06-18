@@ -5,9 +5,14 @@ import { useState } from "react";
 import { RiShoppingBag3Fill } from "react-icons/ri";
 import Image from "next/image";
 import {
+  EDeliveryMethod,
+  EPaymentMethod,
   ICreateBillingResponseData,
+  ICreatePaymentPayload,
   useCartStore,
   useCheckoutCreateBillingMutation,
+  useCreatePaymentMutation,
+  ICreatePaymentResponseData,
 } from "@/services";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
@@ -80,6 +85,30 @@ export function OrderSummary({ info, address }: Props) {
     toast.error(error.message);
   };
 
+  const { onCreatePayment, isPending: isPaymentPending } =
+    useCreatePaymentMutation({
+      onSuccessCallback: async (data: ICreatePaymentResponseData) => {
+        if (data.sessionId && data.url) {
+          try {
+            // Redirect to Stripe Checkout using the provided URL
+            window.location.href = data.url;
+          } catch (err) {
+            console.error("Stripe error:", err);
+            toast.error("Failed to process payment");
+            router.push("/payment-failed");
+          }
+        } else {
+          toast.error("Invalid payment response");
+          router.push("/payment-failed");
+        }
+      },
+      onErrorCallback: (err) => {
+        console.error("Payment error:", err);
+        toast.error(err.message || "Stripe Payment Error");
+        router.push("/payment-failed");
+      },
+    });
+
   const { onCreateBilling, isPending } = useCheckoutCreateBillingMutation({
     onSuccessCallback: handleCreateSuccess,
     onErrorCallback: handleCreateError,
@@ -115,18 +144,29 @@ export function OrderSummary({ info, address }: Props) {
 
     if (paymentMethod === "COD") {
       onCreateBilling(payload);
+    } else if (paymentMethod === "STRIPE") {
+      const stripePayload: ICreatePaymentPayload = {
+        items: orderData.map((item) => ({
+          price: Math.round(Number(item.price)),
+          quantity: item.productQuantity || 1,
+          name: item.name || "Product",
+          description: item.description || "Product description",
+        })),
+        metadata: {
+          userId: address?.id || "",
+          paymentMethod: EPaymentMethod.STRIPE,
+          deliveryMethod:
+            EDeliveryMethod[
+              info?.deliveryMethod as keyof typeof EDeliveryMethod
+            ] || EDeliveryMethod.STANDARD,
+          message: info?.orderNote || "",
+          customerEmail: info?.email || "",
+        },
+        successUrl: `${window.location.origin}/payment-success`,
+        cancelUrl: `${window.location.origin}/checkout-cart`,
+      };
+      onCreatePayment(stripePayload);
     }
-    //   //  Initiate Stripe payment flow (pseudo-code below)
-    // else if (paymentMethod === "STRIPE") {
-    //   const paymentSuccess = await handleStripePayment(payload.totalAmount);
-
-    //     // Only send payload if Stripe payment is successful
-    //   if (paymentSuccess) {
-    //     onCreateBooking(payload);
-    //   } else {
-    //     console.error("Payment failed. Booking not created.");
-    //   }
-    // }
   };
   return (
     <div className="p-4 rounded-lg border border-gray-300">
@@ -223,7 +263,7 @@ export function OrderSummary({ info, address }: Props) {
         title="Check Out"
         onClick={() => handleSubmit()}
         widthClass="w-[100%] "
-        disabled={isPending}
+        disabled={isPending || isPaymentPending}
         leftIcon={
           <RiShoppingBag3Fill
             size={20}

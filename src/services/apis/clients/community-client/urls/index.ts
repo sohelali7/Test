@@ -501,3 +501,6 @@ export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//de
 
 export const fetchProductFilterListingUrl = (value: string) =>
   `/products/productFilter?category=${value}`;
+
+//create stripe payment url
+export const postCreatePaymentUrl = () => "/payment/create-checkout-session";

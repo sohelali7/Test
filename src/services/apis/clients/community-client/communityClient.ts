@@ -146,6 +146,8 @@ import {
   TCustomerRefundResponseData,
   IMyRefundListResponse,
   INotificationsResponse,
+  ICreatePaymentPayload,
+  ICreatePaymentResponseData,
 } from "./types";
 
 import {
@@ -267,6 +269,7 @@ import {
   fetchMyRefundListByIdUrl,
   getNotificationsUrl,
   fetchProductFilterListingUrl,
+  postCreatePaymentUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2226,6 +2229,22 @@ change password for user
     }
 
     return response?.data?.data;
+  };
+
+  // create stripe payment function
+    public postCreatePayment = async (payload: ICreatePaymentPayload) => {
+    const response = await this.post<
+      ICreatePaymentResponseData,
+      ICreatePaymentPayload
+    >(postCreatePaymentUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
   };
 }
 /**
