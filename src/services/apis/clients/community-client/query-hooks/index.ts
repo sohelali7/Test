@@ -129,3 +129,4 @@ export { useCreateOrderRefundMutation } from "./useCreateOrderRefundMutation";
 export { useCustomerRefundDetailsByIdQuery } from "./useCustomerRefundDetailsByIdQuery";
 
 export { useAdminUpdateRegistrationStatusMutation } from "./useAdminUpdateRegistrationStatusMutation";
+export { useProductFilterListingQuery } from "./useProductFilterListingQuery";

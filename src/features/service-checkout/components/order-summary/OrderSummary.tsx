@@ -87,7 +87,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       numberOfBathrooms: billing?.numberOfBathrooms ?? 0,
       frequency: billing?.frequency || "",
       note: billing?.note || "",
-      status: billing?.status || "PENDING",
+      status: billing?.status || "Pending",
       totalAmount: totalServicePrice || 0,
       subtotal: totalServicePrice || 0,
       paymentMethod: (paymentMethod as "COD" | "STRIPE") || "COD",

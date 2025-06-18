@@ -495,3 +495,5 @@ export const fetchMyRefundListByIdUrl = (id: string) => `/admin/${id}`;
 
 export const updateRegistrationStatusUrl = (id: string): string =>
   `/admin/update-user-status/${id}`;
+export const fetchProductFilterListingUrl = (value: string) =>
+  `/products/productFilter?category=${value}`;

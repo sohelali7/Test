@@ -7,6 +7,7 @@ import { SingleElectronic } from "@/constants";
 import { TClothingProduct, useAuthStore, useClothingQuery } from "@/services";
 import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 /**
  * Clothing Component
@@ -50,7 +51,7 @@ export function Clothing() {
 
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
@@ -83,7 +84,8 @@ export function Clothing() {
 
   //   //function for navigate more product page
   const handleMoreProduct = () => {
-    router.push("/product");
+    const id = "Clothing";
+    router.push(`/product?category=${id}`);
   };
 
   return (

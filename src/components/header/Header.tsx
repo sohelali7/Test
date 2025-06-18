@@ -14,6 +14,7 @@ import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
 import { useAuthStore, useCartStore } from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
+import { toast } from "react-toastify";
 
 export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -49,7 +50,7 @@ export function Header() {
 
   const handleNavigate = () => {
     if (items.length === 0) {
-      alert("Your cart is empty!");
+      toast.warning("Your cart is empty!");
       return;
     }
     router.push("/shopping-cart");

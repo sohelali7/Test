@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { productImageData } from "@/constants/product-details-hero";
 import { Icons } from "@/constants/product-details-hero";
@@ -94,12 +94,12 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
 
   const handleAddToCart = () => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
     } else {
       const cartItem: TCart = {
         id: product?.id as string,
-        vendorId: product?.vendorId?.id as string, // ✅ just string
+        vendorId: product?.vendorId?.id as string,
         created_at: product?.created_at as string,
         updated_at: product?.updated_at as string,
         name: product?.name as string,
@@ -118,13 +118,17 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         offer: (product?.offer as string) || "",
         popularTags: product?.popularTags || [],
       };
-      // console.log(cartItem);
 
       addItem(cartItem);
       router.push("/shopping-cart");
       toast.success("Item added to cart!");
     }
   };
+  useEffect(() => {
+    if (product?.gallery?.length) {
+      setSelectedImage(product.gallery[0]);
+    }
+  }, [product]);
 
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
@@ -136,14 +140,17 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
         {/* Main product image */}
         <div>
-          <Image
-            src={selectedImage}
-            alt={product?.name || ""}
-            width={500}
-            height={400}
-            className="w-full max-w-md object-contain h-[70vh]"
-          />
+          {selectedImage && (
+            <Image
+              src={selectedImage}
+              alt={product?.name || ""}
+              width={500}
+              height={400}
+              className="w-full max-w-md object-contain h-[70vh]"
+            />
+          )}
         </div>
+
         {/* Thumbnail images */}
         <div className="flex flex-row md:flex-col justify-center gap-2 mt-4">
           <div className="flex justify-center items-center">
@@ -152,6 +159,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
               className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
             />
           </div>
+
           {product?.gallery?.map((img, index) => (
             <div key={index} className="h-16 w-full 2xl:h-[4vw]">
               <Image
@@ -166,6 +174,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
               />
             </div>
           ))}
+
           <div className="flex justify-center items-center">
             <IoIosArrowDown
               color="gray"
