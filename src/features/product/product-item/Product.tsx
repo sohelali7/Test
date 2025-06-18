@@ -63,7 +63,7 @@ export function Product() {
     }
   }, [sortOption, filteredProducts]);
 
-  // ✅ Step 3: Paginate sorted data
+  //  Step 3: Paginate sorted data
   const paginatedProducts = useMemo(() => {
     return sortedProducts.slice((page - 1) * pageSize, page * pageSize);
   }, [sortedProducts, page]);
@@ -73,11 +73,10 @@ export function Product() {
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
   };
-
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
+console.log(shouldRenderFallback)
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />
@@ -92,6 +91,7 @@ export function Product() {
             } `}
           >
             <ProductFilterSidebar
+              defaultCategory={id ?? ""}
               setAllProductFilter={(filtered) => {
                 setAllProductFilter(filtered ?? []);
                 setIsFilterActive((filtered ?? []).length > 0);

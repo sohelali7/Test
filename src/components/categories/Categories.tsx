@@ -43,6 +43,11 @@ export function Categories() {
     }
   };
 
+  const subCategoryArray = Array.isArray(fetchedSingleSubCategoryData)
+    ? fetchedSingleSubCategoryData
+    : fetchedSingleSubCategoryData
+    ? [fetchedSingleSubCategoryData]
+    : [];
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
       <div className="relative whitespace-nowrap">
@@ -61,12 +66,12 @@ export function Categories() {
                 {/* Subcategory Dropdown */}
                 {openDropdownId === category.id &&
                   !shouldRenderFallback &&
-                  Array.isArray(fetchedSingleSubCategoryData) && (
+                  subCategoryArray.length > 0 && (
                     <ul
                       className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
-                 shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
+      shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
                     >
-                      {fetchedSingleSubCategoryData.map((subCategory) => (
+                      {subCategoryArray.map((subCategory) => (
                         <li
                           key={subCategory.id}
                           className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-nowrap"

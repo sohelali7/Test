@@ -3,8 +3,13 @@ import { UnionIcon } from "@/features/icons";
 import Image from "next/image";
 import React from "react";
 import { ImageRegistry } from "@/constants";
+import { useRouter } from "next/navigation";
 
 export function HeroSection() {
+  const router = useRouter();
+  const handleMoreProduct = () => {
+    router.push(`/product`);
+  };
   return (
     <div className="main-hero-section flex flex-col md:flex-row items-center justify-between lg:flex sm:row px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[5vw]">
       {/* Text Content Section */}
@@ -19,10 +24,16 @@ export function HeroSection() {
             SAVINGS!
           </span>
         </h1>
-        <p className="lg:text-[1.5rem] text-[1rem]  2xl:text-[2vw] text-white">
+        {/* <p className="lg:text-[1.5rem] text-[1rem]  2xl:text-[2vw] text-white">
           Get Up to 50% Off on Groceries Today!
-        </p>
-        <Button customeclass="" variant="purple" title="Buy Now" leftIcon={<UnionIcon customSize=""/>} />
+        </p> */}
+        <Button
+          customeclass=""
+          variant="purple"
+          title="Buy Now"
+          leftIcon={<UnionIcon customSize="" />}
+          onClick={handleMoreProduct}
+        />
       </div>
       {/* Image Content Section */}
       {/* <div className='w-full'> */}
