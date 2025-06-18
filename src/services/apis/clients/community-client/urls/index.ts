@@ -492,3 +492,6 @@ export const postCreateBillingUrl = () => "/orders/create-order";
 export const postCustomerRefundUrl = () => "/admin/refund-request";
 
 export const fetchMyRefundListByIdUrl = (id: string) => `/admin/${id}`;
+
+export const updateRegistrationStatusUrl = (id: string): string =>
+  `/admin/update-user-status/${id}`;

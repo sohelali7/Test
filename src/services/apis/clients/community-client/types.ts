@@ -3038,3 +3038,14 @@ export interface Order {
   orderNote: string | null;
   billingAddress: string; // define if needed
 }
+
+
+export type IUpdateRegistrationStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+
+export type IUpdateRegistrationStatusPayload = {
+  status: "active" | "inactive";
+};

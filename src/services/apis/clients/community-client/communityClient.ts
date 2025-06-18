@@ -145,6 +145,8 @@ import {
   ICustomerRefundResponsePayload,
   TCustomerRefundResponseData,
   IMyRefundListResponse,
+  IUpdateRegistrationStatusResponseData,
+  IUpdateRegistrationStatusPayload,
 } from "./types";
 
 import {
@@ -264,6 +266,7 @@ import {
   updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
+  updateRegistrationStatusUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2139,7 +2142,7 @@ change password for user
   public updateAssignOrderVendor = async (
     payload: IUpdateOrderVendorPayload
   ) => {
-    const response = await this.put<
+    const response = await this.patch<
       IUpdateOrderVendorResponse,
       IUpdateOrderVendorPayload
     >(updateAssignOrderVendorUrl(), payload, {
@@ -2195,6 +2198,28 @@ change password for user
     }
 
     return response?.data?.data;
+  };
+
+  public updateRegistrationStatus = async (
+    id: string,
+    payload: IUpdateRegistrationStatusPayload
+  ) => {
+    const response = await this.patch<
+      IUpdateRegistrationStatusResponseData,
+      IUpdateRegistrationStatusPayload
+    >(
+      updateRegistrationStatusUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
   };
 }
 /**

@@ -1,9 +1,10 @@
 "use client";
 
 import { Table } from "@/components";
-import { useAdminNewRegistrationsQuery } from "@/services";
+import { useAdminNewRegistrationsQuery, useAdminUpdateRegistrationStatusMutation } from "@/services";
 import { RxCross2 } from "react-icons/rx";
 import { WhiteSuccessIcon } from "@/features/icons";
+import { toast } from "react-toastify";
 
 // DashboardCount component: Displays a table of recent vendor orders
 export function Registrations() {
@@ -12,6 +13,7 @@ export function Registrations() {
     isError,
     isLoading,
     data: orderData,
+    RefetchRecentOrder,
   } = useAdminNewRegistrationsQuery();
 
   // Fallback to an empty array if no data is available
@@ -20,6 +22,19 @@ export function Registrations() {
   // Check if data is missing, still loading, or failed to fetch
   const hasNoData = !productData.length;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+
+
+  const { onUpdateRegistrationStatus,isPending } =
+    useAdminUpdateRegistrationStatusMutation({
+      onSuccessCallback: (response) => {
+        // Show toast with response message
+        toast.success(response?.message);
+        RefetchRecentOrder(); // Refresh table data after status update
+      },
+      onErrorCallback: (err) => {
+        toast.error(err?.message);
+      },
+    });
 
   // Show a fallback loading or error message
   if (shouldRenderFallback) {
@@ -60,12 +75,30 @@ export function Registrations() {
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
-                    <div className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center">
+                    <button
+                      disabled={isPending}
+                      onClick={() =>
+                        onUpdateRegistrationStatus({
+                          id: item.id,
+                          payload: { status: "inactive" },
+                        })
+                      }
+                      className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                    >
                       <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
-                    </div>
-                    <div className="cursor-pointer bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center">
+                    </button>
+                    <button
+                      disabled={isPending}
+                      onClick={() =>
+                        onUpdateRegistrationStatus({
+                          id: item.id,
+                          payload: { status: "active" },
+                        })
+                      }
+                      className="bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                    >
                       <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
-                    </div>
+                    </button>
                   </div>
                 );
               default:
