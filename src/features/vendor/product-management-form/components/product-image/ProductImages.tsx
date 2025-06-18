@@ -157,7 +157,7 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
                 alt="Selected Product"
                 width={150}
                 height={150}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain 2xl:text-[1vw] text-[1rem] "
               />
             </div>
           </div>

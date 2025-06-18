@@ -67,9 +67,15 @@ export function TableFilterButton({
             onChange={(e) => filterStatus(e.target.value)}
             className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
           >
-            <option value="">Filter</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
+            <option className="text-[1vw] 2xl:text-[0.8vw]" value="">
+              Filter
+            </option>
+            <option className="text-[1vw] 2xl:text-[0.8vw]" value="active">
+              Active
+            </option>
+            <option className="text-[1vw] 2xl:text-[0.8vw]" value="inactive">
+              Inactive
+            </option>
           </select>
 
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
