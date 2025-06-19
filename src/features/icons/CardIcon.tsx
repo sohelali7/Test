@@ -27,8 +27,8 @@ export function CardIcon({
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+       fillRule="evenodd"
+      clipRule="evenodd"
         d="M2.39961 0.599609H27.5996C28.5939 0.599609 29.3996 1.40527 29.3996 2.39961V19.1996C29.3996 20.1939 28.5939 20.9996 27.5996 20.9996H2.39961C1.40527 20.9996 0.599609 20.1939 0.599609 19.1996V2.39961C0.599609 1.40527 1.40527 0.599609 2.39961 0.599609Z"
         fill="#2E86DE"
       />

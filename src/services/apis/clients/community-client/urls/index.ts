@@ -504,3 +504,4 @@ export const fetchProductFilterListingUrl = (value: string) =>
 
 //create stripe payment url
 export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
+export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;

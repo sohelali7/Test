@@ -9,6 +9,7 @@ import {
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 export function NewArrivals() {
   const router = useRouter();
@@ -31,12 +32,12 @@ export function NewArrivals() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading offers...</div>;
+    return <div className="text-center py-4">Loading data...</div>;
   }
 
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);

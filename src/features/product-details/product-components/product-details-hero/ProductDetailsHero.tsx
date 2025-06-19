@@ -93,12 +93,12 @@ export function ProductDetailsHero() {
 
   const handleAddToCart = () => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
     } else {
       const cartItem: TCart = {
         id: product?.id as string,
-        vendorId: product?.vendorId?.id as string, // ✅ just string
+        vendorId: product?.vendorId?.id as string,
         created_at: product?.created_at as string,
         updated_at: product?.updated_at as string,
         name: product?.name as string,
