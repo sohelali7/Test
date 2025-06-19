@@ -6,7 +6,7 @@ import {
   useUpdateOrderVendorMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 interface DropdownModalContentProps {
@@ -59,11 +59,14 @@ export function DropdownModalContent({
     onUpdateOrdervendor(payload); // Send payload with ID
   };
 
-  const selectedVendor = data?.find(
-    (vendor: TAdminVendorListResponseData) => vendor.name === selectedStaff
-  );
-  setSelectedStaffId(selectedVendor?.id || null); // Save ID separately
-  
+  // Move this logic into a useEffect
+  useEffect(() => {
+    const selectedVendor = data?.find(
+      (vendor: TAdminVendorListResponseData) => vendor.name === selectedStaff
+    );
+    setSelectedStaffId(selectedVendor?.id || null);
+  }, [selectedStaff, data]); // ✅ Re-run only when selectedStaff or data changes
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }

@@ -9,6 +9,7 @@ import {
   useAdminVendorListQuery,
   useGetVendorListQuery,
 } from "@/services";
+import { ChevronDownIcon } from "lucide-react";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -126,14 +127,18 @@ export const ManageUsers = () => {
             { label: "Manage User" },
           ]}
         />
-        <div className="flex flex-wrap gap-2">
-          <div className="relative w-48">
+        <div className="flex flex-wrap justify-center gap-2">
+          <div className="relative w-48 2xl:w-[12vw]">
             {isLoading ? (
-              <div className="text-sm text-gray-500">Loading vendors...</div>
+              <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
+                Loading vendors...
+              </div>
             ) : isError ? (
-              <div className="text-sm text-red-500">Failed to load vendors</div>
+              <div className="text-[1rem] 2xl:text-[1vw] text-red-500">
+                Failed to load vendors
+              </div>
             ) : (
-              <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <select className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
                 <option value="">Select Vendor</option>
                 {vendorList?.map((vendor) => (
                   <option key={vendor.id} value={vendor.id}>
@@ -142,6 +147,8 @@ export const ManageUsers = () => {
                 ))}
               </select>
             )}
+            {/* Custom dropdown icon */}
+            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
           </div>
 
           <Button

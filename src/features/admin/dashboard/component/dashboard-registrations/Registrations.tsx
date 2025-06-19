@@ -1,9 +1,10 @@
 "use client";
 
 import { Table } from "@/components";
-import { useAdminNewRegistrationsQuery } from "@/services";
+import { useAdminNewRegistrationsQuery, useAdminUpdateRegistrationStatusMutation } from "@/services";
 import { RxCross2 } from "react-icons/rx";
 import { WhiteSuccessIcon } from "@/features/icons";
+import { toast } from "react-toastify";
 
 // DashboardCount component: Displays a table of recent vendor orders
 export function Registrations() {
@@ -12,6 +13,7 @@ export function Registrations() {
     isError,
     isLoading,
     data: orderData,
+    RefetchRecentOrder,
   } = useAdminNewRegistrationsQuery();
 
   // Fallback to an empty array if no data is available
@@ -21,13 +23,26 @@ export function Registrations() {
   const hasNoData = !productData.length;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
+
+  const { onUpdateRegistrationStatus,isPending } =
+    useAdminUpdateRegistrationStatusMutation({
+      onSuccessCallback: (response) => {
+        // Show toast with response message
+        toast.success(response?.message);
+        RefetchRecentOrder(); // Refresh table data after status update
+      },
+      onErrorCallback: (err) => {
+        toast.error(err?.message);
+      },
+    });
+
   // Show a fallback loading or error message
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[19vw] overflow-hidden md:w-[43rem] lg:w-[21.2rem] xl:w-[42.5rem] 2xl:w-[60.2vw]">
+    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[25vw] overflow-hidden md:w-[43rem] lg:w-[21.2rem] xl:w-[42.5rem] 2xl:w-[55.5vw]">
       {/* Header section */}
       <div className="flex md:flex-row flex-col justify-between md:items-center">
         <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
@@ -36,7 +51,7 @@ export function Registrations() {
       </div>
 
       {/* Scrollable Table */}
-      <div className="h-[20rem] overflow-y-auto pr-2 scroll-smooth">
+      <div className="h-[20rem] 2xl:h-[19vw] overflow-y-auto pr-2 scroll-smooth">
         <Table
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",
@@ -60,12 +75,30 @@ export function Registrations() {
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
-                    <div className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center">
+                    <button
+                      disabled={isPending}
+                      onClick={() =>
+                        onUpdateRegistrationStatus({
+                          id: item.id,
+                          payload: { status: "inactive" },
+                        })
+                      }
+                      className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                    >
                       <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
-                    </div>
-                    <div className="cursor-pointer bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center">
+                    </button>
+                    <button
+                      disabled={isPending}
+                      onClick={() =>
+                        onUpdateRegistrationStatus({
+                          id: item.id,
+                          payload: { status: "active" },
+                        })
+                      }
+                      className="bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                    >
                       <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
-                    </div>
+                    </button>
                   </div>
                 );
               default:

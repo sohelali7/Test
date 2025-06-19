@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"; // Importing hooks for state manageme
 import { Table, TableFilterButton, VendorTablePagination } from "@/components"; // Importing custom table components
 // import { productData } from "@/constants"; // (Commented out) Possible mock data
 import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
-import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
+// import { FiEdit } from "react-icons/fi";
 import { useVendorGetRecentOrderQuery } from "@/services"; // Importing API hook for fetching recent orders
 import { formatDateTime } from "@/utils"; // Importing utility function to format dates
 
@@ -176,7 +176,7 @@ export const RecentOrdersList = () => {
                   {/* View Order Button */}
                   <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                   {/* Edit Order Button */}
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  {/* <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" /> */}
                 </div>
               );
             default:

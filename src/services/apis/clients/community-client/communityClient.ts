@@ -145,6 +145,8 @@ import {
   ICustomerRefundResponsePayload,
   TCustomerRefundResponseData,
   IMyRefundListResponse,
+  IUpdateRegistrationStatusResponseData,
+  IUpdateRegistrationStatusPayload,
   IUpdateBookingDeliveryStatusPayload,
   IUpdateBookingStatusPayload,
 } from "./types";
@@ -266,6 +268,7 @@ import {
   updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
+  updateRegistrationStatusUrl,
   fetchProductFilterListingUrl,
   updateBookingDeliveryStatusUrl,
 } from "./urls";
@@ -1726,6 +1729,7 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data;
   };
+
   public postAddVendorUser = async (
     payload:
       | IPostAddVendorUserResponsePayload
@@ -2138,7 +2142,7 @@ change password for user
   public updateAssignOrderVendor = async (
     payload: IUpdateOrderVendorPayload
   ) => {
-    const response = await this.put<
+    const response = await this.patch<
       IUpdateOrderVendorResponse,
       IUpdateOrderVendorPayload
     >(updateAssignOrderVendorUrl(), payload, {
@@ -2219,6 +2223,28 @@ change password for user
     >(updateBookingDeliveryStatusUrl(id), payload, {
       requiresAuth: false,
     });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public updateRegistrationStatus = async (
+    id: string,
+    payload: IUpdateRegistrationStatusPayload
+  ) => {
+    const response = await this.patch<
+      IUpdateRegistrationStatusResponseData,
+      IUpdateRegistrationStatusPayload
+    >(
+      updateRegistrationStatusUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
+      }
+    );
 
     if (!response?.success) {
       throw response?.errorData;

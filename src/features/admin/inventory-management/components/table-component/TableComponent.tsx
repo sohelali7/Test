@@ -42,7 +42,7 @@ export function TableComponent({
       onErrorCallback: handleDeleteErrorCallback,
     });
   const handleUpdateForm = (id: string) => {
-    route.push(`/vendor/add-inventory/${id}`);
+    route.push(`/admin/add-inventory/${id}`);
   };
 
   return (
