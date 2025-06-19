@@ -73,7 +73,10 @@ export function Product() {
   const handleProduct = (id: string) => {
     route.push(`/product/${id}`);
   };
-  console.log(shouldRenderFallback);
+
+
+
+console.log(shouldRenderFallback)
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
   // }
@@ -138,6 +141,9 @@ export function Product() {
             </div>
 
             {/* Product Grid */}
+            {shouldRenderFallback ? (
+                <p className="text-center py-10">Loading or no data available...</p>
+              ) : (
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
               {paginatedProducts.map((product) => (
                 <div
@@ -180,6 +186,7 @@ export function Product() {
                 </div>
               ))}
             </div>
+              )}
 
             {/* Pagination */}
             <Pagination page={page} setPage={setPage} totalPages={totalPages} />

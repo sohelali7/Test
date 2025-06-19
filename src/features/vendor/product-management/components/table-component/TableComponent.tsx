@@ -55,7 +55,7 @@ export function TableComponent({
       onErrorCallback: handleDeleteErrorCallback,
     });
   const handleUpdateForm = (id: string) => {
-    router.push(`/admin/add-product/${id}`);
+    router.push(`/vendor/add-product/${id}`);
   };
 
   return (

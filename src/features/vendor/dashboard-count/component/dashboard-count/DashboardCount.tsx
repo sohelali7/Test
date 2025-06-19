@@ -191,13 +191,13 @@ export function DashboardCount() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-[2rem] pt-[1rem] 2xl:pt-[1vw]">
+              <div className="flex flex-col gap-[1rem] pt-[1rem] 2xl:pt-[1vw]">
                 <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
                   <IconRegistry.DashboardCallIcon customSize="w-[1.4rem] 2xl:w-[1.4vw]" />{" "}
                   {productData[0]?.customerPhone}
                 </p>
                 <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-                  <IconRegistry.DashboardLocationIcon customSize="xl:w-[3rem] w-[2rem] 2xl:w-[3vw]" />{" "}
+                  <IconRegistry.DashboardLocationIcon customSize="w-[1.4rem] 2xl:w-[1.4vw]" />{" "}
                   {productData[0]?.customerAddress}
                 </p>
               </div>

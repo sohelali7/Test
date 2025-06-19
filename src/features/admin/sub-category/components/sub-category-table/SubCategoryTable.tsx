@@ -82,13 +82,13 @@ export function SubCategoryTable({
             return (
               <div className="flex justify-around items-center gap-2">
                 <button onClick={() => handleUpdateForm(item)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem]" />
+                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] 2xl:w-[1.7vw] h-[1.5rem] 2xl:h-[1.7vw]" />
                 </button>
               </div>
             );

@@ -131,6 +131,7 @@ export { useCustomerRefundDetailsByIdQuery } from "./useCustomerRefundDetailsByI
 //notification get hook
 export { useNotificationsQuery } from "./useNotificationsQuery";
 
+export { useAdminUpdateRegistrationStatusMutation } from "./useAdminUpdateRegistrationStatusMutation";
 export { useProductFilterListingQuery } from "./useProductFilterListingQuery";
 
 //create payment hook
