@@ -276,6 +276,7 @@ import {
   fetchProductFilterListingUrl,
   postCreatePaymentUrl,
   updateBookingDeliveryStatusUrl,
+  markAsReadNotificationUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2287,6 +2288,21 @@ change password for user
       throw response?.errorData;
     }
 
+    return response?.data;
+  };
+
+  /**
+   * Marks all notifications as read.
+   * @returns {Promise<any>} A promise that resolves when notifications are marked as read.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+  public updateMarkAsReadNotification = async () => {
+    const response = await this.patch<any, void>(markAsReadNotificationUrl(), undefined, {
+      requiresAuth: false,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
     return response?.data;
   };
 }

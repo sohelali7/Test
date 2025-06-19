@@ -138,3 +138,5 @@ export { useProductFilterListingQuery } from "./useProductFilterListingQuery";
 export { useCreatePaymentMutation } from "./useCreatePaymentMutation";
 
 export { useUpdateBookingDeliveryStatusMutation } from "./useUpdateBookingDeliveryStatusMutation";
+
+export { useMarkAsReadNotificationMutation } from "./useMarkAsReadNotificationMutation";
