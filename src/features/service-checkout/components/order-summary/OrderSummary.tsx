@@ -127,9 +127,11 @@ export function OrderSummary({ data, products, address, billing }: Props) {
     if (paymentMethod === "COD") {
       onCreateBooking(payload);
     } else if (paymentMethod === "STRIPE") {
+      // Save booking payload for after payment
+      sessionStorage.setItem('pendingBooking', JSON.stringify(payload));
       const stripePayload: ICreatePaymentPayload = {
         items: matchedPackage.map((item) => ({
-          price: Math.round(Number(item.price)),
+          price: Number(item.price),
           quantity: 1,
           name: item.name || "Service Package",
           description: item.description || "Service package description",

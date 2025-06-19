@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useCheckoutCreateBillingMutation, useCartStore } from "@/services";
+import { useCheckoutCreateBillingMutation, useCartStore, useCreateAddBookingMutation } from "@/services";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 
@@ -27,33 +27,42 @@ export function PaymentSuccess() {
     },
   });
 
+  const { onCreateBooking } = useCreateAddBookingMutation({
+    onSuccessCallback: (data) => {
+      toast.success(data.message);
+      sessionStorage.removeItem('pendingBooking');
+      clearCart();
+      router.push("/thankyou");
+    },
+    onErrorCallback: (error: IApiError) => {
+      toast.error(error.message);
+      sessionStorage.removeItem('pendingBooking');
+      router.push("/payment-failed");
+    },
+  });
+
   useEffect(() => {
     const processPaymentSuccess = async () => {
-      try {
-        // Get the pending order from sessionStorage
-        const pendingOrderStr = sessionStorage.getItem('pendingOrder');
-        
-        if (!pendingOrderStr) {
-          toast.error("No pending order found");
-          router.push("/checkout-cart");
-          return;
-        }
-
+      // 1. Try product order first
+      const pendingOrderStr = sessionStorage.getItem('pendingOrder');
+      if (pendingOrderStr) {
         const pendingOrder = JSON.parse(pendingOrderStr);
-        
-        // Create the order
         onCreateBilling(pendingOrder);
-        
-      } catch (error) {
-        console.error("Error processing payment success:", error);
-        toast.error("Failed to process payment success");
-        sessionStorage.removeItem('pendingOrder');
-        router.push("/payment-failed");
+        return;
       }
+      // 2. Try service booking
+      const pendingBookingStr = sessionStorage.getItem('pendingBooking');
+      if (pendingBookingStr) {
+        const pendingBooking = JSON.parse(pendingBookingStr);
+        onCreateBooking(pendingBooking);
+        return;
+      }
+      // 3. If neither found
+      toast.error("No pending order or booking found");
+      router.push("/checkout-cart");
     };
-
     processPaymentSuccess();
-  }, [onCreateBilling, router]);
+  }, [onCreateBilling, onCreateBooking, router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -78,9 +87,11 @@ export function PaymentSuccess() {
         <h2 className="text-lg font-medium text-gray-900 mb-2">
           Payment Successful!
         </h2>
+    
         <p className="text-sm text-gray-600 mb-4">
-          Your payment has been processed successfully. We're now creating your order...
-        </p>
+  Your payment has been processed successfully. We&apos;re now creating your order...
+</p>
+
         <div className="flex justify-center">
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
         </div>
