@@ -90,6 +90,37 @@ export function OrderSummary({ info, address }: Props) {
       onSuccessCallback: async (data: ICreatePaymentResponseData) => {
         if (data.sessionId && data.url) {
           try {
+            // Create the order payload for after successful payment
+            const orderPayload = {
+              customerId: address?.id?.toString() || "",
+              paymentMethod: "STRIPE" as "COD" | "STRIPE",
+              deliveryMethod: info?.deliveryMethod || "STANDARD",
+              orderNote: info?.orderNote || "",
+              billingAddress: {
+                firstName: info?.firstName || "",
+                lastName: info?.lastName || "",
+                email: info?.email || "",
+                phone: info?.phoneNumber?.toString() || "",
+                addressLine1: info?.streetAddress || "",
+                addressLine2: info?.shipToDifferentAddress || "",
+                country: info?.country || "",
+                state: info?.state || "",
+                postalCode: info?.zipCode?.toString() || "",
+              },
+              orderItems: orderData.map((item) => ({
+                quantity: item.quantity || 1,
+                price: Math.round(Number(item.price)),
+                productId: item.id,
+                vendorId:
+                  typeof item.vendorId === "string"
+                    ? item.vendorId
+                    : item.vendorId?.id || "",
+              })),
+            };
+
+            // Store order payload in sessionStorage to use after payment success
+            sessionStorage.setItem('pendingOrder', JSON.stringify(orderPayload));
+            
             // Redirect to Stripe Checkout using the provided URL
             window.location.href = data.url;
           } catch (err) {

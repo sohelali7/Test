@@ -90,7 +90,7 @@ export function SignIn() {
       refresh_token: data?.data.refresh_token || "",
     });
     setUserRole(data?.data?.user?.role); // Store user role for redirection
-    toast.success("Login successful !", {
+    toast.success("Logged in successfully", {
       position: "top-right",
     });
     setRefresh(!refresh); // Retrigger useEffect
@@ -118,7 +118,7 @@ export function SignIn() {
   // Redirect based on user role after login
   useEffect(() => {
     if (userRole === "user") {
-      router.push("/customer/dashboard");
+      router.push("/customer/account");
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {
