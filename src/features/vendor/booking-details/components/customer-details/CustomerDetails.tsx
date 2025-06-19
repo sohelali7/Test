@@ -5,7 +5,6 @@ import {
   TAdminGetBookingDetailsResponseData,
   useUpdateBookingStatusMutation,
 } from "@/services";
-import { BiChevronDown } from "react-icons/bi";
 import { toast } from "react-toastify";
 
 //interface for booking prop data
@@ -47,7 +46,7 @@ export const CustomerDetails = ({
           {/* Status Dropdown */}
           <div className="flex items-center bg-white  px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] rounded-lg shadow-sm">
             <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw]  font-medium">
-              Status :
+              Change Status :
             </span>
             <span
               className={`font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2 ${
@@ -62,7 +61,6 @@ export const CustomerDetails = ({
             >
               {data?.status}
             </span>
-            <BiChevronDown className="xl:text-[1.5rem] text-[1.3rem] 2xl:text-[1.3vw] text-gray-400" />
           </div>
 
           {/* Download Invoice Button */}

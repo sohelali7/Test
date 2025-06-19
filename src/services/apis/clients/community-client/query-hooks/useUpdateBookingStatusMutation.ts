@@ -1,8 +1,11 @@
-import { IUpdateBookingStatusPayload, IUpdateBookingStatusResponseData, useMutation } from "@/services";
+import {
+  IUpdateBookingStatusPayload,
+  IUpdateBookingStatusResponseData,
+  useMutation,
+} from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
-
 
 /**
  * This is to track the Account Create mutation keys in react query cache.
@@ -14,7 +17,6 @@ interface IUpdateBookingStatusOptions {
   onErrorCallback?: (err: IApiError) => void;
 }
 
-
 export const useUpdateBookingStatusMutation = ({
   onSuccessCallback,
   onErrorCallback,
@@ -23,9 +25,14 @@ export const useUpdateBookingStatusMutation = ({
     mutationKey: [MUT_UPDATE_BOOKING_STATUS],
     networkMode: "always", // Even make calls when offline
     retry: false, // For Request, do not retry failed requests.
-    mutationFn: ({ id, payload }: { id: string; payload: IUpdateBookingStatusPayload }) =>
-        COMMUNITY_CLIENT.updateBookingStatus(id, payload), // Fix: Explicitly pass `id` and `payload`
-      onSuccess: (response) => {
+    mutationFn: ({
+      id,
+      payload,
+    }: {
+      id: string;
+      payload: IUpdateBookingStatusPayload;
+    }) => COMMUNITY_CLIENT.updateBookingStatus(id, payload), // Fix: Explicitly pass `id` and `payload`
+    onSuccess: (response) => {
       onSuccessCallback(response);
     },
     onError: (err: IApiError) => {

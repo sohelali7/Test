@@ -38,7 +38,15 @@ export function Header() {
 
   const handleNavigateHome = () => router.push("/");
 
-  const handleWishlistClick = () => router.push("/wishlist");
+  const handleWishlistClick = () => {
+    if (activeSession?.user?.role === "user") {
+      toast.warning("Please log in.");
+      router.push("/wishlist");
+    } else {
+      removeSession();
+      router.push("/sign-in");
+    }
+  };
 
   const handleUserClick = () => {
     if (activeSession?.user?.role === "user") {

@@ -130,3 +130,4 @@ export { useCustomerRefundDetailsByIdQuery } from "./useCustomerRefundDetailsByI
 
 export { useAdminUpdateRegistrationStatusMutation } from "./useAdminUpdateRegistrationStatusMutation";
 export { useProductFilterListingQuery } from "./useProductFilterListingQuery";
+export { useUpdateBookingDeliveryStatusMutation } from "./useUpdateBookingDeliveryStatusMutation";

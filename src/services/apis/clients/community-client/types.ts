@@ -52,19 +52,28 @@ export interface ISubCategoryResponse {
   data: TSubCategory[];
 }
 
-export type TSingleSubCategory = {
-  categoryId: string;
+export interface ISubCategory {
   id: string;
+  created_at: string;
+  updated_at: string;
   name: string;
-  length: number;
-};
+}
+
+export interface ICategory {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  subcategories: ISubCategory[];
+}
+
 /**
- * This API response of all the category on the platform
+ * This API response of all the subcategories on the platform
  */
 export interface ISingleSubCategoryResponse {
   status: boolean;
   message: string;
-  data: TSingleSubCategory[];
+  data: ICategory[];
 }
 
 export interface ICreateProductPayload {
@@ -2178,12 +2187,27 @@ export type IUpdateBookingStatusPayload = {
   status: "Accepted" | "Rejected";
 };
 
-//interface for update booking status api response
 export type IUpdateBookingStatusResponseData = {
   status: string;
   message: string;
   data: [];
 };
+export type IUpdateBookingDeliveryStatusPayload = {
+  status: "PENDING" | "ON_THE_WAY" | "COMPLETED" | "CANCELLED";
+  // PENDING = "PENDING",
+  // ON_THE_WAY = "ON_THE_WAY",
+  // COMPLETED = "COMPLETED",
+  // CANCELLED = "CANCELLED",
+};
+
+//interface for update booking status api response
+export type IUpdateBookingDeliveryStatusResponseData = {
+  status: string;
+  message: string;
+  data: IUpdateBookingDeliveryStatusPayload;
+};
+
+//interface for update booking status api response
 
 export interface IAddService {
   id: string;
