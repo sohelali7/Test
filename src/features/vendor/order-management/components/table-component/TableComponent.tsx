@@ -9,11 +9,14 @@ import { useRouter } from "next/navigation";
 // Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: TVendorOrderListResponseData[];
-  shouldRenderFallback: boolean
+  shouldRenderFallback: boolean;
   // VendorInventoryRefetch: () => void;
 }
 
-export function TableComponent({ paginatedProducts, shouldRenderFallback }: TableProps) {
+export function TableComponent({
+  paginatedProducts,
+  shouldRenderFallback,
+}: TableProps) {
   const router = useRouter();
 
   const handleNavigate = (id: string) => {
@@ -45,7 +48,7 @@ export function TableComponent({ paginatedProducts, shouldRenderFallback }: Tabl
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-       if (shouldRenderFallback) {
+        if (shouldRenderFallback) {
           return (
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
@@ -65,16 +68,18 @@ export function TableComponent({ paginatedProducts, shouldRenderFallback }: Tabl
             return (
               <span
                 className={
-                  item.deliveryMethod === "Delivered"
+                  item.orderStatus === "PENDING"
+                    ? "text-lightOrange"
+                    : item.orderStatus === "PROCESSING"
+                    ? "text-limeGreen"
+                    : item.orderStatus === "ON_THE_WAY"
+                    ? "text-blue-500"
+                    : item.orderStatus === "COMPLETED"
                     ? "text-green-500"
-                    : item.deliveryMethod === "Cancelled"
-                    ? "text-red-500"
-                    : item.deliveryMethod === "Pending"
-                    ? "text-yellow-500"
-                    : "text-blue-500" // New status color
+                    : "text-gray-500"
                 }
               >
-                {item.deliveryMethod}
+                {item.orderStatus}
               </span>
             );
           case "Total":

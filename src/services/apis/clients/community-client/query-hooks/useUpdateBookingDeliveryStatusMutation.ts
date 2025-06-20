@@ -1,6 +1,6 @@
 import {
   IUpdateBookingDeliveryStatusPayload,
-  IUpdateBookingStatusResponseData,
+  IUpdateBookingDeliveryStatusResponseData,
   useMutation,
 } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
@@ -14,7 +14,7 @@ const MUT_UPDATE_BOOKING_DELIVERY_STATUS =
   "update-booking-delivery-status-mutation-key";
 
 interface IUpdateBookingStatusOptions {
-  onSuccessCallback: (data: IUpdateBookingStatusResponseData) => void;
+  onSuccessCallback: (data: IUpdateBookingDeliveryStatusResponseData) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 

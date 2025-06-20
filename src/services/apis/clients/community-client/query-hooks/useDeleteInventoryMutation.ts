@@ -13,9 +13,7 @@ interface IDeleteProductOptions {
   onErrorCallback?: (error: IApiError) => void;
 }
   
-/**
- * This register the user or vender to carpet market.
- */
+
 export const useDeleteInventoryMutation = ({
   onSuccessCallback,
   onErrorCallback,

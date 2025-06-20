@@ -149,6 +149,9 @@ import {
   IUpdateRegistrationStatusPayload,
   IUpdateBookingDeliveryStatusPayload,
   IUpdateBookingStatusPayload,
+  IUpdateOrderDeliveryStatusPayload,
+  IUpdateOrderDeliveryStatusResponseData,
+  ICancelOrderResponse,
 } from "./types";
 
 import {
@@ -271,6 +274,8 @@ import {
   updateRegistrationStatusUrl,
   fetchProductFilterListingUrl,
   updateBookingDeliveryStatusUrl,
+  updateOrderDeliveryStatusUrl,
+  CancelOrderByIdUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2231,6 +2236,23 @@ change password for user
     return response?.data;
   };
 
+  public updateOrderDeliveryStatus = async (
+    id: string,
+    payload: IUpdateOrderDeliveryStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateOrderDeliveryStatusResponseData,
+      IUpdateOrderDeliveryStatusPayload
+    >(updateOrderDeliveryStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
   public updateRegistrationStatus = async (
     id: string,
     payload: IUpdateRegistrationStatusPayload
@@ -2250,6 +2272,19 @@ change password for user
       throw response?.errorData;
     }
 
+    return response?.data;
+  };
+
+  public CancelOrderById = async (id: string) => {
+    const response = await this.put<ICancelOrderResponse>(
+      CancelOrderByIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
     return response?.data;
   };
 }
