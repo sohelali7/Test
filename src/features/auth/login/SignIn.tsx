@@ -176,7 +176,7 @@ export function SignIn() {
           <ForgetPassword goBack={() => setShowForgotPassword(false)} />
         ) : (
           <>
-            <div className="w-full 2xl:w-[50rem] mt-6">
+            <div className="w-full 2xl:w-[40rem] mt-6">
               {loginError && (
                 <p className="text-red-500 text-center mt-4">{loginError}</p>
               )}
