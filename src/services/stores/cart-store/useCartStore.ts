@@ -1,6 +1,6 @@
-import { createZustandStore } from "../../zustand"
+import { createZustandStore } from "../../zustand";
 
-import { ICartState } from "./types"
+import { ICartState } from "./types";
 
 import {
   addItemCallback,
@@ -8,19 +8,21 @@ import {
   removeItemCallback,
   updateItemQuantityCallback,
   clearCartCallback,
-} from "./callbacks"
+  updateItemTotalCallback,
+} from "./callbacks";
 
 /**
  * This tracks changes to the cart items and persists updates to local storage.
  */
 export const useCartStore = createZustandStore<ICartState>((set) => {
-  const localCartData = loadPersistedCartStore()
+  const localCartData = loadPersistedCartStore();
 
   return {
     items: localCartData?.items ?? [],
     addItem: addItemCallback(set),
     removeItem: removeItemCallback(set),
     updateItemQuantity: updateItemQuantityCallback(set),
+    updateItemTotal: updateItemTotalCallback(set),
     clearCart: clearCartCallback(set),
-  }
-})
+  };
+});

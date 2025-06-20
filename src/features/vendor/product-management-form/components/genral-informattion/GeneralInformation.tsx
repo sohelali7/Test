@@ -141,14 +141,14 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw] ">
             Tags
           </label>
-          <div className="flex flex-wrap gap-2 mt-2">
+          <div className="flex flex-wrap gap-2 mt-2 ">
             {tags.map((tag, index) => (
               <div
                 key={index}
-                className="flex items-center bg-gray-200 text-sm 2xl:text-[1vw] px-3 py-1 rounded-full"
+                className="flex items-center bg-gray-200 text-[1rem] 2xl:text-[1vw]  px-3 py-1 rounded-full"
               >
                 <span>{tag}</span>
                 <button
@@ -166,7 +166,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type a tag and press Enter"
-            className="mt-2 w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="mt-2 w-full border border-gray-300 rounded px-3 2xl:py-[0.6vw] py-2 focus:outline-none focus:ring-2 2xl:text-[1vw] text-[1rem] focus:ring-blue-500"
           />
 
           {errors?.popularTags && (
@@ -204,7 +204,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             required
           />
           {errors?.sku && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-[1rem] 2xl:text-[1vw] mt-1">
               {errors?.sku?.message}
             </p>
           )}
@@ -220,12 +220,12 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           name="description"
           value={description}
           onChange={(e) => handleChange("description", e.target.value)}
-          className="w-full p-2 border rounded"
+          className="flex items-center justify-center w-full p-2 border rounded text-[1rem] 2xl:text-[1vw]"
           placeholder="Write your message"
           required
         />
         {errors?.description && (
-          <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+          <p className="text-red-600 text-[1rem] 2xl:text-[1vw] mt-1">
             {errors?.description?.message}
           </p>
         )}

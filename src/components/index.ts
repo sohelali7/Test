@@ -25,3 +25,6 @@ export * from "./vendor-table-filter-button";
 export * from "./vendor-table-pagination";
 export * from "./modal-card";
 export * from "./toggle-switch-btn";
+
+export * from "./notification-dropdown";
+

@@ -74,13 +74,13 @@ export function NewRegistrationsCard() {
     },
     scales: {
       x: {
-        ticks: { font: { size: 12 } },
+        ticks: { font: { size: 16 } },
         grid: { display: false },
       },
       y: {
         ticks: {
           callback: (value) => `$${value}`, // add $ prefix
-          font: { size: 12 },
+          font: { size: 16 },
         },
         beginAtZero: true,
         grid: { drawTicks: false },
@@ -117,14 +117,14 @@ export function NewRegistrationsCard() {
   };
 
   return (
-    <div className="w-full max-w-sm p-4 bg-white rounded-2xl shadow-md">
+    <div className="w-full p-4 bg-white rounded-2xl shadow-md 2xl:w-[20vw] 2xl:h-[25vw]">
       {/* Card Heading */}
       <h2 className="text-center text-[1rem] 2xl:text-[1.2vw] font-semibold text-gray-900 mb-6">
         New Registrations
       </h2>
 
       {/* Bar Chart Area */}
-      <div className="w-full h-64">
+      <div className="w-full h-64 2xl:h-[15vw]">
         <Bar data={data} options={options} />
       </div>
 

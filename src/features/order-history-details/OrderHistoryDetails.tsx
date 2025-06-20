@@ -29,9 +29,13 @@ interface CustomerDetailsProps {
 
 export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
   // State to manage products in the order
-  const [orderItem, setOrderItem] = useState<IOrderItem[]>(
-    data.orderItems ?? []
-  );
+  const [orderItem, setOrderItem] = useState<IOrderItem[]>(() => {
+    const uniqueItems = new Map();
+    (data.orderItems ?? []).forEach((item) => {
+      uniqueItems.set(item.productId.id, item);
+    });
+    return Array.from(uniqueItems.values());
+  });
   // State to store discount percentage (default: 0)
   const [discount] = useState<number>(0);
 
@@ -45,7 +49,7 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
   const total: number = subtotal - subtotal * discount;
 
   if (!data) return <div>No customer details available</div>;
-  console.log("kkkkkkk----->",data)
+  console.log("kkkkkkk----->", data);
   return (
     <div className="pb-[15rem] 2xl:pb-[15vw]">
       <div className="w-full bg-white p-4 md:p-6 rounded-lg shadow-lg">
@@ -63,15 +67,16 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
         </div>
         {/* Order details including items list */}
         <OrderDetails orderItems={orderItem} setOrderItems={setOrderItem} />
+
         <div className="flex flex-col xl:flex-row justify-start lg:justify-between items-start xl:items-center py-[4rem]">
           {/* Billing and Shipping Address */}
           <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
             <AddressCard
               title={"Billing Address"}
-              name={data?.customerId?.name}
-              address={data.customerId.address}
-              email={data.customerId.email}
-              phone={data.customerId.phoneNumber}
+              name={data?.billingAddress.fullName}
+              address={data.billingAddress.addressLine1}
+              email={data.billingAddress.email}
+              phone={data.billingAddress.phone}
             />
             <div className="md:border-r" />
             <AddressCard

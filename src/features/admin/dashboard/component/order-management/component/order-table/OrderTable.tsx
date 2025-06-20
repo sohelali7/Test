@@ -29,8 +29,8 @@ export function OrderTable({
     onDeleteOrder(id);
   };
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
     RefetchGetOrder();
+    toast.success(data.message);
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {

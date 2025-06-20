@@ -40,7 +40,7 @@ export function CommonSidebarLayout({
 
   return (
     <div className="w-full flex justify-end gap-8 md:gap-[2vw]">
-      <div className="w-full lg:hidden absolute top-[15%] px-4 md:px-10 left-0 flex justify-end">
+      <div className="w-full lg:hidden absolute top-[4.5%] md:top-8 px-4 md:px-10 left-0 flex justify-end">
         {/* toggle button */}
         <button
           onClick={() => setSidebarVisible((prev) => !prev)}
@@ -54,7 +54,7 @@ export function CommonSidebarLayout({
           isSidebarVisible
             ? "translate-x-0"
             : "-translate-x-full lg:translate-x-0"
-        } fixed lg:fixed top-0 left-0 w-[80%] cursor-pointer  md:w-[50%] lg:w-[26%] xl:w-[20%] h-full bg-[#F9F9F9] z-40 shadow transition-transform duration-300 ease-in-out scrollbar-none`}
+        } fixed lg:fixed top-0 left-0 w-[80%] cursor-pointer  md:w-[50%] lg:w-[17.5%] xl:w-[20%] h-full bg-[#F9F9F9] z-40 shadow transition-transform duration-300 ease-in-out scrollbar-none`}
       >
         {/* Sidebar toggle button (visible only on smaller screens) */}
         <CommonSidebar

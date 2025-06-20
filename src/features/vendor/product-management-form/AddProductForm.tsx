@@ -103,11 +103,13 @@ export function AddProductForm({
   );
 
   const brandOptions = brandData?.map((item) => item.name) || [];
-  
+
   const categoryOptions = categoryData?.map((item) => item.name) || [];
 
   const subCategoryOptions =
-    fetchedSingleSubCategoryData?.map((item) => item.name) || [];
+    fetchedSingleSubCategoryData?.[0]?.subcategories?.map(
+      (item) => item.name
+    ) || [];
 
   const hasNoData = !categoryData || categoryData.length === 0;
   const categoryShouldRenderFallback = isLoading || isError || hasNoData;

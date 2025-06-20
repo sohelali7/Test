@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { productImageData } from "@/constants/product-details-hero";
 import { Icons } from "@/constants/product-details-hero";
@@ -11,36 +11,37 @@ import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
   ICreateWishListPayload,
   ICreateWishListResponseData,
+  IProductDetails,
   TCart,
   // TClothingProduct,
   useAddRemoveFavoriteMutation,
   useAuthStore,
   useCartStore,
-  useProductDetailsQuery,
+  // useProductDetailsQuery,
 } from "@/services";
-import { useParams, useRouter } from "next/navigation";
+import {  useRouter } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 
-// interface IProductCardProps {
-//   product: IProductDetails;
-// }
+interface IProductCardProps {
+  product: IProductDetails;
+}
 
-export function ProductDetailsHero() {
+export function ProductDetailsHero({ product }: IProductCardProps) {
   const router = useRouter();
   const { addItem } = useCartStore();
   const { activeSession } = useAuthStore();
-  const { productId } = useParams<{ productId: string }>();
-  const id = productId as string;
+  // const { productId } = useParams<{ productId: string }>();
+  // const id = productId as string;
 
-  const { isError, isLoading, data } = useProductDetailsQuery(id);
+  // const { isError, isLoading, data } = useProductDetailsQuery(id);
 
-  const product = data;
-  // console.log("vednorID", product?.vendorId?.id);
+  // const product = data;
+  // // console.log("vednorID", product?.vendorId?.id);
 
-  const hasNoData = !product;
+  // const hasNoData = !product;
 
-  const shouldRenderFallback = isLoading || isError || hasNoData;
+  // const shouldRenderFallback = isLoading || isError || hasNoData;
 
   // State to manage selected imag
 
@@ -70,7 +71,7 @@ export function ProductDetailsHero() {
     setIsFavorite((prev) => !prev);
     const action = isFavorite ? "remove" : "add";
     const body: ICreateWishListPayload = {
-      productId: id,
+      productId: product.id,
       action: action,
     };
     onCreateWishList(body);
@@ -93,51 +94,63 @@ export function ProductDetailsHero() {
 
   const handleAddToCart = () => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
     } else {
       const cartItem: TCart = {
         id: product?.id as string,
-        vendorId: product?.vendorId as unknown as string,
+        vendorId: product?.vendorId?.id as string,
         created_at: product?.created_at as string,
         updated_at: product?.updated_at as string,
         name: product?.name as string,
         description: product?.description as string,
         price: product?.price as number,
+        productQuantity: product?.productQuantity as number,
         quantity: productData?.quantity as number,
         discount: product?.discount as number,
         gallery: product?.gallery || [],
         isApproved: product?.isApproved as boolean,
         status: product?.status as string,
         isFeatured: product?.isFeatured as boolean,
-        stockQuantity: product?.stockQuantity as number, // optional field
+        stockQuantity: product?.stockQuantity as number,
+        finalPrice: product?.price as number,
         rating: product?.rating as number,
         offer: (product?.offer as string) || "",
+        popularTags: product?.popularTags || [],
       };
+
       addItem(cartItem);
       router.push("/shopping-cart");
       toast.success("Item added to cart!");
     }
   };
+  useEffect(() => {
+    if (product?.gallery?.length) {
+      setSelectedImage(product.gallery[0]);
+    }
+  }, [product]);
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
-
+  // if (shouldRenderFallback) {
+  //   return <p className="text-center py-10">Loading or no data available...</p>;
+  // }
+  console.log("ttttttt",product?.category?.name)
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
         {/* Main product image */}
-        <div>
-          <Image
-            src={selectedImage}
-            alt={product?.name || ""}
-            width={500}
-            height={400}
-            className="w-full max-w-md object-contain h-[70vh]"
-          />
+        <div className="h-[20rem] ">
+          {selectedImage && (
+            <Image
+              src={selectedImage}
+              alt={product?.name || ""}
+              width={500}
+              height={400}
+              className="w-full h-full max-w-md object-contain "
+            />
+          )}
         </div>
+
         {/* Thumbnail images */}
         <div className="flex flex-row md:flex-col justify-center gap-2 mt-4">
           <div className="flex justify-center items-center">
@@ -146,6 +159,7 @@ export function ProductDetailsHero() {
               className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
             />
           </div>
+
           {product?.gallery?.map((img, index) => (
             <div key={index} className="h-16 w-full 2xl:h-[4vw]">
               <Image
@@ -160,6 +174,7 @@ export function ProductDetailsHero() {
               />
             </div>
           ))}
+
           <div className="flex justify-center items-center">
             <IoIosArrowDown
               color="gray"
@@ -271,9 +286,9 @@ export function ProductDetailsHero() {
               customeclass=""
               variant="teal"
               title={
-                product.stockQuantity === 0 ? "Out of Stock" : "Add to Cart"
+                product?.stockQuantity === 0 ? "Out of Stock" : "Add to Cart"
               }
-              disabled={product.stockQuantity === 0}
+              disabled={product?.stockQuantity === 0}
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"
               onClick={handleAddToCart}
               leftIcon={
@@ -303,13 +318,13 @@ export function ProductDetailsHero() {
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Category:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.categories?.join(", ") ?? "N/A"}
+            {product?.category?.name ?? "N/A"}
           </span>
         </p>
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.tags?.join(", ") ?? "N/A"}
+            {productData?.tags?.join(", ") ?? "N/A"}  
           </span>
         </p>
       </div>

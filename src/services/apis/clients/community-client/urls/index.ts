@@ -282,7 +282,7 @@ export const fetchBookingDetailsUrl = () => "/";
  * Fetches the URL to get a Booking product from the Booking Details.
  * @returns {string} API endpoint for modifying the Booking Details.
  */
-export const updateBookingDetailsUrl = () => "/";
+export const updateVendorServiceUrl = (id: string) => `/services/${id}`;
 /**
  * Fetches the URL to get a Booking product from the Booking Details.
  * @returns {string} API endpoint for modifying the Booking Details.
@@ -468,7 +468,7 @@ export const getCategoryDetailByIdUrl = (id: string) =>
 
 export const updateCategoryUrl = (id: string) => `/admin/categories/${id}`; //put
 
-export const deleteCategoryUrl = (id: string) => `/admin/categories/${id}`; //delete
+export const deleteCategoryUrl = (id: string) => `/admin/subcategories/${id}`; //delete
 
 // SubCategory hooks.....
 export const fetchAllSubCategoryUrl = () => "/admin/subcategories"; //Get
@@ -492,3 +492,25 @@ export const postCreateBillingUrl = () => "/orders/create-order";
 export const postCustomerRefundUrl = () => "/admin/refund-request";
 
 export const fetchMyRefundListByIdUrl = (id: string) => `/admin/${id}`;
+
+export const getNotificationsUrl = () => "/notifications"; //Get
+
+export const markAsReadNotificationUrl = () => "/notifications/read-all"; //mark as read notification
+
+export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//delete notification url
+
+export const updateRegistrationStatusUrl = (id: string): string =>
+  `/admin/update-user-status/${id}`;
+export const fetchProductFilterListingUrl = (value: string) =>
+  `/products/productFilter?category=${value}`;
+
+export const updateBookingDeliveryStatusUrl = (id: string) =>
+  `/services/bookings/${id}/order-status`;
+
+export const updateOrderDeliveryStatusUrl = (id: string) =>
+  `/orders/${id}/status`;
+
+export const CancelOrderByIdUrl = (id: string) => `/orders/${id}/cancel`;
+//create stripe payment url
+export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
+// export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;

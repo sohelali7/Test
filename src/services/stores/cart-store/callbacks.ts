@@ -1,16 +1,12 @@
-import { localStorageUtil } from "@/utils"
+import { localStorageUtil } from "@/utils";
 
-import {
-  IPersistCartStoreTargetState,
-  TCart,
-  TSetCartState,
-} from "./types"
+import { IPersistCartStoreTargetState, TCart, TSetCartState } from "./types";
 
 /**
  * This tracks persisted cart state in local storage.
  * Covers (cartItems)
  */
-export const STORAGE_KEY_CART_STATE = "cart-state"
+export const STORAGE_KEY_CART_STATE = "cart-state";
 
 /**
  * This retrieves and decrypts the cart information from secure local storage.
@@ -20,30 +16,30 @@ export const loadPersistedCartStore =
     // Call get method to retrieve the stored data
     const storedData = localStorageUtil.get<IPersistCartStoreTargetState>(
       STORAGE_KEY_CART_STATE
-    )
+    );
 
     // If the stored data is not null and is an object, return it
     if (storedData && typeof storedData === "object") {
-      return storedData as IPersistCartStoreTargetState // Cast to the expected type
+      return storedData as IPersistCartStoreTargetState; // Cast to the expected type
     }
 
-    return null // Return null if storedData is null or not an object
-  }
+    return null; // Return null if storedData is null or not an object
+  };
 
 /**
  * This persists the cart information to secure local storage.
  */
 export const persistCartStore = (targetState: IPersistCartStoreTargetState) => {
-  const prevState = loadPersistedCartStore()
+  const prevState = loadPersistedCartStore();
 
   // Ensure prevState is an object or default to an empty object
   const newState = {
     ...(prevState ?? {}), // If prevState is null, default to an empty object
     ...targetState,
-  }
+  };
 
-  localStorageUtil.set(STORAGE_KEY_CART_STATE, newState)
-}
+  localStorageUtil.set(STORAGE_KEY_CART_STATE, newState);
+};
 
 /**
  * Adds a new item to the cart and persists it.
@@ -53,13 +49,13 @@ export function addItemCallback(set: TSetCartState) {
     set((state) => {
       const updatedState = {
         items: [...state.items, newItem],
-      }
+      };
 
-      persistCartStore(updatedState)
+      persistCartStore(updatedState);
 
-      return updatedState
-    })
-  }
+      return updatedState;
+    });
+  };
 }
 
 /**
@@ -70,13 +66,13 @@ export function removeItemCallback(set: TSetCartState) {
     set((state) => {
       const updatedState = {
         items: state.items.filter((item) => item?.id !== itemId),
-      }
+      };
 
-      persistCartStore(updatedState)
+      persistCartStore(updatedState);
 
-      return updatedState
-    })
-  }
+      return updatedState;
+    });
+  };
 }
 
 /**
@@ -92,9 +88,26 @@ export function updateItemQuantityCallback(set: TSetCartState) {
             : item
         ),
       };
-  
+
       persistCartStore(updatedState);
-  
+
+      return updatedState;
+    });
+  };
+}
+export function updateItemTotalCallback(set: TSetCartState) {
+  return function updateTotalQuantity(itemId: string, total: number) {
+    set((state) => {
+      const updatedState = {
+        items: state?.items?.map((item) =>
+          item.id === itemId
+            ? { ...item, finalPrice: total } // Ensure productQuantity is updated
+            : item
+        ),
+      };
+
+      persistCartStore(updatedState);
+
       return updatedState;
     });
   };
@@ -107,10 +120,10 @@ export function clearCartCallback(set: TSetCartState) {
   return function clearCart() {
     const updatedState = {
       items: [],
-    }
+    };
 
-    set(() => updatedState)
+    set(() => updatedState);
 
-    persistCartStore(updatedState)
-  }
+    persistCartStore(updatedState);
+  };
 }

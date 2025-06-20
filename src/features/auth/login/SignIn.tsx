@@ -90,7 +90,7 @@ export function SignIn() {
       refresh_token: data?.data.refresh_token || "",
     });
     setUserRole(data?.data?.user?.role); // Store user role for redirection
-    toast.success("Login successful !", {
+    toast.success("Logged in successfully", {
       position: "top-right",
     });
     setRefresh(!refresh); // Retrigger useEffect
@@ -99,10 +99,13 @@ export function SignIn() {
   // On login failure, show error
   const handleErrorCallback = (error: IApiError) => {
     setLoginApiError(error);
+     const response = error.response as { data?: { message?: string } };
     if (error) {
-      toast.error(error?.message, {
-        position: "top-right",
-      });
+      const errMsg =
+        response?.data?.message ||
+        error?.message ||
+        "Login failed. Please try again.";
+      toast.error(errMsg);
     }
   };
 
@@ -115,7 +118,7 @@ export function SignIn() {
   // Redirect based on user role after login
   useEffect(() => {
     if (userRole === "user") {
-      router.push("/customer/dashboard");
+      router.push("/customer/account");
     } else if (userRole === "vendor") {
       router.push("/vendor/dashboard");
     } else if (userRole === "admin") {
@@ -173,7 +176,7 @@ export function SignIn() {
           <ForgetPassword goBack={() => setShowForgotPassword(false)} />
         ) : (
           <>
-            <div className="w-full 2xl:w-[50rem] mt-6">
+            <div className="w-full 2xl:w-[40rem] mt-6">
               {loginError && (
                 <p className="text-red-500 text-center mt-4">{loginError}</p>
               )}

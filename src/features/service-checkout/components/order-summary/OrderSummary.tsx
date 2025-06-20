@@ -11,6 +11,11 @@ import {
   IServiceItem,
   useCreateAddBookingMutation,
   useServiceStore,
+  ICreatePaymentPayload,
+  ICreatePaymentResponseData,
+  useCreatePaymentMutation,
+  EPaymentMethod,
+  EDeliveryMethod,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
@@ -66,6 +71,30 @@ export function OrderSummary({ data, products, address, billing }: Props) {
     }
   );
 
+  const { onCreatePayment, isPending: isPaymentPending } =
+    useCreatePaymentMutation({
+      onSuccessCallback: async (data: ICreatePaymentResponseData) => {
+        if (data.sessionId && data.url) {
+          try {
+            // Redirect to Stripe Checkout using the provided URL
+            window.location.href = data.url;
+          } catch (err) {
+            console.error("Stripe error:", err);
+            toast.error("Failed to process payment");
+            router.push("/payment-failed");
+          }
+        } else {
+          toast.error("Invalid payment response");
+          router.push("/payment-failed");
+        }
+      },
+      onErrorCallback: (err) => {
+        console.error("Payment error:", err);
+        toast.error(err.message || "Stripe Payment Error");
+        router.push("/payment-failed");
+      },
+    });
+
   const handleSubmit = async () => {
     const payload: ICreateBookingPayload = {
       addServiceId: billing?.addServiceId || "",
@@ -87,7 +116,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       numberOfBathrooms: billing?.numberOfBathrooms ?? 0,
       frequency: billing?.frequency || "",
       note: billing?.note || "",
-      status: billing?.status || "PENDING",
+      status: billing?.status || "Pending",
       totalAmount: totalServicePrice || 0,
       subtotal: totalServicePrice || 0,
       paymentMethod: (paymentMethod as "COD" | "STRIPE") || "COD",
@@ -95,21 +124,30 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       subservices: billing?.subservices ?? [],
     };
 
-    //  Directly create booking for Cash on Delivery
     if (paymentMethod === "COD") {
       onCreateBooking(payload);
+    } else if (paymentMethod === "STRIPE") {
+      // Save booking payload for after payment
+      sessionStorage.setItem('pendingBooking', JSON.stringify(payload));
+      const stripePayload: ICreatePaymentPayload = {
+        items: matchedPackage.map((item) => ({
+          price: Number(item.price),
+          quantity: 1,
+          name: item.name || "Service Package",
+          description: item.description || "Service package description",
+        })),
+        metadata: {
+          userId: address?.id || "",
+          paymentMethod: EPaymentMethod.STRIPE,
+          deliveryMethod: EDeliveryMethod.STANDARD,
+          message: billing?.note || "",
+          customerEmail: address?.email || "",
+        },
+        successUrl: `${window.location.origin}/payment-success`,
+        cancelUrl: `${window.location.origin}/service-checkout-cart`,
+      };
+      onCreatePayment(stripePayload);
     }
-    //   //  Initiate Stripe payment flow (pseudo-code below)
-    // else if (paymentMethod === "STRIPE") {
-    //   const paymentSuccess = await handleStripePayment(payload.totalAmount);
-
-    //     // Only send payload if Stripe payment is successful
-    //   if (paymentSuccess) {
-    //     onCreateBooking(payload);
-    //   } else {
-    //     console.error("Payment failed. Booking not created.");
-    //   }
-    // }
   };
 
   return (
@@ -195,7 +233,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
         title="Check Out"
         widthClass="w-[100%] "
         onClick={() => handleSubmit()}
-        disabled={isLoading}
+        disabled={isLoading || isPaymentPending}
         leftIcon={
           <RiShoppingBag3Fill
             size={20}

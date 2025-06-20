@@ -7,89 +7,54 @@ import {
   useNewArrivalQuery,
 } from "@/services";
 import Image from "next/image";
-import { NewArrivalsData } from "@/constants/new-arrivals-data";
 import { useState } from "react";
-// import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
-/**
- * NewArrivals Component
- *
- * This component fetches and displays a list of newly arrived products.
- * It fetches data using `useNewArrivalQuery` and handles loading states.
- * Each product card displays an image, name, discount, rating, and price details.
- *
- * Features:
- * - Displays a "New" badge on each product.
- * - Shows discount percentage.
- * - Uses `HeadingTitle` for section heading.
- * - Renders a horizontally scrollable list of products.
- */
 export function NewArrivals() {
-  // const router = useRouter()
+  const router = useRouter();
   const { activeSession } = useAuthStore();
-  console.log(activeSession, "activeSession");
   const { addItem, items, updateItemQuantity } = useCartStore();
 
-
   const [, setQuantities] = useState<{
-  [key: string]: { productQuantity: number };
-}>(
-  Array.isArray(items)
-    ? items.reduce((acc, item) => {
-        acc[item.id] = { productQuantity: 1 };
-        return acc;
-      }, {} as { [key: string]: { productQuantity: number } })
-    : {}
-);
-
-  //  const handleCreateSuccess = (data: ICartItemResponse) => {
-  //     toast.success(data.message);
-  //     // reset(); // Reset form after success
-  //   };
-
-  //  const handleCreateError = (error: IApiError) => {
-  //     toast.error(error.message);
-  //   };
-  //   const { onAddToCart } = useAddToCartMutation({
-  //     onSuccessCallback: handleCreateSuccess,
-  //     onErrorCallback: handleCreateError,
-  //   });
+    [key: string]: { productQuantity: number };
+  }>(
+    Array.isArray(items)
+      ? items.reduce((acc, item) => {
+          acc[item.id] = { productQuantity: 1 };
+          return acc;
+        }, {} as { [key: string]: { productQuantity: number } })
+      : {}
+  );
 
   const { isError, isLoading, data } = useNewArrivalQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading offers...</div>;
+    return <div className="text-center py-4">Loading data...</div>;
   }
 
-  // const handleAddToCart = (item: TClothingProduct | TNewArrival) => {
-  //   console.log("add to cart item--->>>", item.id);
-  //   if (activeSession?.access_token) {
-  //     const payload = {
-  //       userId: activeSession.user?.id || "",
-  //       productId: item.id || "",
-  //       quantity: 1,
-  //       action: "add",
-  //     };
-  //     onAddToCart(payload);
-  //   } else {
-  //     // Redirect to login if needed
-  //     alert("Please log in to add items to your cart.");
-  //     router.push("/sign-in");
-  //   }
-  // };
-
-  // Function to handle Add to Cart
-
   const handleAddToCart = (item: TNewArrival) => {
-    const hashProductInCart = items.find((i) => i.id === item.id);
-    if (hashProductInCart) {
+    if (!activeSession) {
+      toast.warning("Please log in to add items to your cart.");
+      router.push("/sign-in");
     } else {
-      handleIncrement(item.id);
-      addItem(item);
+      const hashProductInCart = items.find((i) => i.id === item.id);
+      if (hashProductInCart) {
+        // already in cart
+      } else {
+        handleIncrement(item.id);
+
+        addItem({
+          ...item,
+          vendorId:
+            typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
+        });
+      }
     }
   };
+
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
       const currentQuantity = prevState[itemId]?.productQuantity || 0;
@@ -102,16 +67,14 @@ export function NewArrivals() {
       };
     });
   };
-
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
-      {/* Section Heading */}
       <HeadingTitle
         title="What's New -"
         subtitle="New Arrivals"
         products={true}
       />
-      {/* Product List Container */}
+
       <div className="flex gap-4 new-arrival-container overflow-x-auto ">
         {data?.map((product) => (
           <div
@@ -134,7 +97,7 @@ export function NewArrivals() {
                 alt={product.name}
                 width={150}
                 height={150}
-                className="object-cover w-full h-full"
+                className="object-contain w-full h-full"
               />
               <Button
                 title="Add to Cart"
@@ -150,7 +113,7 @@ export function NewArrivals() {
                   : product.name}
               </span>
 
-              <Rating rating={Math.round(NewArrivalsData[0].rating)} />
+              <Rating rating={Math.round(product.rating)} />
               <div className="flex items-center gap-4">
                 <p className="font-semibold text-purple-600 text-[14px] 2xl:text-[1vw]">
                   {product.price}

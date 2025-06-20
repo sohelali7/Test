@@ -143,18 +143,20 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
           </label>
 
           {selectBarImage ? (
-            <div className="flex items-center gap-4 mb-2">
-              <div className="w-24 h-[2.5rem]">
+            <div className="flex items-center gap-4 mb-2 ">
+              <div className="w-[11rem] ">
                 <Image
                   src={selectBarImage}
                   alt="Barcode"
-                  className="w-full h-full object-contain border p-1 rounded"
+                  width={100}
+                  height={100}
+                  className="w-full h-full object-contain border p-3 rounded text-[1rem] 2xl:text-[1vw] "
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setSelectBarImage("")}
-                className="text-red-500 hover:underline flex justify-end items-end "
+                className="text-red-500 hover:underline flex justify-end items-end text-[1rem] 2xl:text-[1vw] "
               >
                 Replace
               </button>

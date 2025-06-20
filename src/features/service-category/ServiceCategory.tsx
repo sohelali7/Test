@@ -5,6 +5,7 @@ import { useAllServicesQuery, useAuthStore, useServiceStore } from "@/services";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 export function ServiceCategory() {
   const { activeSession } = useAuthStore();
@@ -17,13 +18,12 @@ export function ServiceCategory() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <p className="text-center py-10">Loading data...</p>;
   }
-  
 
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       route.push("/sign-in");
     } else {
       if (subCategory) {

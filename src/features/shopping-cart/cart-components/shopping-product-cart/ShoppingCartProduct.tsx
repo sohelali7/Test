@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-// import Image from "next/image";
+import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
@@ -15,25 +15,27 @@ interface CartProductsProps {
   products: TCart[];
   /** Function to update the products in the cart */
   setProducts: (products: TCart[]) => void;
+  setproductId: (id: string) => void;
 }
 
 export function ShoppingCartProduct({
   products,
   setProducts,
+  setproductId,
 }: CartProductsProps) {
   const router = useRouter();
   const { items, removeItem, updateItemQuantity } = useCartStore();
 
-const [, setQuantities] = useState<{
-  [key: string]: { productQuantity: number };
-}>(
-  Array.isArray(items)
-    ? items.reduce((acc, item) => {
-        acc[item.id] = { productQuantity: 1 };
-        return acc;
-      }, {} as { [key: string]: { productQuantity: number } })
-    : {}
-);
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    Array.isArray(items)
+      ? items.reduce((acc, item) => {
+          acc[item.id] = { productQuantity: 1 };
+          return acc;
+        }, {} as { [key: string]: { productQuantity: number } })
+      : {}
+  );
 
   const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
@@ -41,6 +43,7 @@ const [, setQuantities] = useState<{
       const newQuantity = currentQuantity + 1;
 
       updateItemQuantity(itemId, newQuantity);
+      setproductId(itemId);
       return {
         ...prevState,
         [itemId]: { productQuantity: newQuantity },
@@ -60,6 +63,7 @@ const [, setQuantities] = useState<{
         updateItemQuantity(itemId, 0);
         return rest;
       }
+      setproductId(itemId);
       updateItemQuantity(itemId, newQuantity);
       return {
         ...prevState,
@@ -70,6 +74,7 @@ const [, setQuantities] = useState<{
 
   const removeProduct = (id: string) => {
     removeItem(id);
+    setproductId(id);
     setProducts(products.filter((product) => product.id !== id));
   };
 
@@ -107,13 +112,13 @@ const [, setQuantities] = useState<{
                 return (
                   <div className="flex items-center gap-2 2xl:gap-4">
                     <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
-                      {/* <Image
+                      <Image
                         src={item?.gallery[0]}
                         alt={item.name}
                         width={200}
                         height={50}
                         className="w-full h-full"
-                      /> */}
+                      />
                     </div>
                     {item.name}
                   </div>
@@ -124,17 +129,17 @@ const [, setQuantities] = useState<{
                 return (
                   <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full">
                     <div
-                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                      className="inline-flex justify-center items-center cursor-pointer  bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
                       onClick={() => handleDecrement(item.id)}
                       aria-label="Decrease"
                     >
                       <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                     </div>
                     <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
-                      {item?.quantity}
+                      {item?.productQuantity}
                     </div>
                     <div
-                      className="inline-flex justify-center items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                      className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
                       onClick={() => handleIncrement(item.id)}
                       aria-label="Increase"
                     >
@@ -144,7 +149,7 @@ const [, setQuantities] = useState<{
                 );
               case "Subtotal":
                 return `AED ${(
-                  Number(item.price) * Number(item.quantity || 1)
+                  Number(item.price) * Number(item.productQuantity || 1)
                 ).toFixed(2)}`;
 
               case "Action":

@@ -67,8 +67,6 @@ import {
   IUpdateVendorProductListResponsePayload,
   IAddVendorProductListResponse,
   IGetBookingDetailsResponse,
-  IUpdateServicePayload,
-  IUpdateServiceResponseData,
   IVendorRecentOrderListResponse,
   IgetOrderDetailResponse,
   ICustomerAddressResponse,
@@ -94,7 +92,7 @@ import {
   IServiceDetailsResponse,
   IPostAddVendorUserResponsePayload,
   IAddVendorUserResponseData,
-  IUpdateBookingStatusPayload,
+  // IUpdateBookingStatusPayload,
   IUpdateBookingStatusResponseData,
   IDeleteVendorListResponse,
   IAddVendorCustomerListResponse,
@@ -142,9 +140,21 @@ import {
   IUpdateOrderVendorPayload,
   ICreateBillingPayload,
   ICreateBillingResponseData,
+  IUpdateVendorServiceResponseData,
+  IUpdateVendorSreviceResponsePayload,
   ICustomerRefundResponsePayload,
   TCustomerRefundResponseData,
   IMyRefundListResponse,
+  INotificationsResponse,
+  ICreatePaymentPayload,
+  ICreatePaymentResponseData,
+  IUpdateRegistrationStatusResponseData,
+  IUpdateRegistrationStatusPayload,
+  IUpdateBookingDeliveryStatusPayload,
+  IUpdateBookingStatusPayload,
+  IUpdateOrderDeliveryStatusPayload,
+  IUpdateOrderDeliveryStatusResponseData,
+  ICancelOrderResponse,
 } from "./types";
 
 import {
@@ -207,7 +217,6 @@ import {
   putVendorProductListUrl,
   // putVendorAccountUrl,
   fetchBookingDetailsUrl,
-  updateBookingDetailsUrl,
   postCreateAccountsUrl,
   fetchVendorRecentOrderListUrl,
   fetchVendorOrderDetailsbyIdUrl,
@@ -262,8 +271,17 @@ import {
   updateAssignOrderVendorUrl,
   postCreateBillingUrl,
   updateAssignBookingVendorUrl,
+  updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
+  getNotificationsUrl,
+  updateRegistrationStatusUrl,
+  fetchProductFilterListingUrl,
+  postCreatePaymentUrl,
+  updateBookingDeliveryStatusUrl,
+  updateOrderDeliveryStatusUrl,
+  CancelOrderByIdUrl,
+  markAsReadNotificationUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -1147,11 +1165,14 @@ export class CommunityClient extends ApiClient {
     return response?.data;
   };
 
-  public updateServices = async (payload: IUpdateServicePayload) => {
-    const response = await this.post<
-      IUpdateServiceResponseData,
-      IUpdateServicePayload
-    >(updateBookingDetailsUrl(), payload, {
+  public updateServices = async ({
+    id,
+    payload,
+  }: IUpdateVendorSreviceResponsePayload) => {
+    const response = await this.put<
+      IUpdateVendorServiceResponseData,
+      ICreateServicesPayload
+    >(updateVendorServiceUrl(id), payload, {
       requiresAuth: false,
     });
 
@@ -1604,13 +1625,9 @@ export class CommunityClient extends ApiClient {
     const response = await this.put<
       IUpdateBookingStatusResponseData,
       IUpdateBookingStatusPayload
-    >(
-      updateBookingStatusUrl(id), // `id` is correctly passed
-      payload,
-      {
-        requiresAuth: false,
-      }
-    );
+    >(updateBookingStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
 
     if (!response?.success) {
       throw response?.errorData;
@@ -1723,6 +1740,7 @@ export class CommunityClient extends ApiClient {
     }
     return response?.data;
   };
+
   public postAddVendorUser = async (
     payload:
       | IPostAddVendorUserResponsePayload
@@ -2135,7 +2153,7 @@ change password for user
   public updateAssignOrderVendor = async (
     payload: IUpdateOrderVendorPayload
   ) => {
-    const response = await this.put<
+    const response = await this.patch<
       IUpdateOrderVendorResponse,
       IUpdateOrderVendorPayload
     >(updateAssignOrderVendorUrl(), payload, {
@@ -2192,7 +2210,144 @@ change password for user
 
     return response?.data?.data;
   };
+
+  //get notification
+  public getNotifications = async () => {
+    const response = await this.get<INotificationsResponse>(
+      getNotificationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
+  public fetchProductFilterListing = async (value: string) => {
+    const response = await this.get<IProductListingResponse>(
+      fetchProductFilterListingUrl(value),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  // create stripe payment function
+  public postCreatePayment = async (payload: ICreatePaymentPayload) => {
+    const response = await this.post<
+      ICreatePaymentResponseData,
+      ICreatePaymentPayload
+    >(postCreatePaymentUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public updateBookingDeliveryStatus = async (
+    id: string,
+    payload: IUpdateBookingDeliveryStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateBookingStatusResponseData,
+      IUpdateBookingDeliveryStatusPayload
+    >(updateBookingDeliveryStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public updateOrderDeliveryStatus = async (
+    id: string,
+    payload: IUpdateOrderDeliveryStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateOrderDeliveryStatusResponseData,
+      IUpdateOrderDeliveryStatusPayload
+    >(updateOrderDeliveryStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+  public updateRegistrationStatus = async (
+    id: string,
+    payload: IUpdateRegistrationStatusPayload
+  ) => {
+    const response = await this.patch<
+      IUpdateRegistrationStatusResponseData,
+      IUpdateRegistrationStatusPayload
+    >(
+      updateRegistrationStatusUrl(id), // `id` is correctly passed
+      payload,
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * Marks all notifications as read.
+   * @returns {Promise<INotificationsResponse>} A promise that resolves when notifications are marked as read.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+  public updateMarkAsReadNotification = async () => {
+    const response = await this.patch<INotificationsResponse, void>(
+      markAsReadNotificationUrl(),
+      undefined,
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public CancelOrderById = async (id: string) => {
+    const response = await this.put<ICancelOrderResponse>(
+      CancelOrderByIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
 }
+
 /**
  * This creates a new instance of the class. is th base Axios API client Class
  * wrapper for All User Accounts identity related requests like login, logout,

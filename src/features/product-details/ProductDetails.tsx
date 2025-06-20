@@ -4,6 +4,9 @@ import {
   ProductTabDetails,
   RelatedProduct,
 } from "./product-components";
+// import { console } from "inspector";
+import { useProductDetailsQuery } from "@/services";
+import { useParams } from "next/navigation";
 
 /**
  * ProductDetails Component
@@ -24,17 +27,32 @@ export function ProductDetails() {
     { label: "Categories", href: "#" },
     { label: "Chinese Cabbage" },
   ];
+
+
+    const { productId } = useParams<{ productId: string }>();
+    const id = productId as string;
+  
+    const { isError, isLoading, data } = useProductDetailsQuery(id);
+    
+    const product = data;
+    // console.log("vednorID", product?.vendorId?.id);
+  
+    const hasNoData = !product;
+  
+    const shouldRenderFallback = isLoading || isError || hasNoData;
+    console.log(shouldRenderFallback);
+    console.log("ccccccccc--->",data)
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />
       <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
         {/* Main Product Hero Section */}
         <div>
-          <ProductDetailsHero />
+          <ProductDetailsHero product={product!} />
 
           {/* Product Details with Tabs */}
           <div>
-            <ProductTabDetails />
+            <ProductTabDetails product={product!} />
           </div>
 
           {/* Related Products Section */}

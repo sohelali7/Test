@@ -15,6 +15,8 @@ import { ToastContainer } from "react-toastify";
  * - Paginates the product list.
  * - Exports filtered products as a JSON file.
  */
+
+
 export function MyBooking() {
  // Fetch booking data using custom hook
  const { isError, isLoading, data,RefetchMyBooking } = useVendorMyBookingQuery();
@@ -80,6 +82,13 @@ export function MyBooking() {
    }));
  };
 
+ const filterStatus = (status: string) => {
+   setFilters((prev) => ({
+     ...prev,
+     status,
+   }));
+ };
+
  /**
   * Exports the filtered products list as a JSON file
   */
@@ -108,6 +117,7 @@ export function MyBooking() {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
         {/* Product Table */}
         <TableComponent
@@ -118,7 +128,7 @@ export function MyBooking() {
         {/* Pagination Component */}
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
-      <ToastContainer/>
+      <ToastContainer />
     </div>
   );
 }

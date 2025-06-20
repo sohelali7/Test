@@ -7,6 +7,7 @@ import { SingleElectronic } from "@/constants";
 import { TClothingProduct, useAuthStore, useClothingQuery } from "@/services";
 import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 /**
  * Clothing Component
@@ -26,16 +27,16 @@ export function Clothing() {
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
 
- const [, setQuantities] = useState<{
-  [key: string]: { productQuantity: number };
-}>(
-  Array.isArray(items)
-    ? items.reduce((acc, item) => {
-        acc[item.id] = { productQuantity: 1 };
-        return acc;
-      }, {} as { [key: string]: { productQuantity: number } })
-    : {}
-);
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    Array.isArray(items)
+      ? items.reduce((acc, item) => {
+          acc[item.id] = { productQuantity: 1 };
+          return acc;
+        }, {} as { [key: string]: { productQuantity: number } })
+      : {}
+  );
 
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
@@ -45,21 +46,25 @@ export function Clothing() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading offers...</div>;
+    return <div className="text-center py-4">Loading data...</div>;
   }
-
-  // Function to handle Add to Cart
 
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
-      alert("Please log in to add items to your cart.");
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
+        // already in cart
       } else {
         handleIncrement(item.id);
-        addItem(item);
+
+        addItem({
+          ...item,
+          vendorId:
+            typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
+        });
       }
     }
   };
@@ -79,8 +84,10 @@ export function Clothing() {
 
   //   //function for navigate more product page
   const handleMoreProduct = () => {
-    router.push("/product");
+    const id = "Clothing";
+    router.push(`/product?category=${id}`);
   };
+
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}

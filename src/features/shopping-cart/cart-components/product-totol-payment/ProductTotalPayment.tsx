@@ -1,7 +1,9 @@
 "use client";
 
 import { Button } from "@/components";
+// import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
+// import { useEffect } from "react";
 
 // Interface defining the props for the CartSummary component.
 interface CartSummaryProps {
@@ -11,6 +13,7 @@ interface CartSummaryProps {
   discount: number;
   /** The total amount after applying the discount. */
   total: number;
+  productId: string | null;
 }
 
 /**
@@ -27,12 +30,18 @@ export function ProductTotalPayment({
   subtotal,
   discount,
   total,
+  // productId,
 }: CartSummaryProps): JSX.Element {
   const router = useRouter();
-
+  // const { updateItemTotal } = useCartStore();
   const handleNavigation = () => {
     router.push("/checkout-cart");
   };
+  // useEffect(() => {
+  //   if (productId) {
+  //     updateItemTotal(productId, total);
+  //   }
+  // }, [productId, total, updateItemTotal]);
 
   return (
     <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">
@@ -67,7 +76,7 @@ export function ProductTotalPayment({
             Discount:
           </span>
           <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold ">
-            - AED {(subtotal * discount).toFixed(2)}
+            - AED {discount.toFixed(2)}
           </span>
         </p>
       )}
@@ -78,13 +87,13 @@ export function ProductTotalPayment({
           Total:
         </span>
         <span className="text-[1.2rem] 2xl:text-[1.5vw] 2xl:leading-[2vw] font-semibold ">
-         AED {total.toFixed(2)}
+          AED {total.toFixed(2)}
         </span>
       </p>
 
       {/* Checkout Button */}
       <Button
-      customeclass=""
+        customeclass=""
         variant="teal"
         title="Check out"
         widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"

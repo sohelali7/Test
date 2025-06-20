@@ -2,7 +2,7 @@
  * Represents an individual item in the shopping cart.
  */
 export interface IServiceItem {
-  id?:string;
+  id?: string;
   customerZipcode?: string;
   customerId?: string;
   customerName?: string;
@@ -12,7 +12,7 @@ export interface IServiceItem {
   serviceName?: string;
   image?: string;
   orderDate?: string; // ISO format, e.g. "2025-04-20"
-  status?: "Pending" | "Confirmed" | "Completed" | "Cancelled";
+  status?: "Pending" | "Accepted" | "Rejected";
   totalAmount?: number;
   arrivalTime?: string; // e.g. "09:30"
   serviceTime?: string; // e.g. "3 hours"
@@ -22,9 +22,9 @@ export interface IServiceItem {
   frequency?: "One-time" | "Weekly" | "Bi-weekly" | "Monthly";
   paymentMethod?: "CASH" | "DEBIT_CARD" | "CREDIT_CARD" | "UPI";
   note?: string;
-  subservices?: string[];  // UUID list
-  packages?: string[];     // UUID list
-  addServiceId?: string;   // single UUID
+  subservices?: string[]; // UUID list
+  packages?: string[]; // UUID list
+  addServiceId?: string; // single UUID
 }
 
 /**

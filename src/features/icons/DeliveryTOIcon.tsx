@@ -27,18 +27,18 @@ export const DeliverTOIcon: React.FC<TShoppingProps> = ({
         r="9.61098"
         fill="#351A45"
         stroke="white"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+       fillRule="evenodd"
+      clipRule="evenodd"
         d="M7.65903 14.3409L9.2517 9.2517L14.3409 7.65903L12.7483 12.7483L7.65903 14.3409Z"
         fill="white"
-        fill-opacity="0.56"
+        fillOpacity="0.56"
         stroke="white"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

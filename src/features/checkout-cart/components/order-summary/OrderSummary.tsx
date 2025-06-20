@@ -5,10 +5,14 @@ import { useState } from "react";
 import { RiShoppingBag3Fill } from "react-icons/ri";
 import Image from "next/image";
 import {
+  EDeliveryMethod,
+  EPaymentMethod,
   ICreateBillingResponseData,
-  // useAllCartListQuery,
+  ICreatePaymentPayload,
   useCartStore,
   useCheckoutCreateBillingMutation,
+  useCreatePaymentMutation,
+  ICreatePaymentResponseData,
 } from "@/services";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
@@ -43,26 +47,33 @@ type Props = {
   address: Address | null;
 };
 
-/**
- * OrderSummary component displays a summary of the order, including the list
- * of products, subtotal, shipping information, and total cost. It also allows
- * the user to select a payment method and proceed to checkout.
- *
- * @returns {JSX.Element} The order summary component.
- */
 export function OrderSummary({ info, address }: Props) {
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const router = useRouter();
-
   const { items, clearCart } = useCartStore();
+
   const orderData = items;
-  // console.log("orderData", orderData[0].vendorId[0].id);
+  console.log("OrderSummaryitem", orderData);
 
   const subtotal = orderData?.reduce(
     (acc, product) =>
-      acc + Number(product.price) * Number(product.quantity || 1),
+      acc +
+      Math.round(Number(product.price)) * Number(product.productQuantity || 1),
     0
   );
+
+  // Total discount amount on all items
+  const discountAmount = items.reduce((sum, item) => {
+    const price = Number(item.price);
+    const quantity = item.productQuantity || 1;
+    const itemDiscountPercent = Number(item.discount) || 0;
+    const itemSubtotal = price * quantity;
+    const itemDiscount = (itemSubtotal * itemDiscountPercent) / 100;
+    return sum + itemDiscount;
+  }, 0);
+
+  // Final total after both discounts
+  const total = Math.round(subtotal - discountAmount);
 
   const handleCreateSuccess = (data: ICreateBillingResponseData) => {
     toast.success(data.message);
@@ -73,6 +84,61 @@ export function OrderSummary({ info, address }: Props) {
   const handleCreateError = (error: IApiError) => {
     toast.error(error.message);
   };
+
+  const { onCreatePayment, isPending: isPaymentPending } =
+    useCreatePaymentMutation({
+      onSuccessCallback: async (data: ICreatePaymentResponseData) => {
+        if (data.sessionId && data.url) {
+          try {
+            // Create the order payload for after successful payment
+            const orderPayload = {
+              customerId: address?.id?.toString() || "",
+              paymentMethod: "STRIPE" as "COD" | "STRIPE",
+              deliveryMethod: info?.deliveryMethod || "STANDARD",
+              orderNote: info?.orderNote || "",
+              billingAddress: {
+                firstName: info?.firstName || "",
+                lastName: info?.lastName || "",
+                email: info?.email || "",
+                phone: info?.phoneNumber?.toString() || "",
+                addressLine1: info?.streetAddress || "",
+                addressLine2: info?.shipToDifferentAddress || "",
+                country: info?.country || "",
+                state: info?.state || "",
+                postalCode: info?.zipCode?.toString() || "",
+              },
+              orderItems: orderData.map((item) => ({
+                quantity: item.quantity || 1,
+                price: Math.round(Number(item.price)),
+                productId: item.id,
+                vendorId:
+                  typeof item.vendorId === "string"
+                    ? item.vendorId
+                    : item.vendorId?.id || "",
+              })),
+            };
+
+            // Store order payload in sessionStorage to use after payment success
+            sessionStorage.setItem('pendingOrder', JSON.stringify(orderPayload));
+            
+            // Redirect to Stripe Checkout using the provided URL
+            window.location.href = data.url;
+          } catch (err) {
+            console.error("Stripe error:", err);
+            toast.error("Failed to process payment");
+            router.push("/payment-failed");
+          }
+        } else {
+          toast.error("Invalid payment response");
+          router.push("/payment-failed");
+        }
+      },
+      onErrorCallback: (err) => {
+        console.error("Payment error:", err);
+        toast.error(err.message || "Stripe Payment Error");
+        router.push("/payment-failed");
+      },
+    });
 
   const { onCreateBilling, isPending } = useCheckoutCreateBillingMutation({
     onSuccessCallback: handleCreateSuccess,
@@ -85,7 +151,6 @@ export function OrderSummary({ info, address }: Props) {
       paymentMethod: (paymentMethod as "COD" | "STRIPE") || "COD",
       deliveryMethod: info?.deliveryMethod || "STANDARD",
       orderNote: info?.orderNote || "",
-
       billingAddress: {
         firstName: info?.firstName || "",
         lastName: info?.lastName || "",
@@ -99,26 +164,40 @@ export function OrderSummary({ info, address }: Props) {
       },
       orderItems: orderData.map((item) => ({
         quantity: item.quantity,
-        price: item.price,
+        price: Math.round(Number(item.price)),
         productId: item.id,
-        vendorId: item.vendorId,
+        vendorId:
+          typeof item.vendorId === "string"
+            ? item.vendorId
+            : item.vendorId?.id || "",
       })),
     };
-    // console.log("onCreateBilling",payload)
+
     if (paymentMethod === "COD") {
       onCreateBilling(payload);
+    } else if (paymentMethod === "STRIPE") {
+      const stripePayload: ICreatePaymentPayload = {
+        items: orderData.map((item) => ({
+          price: Math.round(Number(item.price)),
+          quantity: item.productQuantity || 1,
+          name: item.name || "Product",
+          description: item.description || "Product description",
+        })),
+        metadata: {
+          userId: address?.id || "",
+          paymentMethod: EPaymentMethod.STRIPE,
+          deliveryMethod:
+            EDeliveryMethod[
+              info?.deliveryMethod as keyof typeof EDeliveryMethod
+            ] || EDeliveryMethod.STANDARD,
+          message: info?.orderNote || "",
+          customerEmail: info?.email || "",
+        },
+        successUrl: `${window.location.origin}/payment-success`,
+        cancelUrl: `${window.location.origin}/checkout-cart`,
+      };
+      onCreatePayment(stripePayload);
     }
-    //   //  Initiate Stripe payment flow (pseudo-code below)
-    // else if (paymentMethod === "STRIPE") {
-    //   const paymentSuccess = await handleStripePayment(payload.totalAmount);
-
-    //     // Only send payload if Stripe payment is successful
-    //   if (paymentSuccess) {
-    //     onCreateBooking(payload);
-    //   } else {
-    //     console.error("Payment failed. Booking not created.");
-    //   }
-    // }
   };
   return (
     <div className="p-4 rounded-lg border border-gray-300">
@@ -126,7 +205,6 @@ export function OrderSummary({ info, address }: Props) {
         Order Summary
       </h2>
       <div className="space-y-2">
-        {/* Product List */}
         {items?.map((item) => (
           <div
             key={item.id}
@@ -144,12 +222,15 @@ export function OrderSummary({ info, address }: Props) {
               />
             </div>
             <div className="flex md:flex-row flex-col md:justify-between md:items-end justify-end items-end  md:w-full ">
-              <div
-                className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap 
-              text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold "
-              >
-                {item?.name} x {item?.quantity}
+              <div className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold gap-2 ">
+                <span>
+                  {item?.name?.length > 18
+                    ? `${item.name.substring(0, 15)}...`
+                    : item.name}
+                </span>
+                x <span>{item?.productQuantity}</span>
               </div>
+
               <div className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw]">
                 ${Number(item.price).toFixed(2)}
               </div>
@@ -177,11 +258,10 @@ export function OrderSummary({ info, address }: Props) {
         <hr />
         <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
           <span className="font-bold">Total:</span>
-          <span>${subtotal?.toFixed(2)}</span>
+          <span>${total?.toFixed(2)}</span>
         </div>
       </div>
 
-      {/* Payment Method */}
       <div className="mt-4">
         <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4">
           Payment Method
@@ -208,14 +288,13 @@ export function OrderSummary({ info, address }: Props) {
         </div>
       </div>
 
-      {/* Checkout Button */}
       <Button
         customeclass=""
         variant="teal"
         title="Check Out"
         onClick={() => handleSubmit()}
         widthClass="w-[100%] "
-        disabled={isPending}
+        disabled={isPending || isPaymentPending}
         leftIcon={
           <RiShoppingBag3Fill
             size={20}

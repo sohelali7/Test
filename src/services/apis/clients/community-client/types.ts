@@ -52,19 +52,28 @@ export interface ISubCategoryResponse {
   data: TSubCategory[];
 }
 
-export type TSingleSubCategory = {
-  categoryId: string;
+export interface ISubCategory {
   id: string;
+  created_at: string;
+  updated_at: string;
   name: string;
-  length: number;
-};
+}
+
+export interface ICategory {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  subcategories: ISubCategory[];
+}
+
 /**
- * This API response of all the category on the platform
+ * This API response of all the subcategories on the platform
  */
 export interface ISingleSubCategoryResponse {
   status: boolean;
   message: string;
-  data: TSingleSubCategory[];
+  data: ICategory[];
 }
 
 export interface ICreateProductPayload {
@@ -96,18 +105,35 @@ export type TNewArrival = {
   description: string;
   price: number;
   originalPrice: number;
+  productQuantity: number;
   quantity: number;
   discount: number;
   gallery: string[];
   isApproved: boolean;
   status: string;
   isFeatured: boolean;
+  total: number;
   stockQuantity?: number;
   rating: number;
   popularTags: string[] | null;
   offer: string | null;
-  vendorId: string;
+  vendorId: Vendor;
 };
+
+export interface Vendor {
+  id: string;
+  name: string;
+  email: string;
+  phoneNumber: string;
+  username: string;
+  role: string;
+  status: string;
+  isVendorApproved: boolean;
+  city: string;
+  country: string;
+  address: string;
+  photo: string;
+}
 
 export interface INewArrivalResponse {
   status: boolean;
@@ -122,11 +148,94 @@ export interface IFreshPicksResponse {
   success: true;
   data: TNewArrival[];
 }
+
 export type TElectronic = {
-  id: number;
+  id: string;
+  created_at: string;
+  updated_at: string;
+  productId: string;
   name: string;
-  category: string;
-  gallery: string;
+  description: string;
+  sku: string;
+  price: number;
+  discount: string;
+  tax: number;
+  finalPrice: number;
+  weightDimension: string;
+  stockQuantity: number;
+  productQuantity: number;
+  quantity: number;
+  total: number;
+  lowStockAlert: number;
+  manageStock: boolean;
+  barcode: string;
+  weight: number;
+  length: number | null;
+  material: string;
+  color: string;
+  width: number | null;
+  height: number | null;
+  packagingType: string;
+  shippingCharges: number;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string[];
+  isFavorite: boolean;
+  brandName: string;
+  type: string | null;
+  variantPrices: string;
+  size: string;
+
+  vendorId: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    userId: string | null;
+    name: string;
+    lastName: string | null;
+    fullName: string | null;
+    storeName: string | null;
+    email: string;
+    phoneNumber: string;
+    businessType: string | null;
+    userType: string;
+    city: string;
+    country: string;
+    address: string;
+    registrationId: string | null;
+    businessLicense: string | null;
+    username: string;
+    role: string;
+    photo: string;
+    status: string;
+    isVendorApproved: boolean;
+    provider: string | null;
+    providerId: string | null;
+    authToken: string | null;
+    refreshToken: string | null;
+    isSocialLogin: boolean;
+    otp: string;
+    otpExpiresAt: string;
+    isOtpVerified: boolean;
+  };
+
+  category: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
 };
 
 export interface IElectronicRangeResponse {
@@ -268,7 +377,7 @@ export type IProductList = {
   description: string;
   discount: number;
   gallery: string[];
-  price: string;
+  price: number;
   name: string;
 };
 
@@ -314,7 +423,10 @@ export type IProductDetails = {
   price: number;
   oldPrice: number;
   discount: number;
+  weight: string;
   stockStatus: string;
+  color: string;
+  type: string;
   sku: string;
   rating: number;
   review: number;
@@ -330,18 +442,33 @@ export type IProductDetails = {
   isFeatured: boolean;
   isFavorite: boolean;
   quantity: number;
+  productQuantity: number;
   status: string;
   updated_at: string;
   href: string;
   stockQuantity?: number;
-
   popularTags: string[] | null;
   offer: string | null;
-  vendorId: [
-    {
-      id: string;
-    }
-  ];
+
+  vendorId: {
+    id: string;
+    name: string;
+    email: string;
+    phoneNumber: string;
+  };
+  category: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
+
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    name: string;
+  };
 };
 
 export interface IProductDetailsResponse {
@@ -392,6 +519,8 @@ export type TClothingProduct = {
   name: string;
   description: string;
   price: number;
+  productQuantity: number;
+  total: number;
   quantity: number;
   discount: number;
   gallery: string[];
@@ -404,9 +533,7 @@ export type TClothingProduct = {
   stockQuantity?: number;
   vendorId: string;
 };
-/**
- * This API response of all the Clothing on the platform
- */
+
 export interface IClothingResponse {
   status: boolean;
   message: string;
@@ -562,9 +689,11 @@ export interface ICreateServicesPayload {
   imageUrl?: string;
   status?: string;
   subservices?: {
+    id: string;
     name: string;
     image: string;
     packages?: {
+      id: string;
       name: string;
       description: string;
       rating: number;
@@ -582,7 +711,7 @@ export interface ICreateServicesPayload {
     price: number;
     priceType: string;
     image: string;
-  }[]; // ✅ Add this line
+  }[];
 }
 
 export interface ICreateVendorProductResponseData {
@@ -893,6 +1022,7 @@ export interface TVendorOrderListResponseData {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
+  billingAddress: string;
 }
 
 export interface IVendorGetOrderListResponse {
@@ -1456,6 +1586,17 @@ export type TgetOrderDetailResponseData = {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
+  billingAddress: {
+    fullName: string;
+    email: string;
+    phone: string;
+    addressLine1: string;
+    addressLine2?: string;
+    // city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
 };
 
 /**
@@ -1569,7 +1710,9 @@ export interface TAdminGetBookingDetailsResponseData {
   customerAddress: string;
   serviceName: string;
   orderDate: string;
-  status: "Accepted" | "Rejected" | "Pending" | string;
+  orderBookStatus: string;
+  // status: "Accepted" | "Rejected" | "Pending" | string;
+  status: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED" | string;
   totalAmount: string;
   arrivalTime: string;
   serviceTime: string;
@@ -1584,7 +1727,6 @@ export interface TAdminGetBookingDetailsResponseData {
   subservices: Subservice[];
   packages: Package[];
   orderNumber: string;
-  orderStatus: string;
   deliveryMethod: string;
   paymentStatus: string;
   message: string;
@@ -2043,12 +2185,37 @@ export type IUpdateBookingStatusPayload = {
   status: "Accepted" | "Rejected";
 };
 
-//interface for update booking status api response
 export type IUpdateBookingStatusResponseData = {
   status: string;
   message: string;
   data: [];
 };
+export type IUpdateBookingDeliveryStatusPayload = {
+  status: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED";
+  // PENDING = "PENDING",
+  // ON_THE_WAY = "ON_THE_WAY",
+  // COMPLETED = "COMPLETED",
+  // CANCELLED = "CANCELLED",
+};
+
+//interface for update booking status api response
+export type IUpdateBookingDeliveryStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+export type IUpdateOrderDeliveryStatusPayload = {
+  status: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED";
+};
+
+//interface for update booking status api response
+export type IUpdateOrderDeliveryStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+
+//interface for update booking status api response
 
 export interface IAddService {
   id: string;
@@ -2733,8 +2900,18 @@ export type ICreateBillingResponseData = {
   data: ICreateBillingPayload;
 };
 
+export interface IUpdateVendorSreviceResponsePayload {
+  id: string;
+  payload: ICreateServicesPayload;
+}
+export type IUpdateVendorServiceResponseData = {
+  status: string;
+  message: string;
+  data: ICreateServicesPayload;
+};
 
 export interface ICustomerRefundResponsePayload {
+  id?: string;
   customerId: string;
   productId: string;
   productName: string;
@@ -2746,8 +2923,8 @@ export interface ICustomerRefundResponsePayload {
   totalRefundAmount: number;
   reason: string;
   additionalComments: string;
-  preferredResolution: string
-  refundMethod:  string;
+  preferredResolution: string;
+  refundMethod: string;
   // receiptUrl: string;
   imageUrls: string[];
   customerEmail: string;
@@ -2872,7 +3049,7 @@ export interface Product {
   isFavorite: boolean;
   brandName: string | null;
   type: string | null;
-  variantPrices: string // define this more precisely if known
+  variantPrices: string; // define this more precisely if known
   size: string | null;
 }
 
@@ -2892,4 +3069,86 @@ export interface Order {
   paymentIntentId: string | null;
   orderNote: string | null;
   billingAddress: string; // define if needed
+}
+
+//notification types
+// Notification metadata
+export interface INotificationMetadata {
+  status: string;
+  orderNumber: string;
+  customerName: string | null;
+  date?: string;
+  bookingId?: string;
+}
+
+// Notification object
+export interface INotification {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  type: string;
+  status: "unread" | "read";
+  title: string;
+  message: string;
+  link: string;
+  metadata: INotificationMetadata;
+  userId: string;
+}
+
+// Full API response format
+export interface INotificationsResponse {
+  status: "success" | "error";
+  data: INotification[];
+}
+
+//interface for stripe payment API
+// Enums for allowed values
+export enum EPaymentMethod {
+  STRIPE = "STRIPE",
+  RAZORPAY = "RAZORPAY",
+}
+
+export enum EDeliveryMethod {
+  STANDARD = "STANDARD",
+  EXPRESS = "EXPRESS",
+}
+
+// Payload Interface
+export interface ICreatePaymentPayload {
+  items: {
+    price: number;
+    quantity: number;
+    name: string;
+    description: string;
+  }[];
+  metadata: {
+    userId: string;
+    paymentMethod: EPaymentMethod;
+    deliveryMethod: EDeliveryMethod;
+    message?: string;
+    customerEmail?: string;
+  };
+  successUrl?: string;
+  cancelUrl?: string;
+}
+
+// API Response Interface
+export interface ICreatePaymentResponseData {
+  success: boolean;
+  sessionId: string;
+  url: string;
+}
+export type IUpdateRegistrationStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+
+export type IUpdateRegistrationStatusPayload = {
+  status: "active" | "inactive";
+};
+
+export interface ICancelOrderResponse {
+  status: string;
+  message: string;
 }

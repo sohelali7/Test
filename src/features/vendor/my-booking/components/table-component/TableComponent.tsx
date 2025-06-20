@@ -32,6 +32,9 @@ export function TableComponent({
   MyBookingRefetch,
   shouldRenderFallback,
 }: TableProps) {
+
+  const route = useRouter(); // Hook for navigation
+ 
   const { onUpdateBookingStatus, isPending } = useUpdateBookingStatusMutation({
     onSuccessCallback: (response) => {
       // Show toast with response message
@@ -42,7 +45,7 @@ export function TableComponent({
       toast.error(err?.message);
     },
   });
-  const route = useRouter(); // Hook for navigation
+
 
   const handleNavigate = (id: string) => {
     route.push(`/vendor/booking/${id}`);
