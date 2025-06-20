@@ -65,6 +65,13 @@ export function OrderManagement() {
       [e.target.name]: e.target.value,
     }));
   };
+
+  const filterStatus = (status: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  };
   const handleExport = () => {
     const dataStr = JSON.stringify(filteredProducts, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
@@ -91,11 +98,13 @@ export function OrderManagement() {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
+          filterStatus={filterStatus}
         />
-        <TableComponent paginatedProducts={paginatedProducts} 
-        //  VendorRefetchGetOrder={VendorRefetchGetOrder}
-        shouldRenderFallback={shouldRenderFallback}
-         />
+        <TableComponent
+          paginatedProducts={paginatedProducts}
+          //  VendorRefetchGetOrder={VendorRefetchGetOrder}
+          shouldRenderFallback={shouldRenderFallback}
+        />
         <Pagination page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>

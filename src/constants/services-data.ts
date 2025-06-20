@@ -56,7 +56,7 @@ export const services: servicesItem[] = [
 
   {
     id: 8,
-    name: "Home Health Care",
+    name: "Car Rental",
     icon: CarRental,
     href: "#",
   },

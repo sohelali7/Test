@@ -33,7 +33,7 @@ export function ProductDetails() {
     const id = productId as string;
   
     const { isError, isLoading, data } = useProductDetailsQuery(id);
-  
+    
     const product = data;
     // console.log("vednorID", product?.vendorId?.id);
   
@@ -41,6 +41,7 @@ export function ProductDetails() {
   
     const shouldRenderFallback = isLoading || isError || hasNoData;
     console.log(shouldRenderFallback);
+    console.log("ccccccccc--->",data)
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />
