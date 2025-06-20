@@ -504,6 +504,13 @@ export const updateRegistrationStatusUrl = (id: string): string =>
 export const fetchProductFilterListingUrl = (value: string) =>
   `/products/productFilter?category=${value}`;
 
+export const updateBookingDeliveryStatusUrl = (id: string) =>
+  `/services/bookings/${id}/order-status`;
+
+export const updateOrderDeliveryStatusUrl = (id: string) =>
+  `/orders/${id}/status`;
+
+export const CancelOrderByIdUrl = (id: string) => `/orders/${id}/cancel`;
 //create stripe payment url
 export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
-export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;
+// export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;

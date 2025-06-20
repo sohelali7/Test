@@ -377,7 +377,7 @@ export type IProductList = {
   description: string;
   discount: number;
   gallery: string[];
-  price: string;
+  price: number;
   name: string;
 };
 
@@ -423,10 +423,10 @@ export type IProductDetails = {
   price: number;
   oldPrice: number;
   discount: number;
-  weight:string
+  weight: string;
   stockStatus: string;
-  color:string
-  type:string
+  color: string;
+  type: string;
   sku: string;
   rating: number;
   review: number;
@@ -456,20 +456,19 @@ export type IProductDetails = {
     email: string;
     phoneNumber: string;
   };
-   category: {
+  category: {
     id: string;
     created_at: string;
     updated_at: string;
     name: string;
-  }
-  
-   subcategory: {
+  };
+
+  subcategory: {
     id: string;
     created_at: string;
     updated_at: string;
     name: string;
-  }
-  
+  };
 };
 
 export interface IProductDetailsResponse {
@@ -1023,7 +1022,7 @@ export interface TVendorOrderListResponseData {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
-  billingAddress:string
+  billingAddress: string;
 }
 
 export interface IVendorGetOrderListResponse {
@@ -1572,8 +1571,7 @@ export interface IVendorRecentOrderListResponse {
  * This API response of all the recent order on the platform
  */
 export type TgetOrderDetailResponseData = {
-  
-  id:string
+  id: string;
   created_at: string;
   updated_at: string;
   orderNumber: string;
@@ -1590,7 +1588,7 @@ export type TgetOrderDetailResponseData = {
   orderItems: IOrderItem[];
   billingAddress: {
     fullName: string;
-     email: string;
+    email: string;
     phone: string;
     addressLine1: string;
     addressLine2?: string;
@@ -1712,7 +1710,9 @@ export interface TAdminGetBookingDetailsResponseData {
   customerAddress: string;
   serviceName: string;
   orderDate: string;
-  status: "Accepted" | "Rejected" | "Pending" | string;
+  orderBookStatus: string;
+  // status: "Accepted" | "Rejected" | "Pending" | string;
+  status: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED" | string;
   totalAmount: string;
   arrivalTime: string;
   serviceTime: string;
@@ -1727,7 +1727,6 @@ export interface TAdminGetBookingDetailsResponseData {
   subservices: Subservice[];
   packages: Package[];
   orderNumber: string;
-  orderStatus: string;
   deliveryMethod: string;
   paymentStatus: string;
   message: string;
@@ -1752,7 +1751,6 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
-  
 };
 export interface AddService {
   id: string;
@@ -2193,7 +2191,7 @@ export type IUpdateBookingStatusResponseData = {
   data: [];
 };
 export type IUpdateBookingDeliveryStatusPayload = {
-  status: "PENDING" | "ON_THE_WAY" | "COMPLETED" | "CANCELLED";
+  status: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED";
   // PENDING = "PENDING",
   // ON_THE_WAY = "ON_THE_WAY",
   // COMPLETED = "COMPLETED",
@@ -2204,7 +2202,17 @@ export type IUpdateBookingDeliveryStatusPayload = {
 export type IUpdateBookingDeliveryStatusResponseData = {
   status: string;
   message: string;
-  data: IUpdateBookingDeliveryStatusPayload;
+  data: [];
+};
+export type IUpdateOrderDeliveryStatusPayload = {
+  status: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED";
+};
+
+//interface for update booking status api response
+export type IUpdateOrderDeliveryStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
 };
 
 //interface for update booking status api response
@@ -2903,7 +2911,7 @@ export type IUpdateVendorServiceResponseData = {
 };
 
 export interface ICustomerRefundResponsePayload {
-  id?:string
+  id?: string;
   customerId: string;
   productId: string;
   productName: string;
@@ -3063,7 +3071,6 @@ export interface Order {
   billingAddress: string; // define if needed
 }
 
-
 //notification types
 // Notification metadata
 export interface INotificationMetadata {
@@ -3080,7 +3087,7 @@ export interface INotification {
   created_at: string;
   updated_at: string;
   type: string;
-  status: 'unread' | 'read';
+  status: "unread" | "read";
   title: string;
   message: string;
   link: string;
@@ -3090,7 +3097,7 @@ export interface INotification {
 
 // Full API response format
 export interface INotificationsResponse {
-  status: 'success' | 'error';
+  status: "success" | "error";
   data: INotification[];
 }
 
@@ -3140,3 +3147,8 @@ export type IUpdateRegistrationStatusResponseData = {
 export type IUpdateRegistrationStatusPayload = {
   status: "active" | "inactive";
 };
+
+export interface ICancelOrderResponse {
+  status: string;
+  message: string;
+}

@@ -15,7 +15,8 @@ export default function VendorOrderDetailsPage() {
 
   // Directly assign since it's already a string
   const id = orderId as string;
-  const { isError, isLoading, data } = useVendorOrderDetailsQuery(id);
+  const { isError, isLoading, data, RefetchOrderDetails } =
+    useVendorOrderDetailsQuery(id);
 
   // Ensure data is always an array
   const shouldRenderFallback = isLoading || isError || !data;
@@ -24,6 +25,5 @@ export default function VendorOrderDetailsPage() {
     return <p className="text-center py-10">Loading or no data available...</p>;
   }
 
-
-  return <OrderDetails data={data} />;
+  return <OrderDetails data={data} RefetchOrderDetails={RefetchOrderDetails} />;
 }

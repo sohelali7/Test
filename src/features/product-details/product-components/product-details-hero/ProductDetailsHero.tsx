@@ -139,14 +139,14 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
       {/* Images Section */}
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
         {/* Main product image */}
-        <div>
+        <div className="h-[20rem] ">
           {selectedImage && (
             <Image
               src={selectedImage}
               alt={product?.name || ""}
               width={500}
               height={400}
-              className="w-full max-w-md object-contain h-[70vh]"
+              className="w-full h-full max-w-md object-contain "
             />
           )}
         </div>

@@ -62,7 +62,7 @@ export function ShoppingCart() {
   const couponDiscountAmount = (subtotal - discountAmount) * discount;
 
   // Final total after both discounts
-  const total = Math.round(subtotal - discountAmount - couponDiscountAmount);
+  const total = subtotal - discountAmount - couponDiscountAmount;
 
   console.log({
     subtotal,

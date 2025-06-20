@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FreshPicsData, SingleFreshPics } from "@/constants/fresh-pics-data";
+import { SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
@@ -21,7 +21,7 @@ export function FreshPicks() {
   console.log("Fetch fresh picks data", data);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-
+console.log("useFreshPicksQuery",data)
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, image } = SingleFreshPics;
 
@@ -82,42 +82,43 @@ export function FreshPicks() {
 
           {/* Additional Products Grid */}
           <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 ">
-            {FreshPicsData.map((product) => (
-              <div
-                key={product.id}
-                className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
-              >
-                {/* Product Image */}
-                <div>
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    className="w-20 h-15 2xl:w-[5vw] 2xl:h-[5vw] object-cover rounded-lg"
-                  />
-                </div>
+            {Array.isArray(data) &&
+              data.map((product) => (
+                <div
+                  key={product.id}
+                  className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
+                >
+                  {/* Product Image */}
+                  <div>
+                    <Image
+                      src={product.gallery[0]}
+                      alt={product.name}
+                      className="w-20 h-15 2xl:w-[5vw] 2xl:h-[5vw] object-cover rounded-lg"
+                    />
+                  </div>
 
-                {/* Product Details */}
-                <div>
-                  <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
-                    {product.name}
-                  </h3>
-                  <Rating rating={Math.round(product.rating)} />
-                  <div className="flex items-center gap-4">
-                    <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
-                      {product.price}
-                    </p>
-                    <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
-                      {product.originalPrice}
-                    </p>
+                  {/* Product Details */}
+                  <div>
+                    <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                      {product.name}
+                    </h3>
+                    <Rating rating={Math.round(product.rating)} />
+                    <div className="flex items-center gap-4">
+                      <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
+                        {product.price}
+                      </p>
+                      <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
+                        {product.originalPrice}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Shopping Icon */}
+                  <div className="rounded-full bg-lightGray p-2">
+                    <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                   </div>
                 </div>
-
-                {/* Shopping Icon */}
-                <div className="rounded-full bg-lightGray p-2">
-                  <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
-                </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </div>

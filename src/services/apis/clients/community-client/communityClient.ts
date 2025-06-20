@@ -152,6 +152,9 @@ import {
   IUpdateRegistrationStatusPayload,
   IUpdateBookingDeliveryStatusPayload,
   IUpdateBookingStatusPayload,
+  IUpdateOrderDeliveryStatusPayload,
+  IUpdateOrderDeliveryStatusResponseData,
+  ICancelOrderResponse,
 } from "./types";
 
 import {
@@ -276,6 +279,8 @@ import {
   fetchProductFilterListingUrl,
   postCreatePaymentUrl,
   updateBookingDeliveryStatusUrl,
+  updateOrderDeliveryStatusUrl,
+  CancelOrderByIdUrl,
   markAsReadNotificationUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
@@ -2207,20 +2212,22 @@ change password for user
   };
 
   //get notification
-    public getNotifications = async () => {
-    const response = await this.get<INotificationsResponse>(getNotificationsUrl(), {
-      requiresAuth: false,
-    })
+  public getNotifications = async () => {
+    const response = await this.get<INotificationsResponse>(
+      getNotificationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
 
     if (!response?.success) {
-      throw response?.errorData
+      throw response?.errorData;
     }
 
-    return response?.data.data
-  }
+    return response?.data.data;
+  };
 
-  
-  public fetchProductFilterListing = async (value:string) => {
+  public fetchProductFilterListing = async (value: string) => {
     const response = await this.get<IProductListingResponse>(
       fetchProductFilterListingUrl(value),
       {
@@ -2236,7 +2243,7 @@ change password for user
   };
 
   // create stripe payment function
-    public postCreatePayment = async (payload: ICreatePaymentPayload) => {
+  public postCreatePayment = async (payload: ICreatePaymentPayload) => {
     const response = await this.post<
       ICreatePaymentResponseData,
       ICreatePaymentPayload
@@ -2251,7 +2258,7 @@ change password for user
     return response?.data;
   };
 
-    public updateBookingDeliveryStatus = async (
+  public updateBookingDeliveryStatus = async (
     id: string,
     payload: IUpdateBookingDeliveryStatusPayload
   ) => {
@@ -2269,6 +2276,23 @@ change password for user
     return response?.data;
   };
 
+  public updateOrderDeliveryStatus = async (
+    id: string,
+    payload: IUpdateOrderDeliveryStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateOrderDeliveryStatusResponseData,
+      IUpdateOrderDeliveryStatusPayload
+    >(updateOrderDeliveryStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
   public updateRegistrationStatus = async (
     id: string,
     payload: IUpdateRegistrationStatusPayload
@@ -2297,16 +2321,32 @@ change password for user
    * @throws {Error} Throws an error if the API request fails.
    */
   public updateMarkAsReadNotification = async () => {
-    const response = await this.patch<INotificationsResponse, void>(markAsReadNotificationUrl(), undefined, {
-      requiresAuth: false,
-    });
+    const response = await this.patch<INotificationsResponse, void>(
+      markAsReadNotificationUrl(),
+      undefined,
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public CancelOrderById = async (id: string) => {
+    const response = await this.put<ICancelOrderResponse>(
+      CancelOrderByIdUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
     if (!response?.success) {
       throw response?.errorData;
     }
     return response?.data;
   };
 }
-
 
 /**
  * This creates a new instance of the class. is th base Axios API client Class

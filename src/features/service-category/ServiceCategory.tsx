@@ -18,7 +18,7 @@ export function ServiceCategory() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <p className="text-center py-10">Loading data...</p>;
   }
 
   const handleNavigate = (id: string, subCategory: boolean) => {

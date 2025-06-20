@@ -30,8 +30,14 @@ export function Electronics() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Highlighted Product */}
-        <div className="border rounded-lg bg-lightMistGray shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
-          <div className="p-4 md:w-[500px] w-full h-full md:h-[500px] xl:w-[36rem] xl:h-[34rem] 2xl:w-[30vw] 2xl:h-[30vw]">
+        <div
+          className="border rounded-lg bg-lightMistGray shadow-sm 
+        overflow-hidden hover:shadow-md transition-shadow duration-300"
+        >
+          <div
+            className="p-4 md:w-[500px] w-full h-full md:h-[500px]
+           xl:w-[36rem] xl:h-[34rem] 2xl:w-[30vw] 2xl:h-[30vw]"
+          >
             <Image
               src={data[0].gallery[0]}
               alt={data[0].name}
@@ -40,12 +46,16 @@ export function Electronics() {
               className="object-contain bg-center w-full h-full"
             />
           </div>
-          <div className="p-4 flex ">
+          <div className="p-4 flex flex-col ">
             <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold pr-4">
               {data[0].name}
             </h2>
-            <a className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
-              →
+            <a
+              className="text-customLightPurple hover:underline underline 
+              underline-offset-4
+             text-[1rem] 2xl:text-[1.2vw]"
+            >
+              Collection →
             </a>
           </div>
         </div>
@@ -55,10 +65,12 @@ export function Electronics() {
           {data.slice(0, 2).map((product) => (
             <div
               key={product.id}
-              className="border bg-lightMistGray rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300 
+              className="border bg-lightMistGray rounded-lg shadow-sm overflow-hidden 
+              hover:shadow-md transition-shadow duration-300 
               flex flex-col md:flex-row-reverse md:items-end md:justify-center gap-8 py-2"
             >
-              <div className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0">
+              <div className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 
+              2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0">
                 <Image
                   src={product?.gallery[0]}
                   alt={product.name}
@@ -67,7 +79,7 @@ export function Electronics() {
                   className="object-contain bg-center w-full h-full"
                 />
               </div>
-              <div className="p-2 flex text-start md:text-left">
+              <div className="p-2 flex text-start md:text-left flex-col ">
                 <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold text-nowrap pr-4">
                   <span>
                     {product?.name?.length > 18
@@ -75,8 +87,9 @@ export function Electronics() {
                       : product.name}
                   </span>
                 </h2>
-                <a className="text-customLightPurple hover:underline underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
-                  →
+                <a className="text-customLightPurple hover:underline underline
+                 underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
+                  Collection →
                 </a>
               </div>
             </div>
