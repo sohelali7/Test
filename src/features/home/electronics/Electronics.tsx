@@ -43,7 +43,7 @@ export function Electronics() {
               alt={data[0].name}
               width={150}
               height={150}
-              className="object-fit bg-center w-full h-full"
+              className="object-contain bg-center w-full h-full"
             />
           </div>
           <div className="p-4 flex flex-col ">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Property } from "@/features";
+import { Properties } from "@/features";
 import { Suspense } from "react";
 
 /**
@@ -16,7 +16,7 @@ export default function CleaningServicesModelPage(): JSX.Element {
     <main>
       {/* Suspense will show fallback content until the Property component is loaded */}
       <Suspense fallback={<div>Loading...</div>}>
-        <Property />
+        <Properties />
       </Suspense>
     </main>
   );

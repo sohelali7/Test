@@ -145,6 +145,9 @@ import {
   ICustomerRefundResponsePayload,
   TCustomerRefundResponseData,
   IMyRefundListResponse,
+  INotificationsResponse,
+  ICreatePaymentPayload,
+  ICreatePaymentResponseData,
   IUpdateRegistrationStatusResponseData,
   IUpdateRegistrationStatusPayload,
   IUpdateBookingDeliveryStatusPayload,
@@ -271,11 +274,14 @@ import {
   updateVendorServiceUrl,
   postCustomerRefundUrl,
   fetchMyRefundListByIdUrl,
+  getNotificationsUrl,
   updateRegistrationStatusUrl,
   fetchProductFilterListingUrl,
+  postCreatePaymentUrl,
   updateBookingDeliveryStatusUrl,
   updateOrderDeliveryStatusUrl,
   CancelOrderByIdUrl,
+  markAsReadNotificationUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2204,6 +2210,23 @@ change password for user
 
     return response?.data?.data;
   };
+
+  //get notification
+  public getNotifications = async () => {
+    const response = await this.get<INotificationsResponse>(
+      getNotificationsUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
+
   public fetchProductFilterListing = async (value: string) => {
     const response = await this.get<IProductListingResponse>(
       fetchProductFilterListingUrl(value),
@@ -2218,6 +2241,23 @@ change password for user
 
     return response?.data?.data;
   };
+
+  // create stripe payment function
+  public postCreatePayment = async (payload: ICreatePaymentPayload) => {
+    const response = await this.post<
+      ICreatePaymentResponseData,
+      ICreatePaymentPayload
+    >(postCreatePaymentUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
   public updateBookingDeliveryStatus = async (
     id: string,
     payload: IUpdateBookingDeliveryStatusPayload
@@ -2275,6 +2315,25 @@ change password for user
     return response?.data;
   };
 
+  /**
+   * Marks all notifications as read.
+   * @returns {Promise<INotificationsResponse>} A promise that resolves when notifications are marked as read.
+   * @throws {Error} Throws an error if the API request fails.
+   */
+  public updateMarkAsReadNotification = async () => {
+    const response = await this.patch<INotificationsResponse, void>(
+      markAsReadNotificationUrl(),
+      undefined,
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
   public CancelOrderById = async (id: string) => {
     const response = await this.put<ICancelOrderResponse>(
       CancelOrderByIdUrl(id),
@@ -2288,6 +2347,7 @@ change password for user
     return response?.data;
   };
 }
+
 /**
  * This creates a new instance of the class. is th base Axios API client Class
  * wrapper for All User Accounts identity related requests like login, logout,

@@ -493,6 +493,12 @@ export const postCustomerRefundUrl = () => "/admin/refund-request";
 
 export const fetchMyRefundListByIdUrl = (id: string) => `/admin/${id}`;
 
+export const getNotificationsUrl = () => "/notifications"; //Get
+
+export const markAsReadNotificationUrl = () => "/notifications/read-all"; //mark as read notification
+
+export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//delete notification url
+
 export const updateRegistrationStatusUrl = (id: string): string =>
   `/admin/update-user-status/${id}`;
 export const fetchProductFilterListingUrl = (value: string) =>
@@ -505,3 +511,6 @@ export const updateOrderDeliveryStatusUrl = (id: string) =>
   `/orders/${id}/status`;
 
 export const CancelOrderByIdUrl = (id: string) => `/orders/${id}/cancel`;
+//create stripe payment url
+export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
+// export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;
