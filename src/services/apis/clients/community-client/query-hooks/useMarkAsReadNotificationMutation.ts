@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 import { COMMUNITY_CLIENT } from "../communityClient";
+import { INotificationsResponse } from "../types";
 
 const MARK_NOTIFICATION_AS_READ_MUTATION_KEY = "mark-notification-as-read";
 
@@ -8,7 +9,7 @@ const MARK_NOTIFICATION_AS_READ_MUTATION_KEY = "mark-notification-as-read";
  * Options for handling mutation callbacks
  */
 interface IMarkNotificationAsReadOptions {
-  onSuccessCallback?: (data: any) => void;
+  onSuccessCallback?: (data: INotificationsResponse) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 

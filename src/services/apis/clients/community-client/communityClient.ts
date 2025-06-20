@@ -2293,11 +2293,11 @@ change password for user
 
   /**
    * Marks all notifications as read.
-   * @returns {Promise<any>} A promise that resolves when notifications are marked as read.
+   * @returns {Promise<INotificationsResponse>} A promise that resolves when notifications are marked as read.
    * @throws {Error} Throws an error if the API request fails.
    */
   public updateMarkAsReadNotification = async () => {
-    const response = await this.patch<any, void>(markAsReadNotificationUrl(), undefined, {
+    const response = await this.patch<INotificationsResponse, void>(markAsReadNotificationUrl(), undefined, {
       requiresAuth: false,
     });
     if (!response?.success) {
