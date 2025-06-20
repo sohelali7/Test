@@ -12,6 +12,8 @@ export function FailedPayment(){
    ];
 
   return (
+    <div className="flex flex-col items-center justify-center px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw] mt-5">
+
     <div className="flex justify-center items-center bg-gray-100 p-4">
       <div className="bg-white p-6 text-center max-w-md w-full">
         <div className="flex justify-center mb-4">
@@ -31,6 +33,7 @@ export function FailedPayment(){
           <Button customeclass="" variant="teal" title="Retry Payment" widthClass="w-[50%]" />
         </div>
       </div>
+    </div>
     </div>
   );
 };

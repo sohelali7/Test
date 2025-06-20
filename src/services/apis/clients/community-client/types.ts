@@ -3064,6 +3064,73 @@ export interface Order {
 }
 
 
+//notification types
+// Notification metadata
+export interface INotificationMetadata {
+  status: string;
+  orderNumber: string;
+  customerName: string | null;
+  date?: string;
+  bookingId?: string;
+}
+
+// Notification object
+export interface INotification {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  type: string;
+  status: 'unread' | 'read';
+  title: string;
+  message: string;
+  link: string;
+  metadata: INotificationMetadata;
+  userId: string;
+}
+
+// Full API response format
+export interface INotificationsResponse {
+  status: 'success' | 'error';
+  data: INotification[];
+}
+
+//interface for stripe payment API
+// Enums for allowed values
+export enum EPaymentMethod {
+  STRIPE = "STRIPE",
+  RAZORPAY = "RAZORPAY",
+}
+
+export enum EDeliveryMethod {
+  STANDARD = "STANDARD",
+  EXPRESS = "EXPRESS",
+}
+
+// Payload Interface
+export interface ICreatePaymentPayload {
+  items: {
+    price: number;
+    quantity: number;
+    name: string;
+    description: string;
+  }[];
+  metadata: {
+    userId: string;
+    paymentMethod: EPaymentMethod;
+    deliveryMethod: EDeliveryMethod;
+    message?: string;
+    customerEmail?: string;
+  };
+  successUrl?: string;
+  cancelUrl?: string;
+}
+
+// API Response Interface
+export interface ICreatePaymentResponseData {
+  success: boolean;
+  sessionId: string;
+  url: string;
+}
 export type IUpdateRegistrationStatusResponseData = {
   status: string;
   message: string;
