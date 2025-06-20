@@ -25,7 +25,7 @@ export function Services() {
   };
 
   return (
-    <div className="bg-gray-100  px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
+    <div className="bg-white  px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
       <div className="">
         <HeadingTitle
           title="Services -"

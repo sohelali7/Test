@@ -19,7 +19,7 @@ export function Footer() {
     router.push("/privacy-policy");
   };
   const handleNavigateTerms = () => {
-    router.push("/privacy-policy");
+    router.push("/terms-conditions");
   };
   return (
     <footer className="bg-bgFooter text-white px-4 md:px-10 2xl:px-[6vw] py-[5vw]">
@@ -99,7 +99,7 @@ export function Footer() {
             Copyright &copy; 2024 Asrae. All rights reserved
           </p>
           <div className="hidden md:flex w-[1px] h-[1rem] bg-[#6C7275]"></div>
-          <div className="flex justify-center space-x-4 2xl:space-x-[1vw]">
+          <div className="flex justify-center space-x-4 2xl:space-x-[1vw] cursor-pointer">
             <span className="2xl:text-[1vw]" onClick={handleNavigatePrivacy}>
               Privacy Policy
             </span>
