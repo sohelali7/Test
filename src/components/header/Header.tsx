@@ -20,12 +20,14 @@ export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
 
-  const { items } = useCartStore();
-  const router = useRouter();
-
-  const { activeSession, removeSession } = useAuthStore();
+  const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
+
+  const { items } = useCartStore();
+  const router = useRouter();
+  const { activeSession, removeSession } = useAuthStore();
+
   const countries = [
     { label: "Dubai1 20300", value: "Dubai" },
     { label: "United States", value: "US" },
@@ -37,7 +39,6 @@ export function Header() {
   const [selected, setSelected] = useState(countries[0]);
 
   const handleNavigateHome = () => router.push("/");
-
   const handleWishlistClick = () => {
     if (activeSession?.user?.role === "user") {
       toast.warning("Please log in.");
@@ -47,7 +48,6 @@ export function Header() {
       router.push("/sign-in");
     }
   };
-
   const handleUserClick = () => {
     if (activeSession?.user?.role === "user") {
       removeSession();
@@ -55,7 +55,6 @@ export function Header() {
     }
     router.push("/sign-in");
   };
-
   const handleNavigate = () => {
     if (items.length === 0) {
       toast.warning("Your cart is empty!");
@@ -63,10 +62,8 @@ export function Header() {
     }
     router.push("/shopping-cart");
   };
-
   const toggleCategoryDropdown = () =>
     setIsCategoryDropdownOpen((prev) => !prev);
-
   const toggleCountryDropdown = () =>
     setIsLocationDropdownOpen((prev) => !prev);
 
@@ -98,7 +95,6 @@ export function Header() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-  
 
   return (
     <div className="p-4 bg-customPurple relative lg:flex lg:justify-around gap-3 2xl:justify-between">
@@ -117,7 +113,6 @@ export function Header() {
           </div>
 
           <div className="lg:hidden">
-            {/* Hamburger icon */}
             <svg
               className="w-6 h-6 text-white"
               fill="none"
@@ -138,7 +133,7 @@ export function Header() {
         {/* Deliver To Dropdown */}
         <div ref={locationRef} className="relative hidden lg:block ">
           <div
-            className="flex mt-4 2xl:mt-5  items-center gap-2 bg-customPurple  text-white px-2 lg:py-1 2xl:py-[0.3vw]  border rounded-lg cursor-pointer 2xl:gap-[0.6vw]"
+            className="flex mt-4 2xl:mt-5 items-center gap-2 bg-customPurple text-white px-2 lg:py-1 2xl:py-[0.3vw] border rounded-lg cursor-pointer 2xl:gap-[0.6vw]"
             onClick={toggleCountryDropdown}
           >
             <div className="h-6 w-6 2xl:h-[1.6vw] 2xl:w-[1.6vw]">
@@ -181,9 +176,9 @@ export function Header() {
               className="whitespace-nowrap items-center rounded-xl py-2 px-4 text-[1rem] 2xl:text-[1vw]
                font-medium text-gray-900 bg-gray-100 border border-gray-300 
               rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600
-               dark:text-white dark:border-gray-600 flex h-full  "
+               dark:text-white dark:border-gray-600 flex h-full"
             >
-              All categories
+              {selectedCategory}
               <svg
                 className="w-2.5 h-2.5 2xl:w-[1vw] 2xl:h-[1vw] ml-2"
                 xmlns="http://www.w3.org/2000/svg"
@@ -205,7 +200,13 @@ export function Header() {
                 <ul className="py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200">
                   {["Mockups", "Templates", "Design", "Logos"].map((item) => (
                     <li key={item}>
-                      <button className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">
+                      <button
+                        onClick={() => {
+                          setSelectedCategory(item);
+                          setIsCategoryDropdownOpen(false);
+                        }}
+                        className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
+                      >
                         {item}
                       </button>
                     </li>
@@ -260,13 +261,12 @@ export function Header() {
         />
         {items?.length > 0 && (
           <div
-            className="absolute  right-3 lg:right-0  bottom-[3.6rem] md:bottom-[3.6rem] lg:bottom-[3.7rem] xl:bottom-[3.5rem] 
+            className="absolute right-3 lg:right-0 bottom-[3.6rem] md:bottom-[3.6rem] lg:bottom-[3.7rem] xl:bottom-[3.5rem] 
             2xl:bottom-[4vw] w-6 h-6 2xl:text-[1.2vw] 2xl:p-[.9vw] flex items-center justify-center bg-teal-300 text-white rounded-full"
           >
             {items.length}
           </div>
         )}
-
         <Button
           variant="teal"
           title="Cart"
@@ -285,7 +285,7 @@ export function Header() {
             onClick={toggleCategoryDropdown}
             className="whitespace-nowrap items-center py-2 px-4 text-[1rem] 2xl:text-[1vw] font-medium text-gray-900 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white dark:border-gray-600 flex h-full"
           >
-            All categories
+            {selectedCategory}
             <svg
               className="w-2.5 h-2.5 ml-2"
               xmlns="http://www.w3.org/2000/svg"
@@ -306,7 +306,13 @@ export function Header() {
               <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
                 {["Mockups", "Templates", "Design", "Logos"].map((item) => (
                   <li key={item}>
-                    <button className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">
+                    <button
+                      onClick={() => {
+                        setSelectedCategory(item);
+                        setIsCategoryDropdownOpen(false);
+                      }}
+                      className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
+                    >
                       {item}
                     </button>
                   </li>
@@ -323,8 +329,7 @@ export function Header() {
           />
           <button
             type="submit"
-            className="absolute top-[0.4rem] right-[0.4rem] text-white
-             bg-customLightPurple p-2 rounded-lg hover:bg-purple-800"
+            className="absolute top-[0.4rem] right-[0.4rem] text-white bg-customLightPurple p-2 rounded-lg hover:bg-purple-800"
           >
             <SearchIcon customSize="w-[1.2rem] h-[1.2rem]" />
             <span className="sr-only">Search</span>
