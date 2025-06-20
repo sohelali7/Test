@@ -496,7 +496,7 @@ export function AddProductForm({
   };
 
   return (
-    <div className="bg-gray-200 px-4 md:px-10 xl:px-[5vw] py-2 lg:py-[3vw]">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       <VendorHeadingTitle
         title={editData ? "Edit Product" : "Add Product"}
         breadcrumbs={[

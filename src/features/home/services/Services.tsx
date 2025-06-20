@@ -35,7 +35,7 @@ export function Services() {
         />
 
         {/* {shouldRenderFallback ? null : ( */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
           {services.map((tab) => {
             const Icon = tab.icon;
             return (
