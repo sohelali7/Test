@@ -2338,7 +2338,7 @@ change password for user
     const response = await this.put<ICancelOrderResponse>(
       CancelOrderByIdUrl(id),
       {
-        requiresAuth: true,
+        requiresAuth: false,
       }
     );
     if (!response?.success) {
