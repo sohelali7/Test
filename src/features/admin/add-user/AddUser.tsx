@@ -17,6 +17,7 @@ import { useForm } from "react-hook-form";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 // import { Route } from "lucide-react";
 
 export function AddUser({
@@ -27,6 +28,8 @@ export function AddUser({
   const paramId = useSearchParams().get("selected") as string;
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [isFormInitialized, setIsFormInitialized] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const form = useForm<IPostAddVendorUserResponsePayload>({
     defaultValues: {
@@ -279,26 +282,45 @@ export function AddUser({
 
         {editData ? null : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div>
-              {/* <label className="block text-gray-600">Password</label> */}
+            <div className="relative w-full">
               <InputField
                 label="Password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 {...register("password")}
-                placeholder="Enter your Password"
+                placeholder="Enter Password"
               />
+              <span
+                className="absolute right-3 top-[66%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? (
+                  <AiOutlineEye />
+                ) : (
+                  <AiOutlineEyeInvisible />
+                )}
+              </span>
             </div>
-            <div>
-              {/* <label className="block text-gray-600">Confirm Password</label> */}
+
+            <div className="relative w-full">
               <InputField
                 label="Confirm Password"
-                type="password"
+                type={showConfirmPassword ? "text" : "password"}
                 {...register("confirmPassword", {
                   validate: (value) =>
                     value === watch("password") || "Passwords do not match",
                 })}
-                placeholder="Enter your Confirm Password"
+                placeholder="Enter Password"
               />
+              <span
+                className="absolute right-3 top-[66%] 2xl:top-[70%] -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              >
+                {showConfirmPassword ? (
+                  <AiOutlineEye />
+                ) : (
+                  <AiOutlineEyeInvisible />
+                )}
+              </span>
             </div>
           </div>
         )}

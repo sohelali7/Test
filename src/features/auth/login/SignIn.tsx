@@ -3,7 +3,7 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import { IoMailOutline } from "react-icons/io5";
-import { CiLock } from "react-icons/ci";
+
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -21,6 +21,8 @@ import { IApiError } from "@/utils";
 import { FormData } from "@/constants/login";
 import { Button, InputField } from "@/components";
 import { ForgetPassword } from "../forget-password";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { CiLock } from "react-icons/ci";
 
 // Type for form errors
 type Errors = Partial<Record<keyof FormData, string>>;
@@ -66,9 +68,9 @@ export function SignIn() {
   };
 
   // Toggle password visibility
-  const handleButtonChange = () => {
-    setShowPassword(!showPassword);
-  };
+  // const handleButtonChange = () => {
+  //   setShowPassword(!showPassword);
+  // };
 
   // Validate form input values
   const validateForm = (): boolean => {
@@ -180,7 +182,6 @@ export function SignIn() {
               {loginError && (
                 <p className="text-red-500 text-center mt-4">{loginError}</p>
               )}
-
               <div className="mb-4">
                 <InputField
                   placeholder="Email"
@@ -197,7 +198,7 @@ export function SignIn() {
                 />
               </div>
 
-              <div className="mb-4">
+              <div className="mb-4 relative">
                 <InputField
                   placeholder="Password"
                   name="password"
@@ -207,14 +208,26 @@ export function SignIn() {
                     handleInputChange("password", e.target.value)
                   }
                   error={errors.password}
-                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300"
-                  onButtonChange={handleButtonChange}
+                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 pr-12"
                   lefticon={
                     <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
                   }
                 />
-              </div>
 
+                {/* Eye toggle icon on right */}
+                <div
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? (
+                    < AiOutlineEye
+                      className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
+                    />
+                  ) : (
+                    <AiOutlineEyeInvisible className="w-[1.5rem] h-[1.5rem]  2xl:w-[2vw] 2xl:h-[2vw]" />
+                  )}
+                </div>
+              </div>
               {loginApiError?.error && (
                 <div className="mx-4 text-[20px] text-red-700">
                   {loginApiError.description}
