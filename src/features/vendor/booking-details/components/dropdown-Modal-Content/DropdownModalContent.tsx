@@ -114,11 +114,11 @@ export function DropdownModalContent({
           onClick={handleConfirm}
           customeclass={`${
             modalContent.nextStatus === "PROCESSING"
-              ? "bg-red-500"
+              ? "bg-[#5E496B]"
               : modalContent.nextStatus === "ON_THE_WAY"
-              ? "bg-blue-500"
+              ? "bg-[#9E59C9]"
               : modalContent.nextStatus === "COMPLETED"
-              ? "bg-green-500"
+              ? "bg-[#0ED138]"
               : "bg-purple-600"
           }
           } hover:opacity-90 text-white px-5 py-2`}
