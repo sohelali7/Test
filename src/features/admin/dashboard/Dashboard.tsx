@@ -26,7 +26,7 @@ export function AdminDashBoard() {
   const stats: IStat[] = [
     {
       label: "Total Users",
-      value: `$${dashboardData?.totalUsers ?? 0}`,
+      value: `${dashboardData?.totalUsers ?? 0}`,
       color: "cardGreen",
       icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
