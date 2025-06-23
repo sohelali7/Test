@@ -14,9 +14,9 @@ export function SupportDesk() {
             <h1 className="mt-2 font-bold lg:text-[1.2rem] text-[1rem] 2xl:text-[1.2vw]">
               {data?.title}
             </h1>
-            <p className="mt-2 font-light lg:text-[1rem] text-[0.9rem] 2xl:text-[1.2vw]">
+            {/* <p className="mt-2 font-light lg:text-[1rem] text-[0.9rem] 2xl:text-[1.2vw]">
               {data?.subTitle}
-            </p>
+            </p> */}
           </div>
         ))}
       </div>

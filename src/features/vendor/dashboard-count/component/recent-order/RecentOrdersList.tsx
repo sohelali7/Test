@@ -157,7 +157,7 @@ export const RecentOrdersList = () => {
                 </span>
               );
             case "Total":
-              return `$${item.totalAmount}`;
+              return `AED${item.totalAmount}`;
             case "Payment Status":
               return (
                 <span

@@ -11,20 +11,20 @@ export const CommonHeader = () => {
   const { activeSession, removeSession } = useAuthStore();
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
 
-  const handleNavigation = () => {
-    removeSession();
+  const handleNavigation = async () => {
+    await removeSession();
     router.push("/sign-in");
   };
-  const handleProfileNavigation = () => {
-    removeSession();
-    router.push("/add-user");
-  };
+
+  // const handleProfileNavigation = () => {
+  //   router.push("/add-user");
+  // };
 
   return (
-    <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center justify-end px-6 gap-2">
+    <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center  lg:justify-end justify-start px-4  md:px-6 gap-2">
       {/* Left Side - Notification Dropdown */}
       <NotificationDropdown />
-    {/* <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center lg:justify-end justify-start px-6 gap-2"> */}
+      {/* <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center lg:justify-end justify-start px-6 gap-2"> */}
       {/* Left Side - Notification Icon */}
       {/* <div className="flex items-center">
         <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.7vw]" />
@@ -60,12 +60,12 @@ export const CommonHeader = () => {
         {isDropdownOpen && (
           <div className="absolute right-0 top-12 bg-white shadow-lg rounded-lg py-2 w-40 border">
             <ul className="text-sm text-gray-700">
-              <li
+              {/* <li
                 className="px-4 py-2 hover:bg-gray-100"
                 onClick={handleProfileNavigation}
               >
                 Profile
-              </li>
+              </li> */}
               <li
                 className="px-4 py-2 hover:bg-gray-100"
                 onClick={handleNavigation}

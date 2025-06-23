@@ -78,7 +78,7 @@ export function FloorCareService() {
 
         <div className="flex items-center ">
           <p className="font-semibold text-purple-500 text-[1.2rem] 2xl:text-[1.5vw]">
-            ${productData.price.toFixed(2)}
+            AED{productData.price.toFixed(2)}
             <span className="text-[1.2rem] 2xl:text-[1.5vw]">
               per square foot
             </span>

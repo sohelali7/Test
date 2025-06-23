@@ -6,7 +6,8 @@ import {
 import { IApiError } from "@/utils";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { BiCheck } from "react-icons/bi";
+// import { BiCheck } from "react-icons/bi";
+import { BoxModel, ProcessModelIcon, TruckIModelcon } from "@/features/icons";
 
 interface DropdownModalContentProps {
   orderId: string;
@@ -42,6 +43,9 @@ export function DropdownModalContent({
     switch (status) {
       case "PENDING":
         return {
+          icon: (
+            <ProcessModelIcon customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5rem] 2xl:h-[1.5rem]" />
+          ),
           title: "Start Processing This Order?",
           description:
             "You're about to move this order from 'Confirmed' to 'Processing'. Have you started preparing the items?",
@@ -50,6 +54,10 @@ export function DropdownModalContent({
         };
       case "PROCESSING":
         return {
+          icon: (
+            <BoxModel customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5rem] 2xl:h-[1.5rem]" />
+          ),
+
           title: "Start Delivery?",
           description:
             "You're about to move this order from 'Processing' to 'On The Way'. Is the order handed to delivery?",
@@ -58,6 +66,10 @@ export function DropdownModalContent({
         };
       case "ON_THE_WAY":
         return {
+          icon: (
+            <TruckIModelcon customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5rem] 2xl:h-[1.5rem]" />
+          ),
+
           title: "Confirm Order Delivery?",
           description:
             "You're about to mark this order as 'Completed'. Has the customer received it?",
@@ -98,8 +110,9 @@ export function DropdownModalContent({
   return (
     <div className="text-center space-y-6 h-full w-full">
       <div className="flex flex-col items-center space-y-3 2xl:space-y-8">
-        <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
-          <BiCheck className="text-2xl text-purple-600" />
+        <div className="w-12 h-12 border border-gray-500 bg-gray-200 rounded-full flex items-center justify-center">
+          
+          {modalContent.icon}
         </div>
         <h2 className="font-semibold text-2xl 2xl:text-[1.3vw]">
           {modalContent.title}
@@ -115,11 +128,11 @@ export function DropdownModalContent({
           onClick={handleConfirm}
           customeclass={`${
             modalContent.nextStatus === "PROCESSING"
-              ? "bg-red-500"
+              ? "bg-[#5E496B]"
               : modalContent.nextStatus === "ON_THE_WAY"
-              ? "bg-blue-500"
+              ? "bg-[#9E59C9]"
               : modalContent.nextStatus === "COMPLETED"
-              ? "bg-green-500"
+              ? "bg-[#0ED138]"
               : "bg-purple-600"
           } hover:opacity-90 text-white px-5 py-2`}
           disabled={isPending || isSubmitting}

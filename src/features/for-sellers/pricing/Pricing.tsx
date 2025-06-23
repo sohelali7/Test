@@ -81,7 +81,7 @@ export function Pricing() {
                 {pricingData.title}
               </h3>
               <p className="text-[3.5rem] 2xl:text-[5vw] font-extrabold text-gray-900">
-                ${pricingData.price}
+                AED{pricingData.price}
               </p>
               <p className="text-gray-600 text-[1.1rem] 2xl:text-[1.2vw] font-bold">
                 {pricingData.description}

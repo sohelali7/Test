@@ -20,7 +20,7 @@ export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
 
-  const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
+  const [selectedCategory, setSelectedCategory] = useState("All categories");
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
 
@@ -44,14 +44,12 @@ export function Header() {
       toast.warning("Please log in.");
       router.push("/wishlist");
     } else {
-      removeSession();
       router.push("/sign-in");
     }
   };
-  const handleUserClick = () => {
+  const handleUserClick = async () => {
     if (activeSession?.user?.role === "user") {
-      removeSession();
-      router.push("/sign-in");
+      await removeSession();
     }
     router.push("/sign-in");
   };
@@ -220,8 +218,8 @@ export function Header() {
             <input
               type="search"
               className="block p-2.5 w-full lg:w-[15rem] xl:w-[25rem] 2xl:w-[28vw] text-gray-900 bg-white 
-              rounded-e-lg border border-gray-300 focus:ring-blue-500
-               focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600
+              rounded-e-lg border border-gray-300
+               dark:bg-gray-700 dark:border-none
                 dark:placeholder-gray-400 dark:text-white h-full"
               placeholder="Search anything"
             />
@@ -324,7 +322,7 @@ export function Header() {
         <div className="relative w-full h-full order-2">
           <input
             type="search"
-            className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white h-full"
+            className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white h-full"
             placeholder="Search anything"
           />
           <button
