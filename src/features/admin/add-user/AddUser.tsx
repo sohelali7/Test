@@ -323,6 +323,13 @@ export function AddUser({
               options={["Active", "In Active"]}
               onSelect={handleDropdownSelect}
               placeholder="Select Status"
+              selected={
+                watch("status") === "Active"
+                  ? "Active"
+                  : watch("status") === "inActive"
+                  ? "In Active"
+                  : ""
+              }
             />
           </div>
         </div>

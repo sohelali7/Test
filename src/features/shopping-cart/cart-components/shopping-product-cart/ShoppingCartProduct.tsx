@@ -124,7 +124,7 @@ export function ShoppingCartProduct({
                   </div>
                 );
               case "Price":
-                return `${Number(item.price).toFixed(2)}`;
+                return `AED{Number(item.price).toFixed(2)}`;
               case "Quantity":
                 return (
                   <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full">

@@ -20,7 +20,7 @@ export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
 
-  const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
+  const [selectedCategory, setSelectedCategory] = useState("All categories");
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
 
@@ -44,14 +44,12 @@ export function Header() {
       toast.warning("Please log in.");
       router.push("/wishlist");
     } else {
-      removeSession();
       router.push("/sign-in");
     }
   };
-  const handleUserClick = () => {
+  const handleUserClick = async () => {
     if (activeSession?.user?.role === "user") {
-      removeSession();
-      router.push("/sign-in");
+      await removeSession();
     }
     router.push("/sign-in");
   };

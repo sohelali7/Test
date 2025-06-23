@@ -100,7 +100,7 @@ export function NewRegistrationsCard() {
             });
           },
           // Tooltip label showing $value
-          label: (context) => `$${context.raw}`,
+          label: (context) => `AED${context.raw}`,
         },
         backgroundColor: "#fff",
         titleColor: "#000",
