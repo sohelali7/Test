@@ -25,9 +25,9 @@ interface PaymentIcon {
 
 export const quickLinks: LinkItem[] = [
   { name: "Home", href: "/" },
-  { name: "Shop", href: "#" },
+  // { name: "Shop", href: "#" },
   { name: "Product", href: "#" },
-  { name: "Articles", href: "#" },
+  // { name: "Articles", href: "#" },
   { name: "Contact Us", href: "/contact" },
 ];
 
