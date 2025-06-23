@@ -78,7 +78,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   },
   {
     id: 9,
-    name: "SubCategory",
+    name: "Sub Category",
     path: "/admin/subcategory",
     grayIcon: (
       <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
