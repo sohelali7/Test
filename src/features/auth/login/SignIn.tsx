@@ -83,7 +83,7 @@ export function SignIn() {
 
   // On successful login, store session and redirect
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
-    console.log("ILoginUserResponseData,data",);
+    console.log("ILoginUserResponseData,data");
     addNewSession({
       user: data.data.user,
       access_token: data?.data.access_token || "",
@@ -99,7 +99,7 @@ export function SignIn() {
   // On login failure, show error
   const handleErrorCallback = (error: IApiError) => {
     setLoginApiError(error);
-     const response = error.response as { data?: { message?: string } };
+    const response = error.response as { data?: { message?: string } };
     if (error) {
       const errMsg =
         response?.data?.message ||

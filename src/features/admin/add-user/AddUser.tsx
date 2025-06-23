@@ -100,7 +100,7 @@ export function AddUser({
   const handleErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
-  
+
   const handleUpdateSuccessCallback = (
     data:
       | TAddVendorCustomerListResponseData
@@ -113,7 +113,6 @@ export function AddUser({
       toast.success("Updated successfully");
     }
   };
-  
 
   const handleUpdateErrorCallback = (error: IApiError) => {
     toast.error(error.message);
@@ -208,8 +207,8 @@ export function AddUser({
           General Information
         </h2>
 
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-[6rem] h-[6rem] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
+        <div className="flex flex-col items-center mb-8 ">
+          <div className="w-[6rem] h-[6rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
             {selectedImage ? (
               <Image
                 src={URL.createObjectURL(selectedImage)}
@@ -219,10 +218,10 @@ export function AddUser({
                 className="w-full h-full object-cover rounded-full"
               />
             ) : (
-              <span className="text-gray-400">No Image</span>
+              <span className="text-gray-400 2xl:text-2xl">No Image</span>
             )}
-            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer shadow-md">
-              <FaCamera size={20} className="text-purple-500" />
+            <label className="absolute bottom-0 right-0 2xl:bottom-[1vw] bg-white p-1 2xl:p-[0.5vw] rounded-full cursor-pointer shadow-md">
+              <FaCamera className="text-purple-500  w-6 h-6 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
               <input
                 type="file"
                 accept="image/*"
@@ -235,8 +234,9 @@ export function AddUser({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div>
-            <label className="block text-gray-600">Full Name</label>
+            {/* <label className="block text-gray-600">Full Name</label> */}
             <InputField
+              label="Full Name"
               type="text"
               {...register("fullName", { required: true })}
               placeholder="Enter your full name"
@@ -245,8 +245,9 @@ export function AddUser({
 
           {editData?.role === "user" || paramId === "Customer" ? null : (
             <div>
-              <label className="block text-gray-600">Store Name</label>
+              {/* <label className="block text-gray-600">Store Name</label> */}
               <InputField
+                label="Store Name"
                 type="text"
                 {...register("storeName", { required: true })}
                 placeholder="Enter Store Name"
@@ -257,16 +258,18 @@ export function AddUser({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div>
-            <label className="block text-gray-600">Email</label>
+            {/* <label className="block text-gray-600">Email</label> */}
             <InputField
+              label="Email"
               type="email"
               {...register("email", { required: true })}
               placeholder="Enter your email"
             />
           </div>
           <div>
-            <label className="block text-gray-600">Mobile</label>
+            {/* <label className="block text-gray-600">Mobile</label> */}
             <InputField
+              label="Mobile"
               type="tel"
               {...register("phoneNumber", { required: true })}
               placeholder="Enter your mobile number"
@@ -277,16 +280,18 @@ export function AddUser({
         {editData ? null : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-gray-600">Password</label>
+              {/* <label className="block text-gray-600">Password</label> */}
               <InputField
+                label="Password"
                 type="password"
                 {...register("password")}
                 placeholder="Enter your Password"
               />
             </div>
             <div>
-              <label className="block text-gray-600">Confirm Password</label>
+              {/* <label className="block text-gray-600">Confirm Password</label> */}
               <InputField
+                label="Confirm Password"
                 type="password"
                 {...register("confirmPassword", {
                   validate: (value) =>
@@ -299,7 +304,9 @@ export function AddUser({
         )}
 
         <div className="mb-6">
-          <label className="block text-gray-600">Address</label>
+          <label className="block text-black text-[1rem] 2xl:text-[1.1vw]">
+            Address
+          </label>
           <textarea
             {...register("address", { required: true })}
             className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
@@ -309,7 +316,9 @@ export function AddUser({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-gray-600">Status</label>
+            <label className="block text-black text-[1rem] 2xl:text-[1.1vw]">
+              Status
+            </label>
             <Dropdown
               options={["Active", "In Active"]}
               onSelect={handleDropdownSelect}

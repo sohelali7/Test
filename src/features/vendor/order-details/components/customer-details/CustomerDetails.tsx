@@ -2,13 +2,17 @@
 "use client";
 import { IconRegistry } from "@/constants";
 import { WhiteSuccessIcon } from "@/features/icons";
-import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
+import {
+  TVendorgetOrderHistroyDetailResponseData,
+  useUpdateOrderCancelMutation,
+} from "@/services";
 import { formatDateTime } from "@/utils";
 import { RxCross2 } from "react-icons/rx";
 import { ModalCard, VendorHeadingTitle } from "@/components";
 // import { toast } from "react-toastify";
 import { useState } from "react";
 import { DropdownModalContent } from "../dropdown-Modal-Content";
+import { toast } from "react-toastify";
 
 interface CustomerDetailsProps {
   customerdata: TVendorgetOrderHistroyDetailResponseData;
@@ -25,14 +29,14 @@ export const CustomerDetails = ({
   const currentStatus = customerdata?.orderStatus;
   console.log("currentStatus", customerdata.orderStatus);
 
-  // const { onUpdateOrderDeliveryStatus } = useUpdateOrderDeliveryStatusMutation({
-  //   onSuccessCallback: (response) => {
-  //     toast.success(response.message);
-  //     RefetchOrderDetails();
-  //     setIsModalOpen(false);
-  //   },
-  //   onErrorCallback: (err) => toast.error(err?.message),
-  // });
+  const { onCancelOrderByVendor, isPending } = useUpdateOrderCancelMutation({
+    onSuccessCallback: (response) => {
+      toast.success(response.message);
+      RefetchOrderDetails();
+      setIsModalOpen(false);
+    },
+    onErrorCallback: (err) => toast.error(err?.message),
+  });
 
   const handleOpenModal = (id: string) => {
     setOrderId(id);
@@ -144,7 +148,12 @@ export const CustomerDetails = ({
               Mark as Processed
             </span>
           </button>
-          <button className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2">
+          <button
+            className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4
+           2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
+            disabled={isPending}
+            onClick={() => onCancelOrderByVendor(customerdata.id)}
+          >
             <span className="p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
               <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
             </span>
