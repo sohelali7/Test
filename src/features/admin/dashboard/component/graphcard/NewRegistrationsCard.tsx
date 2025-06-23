@@ -79,7 +79,7 @@ export function NewRegistrationsCard() {
       },
       y: {
         ticks: {
-          callback: (value) => `$${value}`, // add $ prefix
+          callback: (value) => `AED${value}`, // add AED prefix
           font: { size: 16 },
         },
         beginAtZero: true,

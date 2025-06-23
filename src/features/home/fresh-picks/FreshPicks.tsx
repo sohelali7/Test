@@ -21,7 +21,7 @@ export function FreshPicks() {
   console.log("Fetch fresh picks data", data);
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-console.log("useFreshPicksQuery",data)
+  console.log("useFreshPicksQuery", data);
   // Destructure properties from the highlighted SingleFreshPics
   const { sale, image } = SingleFreshPics;
 

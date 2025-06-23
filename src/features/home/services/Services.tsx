@@ -35,7 +35,7 @@ export function Services() {
         />
 
         {/* {shouldRenderFallback ? null : ( */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
           {services.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -44,20 +44,19 @@ export function Services() {
                 onClick={() => setActiveTab(tab.name)}
                 className={`flex flex-col items-center p-[1.3rem] xl:p-[2.5rem] 2xl:p-[3vw] rounded-2xl transition-all space-y-2 shadow-md ${
                   activeTab === tab.name
-                    ? "border border-purple-500 bg-purple-50 text-purple-700"
-                    : "bg-[#FBF9FC] text-black"
-                }`}
+                    ? "border border-purple-500 bg-purple-50"
+                    : "bg-[#FBF9FC]"
+                } text-black`} // text color always black
               >
-                <div className="bg-white p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md ">
+                <div className="bg-white p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md">
                   <Icon
                     customSize="text-2xl mb-1 w-[7rem] h-[5rem] 2xl:w-[11vw] 2xl:h-[6vw]"
                     stroke={activeTab === tab.name ? "purple" : "black"}
+                    fill={activeTab === tab.name ? "purple" : "black"} // add this for filled icons
+                    className="transition-colors duration-300"
                   />
                 </div>
-
-                <span className="text-[1rem] 2xl:text-[1.5vw] md:text-nowrap ">
-                  {tab.name}
-                </span>
+                <div>{tab.name}</div>
               </div>
             );
           })}

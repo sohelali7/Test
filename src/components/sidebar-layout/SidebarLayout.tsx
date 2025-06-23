@@ -50,7 +50,7 @@ export function SidebarLayout({
       {/* Sidebar */}
       <div
         className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[50%] 
-          lg:w-[17.5%] xl:w-[50%] h-full z-50 
+          lg:w-[17.5%] xl:w-[25%] h-full z-50 
           transition-transform duration-300 ease-in-out scrollbar-none 
           ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full"

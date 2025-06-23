@@ -48,6 +48,7 @@ const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
   const customerAddressData = data ?? [];
   const hasNoData = customerAddressData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log("rrrrrrrr--->", customerAddressData);
 
  // Function to edit an address
  const editAddress = (addressData: IAddress | null) => {

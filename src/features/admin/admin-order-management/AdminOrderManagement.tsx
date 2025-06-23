@@ -2,7 +2,11 @@
 
 import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
-import { TableFilterButton, VendorTablePagination } from "@/components";
+import {
+  TableFilterButton,
+  VendorHeadingTitle,
+  VendorTablePagination,
+} from "@/components";
 import {
   TMyBookingListResponseData,
   TVendorOrderListResponseData,
@@ -132,47 +136,58 @@ export function AdminOrderManagement() {
     isSelectedLoading || isSelectedError || hasNoData;
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-5 mt-5">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {/* Heading */}
-      <h3 className="font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]">
+      {/* <h3 className="font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]">
         Order Management
-      </h3>
+      </h3> */}
+      <VendorHeadingTitle
+        title="Manage User"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin/orders" },
+          { label: "Order Management" },
+        ]}
+      />
 
       {/* Filter and toggle switch */}
-      <TableFilterButton
-        filters={filters}
-        handleFilterChange={handleFilterChange}
-        handleExport={handleExport}
-        showSwitch={true}
-        filterStatus={filterStatus}
-        switchOptions={["Order", "Booking"]}
-        selectedSwitch={selectedOption}
-        onSwitchChange={(val) => setSelectedOption(val)}
-      />
-
-      {/* Conditional table rendering based on selected view */}
-      {selectedOption === "Order" ? (
-        <OrderTable
-          paginatedProducts={
-            paginatedProducts as TVendorOrderListResponseData[]
-          }
-          RefetchGetOrder={RefetchGetOrder}
-          shouldRenderFallback={shouldRenderFallback}
+      <div className="bg-white rounded-lg shadow-md p-5">
+        <TableFilterButton
+          filters={filters}
+          handleFilterChange={handleFilterChange}
+          handleExport={handleExport}
+          showSwitch={true}
+          filterStatus={filterStatus}
+          switchOptions={["Order", "Booking"]}
+          selectedSwitch={selectedOption}
+          onSwitchChange={(val) => setSelectedOption(val)}
         />
-      ) : (
-        <BookingTable
-          paginatedProducts={paginatedProducts as TMyBookingListResponseData[]}
-          AdminCustomerListRefetch={RefetchMyBooking}
-          shouldRenderFallback={shouldRenderFallback}
-        />
-      )}
 
-      {/* Pagination component */}
-      <VendorTablePagination
-        page={page}
-        setPage={setPage}
-        totalPages={totalPages}
-      />
+        {/* Conditional table rendering based on selected view */}
+        {selectedOption === "Order" ? (
+          <OrderTable
+            paginatedProducts={
+              paginatedProducts as TVendorOrderListResponseData[]
+            }
+            RefetchGetOrder={RefetchGetOrder}
+            shouldRenderFallback={shouldRenderFallback}
+          />
+        ) : (
+          <BookingTable
+            paginatedProducts={
+              paginatedProducts as TMyBookingListResponseData[]
+            }
+            AdminCustomerListRefetch={RefetchMyBooking}
+            shouldRenderFallback={shouldRenderFallback}
+          />
+        )}
+
+        {/* Pagination component */}
+        <VendorTablePagination
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
+      </div>
     </div>
   );
 }

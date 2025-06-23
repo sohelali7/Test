@@ -94,13 +94,11 @@ export const CustomerDetails = ({
             <span
               className={`font-medium mx-2 ${
                 currentStatus === "PENDING"
-                  ? "text-lightOrange"
-                  : currentStatus === "PROCESSING"
-                  ? "text-limeGreen"
+                  ? "bg-[#5E496B]"
                   : currentStatus === "ON_THE_WAY"
-                  ? "text-blue-500 "
+                  ? "bg-[#9E59C9]"
                   : currentStatus === "COMPLETED"
-                  ? "text-limeGreen"
+                  ? "bg-[#0ED138]"
                   : "text-gray-500"
               }`}
             >
@@ -182,7 +180,7 @@ export const CustomerDetails = ({
       <ModalCard
         isOpen={isModalOpen}
         onClose={handleCancel}
-       title=""
+        title=""
         height="h-[25rem] md:h-[23rem] 2xl:h-[20vw]"
         width="w-[28rem] 2xl:w-[30vw]"
       >

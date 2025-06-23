@@ -44,6 +44,7 @@ export function Clothing() {
   const { isError, isLoading, data } = useClothingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  // console.log(shouldRenderFallback);
 
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;

@@ -30,21 +30,17 @@ interface OrderDetailsProps {
 export function OrderDetails({ data, RefetchOrderDetails }: OrderDetailsProps) {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
-      {/* Page heading with breadcrumbs */}
+      {/* Customer details section */}
+      <CustomerDetails
+        customerdata={data}
+        RefetchOrderDetails={RefetchOrderDetails}
+      />
 
-      <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
-        {/* Customer details section */}
-        <CustomerDetails
-          customerdata={data}
-          RefetchOrderDetails={RefetchOrderDetails}
-        />
+      {/* Product details section */}
+      <ProductDetails customerdata={data} />
 
-        {/* Product details section */}
-        <ProductDetails customerdata={data} />
-
-        {/* Payment details section */}
-        <PaymentDetails />
-      </div>
+      {/* Payment details section */}
+      <PaymentDetails />
     </div>
   );
 }
