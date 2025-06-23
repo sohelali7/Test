@@ -67,7 +67,7 @@ export function ReportChart(): JSX.Element {
     <div className="flex flex-row">
       {/* Line Chart Container */}
       <div className="w-full h-[21rem] p-4 bg-white shadow-lg rounded-lg">
-        <h2 className="text-[2vw] font-bold">$102.5M</h2>
+        <h2 className="text-[2vw] font-bold">AED 102.5M</h2>
         <p className="text-gray-500">Total Revenue</p>
         <div className=" w-full h-[15rem] mt-4">
           {/* Render the Line Chart */}

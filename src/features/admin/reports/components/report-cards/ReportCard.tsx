@@ -29,7 +29,7 @@ export function ReportCard() {
   const stats: IStat[] = [
     {
       label: "Active Vendors",
-      value: `$${data?.activeVendors ?? 0}`, // Add dollar sign and fallback
+      value: `AED${data?.activeVendors ?? 0}`, // Add dollar sign and fallback
       color: "cardGreen",
       icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },

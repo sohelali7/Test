@@ -75,9 +75,9 @@ export function RelatedProduct() {
                 </span>
 
                 <span className="text-purple-500 text-[1.2rem] 2xl:text-[1.5vw]">
-                  ${products.price.toFixed(2)}
+                  AED{products.price.toFixed(2)}
                   <span className="text-priceColor line-through text-[1.2rem] 2xl:text-[1.5vw] ">
-                    ${products.originalPrice.toFixed(2)}
+                    AED{products.originalPrice.toFixed(2)}
                   </span>
                 </span>
               </div>

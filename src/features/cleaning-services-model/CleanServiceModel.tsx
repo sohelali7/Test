@@ -64,7 +64,7 @@ export function CleanServiceModel({ data: packages }: IPackagesProps) {
                     className="mt-1"
                   />
                   <span className="text-purple-400 font-bold pl-4">
-                    ${pkg.price}
+                    AED{pkg.price}
                   </span>
                 </div>
               </div>

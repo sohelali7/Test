@@ -17,7 +17,7 @@ export const recentBooking: IBooking = {
   phone: "+61 2020 30300",
   address: "Flat No. 12B, Sunshine Apartments, 123 Maple Street, IL",
   bookingDate: "January 17, 2025 | 9:30 AM",
-  amount: "$150.00",
+  amount: "AED150.00",
   status: "Pending",
   service: "Deep Cleaning",
   packages: ["Deep Cleaning", "Construction Cleaning", "Office Cleaning"],
