@@ -8,13 +8,17 @@ import {
   GmailIcon,
   InventoryIcon,
   InvoiceIcon,
+  ManageUserIcon,
   Notification,
   OrdersIcon,
   PolygonIcon,
   ProductIcon,
+  RefundIcon,
+  ReportIcon,
   ServicesIcon,
   SidebarSettingIcon,
   SidebarSupportIcon,
+  
 } from "@/features";
 
 export const IconRegistry = {
@@ -34,4 +38,7 @@ export const IconRegistry = {
   GmailIcon,
   CreditCardIcon,
   InvoiceIcon,
+  RefundIcon,
+  ReportIcon,
+  ManageUserIcon
 };

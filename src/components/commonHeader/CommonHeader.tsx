@@ -21,7 +21,7 @@ export const CommonHeader = () => {
   };
 
   return (
-    <div className="h-20 2xl:h-[5vw] bg-white shadow-xl/20 flex items-center lg:justify-end justify-start px-4  md:px-6 gap-2">
+    <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center  lg:justify-end justify-start px-4  md:px-6 gap-2">
       {/* Left Side - Notification Dropdown */}
       <NotificationDropdown />
       {/* <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center lg:justify-end justify-start px-6 gap-2"> */}

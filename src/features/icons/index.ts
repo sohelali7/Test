@@ -120,3 +120,6 @@ export * from "./ReturnProductionIcon"
 //admin icons
 export * from "./VendorIcon"
 export * from "./DeliveryTOIcon"
+export * from "./RefundIcon"
+export * from "./ReportIcon"
+export * from "./ManageUserIcon"
