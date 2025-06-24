@@ -72,7 +72,7 @@ export function ServiceDetails() {
               case "Subtotal":
                 return (
                   <div className="text-right font-semibold text-gray-800">
-                    ${item.subtotal.toFixed(2)}
+                    AED{item.subtotal.toFixed(2)}
                   </div>
                 );
               default:
@@ -85,7 +85,7 @@ export function ServiceDetails() {
         <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
           <span className="ml-4 text-gray-900">
-            ${totalSubtotal.toFixed(2)}
+            AED{totalSubtotal.toFixed(2)}
           </span>
         </div>
       </div>

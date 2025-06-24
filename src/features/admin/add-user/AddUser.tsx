@@ -293,7 +293,11 @@ export function AddUser({
                 className="absolute right-3 top-[66%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+                {showPassword ? (
+                  <AiOutlineEye />
+                ) : (
+                  <AiOutlineEyeInvisible />
+                )}
               </span>
             </div>
 
@@ -312,9 +316,9 @@ export function AddUser({
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
                 {showConfirmPassword ? (
-                  <AiOutlineEyeInvisible />
-                ) : (
                   <AiOutlineEye />
+                ) : (
+                  <AiOutlineEyeInvisible />
                 )}
               </span>
             </div>
@@ -341,6 +345,13 @@ export function AddUser({
               options={["Active", "In Active"]}
               onSelect={handleDropdownSelect}
               placeholder="Select Status"
+              selected={
+                watch("status") === "Active"
+                  ? "Active"
+                  : watch("status") === "inActive"
+                  ? "In Active"
+                  : ""
+              }
             />
           </div>
         </div>

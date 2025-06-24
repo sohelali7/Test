@@ -48,8 +48,7 @@ const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
   const customerAddressData = data ?? [];
   const hasNoData = customerAddressData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("rrrrrrrr--->", customerAddressData);
-
+  
  // Function to edit an address
  const editAddress = (addressData: IAddress | null) => {
   handleOpenModal(addressData); // Open modal with existing address data
@@ -73,9 +72,9 @@ const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
   });
 
   //if data is not coming then show
-  if (shouldRenderFallback) {
+  if (!shouldRenderFallback) {
     return (
-      <p className="text-center mr-[10rem]">Loading or no data available...</p>
+      <p className="text-center mr-[10rem]">Loading data...</p>
     );
   }
 

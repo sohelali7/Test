@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-// Generate next 31 days dynamically from a base date
 const generateDates = (baseDate: Date) => {
   const dates = [];
   for (let i = 0; i < 31; i++) {
@@ -19,7 +18,7 @@ const generateDates = (baseDate: Date) => {
     dates.push({
       day: date.getDate(),
       month: date.toLocaleString("default", { month: "long" }),
-      full: `${day}-${month}-${year}`, // "DD-MM-YYYY"
+      full: `${day}-${month}-${year}`,
     });
   }
   return dates;
@@ -29,47 +28,52 @@ export function BookTiming() {
   const { addItem } = useServiceStore();
   const router = useRouter();
 
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const today = new Date();
+  const [baseDate, setBaseDate] = useState(
+    new Date(today.getFullYear(), today.getMonth(), 1)
+  );
   const [selectedDate, setSelectedDate] = useState(
-    generateDates(new Date())[2].full
+    generateDates(today)[2].full
   );
   const [selectedTime, setSelectedTime] = useState("09:00 AM");
 
-  const dates = generateDates(currentDate);
+  const dates = generateDates(baseDate);
 
   const getMonthYear = (date: Date) =>
     date.toLocaleString("default", { month: "long" });
 
   const getPreviousMonth = () => {
-    const date = new Date(currentDate);
+    const date = new Date(baseDate);
     date.setMonth(date.getMonth() - 1);
     return date.toLocaleString("default", { month: "short" });
   };
 
   const getNextMonth = () => {
-    const date = new Date(currentDate);
+    const date = new Date(baseDate);
     date.setMonth(date.getMonth() + 1);
     return date.toLocaleString("default", { month: "short" });
   };
 
+  const isCurrentMonth = () => {
+    const now = new Date();
+    return (
+      baseDate.getMonth() === now.getMonth() &&
+      baseDate.getFullYear() === now.getFullYear()
+    );
+  };
+
   const handlePreviousMonth = () => {
-    const prev = new Date(currentDate);
-    prev.setMonth(prev.getMonth() - 1);
-    setCurrentDate(prev);
+    if (!isCurrentMonth()) {
+      const prev = new Date(baseDate);
+      prev.setMonth(prev.getMonth() - 1);
+      setBaseDate(prev);
+    }
   };
 
   const handleNextMonth = () => {
-    const next = new Date(currentDate);
+    const next = new Date(baseDate);
     next.setMonth(next.getMonth() + 1);
-    setCurrentDate(next);
-  };
-
-  const handleNavigate = () => {
-    addItem({
-      orderDate: selectedDate, // "DD-MM-YYYY" format
-      arrivalTime: selectedTime, // e.g. "09:00 AM"
-    });
-    router.push("/frequency");
+    setBaseDate(next);
   };
 
   const generateTimeSlots = (
@@ -109,28 +113,38 @@ export function BookTiming() {
 
       {/* Month Navigation */}
       <div className="flex justify-between items-center mb-4">
-        <button onClick={handlePreviousMonth}>
-          <FaArrowLeft size={20} className="text-gray-700 hover:text-black" />
+        <button
+          onClick={handlePreviousMonth}
+          disabled={isCurrentMonth()}
+          className={`${
+            isCurrentMonth()
+              ? "cursor-not-allowed opacity-50"
+              : "hover:text-black"
+          }`}
+        >
+          <FaArrowLeft size={20} className="text-gray-700" />
         </button>
+
         <div className="flex gap-6 font-medium text-gray-600">
           <span>{getPreviousMonth()}</span>
           <span className="text-black font-semibold">
-            {getMonthYear(currentDate)}
+            {getMonthYear(baseDate)}
           </span>
           <span>{getNextMonth()}</span>
         </div>
+
         <button onClick={handleNextMonth}>
           <FaArrowRight size={20} className="text-gray-700 hover:text-black" />
         </button>
       </div>
 
       {/* Date Selection */}
-      <div className="flex items-center justify-center gap-2 sm:gap-3 mb-4 overflow-x-auto scrollbar-hide">
+      <div className="flex items-center gap-2 sm:gap-3 mb-4 overflow-x-auto scrollbar-hide whitespace-nowrap">
         {dates.map((date) => (
           <div
             key={date.full}
             onClick={() => setSelectedDate(date.full)}
-            className={`w-15 h-10 px-[2rem] py-2 flex items-center sm:w-12 sm:h-12 rounded border text-sm sm:text-base justify-center ${
+            className={`flex-shrink-0 w-20 h-10 px-[2rem] py-2 flex items-center sm:w-12 sm:h-12 rounded border text-sm sm:text-base justify-center cursor-pointer ${
               selectedDate === date.full
                 ? "bg-purple-100 border-purple-500 text-purple-600"
                 : "bg-white border-gray-300 text-gray-800"
@@ -172,7 +186,13 @@ export function BookTiming() {
       <div className="flex justify-center">
         <button
           className="bg-teal-500 text-white px-6 py-2 rounded w-full max-w-[200px] font-semibold hover:bg-teal-600"
-          onClick={handleNavigate}
+          onClick={() => {
+            addItem({
+              orderDate: selectedDate,
+              arrivalTime: selectedTime,
+            });
+            router.push("/frequency");
+          }}
         >
           Next
         </button>

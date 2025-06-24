@@ -14,7 +14,7 @@ export const notifications = [
   },
   {
     title: "Payment Received",
-    description: "You’ve received a payment of $XX for Booking #12345.",
+    description: "You’ve received a payment of AEDXX for Booking #12345.",
   },
   {
     title: "Urgent Issue",

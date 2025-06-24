@@ -1,4 +1,4 @@
-import { HeartIcon, UserIcon } from "@/features";
+import { AddressIcon, HeartIcon, OrderHistoryIcon, SavedCardIcon, UserIcon } from "@/features";
 import { ReactNode } from "react";
 
 export interface SidebarLink {
@@ -11,43 +11,45 @@ export interface SidebarLink {
 export interface ISidebarLayoutProps {
   children: React.ReactNode;
   sidebarLinks: SidebarLink[];
+  blueIcon?: ReactNode;
+  hoverIcon?: ReactNode;
 }
 
 export const sidebarLinks = [
   {
     path: "/customer/account",
     name: "Account",
-    blueIcon: <UserIcon stroke="#0000" />,
-    hoverIcon: <UserIcon stroke="#0000" />,
+    blueIcon: <UserIcon stroke="skyBlue" />,
+    hoverIcon: <UserIcon stroke="#000" />,
   },
   {
     path: "/customer/order-history",
     name: "Order History",
-    blueIcon: <UserIcon />,
-    hoverIcon: <UserIcon />,
+    blueIcon: <OrderHistoryIcon fill="skyBlue" />,
+    hoverIcon: <OrderHistoryIcon fill="#000" />,
   },
   {
     path: "/customer/wishlist",
     name: "Wishlist",
-    blueIcon: <HeartIcon />,
-    hoverIcon: <HeartIcon />,
+    blueIcon: <HeartIcon fill="skyBlue" />,
+    hoverIcon: <HeartIcon fill="#000" />,
   },
   {
     path: "/customer/address",
     name: "Address",
-    blueIcon: <UserIcon />,
-    hoverIcon: <UserIcon />,
+    blueIcon: <AddressIcon stroke="skyBlue" />,
+    hoverIcon: <AddressIcon stroke="#000" />,
   },
   {
     path: "/customer/saved-card",
     name: "Saved Card",
-    blueIcon: <UserIcon />,
-    hoverIcon: <UserIcon />,
+    blueIcon: <SavedCardIcon fill="skyBlue" />,
+    hoverIcon: <SavedCardIcon fill="#000" />,
   },
-  {
-    path: "/customer/logout",
-    name: "Log-out",
-    blueIcon: <UserIcon />,
-    hoverIcon: <UserIcon />,
-  },
+  // {
+  //   path: "/customer/logout",
+  //   name: "Log-out",
+  //   blueIcon: <UserIcon />,
+  //   hoverIcon: <UserIcon />,
+  // },
 ];

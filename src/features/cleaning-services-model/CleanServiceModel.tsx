@@ -26,7 +26,7 @@ export function CleanServiceModel({ data: packages }: IPackagesProps) {
   };
 
   return (
-    <form className="w-[15.2rem] md:w-[42.2rem] lg:w-[56.5rem] h-[30rem] bg-white p-6 rounded-[10px] shadow-2xl">
+    <form className="w-[15.2rem] md:w-[42.2rem] lg:w-[56.5rem] h-[30rem] p-6 rounded-[10px]">
       {/* Service Header */}
       <div className="flex items-center gap-2 mb-4">
         <div className="w-[5rem] h-[5rem] rounded-[10px] overflow-hidden">
@@ -64,7 +64,7 @@ export function CleanServiceModel({ data: packages }: IPackagesProps) {
                     className="mt-1"
                   />
                   <span className="text-purple-400 font-bold pl-4">
-                    ${pkg.price}
+                    AED{pkg.price}
                   </span>
                 </div>
               </div>

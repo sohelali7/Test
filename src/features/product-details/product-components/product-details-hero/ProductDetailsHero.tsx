@@ -19,7 +19,7 @@ import {
   useCartStore,
   // useProductDetailsQuery,
 } from "@/services";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 
@@ -133,7 +133,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
   // }
-  console.log("ttttttt",product?.category?.name)
+  console.log("ttttttt", product?.category?.name);
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
@@ -213,10 +213,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
           <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            ${productData?.oldPrice?.toFixed(2) ?? "0.00"}
+            AED{productData?.oldPrice?.toFixed(2) ?? "0.00"}
           </span>
           <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
-            ${product?.price?.toFixed(2) ?? "0.00"}
+            AED{product?.price?.toFixed(2) ?? "0.00"}
           </span>
           <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {product?.discount ?? "0"}% OFF
@@ -324,7 +324,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.tags?.join(", ") ?? "N/A"}  
+            {productData?.tags?.join(", ") ?? "N/A"}
           </span>
         </p>
       </div>
