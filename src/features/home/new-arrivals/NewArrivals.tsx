@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { UnionIcon } from "@/features/icons";
 
 export function NewArrivals() {
   const router = useRouter();
@@ -51,6 +52,7 @@ export function NewArrivals() {
           vendorId:
             typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
         });
+        toast.success("add to cart successfully.");
       }
     }
   };
@@ -102,6 +104,9 @@ export function NewArrivals() {
               <Button
                 title="Add to Cart"
                 variant="teal"
+                leftIcon={
+                  <UnionIcon customSize="h-[1.2rem] w-[1.2rem] 2xl:w-[1.3vw] 2xl:h-[1.3vw]" />
+                }
                 onClick={() => handleAddToCart(product)}
                 customeclass="absolute bottom-[6rem] left-1/2 -translate-x-1/2 px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-300"
               />
@@ -116,7 +121,7 @@ export function NewArrivals() {
               <Rating rating={Math.round(product.rating)} />
               <div className="flex items-center gap-4">
                 <p className="font-semibold text-purple-600 text-[14px] 2xl:text-[1vw]">
-                  {product.price}
+                  {`AED${product.price}`}
                 </p>
                 <p className="line-through text-gray-500 text-[14px] 2xl:text-[1vw]">
                   {product.originalPrice}

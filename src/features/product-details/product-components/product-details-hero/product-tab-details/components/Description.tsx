@@ -1,4 +1,4 @@
-import { paragraphs } from "@/constants/description";
+// import { paragraphs } from "@/constants/description";
 import { list } from "@/constants/description";
 import { RightCircleIcon } from "@/features/icons";
 import { IProductDetails } from "@/services";
@@ -13,18 +13,18 @@ interface IProductCardProps {
 export function Description({ product }: IProductCardProps) {
   console.log(product);
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+    <main className="flex flex-col items-center justify-center bg-gray-50">
       {/* Container with responsive max-width */}
       <div className="w-full px-4 py-8">
         {/* Render paragraphs */}
-        {paragraphs.map((text, index) => (
-          <p
-            key={index}
-            className="mb-4 text-[1rem] 2xl:text-[1.2vw] text-priceColor leading-relaxed"
-          >
-            {text}
-          </p>
-        ))}
+        {/* {paragraphs.map((text, index) => ( */}
+        <p
+          // key={index}
+          className="text-[1rem] 2xl:text-[1.2vw] text-priceColor leading-relaxed"
+        >
+          {product?.description}
+        </p>
+        {/* ))} */}
 
         {/* Unordered list */}
         <ul className="list-none mb-4 text-priceColor leading-relaxed">
