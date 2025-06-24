@@ -44,13 +44,14 @@ export function SavedCard() {
     <div className="flex flex-col items-center pb-[15rem] 2xl:pb-[15vw]">
       {/* Card container with shadow and padding */}
       <div className="w-full bg-white p-4 rounded-lg shadow-lg">
-        
         {/* Header section with title and Add Card button */}
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg 2xl:text-[1.5vw] font-semibold text-purple-600">
+          <h2
+            className="text-lg 2xl:text-[1.5vw] font-semibold text-[#AF5AD0]"
+          >
             Saved Card
           </h2>
-          
+
           {/* Add Card button, opens the modal when clicked */}
           <Button
             customeclass=""

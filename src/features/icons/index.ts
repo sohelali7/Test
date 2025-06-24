@@ -120,6 +120,10 @@ export * from "./DeliveryTOIcon";
 export * from "./RefundIcon";
 export * from "./ReportIcon";
 export * from "./ManageUserIcon";
+export * from "./SavedCardIcon";
+export * from "./OrderHistoryIcon";
+export * from "./AddressIcon";
+
 export * from "./TruckIModelcon";
 export * from "./BoxModel";
 export * from "./ProcessModelIcon";
