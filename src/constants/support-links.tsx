@@ -15,6 +15,7 @@ interface Supports {
 export const SupportLinks: Supports[] = [
   {
     title: "Free Shipping",
+    // subTitle: "Order above AED200",
     // subTitle: "Order above $200",
    icon: <CarIcon customSize="w-[2rem] 2xl:w-[2vw]"/>,
     alt: "CarIcon",

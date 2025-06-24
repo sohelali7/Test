@@ -76,7 +76,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
               case "Subtotal":
                 return (
                   <div className="text-right font-semibold text-gray-800">
-                    ${Number(item?.subtotal).toFixed(2)}
+                    AED{Number(item?.subtotal).toFixed(2)}
                   </div>
                 );
               default:
@@ -88,7 +88,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
         {/* ✅ Total Row */}
         <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
-          <span className="ml-4 text-gray-900">${data[0]?.subtotal}</span>
+          <span className="ml-4 text-gray-900">AED{data[0]?.subtotal}</span>
         </div>
       </div>
     </section>

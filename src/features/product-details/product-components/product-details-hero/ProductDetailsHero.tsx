@@ -213,10 +213,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
           <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            ${productData?.oldPrice?.toFixed(2) ?? "0.00"}
+            AED{productData?.oldPrice?.toFixed(2) ?? "0.00"}
           </span>
           <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
-            ${product?.price?.toFixed(2) ?? "0.00"}
+            AED{product?.price?.toFixed(2) ?? "0.00"}
           </span>
           <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {product?.discount ?? "0"}% OFF

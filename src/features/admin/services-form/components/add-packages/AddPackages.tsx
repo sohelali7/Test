@@ -113,7 +113,7 @@ export function AddPackages() {
               <input
                 type="text"
                 className="w-full border rounded-lg px-3 py-2"
-                value="$0"
+                value="AED 0"
                 readOnly
               />
             </div>

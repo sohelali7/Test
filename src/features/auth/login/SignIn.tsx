@@ -129,7 +129,7 @@ export function SignIn() {
   }, [userRole, refresh, router]);
 
   return (
-    <div className="flex h-screen w-full">
+    <div className="flex h-[97vh] w-full">
       {/* Left section with background image and marketing text */}
       <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
         <div className="m-4 2xl:m-4">

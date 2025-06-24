@@ -234,7 +234,7 @@ export function OrderSummary({ info, address }: Props) {
               </div>
 
               <div className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw]">
-                ${Number(item.price).toFixed(2)}
+                AED{Number(item.price).toFixed(2)}
               </div>
             </div>
           </div>
@@ -245,7 +245,7 @@ export function OrderSummary({ info, address }: Props) {
             Subtotal:
           </span>
           <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
-            ${subtotal?.toFixed(2)}
+            AED{subtotal?.toFixed(2)}
           </span>
         </div>
         <hr />
@@ -260,7 +260,7 @@ export function OrderSummary({ info, address }: Props) {
         <hr />
         <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
           <span className="font-bold">Total:</span>
-          <span>${total?.toFixed(2)}</span>
+          <span>AED{total?.toFixed(2)}</span>
         </div>
       </div>
 
