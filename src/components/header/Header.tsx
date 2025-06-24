@@ -12,7 +12,7 @@ import {
 } from "@/features/icons";
 import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
-import { useAuthStore, useCartStore } from "@/services";
+import { useAllCategoryQuery, useAuthStore, useCartStore } from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
 import { toast } from "react-toastify";
 
@@ -23,6 +23,12 @@ export function Header() {
   const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
+
+  /* Fetching categories */
+  const {
+    data: categoryData,
+  } = useAllCategoryQuery();
+
 
   const { items } = useCartStore();
   const router = useRouter();
@@ -198,16 +204,16 @@ export function Header() {
             {isCategoryDropdownOpen && (
               <div className="absolute z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
                 <ul className="py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200">
-                  {["Mockups", "Templates", "Design", "Logos"].map((item) => (
-                    <li key={item}>
+                  {categoryData?.map((item) => (
+                    <li key={item.id}>
                       <button
                         onClick={() => {
-                          setSelectedCategory(item);
+                          setSelectedCategory(item.name);
                           setIsCategoryDropdownOpen(false);
                         }}
                         className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
                       >
-                        {item}
+                        {item.name}
                       </button>
                     </li>
                   ))}
