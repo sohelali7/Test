@@ -335,6 +335,7 @@ export interface IWishListResponse {
   data: IWishListItemData[];
 }
 export type TServices = {
+  // icon: string;
   id: string;
   created_at: string;
   updated_at: string;
@@ -1060,6 +1061,12 @@ export type TMyBookingListResponseData = {
   customerName: string;
   serviceName: string;
   orderDate: string;
+  orderBookStatus:
+    | "PENDING"
+    | "PROCESSING"
+    | "ON_THE_WAY"
+    | "COMPLETED"
+    | string;
   status: "Accepted" | "Rejected" | "Pending" | string;
   totalAmount: string;
 };

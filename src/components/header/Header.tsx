@@ -12,7 +12,7 @@ import {
 } from "@/features/icons";
 import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
-import { useAuthStore, useCartStore } from "@/services";
+import { useAllCategoryQuery, useAuthStore, useCartStore } from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
 import { toast } from "react-toastify";
 
@@ -38,6 +38,18 @@ export function Header() {
 
   const [selected, setSelected] = useState(countries[0]);
 
+  /* Fetching categories */
+  const {
+    isError: isCategoryError,
+    isLoading: isCategoryLoading,
+    data: categoryData,
+  } = useAllCategoryQuery();
+
+  const categoryHasNoData = !categoryData || categoryData.length === 0;
+  const categoryShouldRenderFallback =
+    isCategoryLoading || isCategoryError || categoryHasNoData;
+
+  console.log("categoryShouldRenderFallback", categoryShouldRenderFallback);
   const handleNavigateHome = () => router.push("/");
   const handleWishlistClick = () => {
     if (activeSession?.user?.role === "user") {
@@ -60,6 +72,7 @@ export function Header() {
     }
     router.push("/shopping-cart");
   };
+
   const toggleCategoryDropdown = () =>
     setIsCategoryDropdownOpen((prev) => !prev);
   const toggleCountryDropdown = () =>
@@ -195,17 +208,21 @@ export function Header() {
 
             {isCategoryDropdownOpen && (
               <div className="absolute z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
-                <ul className="py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200">
-                  {["Mockups", "Templates", "Design", "Logos"].map((item) => (
-                    <li key={item}>
+                <ul
+                  className="py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200 
+                h-[11rem] 2xl:h-[11vw] overflow-y-auto "
+                >
+                  {categoryData?.map((item) => (
+                    <li key={item.id}>
                       <button
                         onClick={() => {
-                          setSelectedCategory(item);
+                          setSelectedCategory(item.name);
                           setIsCategoryDropdownOpen(false);
                         }}
-                        className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
+                        className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600
+                         text-left"
                       >
-                        {item}
+                        {item.name}
                       </button>
                     </li>
                   ))}
@@ -259,7 +276,7 @@ export function Header() {
         />
         {items?.length > 0 && (
           <div
-            className="absolute right-3 lg:right-0 bottom-[3.6rem] md:bottom-[3.6rem] lg:bottom-[3.7rem] xl:bottom-[3.5rem] 
+            className="absolute right-3 lg:right-0 bottom-[3.6rem] md:bottom-[3.6rem] lg:bottom-[3.7rem] xl:bottom-[3.9rem] 
             2xl:bottom-[4vw] w-6 h-6 2xl:text-[1.2vw] 2xl:p-[.9vw] flex items-center justify-center bg-teal-300 text-white rounded-full"
           >
             {items.length}
@@ -268,7 +285,9 @@ export function Header() {
         <Button
           variant="teal"
           title="Cart"
-          leftIcon={<UnionIcon customSize="h-full w-full" />}
+          leftIcon={
+            <UnionIcon customSize="h-full w-full md:w-[1.5rem] md:h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
+          }
           widthClass="w-25"
           heightClass="h-10 2xl:h-[3vw] 2xl:p-3"
           onClick={handleNavigate}

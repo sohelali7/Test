@@ -120,8 +120,11 @@ export function OrderSummary({ info, address }: Props) {
             };
 
             // Store order payload in sessionStorage to use after payment success
-            sessionStorage.setItem('pendingOrder', JSON.stringify(orderPayload));
-            
+            sessionStorage.setItem(
+              "pendingOrder",
+              JSON.stringify(orderPayload)
+            );
+
             // Redirect to Stripe Checkout using the provided URL
             window.location.href = data.url;
           } catch (err) {

@@ -44,7 +44,7 @@ export const ProductCouponCart: React.FC<CouponSectionProps> = ({
           </h2>
 
           {/* Input field for entering the coupon code */}
-          <div className="w-[70%] mt-2">
+          <div className="w-[69%]">
             <InputField
               name="coupon"
               placeholder="Enter code"
@@ -56,10 +56,11 @@ export const ProductCouponCart: React.FC<CouponSectionProps> = ({
           </div>
 
           {/* Apply coupon button */}
-          <div>
-            <Button customeclass=""
+          <div className="pt-[0.3rem] 2xl:pt-[0.3vw]">
+            <Button
+              customeclass=""
               onClick={handleApplyCoupon}
-              variant="CustomBtn"
+              variant="CouponBtn"
               title="Apply Coupon"
               heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw] 2xl:pl-[1vw]"
             />
@@ -69,15 +70,17 @@ export const ProductCouponCart: React.FC<CouponSectionProps> = ({
         // Coupon Applied - Show Remove Button Only
         <div className="mt-4 p-4 flex flex-col md:flex-row border border-lightGray rounded-lg justify-center items-center">
           <span className="pr-3 text-[1rem] 2xl:text-[1.1vw] font-semibold">
-            Coupon Code{" "}
+            Coupon Code
           </span>
           <div className="w-[70%] 2xl:h-[4vw] bg-gray pl-2 py-4 border border-dashed border-gray-300 rounded-l  ">
-            {" "}
-            <span className="text-black text-[1rem] 2xl:text-[1.1vw] flex items-center">{coupon}</span>
+            <span className="text-black text-[1rem] 2xl:text-[1.1vw] flex items-center">
+              {coupon}
+            </span>
           </div>
-          <Button customeclass=""
+          <Button
+            customeclass=""
             onClick={handleRemoveCoupon}
-            variant="CustomBtn"
+            variant="CouponBtn"
             title="Remove"
             heightClass="h-[3.7rem] w-[7rem] 2xl:h-[3.7vw] 2xl:w-[7vw]"
           />

@@ -1,17 +1,14 @@
 "use client";
 
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useState } from "react";
 import Image from "next/image";
 import { IoMailOutline } from "react-icons/io5";
-
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-// Custom Components
 import { ImageRegistry } from "@/constants";
 import { useRouter } from "next/navigation";
 
-// Auth-related hooks and interfaces
 import {
   ILoginUserResponseData,
   useAuthStore,
@@ -24,40 +21,30 @@ import { ForgetPassword } from "../forget-password";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { CiLock } from "react-icons/ci";
 
-// Type for form errors
 type Errors = Partial<Record<keyof FormData, string>>;
 
 export function SignIn() {
   const router = useRouter();
   const { addNewSession } = useAuthStore();
 
-  // State for form input values
   const [formData, setFormData] = useState<FormData>({
     email: "",
     password: "",
   });
 
-  // State for tracking validation errors
   const [errors, setErrors] = useState<Errors>({});
   const [loginError, setLoginError] = useState<string | null>(null);
-
-  // State for login error from API
   const [loginApiError, setLoginApiError] = useState<IApiError>();
-  const [userRole, setUserRole] = useState("");
   const [refresh, setRefresh] = useState<boolean>(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
-
-  // State to toggle password visibility
   const [showPassword, setShowPassword] = useState(false);
 
-  // Handle input change and clear respective errors
   const handleInputChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
     setLoginError(null);
   };
 
-  // Handle login button click
   const handleSubmit = (): void => {
     if (validateForm()) {
       submitLogin({
@@ -67,12 +54,6 @@ export function SignIn() {
     }
   };
 
-  // Toggle password visibility
-  // const handleButtonChange = () => {
-  //   setShowPassword(!showPassword);
-  // };
-
-  // Validate form input values
   const validateForm = (): boolean => {
     const newErrors: Errors = {};
 
@@ -83,54 +64,49 @@ export function SignIn() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // On successful login, store session and redirect
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
-    console.log("ILoginUserResponseData,data");
     addNewSession({
       user: data.data.user,
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
-    setUserRole(data?.data?.user?.role); // Store user role for redirection
+
+    const role = data?.data?.user?.role;
+
     toast.success("Logged in successfully", {
       position: "top-right",
+      autoClose: 2000,
     });
-    setRefresh(!refresh); // Retrigger useEffect
+
+    // Direct Navigate for Fast Experience
+    if (role === "user") {
+      router.replace("/customer/account");
+    } else if (role === "vendor") {
+      router.replace("/vendor/dashboard");
+    } else if (role === "admin") {
+      router.replace("/admin/dashboard");
+    }
+
+    setRefresh(!refresh); // Keep this if other useEffect depend on it
   };
 
-  // On login failure, show error
   const handleErrorCallback = (error: IApiError) => {
     setLoginApiError(error);
     const response = error.response as { data?: { message?: string } };
-    if (error) {
-      const errMsg =
-        response?.data?.message ||
-        error?.message ||
-        "Login failed. Please try again.";
-      toast.error(errMsg);
-    }
+    const errMsg =
+      response?.data?.message ||
+      error?.message ||
+      "Login failed. Please try again.";
+    toast.error(errMsg);
   };
 
-  // Use mutation hook for login API
   const { submitLogin } = useLoginMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
 
-  // Redirect based on user role after login
-  useEffect(() => {
-    if (userRole === "user") {
-      router.push("/customer/account");
-    } else if (userRole === "vendor") {
-      router.push("/vendor/dashboard");
-    } else if (userRole === "admin") {
-      router.push("/admin/dashboard");
-    }
-  }, [userRole, refresh, router]);
-
   return (
     <div className="flex h-[97vh] w-full">
-      {/* Left section with background image and marketing text */}
       <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
         <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
@@ -159,7 +135,6 @@ export function SignIn() {
         </div>
       </div>
 
-      {/* Right section (Login or Forgot Password) */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 p-6 xl:px-[8rem]">
         <div className="w-[15rem] 2xl:w-[20vw]">
           <Image
@@ -174,6 +149,7 @@ export function SignIn() {
         <h2 className="mt-6 text-[1.5rem] 2xl:text-[1.5vw] font-medium">
           Login Your <span className="font-bold text-[#061551]">Account</span>
         </h2>
+
         {showForgotPassword ? (
           <ForgetPassword goBack={() => setShowForgotPassword(false)} />
         ) : (
@@ -182,6 +158,7 @@ export function SignIn() {
               {loginError && (
                 <p className="text-red-500 text-center mt-4">{loginError}</p>
               )}
+
               <div className="mb-4">
                 <InputField
                   placeholder="Email"
@@ -214,31 +191,31 @@ export function SignIn() {
                   }
                 />
 
-                {/* Eye toggle icon on right */}
                 <div
                   className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
-                    < AiOutlineEye
-                      className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
-                    />
+                    <AiOutlineEye className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                   ) : (
                     <AiOutlineEyeInvisible className="w-[1.5rem] h-[1.5rem]  2xl:w-[2vw] 2xl:h-[2vw]" />
                   )}
                 </div>
               </div>
+
               {loginApiError?.error && (
                 <div className="mx-4 text-[20px] text-red-700">
                   {loginApiError.description}
                 </div>
               )}
+
               <div
                 onClick={() => setShowForgotPassword(true)}
                 className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer"
               >
                 Forgot Password?
               </div>
+
               <Button
                 customeclass=""
                 title="Login"

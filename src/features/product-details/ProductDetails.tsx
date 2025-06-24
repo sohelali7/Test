@@ -28,20 +28,19 @@ export function ProductDetails() {
     { label: "Chinese Cabbage" },
   ];
 
+  const { productId } = useParams<{ productId: string }>();
+  const id = productId as string;
 
-    const { productId } = useParams<{ productId: string }>();
-    const id = productId as string;
-  
-    const { isError, isLoading, data } = useProductDetailsQuery(id);
-    
-    const product = data;
-    // console.log("vednorID", product?.vendorId?.id);
-  
-    const hasNoData = !product;
-  
-    const shouldRenderFallback = isLoading || isError || hasNoData;
-    console.log(shouldRenderFallback);
-    console.log("ccccccccc--->",data)
+  const { isError, isLoading, data } = useProductDetailsQuery(id);
+
+  const product = data;
+  // console.log("vednorID", product?.vendorId?.id);
+
+  const hasNoData = !product;
+
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
+  console.log("ccccccccc--->", data);
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />

@@ -11,6 +11,8 @@ export interface SidebarLink {
 export interface ISidebarLayoutProps {
   children: React.ReactNode;
   sidebarLinks: SidebarLink[];
+  blueIcon?: ReactNode;
+  hoverIcon?: ReactNode;
 }
 
 export const sidebarLinks = [

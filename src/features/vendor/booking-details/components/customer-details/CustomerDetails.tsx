@@ -23,14 +23,13 @@ export const CustomerDetails = ({
   const [orderId, setOrderId] = useState<string | null>(null);
 
   const currentStatus = data?.orderBookStatus;
-  console.log("currentStatusdata", data.orderBookStatus);
-  //  console.log("currentStatus",currentStatus)
+
   const { onUpdateBookingDeliveryStatus, isPending } =
     useUpdateBookingDeliveryStatusMutation({
       onSuccessCallback: (response) => {
         toast.success(response.message);
         VendorMyBookingByIdRefetch();
-        setIsModalOpen(false); //
+        setIsModalOpen(false);
       },
       onErrorCallback: (err) => toast.error(err?.message),
     });
@@ -94,11 +93,11 @@ export const CustomerDetails = ({
             <span
               className={`font-medium mx-2 ${
                 currentStatus === "PENDING"
-                  ? "bg-[#5E496B]"
+                  ? "text-lightOrange"
                   : currentStatus === "ON_THE_WAY"
-                  ? "bg-[#9E59C9]"
+                  ? "text-[#9E59C9]"
                   : currentStatus === "COMPLETED"
-                  ? "bg-[#0ED138]"
+                  ? "text-[#0ED138]"
                   : "text-gray-500"
               }`}
             >
@@ -147,7 +146,7 @@ export const CustomerDetails = ({
           </p>
           <p className="font-light">Total Amount</p>
 
-          {/* ✅ Show only when status is Pending */}
+          {/* Show only when status is Pending */}
           {currentStatus === "PENDING" && (
             <div className="flex gap-2 mt-2">
               <button

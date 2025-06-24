@@ -15,6 +15,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     | "white-outline"
     | "purple" // Added purple variant
     | "CustomBtn"
+    | "CouponBtn"
     | "white"
     | "skyBlue"
     | "btnbackgroundpurple";
@@ -67,6 +68,8 @@ export const Button: React.FC<ButtonProps> = ({
     white: "bg-white text-customLightPurple ",
     CustomBtn:
       "bg-white border border-gray-300 text-gray-700 hover:border-gray-500 ",
+      CouponBtn:
+      "bg-[#333333] border border-[#333333] text-white",
   };
 
   return (

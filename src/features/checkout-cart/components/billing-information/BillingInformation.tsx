@@ -60,10 +60,10 @@ export function BillingInformation({ setInfo }: Props) {
   ];
   
 
-  // 👇 Live watch all fields
+  //  Live watch all fields
   const watchedFields = useWatch({ control });
 
-  // 👇 Memoize the combined form data
+  //  Memoize the combined form data
   const data = useMemo(() => {
     return {
       ...watchedFields,
@@ -72,7 +72,7 @@ export function BillingInformation({ setInfo }: Props) {
     } as BillingFormInputs;
   }, [watchedFields]);
 
-  // 👇 Sync live data to parent
+  //  Sync live data to parent
   useMemo(() => {
     setInfo(data);
   }, [data, setInfo]);
@@ -112,13 +112,13 @@ export function BillingInformation({ setInfo }: Props) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-          <div className="flex flex-col">
+          <div className="flex flex-col my-1">
             <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
               Country / Region
             </label>
             <select
               {...register("country")}
-              className="mt-1 p-2 2xl:p-[0.5vw] border border-gray-300 rounded-md text-[1rem] 2xl:text-[1.1vw]"
+              className="mt-1 p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md text-[1rem] 2xl:text-[1.1vw]"
             >
               <option value="">Select</option>
               <option value="Dubai">Dubai</option>
@@ -127,15 +127,13 @@ export function BillingInformation({ setInfo }: Props) {
             </select>
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-col my-1">
             <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
               State
             </label>
             <select
               {...register("state")}
-              // size={10}
-              className="mt-1 p-2 2xl:p-[0.5vw] border border-gray-300 rounded-md text-[1rem] 2xl:text-[1.1vw]
-              "
+              className="mt-1 p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md text-[1rem] 2xl:text-[1.1vw]"
             >
               <option value="">Select</option>
               {state.map((area) => (

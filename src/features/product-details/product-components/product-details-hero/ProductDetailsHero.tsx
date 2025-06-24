@@ -19,7 +19,7 @@ import {
   useCartStore,
   // useProductDetailsQuery,
 } from "@/services";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 
@@ -133,7 +133,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
   // }
-  console.log("ttttttt",product?.category?.name)
+  console.log("ttttttt", product?.category?.name);
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}
@@ -324,7 +324,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.tags?.join(", ") ?? "N/A"}  
+            {productData?.tags?.join(", ") ?? "N/A"}
           </span>
         </p>
       </div>
