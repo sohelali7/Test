@@ -43,7 +43,7 @@ export function AdminDashBoard() {
       icon: <OrdersIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
-      label: "Total Sallers",
+      label: "Total Sellers",
       value: dashboardData?.activeSellers ?? 0,
       color: "cardGreen",
       icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,

@@ -2,7 +2,6 @@
 
 import { Button, InputField } from "@/components";
 import { useState } from "react";
-import { RiShoppingBag3Fill } from "react-icons/ri";
 import Image from "next/image";
 import {
   EDeliveryMethod,
@@ -17,6 +16,7 @@ import {
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
+import { UnionIcon } from "@/features/icons";
 
 type BillingFormInputs = {
   firstName: string;
@@ -100,6 +100,7 @@ export function OrderSummary({ info, address }: Props) {
                 firstName: info?.firstName || "",
                 lastName: info?.lastName || "",
                 email: info?.email || "",
+                companyName: info?.companyName || "",
                 phone: info?.phoneNumber?.toString() || "",
                 addressLine1: info?.streetAddress || "",
                 addressLine2: info?.shipToDifferentAddress || "",
@@ -119,8 +120,11 @@ export function OrderSummary({ info, address }: Props) {
             };
 
             // Store order payload in sessionStorage to use after payment success
-            sessionStorage.setItem('pendingOrder', JSON.stringify(orderPayload));
-            
+            sessionStorage.setItem(
+              "pendingOrder",
+              JSON.stringify(orderPayload)
+            );
+
             // Redirect to Stripe Checkout using the provided URL
             window.location.href = data.url;
           } catch (err) {
@@ -155,6 +159,7 @@ export function OrderSummary({ info, address }: Props) {
         firstName: info?.firstName || "",
         lastName: info?.lastName || "",
         email: info?.email || "",
+        companyName:info?.companyName || "",
         phone: info?.phoneNumber?.toString() || "",
         addressLine1: info?.streetAddress || "",
         addressLine2: info?.shipToDifferentAddress || "",
@@ -295,13 +300,7 @@ export function OrderSummary({ info, address }: Props) {
         onClick={() => handleSubmit()}
         widthClass="w-[100%] "
         disabled={isPending || isPaymentPending}
-        leftIcon={
-          <RiShoppingBag3Fill
-            size={20}
-            fill="#ffff"
-            className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
-          />
-        }
+        leftIcon={<UnionIcon customSize="h-[1.2rem] w-[1.2rem] 2xl:w-[1.3vw] 2xl:h-[1.3vw]" />}
       />
     </div>
   );
