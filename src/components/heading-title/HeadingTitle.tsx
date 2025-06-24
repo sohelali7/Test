@@ -6,6 +6,7 @@ interface HeadingTitleProps {
   subtitle: string;
   products: boolean;
   onClick?: () => void; // Optional click handler
+  buttonText?: string;
 }
 
 export function HeadingTitle({
@@ -13,6 +14,7 @@ export function HeadingTitle({
   subtitle,
   products,
   onClick,
+  buttonText,
 }: HeadingTitleProps) {
   return (
     <div
@@ -43,7 +45,7 @@ export function HeadingTitle({
             onClick={onClick}
             className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 gap-1"
           >
-            More Products
+            {buttonText || "More Products"}
             <span>
               <ArrowRightIcon
                 customMargin={2}

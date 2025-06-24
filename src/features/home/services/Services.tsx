@@ -52,6 +52,7 @@ export function Services() {
           title="Services -"
           subtitle="What Service You Want Book"
           products={true}
+          buttonText="More Services"
           onClick={handleServices}
         />
 

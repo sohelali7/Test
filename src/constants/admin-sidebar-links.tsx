@@ -78,7 +78,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
   },
   {
     id: 9,
-    name: "SubCategory",
+    name: "Sub Category",
     path: "/admin/subcategory",
     grayIcon: (
       <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
@@ -100,20 +100,20 @@ export const adminSidebarLinks: ISidebarLink[] = [
       <IconRegistry.RefundIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
-  {
-    id: 12,
-    name: "Support",
-    path: "/admin/",
-    grayIcon: (
-      <IconRegistry.SidebarSupportIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-    ),
-  },
-  {
-    id: 13,
-    name: "Settings",
-    path: "/admin/",
-    grayIcon: (
-      <IconRegistry.SidebarSettingIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-    ),
-  },
+  // {
+  //   id: 12,
+  //   name: "Support",
+  //   path: "/admin/",
+  //   grayIcon: (
+  //     <IconRegistry.SidebarSupportIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+  //   ),
+  // },
+  // {
+  //   id: 13,
+  //   name: "Settings",
+  //   path: "/admin/",
+  //   grayIcon: (
+  //     <IconRegistry.SidebarSettingIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+  //   ),
+  // },
 ];

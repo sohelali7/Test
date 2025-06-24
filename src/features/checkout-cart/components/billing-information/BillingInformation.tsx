@@ -24,11 +24,46 @@ interface Props {
 
 export function BillingInformation({ setInfo }: Props) {
   const { register, control, handleSubmit } = useForm<BillingFormInputs>();
+  const state = [
+    "Deira",
+    "Bur Dubai",
+    "Dubai Marina",
+    "Jumeirah",
+    "Jumeirah Lake Towers (JLT)",
+    "Business Bay",
+    "Downtown Dubai",
+    "Al Barsha",
+    "Al Quoz",
+    "Dubai Silicon Oasis",
+    "Dubai Sports City",
+    "Jumeirah Village Circle (JVC)",
+    "International City",
+    "Dubai Investment Park (DIP)",
+    "Al Nahda",
+    "Mirdif",
+    "Al Qusais",
+    "Palm Jumeirah",
+    "Arabian Ranches",
+    "The Springs",
+    "The Greens",
+    "Discovery Gardens",
+    "Motor City",
+    "Emirates Hills",
+    "Satwa",
+    "Karama",
+    "Al Rigga",
+    "Al Muraqqabat",
+    "Umm Suqeim",
+    "Al Twar",
+    "Ras Al Khor",
+    "Dubai Festival City",
+  ];
+  
 
-  // 👇 Live watch all fields
+  //  Live watch all fields
   const watchedFields = useWatch({ control });
 
-  // 👇 Memoize the combined form data
+  //  Memoize the combined form data
   const data = useMemo(() => {
     return {
       ...watchedFields,
@@ -37,7 +72,7 @@ export function BillingInformation({ setInfo }: Props) {
     } as BillingFormInputs;
   }, [watchedFields]);
 
-  // 👇 Sync live data to parent
+  //  Sync live data to parent
   useMemo(() => {
     setInfo(data);
   }, [data, setInfo]);
@@ -62,7 +97,7 @@ export function BillingInformation({ setInfo }: Props) {
             {...register("lastName")}
           />
           <InputField
-            label="Company Name"
+            label="Company Name(optional)"
             placeholder="Company name"
             {...register("companyName")}
           />
@@ -86,8 +121,9 @@ export function BillingInformation({ setInfo }: Props) {
               className="mt-1 p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md text-[1rem] 2xl:text-[1.1vw]"
             >
               <option value="">Select</option>
-              <option value="India">India</option>
-              <option value="USA">USA</option>
+              <option value="Dubai">Dubai</option>
+              {/* <option value="India">India</option>
+              <option value="USA">USA</option> */}
             </select>
           </div>
 
@@ -100,16 +136,42 @@ export function BillingInformation({ setInfo }: Props) {
               className="mt-1 p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md text-[1rem] 2xl:text-[1.1vw]"
             >
               <option value="">Select</option>
-              <option value="MP">MP</option>
-              <option value="UP">UP</option>
+              {state.map((area) => (
+                <option key={area} value={area}>
+                  {area}
+                </option>
+              ))}
             </select>
           </div>
           <div className="">
             <InputField
               label="Zip Code"
               placeholder="Zip Code"
-              type="number"
-              {...register("zipCode")}
+              type="text"
+              maxLength={6}
+              inputMode="numeric"
+              {...register("zipCode", {
+                maxLength: {
+                  value: 6,
+                  message: "Zip Code must be at most 6 digits",
+                },
+                pattern: {
+                  value: /^[0-9]*$/,
+                  message: "Only digits are allowed",
+                },
+              })}
+              onKeyDown={(e) => {
+                if (
+                  !/[0-9]/.test(e.key) &&
+                  e.key !== "Backspace" &&
+                  e.key !== "Delete" &&
+                  e.key !== "ArrowLeft" &&
+                  e.key !== "ArrowRight" &&
+                  e.key !== "Tab"
+                ) {
+                  e.preventDefault();
+                }
+              }}
             />
           </div>
         </div>
@@ -124,8 +186,36 @@ export function BillingInformation({ setInfo }: Props) {
           <InputField
             label="Phone"
             placeholder="Phone number"
-            type="number"
-            {...register("phoneNumber")}
+            type="tel"
+            inputMode="numeric"
+            maxLength={12}
+            {...register("phoneNumber", {
+              required: "Phone number is required",
+              minLength: {
+                value: 7,
+                message: "Phone number must be at least 7 digits",
+              },
+              maxLength: {
+                value: 12,
+                message: "Phone number must be at most 12 digits",
+              },
+              pattern: {
+                value: /^[0-9]+$/,
+                message: "Only digits are allowed",
+              },
+            })}
+            onKeyDown={(e) => {
+              if (
+                !/[0-9]/.test(e.key) &&
+                e.key !== "Backspace" &&
+                e.key !== "Delete" &&
+                e.key !== "ArrowLeft" &&
+                e.key !== "ArrowRight" &&
+                e.key !== "Tab"
+              ) {
+                e.preventDefault();
+              }
+            }}
           />
         </div>
 
@@ -144,7 +234,7 @@ export function BillingInformation({ setInfo }: Props) {
           <h2 className="text-[1rem] 2xl:text-[1.5vw] font-semibold mb-2">
             Additional Info
           </h2>
-          <label className="py-2">Order Note</label>
+          <label className="py-2">Order Note(optional)</label>
           <textarea
             placeholder="Notes about your order, e.g. special notes for delivery"
             className="w-full px-4 py-2 border rounded-md h-24 border-gray-500 focus:border-green-500 focus:ring-green-500 text-[1rem] 2xl:text-[1.1vw]"
