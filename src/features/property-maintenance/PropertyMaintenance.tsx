@@ -22,6 +22,7 @@ export function PropertyMaintenance() {
     const body = [];
     body.push(id);
     addItem({ subservices: body });
+    
     setIsModalOpen(true);
   };
 

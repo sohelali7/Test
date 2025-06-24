@@ -1,4 +1,3 @@
-// ✅ Final Updated CustomerDetails Component with full status flow
 "use client";
 import { IconRegistry } from "@/constants";
 import { WhiteSuccessIcon } from "@/features/icons";
@@ -9,7 +8,6 @@ import {
 import { formatDateTime } from "@/utils";
 import { RxCross2 } from "react-icons/rx";
 import { ModalCard, VendorHeadingTitle } from "@/components";
-// import { toast } from "react-toastify";
 import { useState } from "react";
 import { DropdownModalContent } from "../dropdown-Modal-Content";
 import { toast } from "react-toastify";
@@ -25,6 +23,7 @@ export const CustomerDetails = ({
 }: CustomerDetailsProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [nextStatus, setNextStatus] = useState<string | null>(null);
 
   const currentStatus = customerdata?.orderStatus;
   console.log("currentStatus", customerdata.orderStatus);
@@ -40,12 +39,30 @@ export const CustomerDetails = ({
 
   const handleOpenModal = (id: string) => {
     setOrderId(id);
+    setNextStatus(null);
+    setIsModalOpen(true);
+  };
+
+  const handleMarkAsClick = (id: string) => {
+    const next = getNextStatus();
+    if (!next) return;
+
+    setOrderId(id);
+    setNextStatus(next);
     setIsModalOpen(true);
   };
 
   const handleCancel = () => {
     setIsModalOpen(false);
     setOrderId(null);
+    setNextStatus(null);
+  };
+
+  const getNextStatus = () => {
+    if (currentStatus === "PENDING") return "Processing";
+    if (currentStatus === "PROCESSING") return "On The Way";
+    if (currentStatus === "ON_THE_WAY") return "Completed";
+    return "";
   };
 
   if (!customerdata) return <div>No customer details available</div>;
@@ -96,7 +113,7 @@ export const CustomerDetails = ({
           </div>
 
           <button className="flex items-center justify-center bg-white shadow-sm px-4 py-2 rounded-lg">
-            <IconRegistry.InvoiceIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.2vw] 2xl:h-[1.2vw] " />
+            <IconRegistry.InvoiceIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
             <span className="text-[1rem] 2xl:text-[1vw] font-medium ml-2">
               Download Invoice
             </span>
@@ -117,11 +134,11 @@ export const CustomerDetails = ({
             {customerdata?.orderItems[0].vendorId.email || "N/A"}
           </p>
           <p className="flex gap-2 2xl:text-[1.2vw]">
-            <IconRegistry.DashboardCallIcon customSize="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.6vw] " />
+            <IconRegistry.DashboardCallIcon customSize="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.6vw]" />
             {customerdata?.orderItems[0].vendorId.phoneNumber || "N/A"}
           </p>
           <p className="flex gap-2 2xl:text-[1.2vw] w-full md:w-[80%]">
-            <IconRegistry.DashboardLocationIcon customSize="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.6vw] " />
+            <IconRegistry.DashboardLocationIcon customSize="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.6vw]" />
             {customerdata?.orderItems[0].vendorId.address || "N/A"}
           </p>
         </div>
@@ -139,18 +156,22 @@ export const CustomerDetails = ({
           </p>
           <p className="font-light 2xl:text-[1.2vw]">Total Amount</p>
         </div>
+
         <div className="flex flex-col gap-2 mt-2 w-[14rem] 2xl:w-[15vw]">
-          <button className="backdrop-blur-sm bg-limeGreen/20 text-white py-2 px-4 2xl:py-[0.7vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2 2xl:gap-[0.5vw]">
+          <button
+            className="backdrop-blur-sm bg-limeGreen/20 text-white py-2 px-4 2xl:py-[0.7vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2 2xl:gap-[0.5vw]"
+            onClick={() => handleMarkAsClick(customerdata.id)}
+          >
             <span className="bg-limeGreen p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
               <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw] 2xl:h-[1vw]" />
             </span>
             <span className="text-cardGreen font-semibold text-[1rem] 2xl:text-[1.2vw]">
-              Mark as Processed
+              Mark as {getNextStatus() || "Processed"}
             </span>
           </button>
+
           <button
-            className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4
-           2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
+            className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
             disabled={isPending}
             onClick={() => onCancelOrderByVendor(customerdata.id)}
           >
@@ -176,7 +197,7 @@ export const CustomerDetails = ({
           <DropdownModalContent
             orderId={orderId}
             status={
-              currentStatus?.toUpperCase() as
+              (nextStatus?.toUpperCase() || currentStatus?.toUpperCase()) as
                 | "PENDING"
                 | "PROCESSING"
                 | "ON_THE_WAY"

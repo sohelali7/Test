@@ -44,7 +44,7 @@ export function TableComponent({
       toast.error(err?.message);
     },
   });
-
+  console.log("myBookingListProducts", myBookingListProducts);
   const handleNavigate = (id: string) => {
     route.push(`/vendor/booking/${id}`);
   };
@@ -113,14 +113,18 @@ export function TableComponent({
               return (
                 <span
                   className={`font-semibold ${
-                    item?.status === "Accepted"
+                    item.orderBookStatus === "PENDING"
+                      ? "text-lightOrange"
+                      : item.orderBookStatus === "PROCESSING"
+                      ? "text-limeGreen"
+                      : item.orderBookStatus === "ON_THE_WAY"
+                      ? "text-blue-500"
+                      : item.orderBookStatus === "COMPLETED"
                       ? "text-green-500"
-                      : item?.status === "Rejected"
-                      ? "text-red-500"
-                      : "text-yellow-500"
+                      : "text-gray-500"
                   }`}
                 >
-                  {item?.status}
+                  {item?.orderBookStatus}
                 </span>
               );
             case "Total":

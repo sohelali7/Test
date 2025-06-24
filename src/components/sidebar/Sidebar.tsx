@@ -17,8 +17,10 @@ export function Sidebar({ sidebarLinks }: SidebarProps) {
 
   return (
     <aside className="flex flex-col gap-[3vw] w-full">
-      <ul className="flex flex-col gap-4 2xl:gap-[2vw] overflow-scroll 
-      sidebar-link-container">
+      <ul
+        className="flex flex-col gap-4 2xl:gap-[2vw] overflow-scroll 
+      sidebar-link-container"
+      >
         <h1 className="font-semibold text-[1.3rem] 2xl:text-[1.3vw]">
           Navigation
         </h1>
@@ -30,10 +32,10 @@ export function Sidebar({ sidebarLinks }: SidebarProps) {
                 onClick={() => handleRedirect(link.path)}
                 className={`w-full flex items-center gap-4 px-4 py-3
                    2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
-                  isActive
-                    ? "bg-skyBlue text-black font-semibold"
-                    : "text-gray-700"
-                }`}
+                     isActive
+                       ? "bg-skyBlue text-black font-semibold"
+                       : "text-gray-700"
+                   }`}
               >
                 <div className="w-[1.5rem] 2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[1.5vw]">
                   {isActive ? <UserIcon /> : <UserIcon />}

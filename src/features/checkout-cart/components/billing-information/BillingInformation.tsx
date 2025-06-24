@@ -77,13 +77,13 @@ export function BillingInformation({ setInfo }: Props) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-          <div className="flex flex-col">
+          <div className="flex flex-col my-1">
             <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
               Country / Region
             </label>
             <select
               {...register("country")}
-              className="mt-1 p-2 2xl:p-[0.5vw] border border-gray-300 rounded-md text-[1rem] 2xl:text-[1.1vw]"
+              className="mt-1 p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md text-[1rem] 2xl:text-[1.1vw]"
             >
               <option value="">Select</option>
               <option value="India">India</option>
@@ -91,25 +91,27 @@ export function BillingInformation({ setInfo }: Props) {
             </select>
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-col my-1">
             <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
               State
             </label>
             <select
               {...register("state")}
-              className="mt-1 p-2 2xl:p-[0.5vw] border border-gray-300 rounded-md text-[1rem] 2xl:text-[1.1vw]"
+              className="mt-1 p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md text-[1rem] 2xl:text-[1.1vw]"
             >
               <option value="">Select</option>
               <option value="MP">MP</option>
               <option value="UP">UP</option>
             </select>
           </div>
-          <InputField
-            label="Zip Code"
-            placeholder="Zip Code"
-            type="number"
-            {...register("zipCode")}
-          />
+          <div className="">
+            <InputField
+              label="Zip Code"
+              placeholder="Zip Code"
+              type="number"
+              {...register("zipCode")}
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
