@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 export interface ITableProps<T> {
   headers: string[];
   data: T[];
-  renderCell: (item: T, header: string) => React.ReactNode;
+  renderCell: (item: T, header: string, index: number) => React.ReactNode; // ✅ index added here
   headerStyles?: { [header: string]: string };
   sortable?: string[];
   variant?: "normal" | "short";
@@ -69,6 +69,7 @@ export function Table<T>({
     );
     setSortedColumn(header);
   };
+
   return (
     <div
       className={`table-container overflow-x-auto rounded-xl ${
@@ -123,7 +124,7 @@ export function Table<T>({
             >
               {headers.map((header, colIndex) => (
                 <td key={colIndex} className="text-center px-3 py-2">
-                  {renderCell(item, header)}
+                  {renderCell(item, header, rowIndex)} {/* ✅ index passed */}
                 </td>
               ))}
             </tr>

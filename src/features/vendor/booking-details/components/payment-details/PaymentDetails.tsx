@@ -18,18 +18,20 @@ export function PaymentDetails({ data }: IBookingDetailsProps) {
       <div className="bg-white rounded-lg shadow-md p-5 ">
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw]">
           <p className="text-[1rem] 2xl:text-[1.2vw] flex flex-col gap-[0.5rem] 2xl:gap-[0.5vw]">
-            Payment Method{" "}
+            Payment Method
             <span className="font-bold flex items-center gap-[0.5rem] 2xl:gap-[0.5vw]">
               <IconRegistry.CreditCardIcon customSize="w-[1.5rem] 2xl:w-[1.5vw]" />{" "}
               {data?.paymentMethod}
             </span>
           </p>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
-            Payment Status :{" "}
-            <span className="text-limeGreen font-semibold">Paid</span>
+            Payment Status :
+            <span className="text-limeGreen font-semibold">
+              {data?.paymentStatus}
+            </span>
           </p>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
-            Transaction ID :{" "}
+            Transaction ID :
             <span className="text-black font-bold">#TS45203156</span>
           </p>
         </div>

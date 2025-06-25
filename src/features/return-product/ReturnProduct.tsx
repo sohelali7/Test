@@ -54,7 +54,20 @@ export function ReturnProduct({ data }: refundSummaryprops) {
   const [refundViewId, setRefundViewId] = useState("");
   const router = useRouter();
 
-  
+  const handleCreateSuccess = (data: TCustomerRefundResponseData) => {
+    toast.success(data.message);
+    setRefundViewId(data.data.id as string);
+    setIsSubmitted(true);
+  };
+
+  const handleCreateError = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { onCreateRefund } = useCreateOrderRefundMutation({
+    onSuccessCallback: handleCreateSuccess,
+    onErrorCallback: handleCreateError,
+  });
 
   function handleSelectStock(value: string): void {
     setValue("preferredResolution", value);
@@ -100,30 +113,14 @@ export function ReturnProduct({ data }: refundSummaryprops) {
           requestDate: new Date().toISOString(),
         };
 
-        console.log("Payload --->", payload);
+        // console.log("Payload --->", payload);
         await onCreateRefund(payload);
       }
-
-      setIsSubmitted(true);
     } catch (error) {
       console.error("Error during refund submission:", error);
       toast.error("Something went wrong while submitting refund request.");
     }
   };
-
-  const handleCreateSuccess = (data: TCustomerRefundResponseData) => {
-    toast.success(data.message);
-    setRefundViewId(data.data.id as string);
-  };
-
-  const handleCreateError = (error: IApiError) => {
-    toast.error(error.message);
-  };
-
-  const { onCreateRefund } = useCreateOrderRefundMutation({
-    onSuccessCallback: handleCreateSuccess,
-    onErrorCallback: handleCreateError,
-  });
 
   const processFiles = (files: File[]) => {
     const validImages = files.filter((file) => file.type.startsWith("image/"));
@@ -188,7 +185,6 @@ export function ReturnProduct({ data }: refundSummaryprops) {
                     ]}
                     onSelect={handleSelectProduct}
                     placeholder="Product not as described"
-                    
                   />
                   <div className="w-full pt-6">
                     <h2 className="text-lg font-semibold mb-2 2xl:text-[1vw]">
@@ -212,7 +208,6 @@ export function ReturnProduct({ data }: refundSummaryprops) {
                       options={["Refund", "Replacement", "Store Credit"]}
                       onSelect={handleSelectStock}
                       placeholder="Refund"
-                      
                     />
                   </div>
 

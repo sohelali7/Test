@@ -33,7 +33,6 @@ export function TableFilterButton({
   onSwitchChange = () => {},
   filterStatus,
 }: FiltersProps) {
-  
   return (
     <div className="flex flex-col md:flex-row justify-between mb-4 gap-4 items-center">
       <div className="flex flex-col md:flex-row items-center gap-4">
@@ -68,15 +67,22 @@ export function TableFilterButton({
             onChange={(e) => filterStatus(e.target.value)}
             className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
           >
-            <option className="text-[1vw] 2xl:text-[0.8vw]" value="">
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter
             </option>
-            <option className="text-[1vw] 2xl:text-[0.8vw]" value="active">
-              Active
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PENDING">
+              Pending
             </option>
-            <option className="text-[1vw] 2xl:text-[0.8vw]" value="inactive">
-              Inactive
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PROCESSING">
+              Processing
             </option>
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="ON_THE_WAY">
+              On The Way
+            </option>
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="COMPLETED">
+              Completed
+            </option>
+            
           </select>
 
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">

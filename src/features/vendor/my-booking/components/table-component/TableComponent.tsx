@@ -112,7 +112,7 @@ export function TableComponent({
             case "Status":
               return (
                 <span
-                  className={`font-semibold ${
+                  className={`font-medium ${
                     item.orderBookStatus === "PENDING"
                       ? "text-lightOrange"
                       : item.orderBookStatus === "PROCESSING"
@@ -128,7 +128,7 @@ export function TableComponent({
                 </span>
               );
             case "Total":
-              return item?.totalAmount;
+              return `AED ${item?.totalAmount}`;
             case "Action":
               return (
                 <div className="flex justify-around items-center">

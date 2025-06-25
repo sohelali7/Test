@@ -47,7 +47,7 @@ export function DashboardCount() {
       toast.error(err?.message);
     },
   });
-
+  console.log("useVendorMyBookingQuery", productData[0]?.addservice.imageUrl);
   // Inside DashboardCount component, add this function:
   const handleStatusUpdate = (status: "Accepted" | "Rejected") => {
     const id = productData[0]?.id;
@@ -163,16 +163,16 @@ export function DashboardCount() {
                 Booking Date:
               </p>
               <p className="font-semibold text-[1rem] 2xl:text-[1vw]">
-                {formatNameDate(productData[0]?.orderDate)} |{" "}
+                {formatNameDate(productData[0]?.orderDate)} |
                 {formatTime(productData[0]?.arrivalTime)}
               </p>
             </div>
           </div>
-          <div className="grid xl:grid-cols-3   gap-4 mt-[1rem]">
+          <div className="grid xl:grid-cols-3 gap-4 mt-[1rem]">
             {/* Booking Info */}
             <div className="bg-cardGray rounded-md p-4">
-              <div className="bg-white p-4 rounded-md flex flex-col gap-2 text-left">
-                <div className="flex  items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
+              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left">
+                <div className="flex items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
                   <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
                     Order Id:
                   </span>
@@ -245,8 +245,8 @@ export function DashboardCount() {
             </div>
             {/* Booking Details */}
             <div className="flex flex-col gap-[0.8rem]">
-              <p className="text-[1.1rem] 2xl:text-[1.1vw] text-purple-600 font-semibold">
-                {productData[0]?.totalAmount}
+              <p className="text-[1rem] 2xl:text-[1.1vw] text-purple-600 font-semibold">
+                AED {productData[0]?.totalAmount}
               </p>
               <p className="text-[1rem] 2xl:text-[1vw]">Total Amount</p>
               <p>

@@ -12,22 +12,11 @@ import {
 import { TCustomerGetRefundDetailsResponseData } from "@/services";
 import Image from "next/image";
 import { BiChevronDown } from "react-icons/bi";
-
 interface CustomerDetailsProps {
   data: TCustomerGetRefundDetailsResponseData;
 }
 
-// const vendorServiceData = [
-//   {
-//     product_name: "Wireless Earbuds",
-//     SKU: "SKU-12345",
-//     Quanti: "2",
-//     subtotal: 18.0,
-//   },
-// ];
-
 export function RefundDetails({ data }: CustomerDetailsProps) {
-
   return (
     <div className="p-8 bg-cardGray rounded-xl m-2 space-y-8">
       {/* Header */}
@@ -69,7 +58,7 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
               )}
             </p>
             <p className="text-sm 2xl:text-[0.7vw]">
-              Customer Name:{" "}
+              Customer Name:
               <span className="font-semibold 2xl:text-[0.7vw]">
                 <span>{data?.customer?.name}</span>
               </span>
@@ -126,7 +115,6 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
             headers={["Product Name", "SKU", "Quantity", "Subtotal"]}
             data={[data]}
             renderCell={(item, header) => {
-              console.log("kkkkk---->>>", data.imageUrls);
               switch (header) {
                 case "Product Name":
                   return data?.productName;
@@ -137,7 +125,7 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
                 case "Subtotal":
                   return (
                     <div className="text-right font-semibold text-gray-800  ">
-                      AED{data?.subtotal?.toFixed(2)}
+                      AED {data?.subtotal?.toFixed(2)}
                     </div>
                   );
                 default:
@@ -145,30 +133,24 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
               }
             }}
           />
+          <div className="text-right font-semibold text-gray-800 py-3 2xl:py-3">
+            Total: AED {data?.subtotal?.toFixed(2)}
+          </div>
         </div>
       </div>
 
       {/* Return Reason */}
       <div className="space-y-2">
         <p>
-          <strong className="2xl:text-[0.8vw]">Return Reason:</strong>{" "}
+          <strong className="2xl:text-[0.8vw]">Return Reason:</strong>
           <span className="2xl:text-[0.8vw]">{data?.reason}</span>
         </p>
         <p>
-          <strong className="2xl:text-[0.8vw]">Customer Notes:</strong>{" "}
+          <strong className="2xl:text-[0.8vw]">Customer Notes:</strong>
           <span className="2xl:text-[0.8vw]">{data?.additionalComments}</span>
         </p>
-        {/* <p>
-          <strong className="2xl:text-[0.8vw]">Payment Method:</strong>{" "}
-          <span className="2xl:text-[0.8vw]">{data?.paymentMethod}</span>
-        </p>
-        <p>
-          <strong className="2xl:text-[0.8vw]">Return Tracking Number:</strong>{" "}
-          <span className="2xl:text-[0.8vw]">{data?.order?.orderNumber}</span>
-        </p> */}
       </div>
 
-      {/* Uploaded Images */}
       {/* Uploaded Images */}
       <div>
         <h2 className="font-semibold text-2xl 2xl:text-[1.5vw] mb-2">
@@ -199,22 +181,21 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
         </h2>
         <div className="bg-white rounded-lg p-5 space-y-4">
           <div className="flex justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <div className="w-14 h-14">
-                  <CardIcon customSize="w-full h-full" />
-                </div>
-                <div className="flex flex-col ">
-                  <span className="text-sm font-medium whitespace-nowrap 2xl:text-[0.8vw]">
-                    Payment Method
-                  </span>
+            <div className="flex items-center gap-2">
+              <div className="w-14 h-14">
+                <CardIcon customSize="w-full h-full" />
+              </div>
+              <div className="flex flex-col ">
+                <span className="text-sm font-medium whitespace-nowrap 2xl:text-[0.8vw]">
+                  Payment Method
+                </span>
 
-                  <span className="font-semibold 2xl:text-[0.8vw]">
-                    {data?.paymentMethod}
-                  </span>
-                </div>
+                <span className="font-semibold 2xl:text-[0.8vw]">
+                  {data?.paymentMethod}
+                </span>
               </div>
             </div>
+
             <div className="flex items-center gap-2">
               <div className="w-10 h-10">
                 <ShopIcon customSize="w-full h-full" />
@@ -227,7 +208,7 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
           </div>
           <div>
             <span className="font-medium 2xl:text-[0.8vw]">
-              Return Tracking Number:{" "}
+              Return Tracking Number:
             </span>
             <span className="font-semibold 2xl:text-[0.8vw]">
               {data?.order?.orderNumber}

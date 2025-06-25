@@ -21,7 +21,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
         {/* service details in table */}
         <Table
           headerStyles={{
-            "Service Name": "min-w-[14rem] 2xl:min-w-[14vw]",
+            "Service Name": "min-w-[16rem] 2xl:min-w-[18vw]",
             Date: "min-w-[10rem] 2xl:min-w-[10vw]",
             "Arrival Time": "min-w-[10rem] 2xl:min-w-[10vw]",
             "Service Time": "min-w-[8rem] 2xl:min-w-[8vw]",
@@ -40,13 +40,13 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
               case "Service Name":
                 return (
                   <div className="flex flex-col">
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center w-[6rem] h-[4rem] 2xl:w-[6vw] 2xl:h-[4vw] space-x-2">
                       <Image
                         src={item?.subservices[0]?.image}
                         alt={item.subservices[0]?.name}
                         width={150}
                         height={100}
-                        className="w-12 h-12 rounded"
+                        className="w-full h-full rounded"
                       />
                       <span className="font-semibold">
                         {item.subservices[0]?.name}
@@ -75,7 +75,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
               case "Subtotal":
                 return (
                   <div className="text-right font-semibold text-gray-800">
-                    ${Number(item?.subtotal).toFixed(2)}
+                    AED {Number(item?.subtotal).toFixed(2)}
                   </div>
                 );
               default:
@@ -84,10 +84,10 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
           }}
         />
 
-        {/* ✅ Total Row */}
+        {/*  Total Row */}
         <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
-          <span className="ml-4 text-gray-900">${data[0]?.subtotal}</span>
+          <span className="ml-4 text-gray-900">AED {data[0]?.subtotal}</span>
         </div>
       </div>
     </section>
