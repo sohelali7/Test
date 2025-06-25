@@ -151,7 +151,7 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
             )}
 
             {/* Main Product Image */}
-            <div className="h-[12rem] w-full 2xl:h-[4vw]">
+            <div className="h-[20rem] w-full 2xl:h-[12vw]">
               <Image
                 src={selectedImage}
                 alt="Selected Product"

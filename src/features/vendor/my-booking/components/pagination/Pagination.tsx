@@ -8,12 +8,12 @@ interface PaginationProps {
 export function Pagination({ page, setPage, totalPages }: PaginationProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mt-4 text-[1rem] 2xl:text-[1vw] font-medium">
-      <span className="mx-4 text-textGray ">
+      <span className="mr-4 md:mx-4 text-textGray ">
         {page} - {totalPages} of {totalPages} Pages
       </span>
       <div className="w-[14rem] 2xl:w-[15vw] flex flex-row justify-between items-center">
         <div className="w-[12rem] 2xl:w-[16vw] pr-5 flex flex-row justify-between items-center">
-          <span className="text-textGray" >The page on</span>
+          <span className="text-textGray">The page on</span>
 
           <select
             value={page}
@@ -24,7 +24,7 @@ export function Pagination({ page, setPage, totalPages }: PaginationProps) {
               <option
                 className="border border-gray-200 p-1 rounded-lg"
                 key={i + 1}
-                value={i + 1} 
+                value={i + 1}
               >
                 {i + 1}
               </option>

@@ -40,7 +40,7 @@ export function OrderDetails({ data, RefetchOrderDetails }: OrderDetailsProps) {
       <ProductDetails customerdata={data} />
 
       {/* Payment details section */}
-      <PaymentDetails />
+      <PaymentDetails customerdata={data}/>
     </div>
   );
 }

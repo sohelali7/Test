@@ -31,26 +31,32 @@ export function Filters({
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] w-full"
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-      <div className="flex justify-between items-center w-[15rem] 2xl:w-[17vw]">
+      <div className="flex justify-between items-center w-[16.1rem] md:w-[17rem] 2xl:w-[17vw]">
         <div className="relative">
           <select
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
             className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
           >
-            <option className="text-[1vw] 2xl:text-[0.8vw]" value="">
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter
             </option>
-            <option className="text-[1vw] 2xl:text-[0.8vw]" value="active">
-              Active
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PENDING">
+              Pending
             </option>
-            <option className="text-[1vw] 2xl:text-[0.8vw]" value="inactive">
-              Inactive
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PROCESSING">
+              Processing
+            </option>
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="ON_THE_WAY">
+              On The Way
+            </option>
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="COMPLETED">
+              Completed
             </option>
           </select>
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">

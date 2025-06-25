@@ -14,13 +14,14 @@ export default function VendorUpdateOrderHistoryDetailsPage() {
   const { orderHistoryId } = useParams();
   // Directly assign since it's already a string
   const id = orderHistoryId as string;
+
   const { isError, isLoading, data } = useVendorOrderHistoryDetailsQuery(id);
   // Ensure data is always an array
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or No data available...</p>;
+    return <p className="text-center py-10">Loading data...</p>;
   }
 
   return <OrderHistoryDetails data={data} />;

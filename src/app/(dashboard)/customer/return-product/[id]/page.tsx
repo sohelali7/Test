@@ -17,9 +17,7 @@ export default function RefundDetailsPage() {
     // Determine if fallback content should be rendered
     const hasNoData = !data;
     const shouldRenderFallback = isLoading || isError || hasNoData;
-    console.log("ttppppppp--->>>", refundId);
-    // console.log(shouldRenderFallback);
-  
+   
     if (shouldRenderFallback) {
       return <div className="text-center py-4">Loading Product...</div>;
     }
