@@ -1,7 +1,7 @@
 // Filters.tsx
 
 import { CiSearch } from "react-icons/ci";
-import { IoFilterSharp } from "react-icons/io5";
+
 import { GoDownload } from "react-icons/go";
 import { Button, InputField } from "@/components";
 
@@ -50,14 +50,7 @@ export function Filters({
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-between items-center w-[15rem] 2xl:w-[17vw]">
-        <Button
-          customeclass=""
-          title="Filter"
-          variant="CustomBtn"
-          onClick={handleExport}
-          rightIcon={<IoFilterSharp />}
-        />
+      <div className="flex justify-end items-center w-[15rem] 2xl:w-[17vw]">
         <Button
           customeclass=""
           title="Export"

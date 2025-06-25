@@ -640,6 +640,7 @@ export interface Package {
 
 export interface IVendorServiceListResponseData {
   id: string;
+  addServiceId: string;
   serviceName: string;
   subCategory: boolean;
   imageUrl: string;
@@ -1559,6 +1560,7 @@ export type TVendorRecentOrderListResponseData = {
   deliveryMethod: "Pending" | "Delivered" | "Cancelled";
   totalAmount: number;
   paymentStatus: "Paid" | "Pending" | "Failed";
+  orderStatus: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED" | string;
   status: string;
   action?: string;
   customerId: IUserdetails;

@@ -72,10 +72,30 @@ export function AdminInventoryManagement() {
 
   // Export to Excel
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const transformedData = filteredProducts.map((item, index) => ({
+      "Sr. No": index + 1,
+      "Product ID": item.id || "",
+      "Product Name": item.productName || "",
+      Category: item.category?.name || "",
+      Quantity: item.stockQuantity || 0,
+      "Unit Price (AED)": (+item.unitPrice || 0).toFixed(2),
+      "Total Value (AED)": (+item.totalValue || 0).toFixed(2),
+      Supplier:
+        typeof item.supplier === "object"
+          ? item.supplier || "-"
+          : item.supplier || "-",
+      Status:
+        item.status === "IN_STOCK"
+          ? "In Stock"
+          : item.status === "OUT_OF_STOCK"
+          ? "Out of Stock"
+          : item.status || "",
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "InventoryManagement");
+    XLSX.writeFile(workbook, "InventoryManagement.xlsx");
   };
 
   //navigate page

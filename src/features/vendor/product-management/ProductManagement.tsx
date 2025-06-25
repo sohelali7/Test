@@ -5,6 +5,7 @@ import { Pagination, VendorHeadingTitle } from "@/components";
 import { useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
+import { formatDate } from "@/services/apis/helpers";
 
 /**
  * ProductManagement Component
@@ -25,7 +26,7 @@ export function ProductManagement() {
 
   const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
+
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -95,20 +96,39 @@ export function ProductManagement() {
 
   // Export to Excel
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const transformedData = filteredProducts.map((item, index) => ({
+      "Sr. No": index + 1,
+      "Product ID": item?.productId || "",
+      "Product Name": item?.name || "",
+      Category: item?.category?.name || "",
+      Quantity: item?.quantity || 0,
+      "Price (AED)": item?.price || 0,
+      "Offers (%)": item?.discount || 0,
+      "Date Added": item?.created_at ? formatDate(item?.created_at) : "",
+      Status:
+        item?.status === "Delivered"
+          ? "Delivered"
+          : item?.status === "Cancelled"
+          ? "Cancelled"
+          : item?.status || "",
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
-  };
-  const handleNavigate = () => {
-    route.push("/admin/add-product");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Products Management");
+    XLSX.writeFile(workbook, "ProductsManagement.xlsx");
   };
 
-  // if (shouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
+  const handleNavigate = () => {
+    route.push("/vendor/add-product");
+  };
+
+  if (shouldRenderFallback) {
+    return <p className="text-center py-10">Loading data...</p>;
+  }
+
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
+    <div className="bg-cardGray px-4 md:px-10 md:py-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {/* Page Title and Breadcrumbs */}
       <VendorHeadingTitle
         title="Product Management"

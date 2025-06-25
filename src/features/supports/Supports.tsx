@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Dropdown, InputField, VendorHeadingTitle } from "@/components";
+import { Button, InputField, VendorHeadingTitle } from "@/components";
 import {
   ICreateSupportPayload,
   ICreateSupportResponseData,
@@ -158,12 +158,21 @@ export function Supports() {
               <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
                 Mobile
               </label>
-              <Dropdown
+              {/* <Dropdown
                 options={["Option 1", "Option 2"]}
                 onSelect={(selected) =>
                   setFormData({ ...formData, mobile: selected })
                 }
                 placeholder="Select category"
+              /> */}
+              <InputField
+                type="mobile"
+                name="mobile"
+                value={formData.mobile}
+                onChange={handleChange}
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+                placeholder="Enter your mobile No."
+                required
               />
             </div>
           </div>

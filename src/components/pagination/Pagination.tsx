@@ -1,16 +1,16 @@
 /**
  * Pagination Component
- * 
+ *
  * This reusable component provides pagination controls for navigating through multiple pages.
  * Users can switch pages using next/previous buttons or select a specific page from a dropdown.
- * 
+ *
  * Props:
  * - page (number): Current active page number.
  * - setPage (function): Function to update the page number.
  * - totalPages (number): Total number of pages available.
  * - pageSize (number, optional): Number of items per page (not currently used in logic).
  * - className (string, optional): Additional CSS classes for styling.
- * 
+ *
  * Functionality:
  * - Displays the current page and total pages.
  * - Provides a dropdown to select a page directly.
@@ -26,10 +26,17 @@ interface PaginationProps {
   className?: string;
 }
 
-export function Pagination({ page, setPage, totalPages, className = "" }: PaginationProps) {
+export function Pagination({
+  page,
+  setPage,
+  totalPages,
+  className = "",
+}: PaginationProps) {
   return (
-    <div className={`flex flex-col md:flex-row justify-between mt-4 text-[1rem] 2xl:text-[1vw] font-medium ${className}`}>
-      <span className="mx-4 text-textGray">
+    <div
+      className={`flex flex-col md:flex-row justify-between mt-4 text-[1rem] 2xl:text-[1vw] font-medium ${className}`}
+    >
+      <span className="mr-4 md:mx-4 text-textGray">
         Page {page} of {totalPages}
       </span>
       <div className="w-[14rem] 2xl:w-[15vw] flex flex-row justify-between items-center">
