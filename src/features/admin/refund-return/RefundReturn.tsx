@@ -1,14 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  Table,
-  TableFilterButton,
-  VendorHeadingTitle,
-  VendorTablePagination,
-} from "@/components";
+import { Table, VendorHeadingTitle, VendorTablePagination } from "@/components";
 import { useAdminRefundQuery } from "@/services";
 import * as XLSX from "xlsx";
+import { Filters } from "./component";
 // Component: Displays recent orders in a table format
 
 export const RefundReturn = () => {
@@ -16,7 +12,6 @@ export const RefundReturn = () => {
   const refundData = data || [];
   const hasNoData = !refundData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("eeeeeeeee--->",refundData)
 
   // State for filtering table data
   const [filters, setFilters] = useState({
@@ -33,18 +28,25 @@ export const RefundReturn = () => {
 
   // Filtering data based on search input
   const filteredServices =
-    filters.search.trim() === ""
+    filters.search.trim() === "" && filters.status.trim() === ""
       ? refundData
       : refundData.filter((items) => {
           const search = filters.search.toLowerCase();
-          return (
-            items?.customer?.name?.toLowerCase().includes(search) ||
-            items?.product?.name?.toLowerCase().includes(search) ||
-            items?.id?.toLowerCase().includes(search) ||
-            items?.created_at?.toLowerCase()?.includes(search)
-          );
-        });
+          const statusFilter = filters.status.toLowerCase();
 
+          const matchesSearch =
+            search === "" ||
+            (items?.customer?.name || "").toLowerCase().includes(search) ||
+            (items?.product?.name || "").toLowerCase().includes(search) ||
+            (items?.id || "").toLowerCase().includes(search) ||
+            (items?.created_at || "").toLowerCase().includes(search);
+
+          const matchesStatus =
+            statusFilter === "" ||
+            (items?.status || "").toLowerCase().includes(statusFilter);
+
+          return matchesSearch && matchesStatus;
+        });
 
   // Paginating the filtered data
   const paginatedProducts = useMemo(
@@ -72,10 +74,27 @@ export const RefundReturn = () => {
 
   // Export to Excel
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+    const transformedData = filteredServices.map((item, index) => {
+      return {
+        "Sr. No": index + 1,
+        "Request Id": item?.id || "",
+        "Customer Name": item?.customer?.name || "",
+        "Product Name": item?.product?.name || "",
+        Reason: item?.reason || "",
+        "Request Date": item?.requestDate
+          ? new Date(item?.requestDate)
+              .toLocaleDateString("en-GB")
+              .replaceAll("/", "-")
+          : "",
+        Status: item?.status || "",
+        "Refund Method": item?.refundMethod || "",
+      };
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Refund Data");
+    XLSX.writeFile(workbook, "Refund-Data.xlsx");
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
@@ -87,7 +106,6 @@ export const RefundReturn = () => {
     Status: "status",
     "Refund Method": "refundMethod",
   };
-  console.log("ppp", paginatedProducts);
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
       {/* heading title and buttons */}
@@ -103,7 +121,7 @@ export const RefundReturn = () => {
       {/* //service table */}
       <div className="bg-white rounded-lg shadow-md p-5 mt-5">
         {/* Table Filters (Search, Export, etc.) */}
-        <TableFilterButton
+        <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
@@ -115,6 +133,7 @@ export const RefundReturn = () => {
           columnKeyMap={columnKeyMap}
           variant="short"
           headerStyles={{
+            "Sr. No": "min-w-[8rem] 2xl:min-w-[10vw]",
             "Request Id": "min-w-[10rem] 2xl:min-w-[10vw]",
             Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -125,6 +144,7 @@ export const RefundReturn = () => {
             Action: "min-w-[10rem] 2xl:min-w-[10vw]",
           }}
           headers={[
+            "Sr. No",
             "Request Id",
             "Customer",
             "Product Name",
@@ -146,9 +166,9 @@ export const RefundReturn = () => {
           ]}
           data={paginatedProducts}
           // Rendering table cells dynamically based on column header
-          
-          renderCell={(item, header) => {
-            console.log(item)
+
+          renderCell={(item, header,index) => {
+            console.log(item);
             if (shouldRenderFallback) {
               return (
                 <p className="text-center py-10">
@@ -157,18 +177,16 @@ export const RefundReturn = () => {
               );
             }
             switch (header) {
+              case "Sr. No":
+                return index + 1;
               case "Request Id":
                 return item.id;
-
               case "Customer":
                 return item?.customer?.name;
-
               case "Product Name":
                 return item?.product?.name;
-
               case "Reason":
                 return item?.reason;
-
               case "Request Date":
                 return item?.requestDate
                   ? new Date(item.requestDate)
@@ -188,7 +206,7 @@ export const RefundReturn = () => {
                         ? "text-green-600"
                         : item.status === "Pending"
                         ? "text-yellow-500"
-                        :""
+                        : ""
                     }
                   >
                     {item.status}
@@ -234,7 +252,6 @@ export const RefundReturn = () => {
               default:
                 return null;
             }
-            
           }}
         />
 

@@ -89,10 +89,31 @@ export function VendorServices() {
    * Exports the filtered products as a JSON file.
    */
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+    const transformedData = filteredServices.map((item, index) => {
+      const subservices = item?.subservices || [];
+      const subserviceNames = subservices.map((s) => s.name).join(", ");
+
+      const packages = subservices[0]?.packages || [];
+      const packageNames = packages.map((p) => p.name).join(", ");
+      const duration = packages[0]?.duration || "";
+      const price = packages[0]?.price || "";
+
+      return {
+        "Sr. No": index + 1,
+        "Service Id": item?.addServiceId || "",
+        "Service Name": item?.serviceName || "",
+        "Sub Services": subserviceNames,
+        Packages: packageNames,
+        Duration: duration,
+        Status: item?.status || "",
+        "Cost (AED)": price,
+      };
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Services");
-    XLSX.writeFile(workbook, "Services.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Services Management");
+    XLSX.writeFile(workbook, "ServicesManagement.xlsx");
   };
 
   const filterStatus = (status: string) => {

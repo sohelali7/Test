@@ -1,14 +1,12 @@
-"use client"; // Enables client-side rendering in Next.js
+"use client";
 
-import { useMemo, useState } from "react"; // Importing hooks for state management and memoization
-import { Table, TableFilterButton, VendorTablePagination } from "@/components"; // Importing custom table components
-// import { productData } from "@/constants"; // (Commented out) Possible mock data
-import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
-// import { FiEdit } from "react-icons/fi";
-import { useVendorGetRecentOrderQuery } from "@/services"; // Importing API hook for fetching recent orders
-import { formatDateTime } from "@/utils"; // Importing utility function to format dates
+import { useMemo, useState } from "react";
+import { Table, TableFilterButton, VendorTablePagination } from "@/components";
+import { IoEyeOutline } from "react-icons/io5";
+import { useVendorGetRecentOrderQuery } from "@/services";
+import { formatDateTime } from "@/utils";
+import * as XLSX from "xlsx";
 
-// Component: Displays recent orders in a table format
 export const RecentOrdersList = () => {
   // Fetching recent orders from the API
   const { isError, isLoading, data } = useVendorGetRecentOrderQuery();
@@ -30,30 +28,37 @@ export const RecentOrdersList = () => {
   // State for pagination
   const [page, setPage] = useState(1);
   const pageSize = 5; // Number of items per page
-
   // Filtering data based on search input
-  const filteredProducts = useMemo(
-    () =>
-      productData.filter((product) =>
-        filters.search
-          ? product?.name
-              .toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            product.category
-              ?.toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-            product.id?.toLowerCase().includes(filters.search.toLowerCase()) ||
-            product.created_at.includes(filters.search)
-          : true
-      ),
-    [productData, filters]
-  );
+  const filteredProducts = useMemo(() => {
+    const searchTerm = filters.search?.toLowerCase() || "";
+    const statusFilter = filters.status || "";
+
+    return productData.filter((product) => {
+      const matchesSearch = searchTerm
+        ? product?.customerId?.name?.toLowerCase().includes(searchTerm) ||
+          product?.category?.toLowerCase().includes(searchTerm) ||
+          product?.orderItems[0]?.productId?.name
+            ?.toLowerCase()
+            .includes(searchTerm) ||
+          product?.orderItems[0]?.quantity
+            ?.toString()
+            .toLowerCase()
+            .includes(searchTerm) ||
+          product?.id?.toLowerCase().includes(searchTerm)
+        : true;
+
+      const matchesStatus = statusFilter
+        ? product?.orderStatus === statusFilter
+        : true;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [productData, filters]);
 
   // Paginating the filtered data
-  const paginatedProducts = useMemo(
-    () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
-    [filteredProducts, page]
-  );
+  const paginatedProducts = useMemo(() => {
+    return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
+  }, [filteredProducts, page]);
 
   // Calculate total pages for pagination
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
@@ -66,28 +71,24 @@ export const RecentOrdersList = () => {
     }));
   };
 
-  // Function: Exports filtered data as JSON
+  // Function: Exports filtered data as Excel
   const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "RecentOrders");
+    XLSX.writeFile(workbook, "RecentOrders.xlsx");
   };
-
-  // If there is no data, show loading or empty message
-  if (shouldRenderFallback) {
-    return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
-  }
 
   function filterStatus(status: string): void {
     setFilters((prev) => ({
       ...prev,
       status,
     }));
+  }
+
+  // If there is no data, show loading or empty message
+  if (shouldRenderFallback) {
+    return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
   }
   return (
     <div className="bg-white rounded-lg shadow-md p-5 mt-5">
@@ -109,7 +110,7 @@ export const RecentOrdersList = () => {
         headerStyles={{
           "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-          "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
+          Product: "min-w-[15rem] 2xl:min-w-[15vw]",
           Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
           "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
           "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -120,7 +121,7 @@ export const RecentOrdersList = () => {
         headers={[
           "Order ID",
           "Customer",
-          "Product(S)",
+          "Product",
           "Quantity",
           "Order Date",
           "Delivery Status",
@@ -136,8 +137,12 @@ export const RecentOrdersList = () => {
               return item.orderNumber;
             case "Customer":
               return item?.customerId?.name;
-            case "Product(S)":
-              return item.orderItems[0]?.productId?.name;
+            case "Product":
+              const productName = item.orderItems[0]?.productId?.name || "";
+              return productName.length > 18
+                ? `${productName.slice(0, 18)}...`
+                : productName;
+
             case "Quantity":
               return item?.orderItems[0]?.quantity;
             case "Order Date":
@@ -146,18 +151,24 @@ export const RecentOrdersList = () => {
               return (
                 <span
                   className={
-                    item.deliveryMethod === "Delivered"
+                    item.orderStatus === "PENDING"
+                      ? "text-lightOrange"
+                      : item.orderStatus === "PROCESSING"
+                      ? "text-limeGreen"
+                      : item.orderStatus === "ON_THE_WAY"
+                      ? "text-blue-500"
+                      : item.orderStatus === "COMPLETED"
                       ? "text-green-500"
-                      : item.deliveryMethod === "Cancelled"
-                      ? "text-red-500"
-                      : "text-yellow-500"
+                      : ""
                   }
                 >
-                  {item.deliveryMethod}
+                  {item.orderStatus}
                 </span>
               );
             case "Total":
-              return `AED${item.totalAmount}`;
+              return item.totalAmount != null
+                ? `AED ${item.totalAmount}`
+                : "Null";
             case "Payment Status":
               return (
                 <span
