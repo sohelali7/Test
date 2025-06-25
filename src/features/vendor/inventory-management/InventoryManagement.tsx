@@ -77,7 +77,7 @@ export function InventoryManagement() {
     const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.writeFile(workbook, "inventory.xlsx");
   };
 
   const handleNavigate = () => {
