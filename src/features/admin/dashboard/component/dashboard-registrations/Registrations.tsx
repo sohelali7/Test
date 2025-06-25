@@ -83,9 +83,9 @@ export function Registrations() {
                           payload: { status: "inactive" },
                         })
                       }
-                      className="bg-white border-2 border-lightRed text-lightRed rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                      className="bg-lightRed text-white rounded-md w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
                     >
-                      <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
+                      <RxCross2 className=" w-[1rem] 2xl:w-[1vw]" />
                     </button>
                     <button
                       disabled={isPending}
@@ -95,9 +95,9 @@ export function Registrations() {
                           payload: { status: "active" },
                         })
                       }
-                      className="bg-green-500 text-white rounded-full w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                      className="bg-green-500 text-white rounded-md w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
                     >
-                      <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
+                      <WhiteSuccessIcon customSize="w-[1rem] 2xl:w-[1vw] " />
                     </button>
                   </div>
                 );

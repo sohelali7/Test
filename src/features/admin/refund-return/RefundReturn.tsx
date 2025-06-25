@@ -104,7 +104,7 @@ export const RefundReturn = () => {
     Reason: "reason",
     "Request Date": "requestDate",
     Status: "status",
-    "Refund Method": "refundMethod",
+    // "Refund Method": "refundMethod",
   };
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
@@ -140,7 +140,7 @@ export const RefundReturn = () => {
             Reason: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Request Date": "min-w-[10rem] 2xl:min-w-[15vw]",
             Status: "min-w-[10rem] 2xl:min-w-[15vw]",
-            "Refund Method": "min-w-[15rem] 2xl:min-w-[10vw]",
+            // "Refund Method": "min-w-[15rem] 2xl:min-w-[10vw]",
             Action: "min-w-[10rem] 2xl:min-w-[10vw]",
           }}
           headers={[
@@ -151,7 +151,7 @@ export const RefundReturn = () => {
             "Reason",
             "Request Date",
             "Status",
-            "Refund Method",
+            // "Refund Method",
             "Action",
           ]}
           sortable={[
@@ -161,7 +161,7 @@ export const RefundReturn = () => {
             "Reason",
             "Request Date",
             "Status",
-            "Refund Method",
+            // "Refund Method",
             "Action",
           ]}
           data={paginatedProducts}
@@ -213,8 +213,8 @@ export const RefundReturn = () => {
                   </span>
                 );
 
-              case "Refund Method":
-                return item?.refundMethod;
+              // case "Refund Method":
+              //   return item?.refundMethod;
 
               case "Action":
                 if (item.status === "Rejected") {
