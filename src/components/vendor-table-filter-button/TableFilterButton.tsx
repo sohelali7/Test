@@ -77,6 +77,7 @@ export function TableFilterButton({
             <option className="text-[1vw] 2xl:text-[0.8vw]" value="inactive">
               Inactive
             </option>
+            
           </select>
 
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
