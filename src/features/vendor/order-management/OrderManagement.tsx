@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import { Filters, Pagination, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorGetOrderQuery } from "@/services";
+import * as XLSX from "xlsx";
+
 
 /**
  * OrderManagement Component
@@ -15,22 +17,22 @@ import { useVendorGetOrderQuery } from "@/services";
  * - Exports filtered products as a JSON file.
  */
 export function OrderManagement() {
-  const { isError, isLoading, data,
+  const {
+    isError,
+    isLoading,
+    data,
     //  RefetchGetOrder
-     } =
-  useVendorGetOrderQuery();
+  } = useVendorGetOrderQuery();
   const productData = useMemo(() => data ?? [], [data]);
   const hasNoData = productData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  
-
   const [filters, setFilters] = useState({
     Orderid: "",
-    orderNumber:"",
+    orderNumber: "",
     Customer: "",
     category: "",
-    quantity:'',
+    quantity: "",
     products: "",
     status: "",
     search: "",
@@ -38,27 +40,41 @@ export function OrderManagement() {
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
-  const filteredProducts = useMemo(
-    () =>
-      productData.filter((items) =>
-        filters.search
-          ? items.orderNumber
-              .toLowerCase()
-              .includes(filters.search.toLowerCase()) ||
-              items?.orderItems[0]?.productId?.name
-              ?.toLowerCase() 
-              .includes(filters.search.toLowerCase()) ||
-              items?.customerId?.name?.toLowerCase().includes(filters.search.toLowerCase())
-          : true
-      ),
-    [productData,filters]
-  );
-  const paginatedProducts = useMemo(
-    () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
-    [filteredProducts, page]
-  );
+  const filteredProducts = useMemo(() => {
+    const searchTerm = filters.search?.toLowerCase() || "";
+    const statusFilter = filters.status || "";
+
+    return productData.filter((product) => {
+      const matchesSearch = searchTerm
+        ? product?.customerId?.name?.toLowerCase().includes(searchTerm) ||
+          product?.orderNumber?.toLowerCase().includes(searchTerm) ||
+          product?.orderItems[0]?.productId?.name
+            ?.toLowerCase()
+            .includes(searchTerm) ||
+          product?.orderItems[0]?.quantity
+            ?.toString()
+            .toLowerCase()
+            .includes(searchTerm) ||
+          product?.id?.toLowerCase().includes(searchTerm)
+        : true;
+
+      const matchesStatus = statusFilter
+        ? product?.orderStatus === statusFilter
+        : true;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [productData, filters]);
+
+  // Paginating the filtered data
+  const paginatedProducts = useMemo(() => {
+    return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
+  }, [filteredProducts, page]);
+
+  // Calculate total pages for pagination
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
+  // Function: Handles filter input changes
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
       ...prev,
@@ -66,23 +82,35 @@ export function OrderManagement() {
     }));
   };
 
-  const filterStatus = (status: string) => {
+  // Function: Exports filtered data as Excel
+ const handleExport = () => {
+  const transformedData = filteredProducts.map((item, index) => ({
+    "Sr. No": index + 1,
+    "Order ID": item.orderNumber || "",
+    "Customer": item?.customerId?.name || "",
+    "Product": item?.orderItems[0]?.productId?.name || "",
+    "Quantity": item?.orderItems[0]?.quantity || "",
+    "Order Date": item?.created_at
+      ? new Date(item.created_at).toLocaleDateString("en-GB").replaceAll("/", "-")
+      : "",
+    "Delivery Status": item?.orderStatus || "",
+    "Total Amount (AED)": item?.totalAmount || "0",
+    "Payment Status": item?.paymentStatus || "",
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(transformedData);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Recent Orders");
+  XLSX.writeFile(workbook, "RecentOrders.xlsx");
+};
+
+
+  function filterStatus(status: string): void {
     setFilters((prev) => ({
       ...prev,
       status,
     }));
-  };
-  const handleExport = () => {
-    const dataStr = JSON.stringify(filteredProducts, null, 2);
-    const blob = new Blob([dataStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-  
+  }
 
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]  ">

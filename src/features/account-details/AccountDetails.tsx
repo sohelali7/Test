@@ -1,12 +1,13 @@
 "use client";
 
-import { Dropdown, InputField, VendorHeadingTitle } from "@/components";
+import { InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
 import { useVendorGetAccountQuery } from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import { FaCamera } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 /**
  * AccountDetails Component
@@ -24,17 +25,18 @@ export function AccountDetails() {
     onSuccessCallback: (data) => {
       console.log("Account updated successfully:", data);
 
-      alert("Account updated successfully!");
+      toast.success("Account updated successfully!");
     },
-    onErrorCallback: (error) => {
-      console.error("Account update failed:", error);
-      alert("Failed to update account.");
+    onErrorCallback: () => {
+      // console.error("Account update failed:", error);
+      toast.error("Failed to update account.",);
     },
   });
 
   // State variables
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [mobile, setMobile] = useState("");
   const [address, setAddress] = useState("");
   const [profileImage, setProfileImage] = useState<string | StaticImageData>(
     ""
@@ -46,6 +48,7 @@ export function AccountDetails() {
       setName(data.name || "");
       setEmail(data.email || "");
       setAddress(data.address || "");
+      setMobile(data.phoneNumber || "");
       setProfileImage(data?.profileImage || ImageRegistry.profile);
     }
   }, [data]);
@@ -60,11 +63,11 @@ export function AccountDetails() {
 
   const handleUpdateClick = () => {
     if (!name || !email || !address) {
-      alert("Please fill all required fields.");
+      toast.warning("Please fill all required fields.");
       return;
     }
 
-    const body = { name, email, address, profileImage };
+    const body = { name, email, address, profileImage, mobile };
     onUpdateAccount(body);
   };
 
@@ -96,7 +99,7 @@ export function AccountDetails() {
               className="w-full h-full object-contain rounded-full"
             />
             <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer">
-              <FaCamera size={25} className="text-purple-500" />
+              <FaCamera className="text-purple-500 w-5 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
               <input
                 type="file"
                 accept="image/*"
@@ -135,10 +138,14 @@ export function AccountDetails() {
           </div>
           <div>
             <label className="block text-gray-600">Mobile</label>
-            <Dropdown
-              options={["+1", "+44", "+91", "+81"]}
-              onSelect={(value) => console.log(value)}
-              placeholder="Select country code"
+            <InputField
+              type="email"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              name="email"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+              placeholder="Enter your email"
+              required
             />
           </div>
         </div>

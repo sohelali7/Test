@@ -1,5 +1,4 @@
 import { Table } from "@/components";
-
 import { FiEdit } from "react-icons/fi";
 import {
   IDeleteProductResponse,
@@ -13,7 +12,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 
-// Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: IVendorServiceListResponseData[];
   VendorServiceListRefetch: () => void;
@@ -34,7 +32,6 @@ export function TableComponent({
     toast.success(data.message);
     VendorServiceListRefetch();
   };
-
   const handleDeleteErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
@@ -46,7 +43,6 @@ export function TableComponent({
   const handleEditFormNavigate = (id: string) => {
     router.push(`/vendor/add-services/${id}`);
   };
-  // ✅ Reusable utility function
 
   const RenderVisibleAndMore = ({ namesString }: { namesString: string }) => {
     const [show, setShow] = useState(false);
@@ -54,29 +50,22 @@ export function TableComponent({
       .split(",")
       .map((n) => n.trim())
       .filter(Boolean);
+
     const visible = names.slice(0, 1);
     const hidden = names.slice(1);
 
     return (
-      <span style={{ position: "relative" }}>
+      <span>
         {visible.join(", ")}
-        {hidden.length > 0 && (
-          <>
-            <span
-              className="text-blue-500 cursor-pointer ml-1"
-              onClick={() => setShow(!show)}
-            >
-              + more
-            </span>
-            {show && (
-              <div className="absolute z-10 bottom-0 left-[12rem] p-2 w-[12rem] bg-white border rounded shadow text-sm 2xl:text-[1vw]">
-                {hidden.map((name, i) => (
-                  <div key={i}>{name}</div>
-                ))}
-              </div>
-            )}
-          </>
+        {hidden.length > 0 && !show && (
+          <span
+            className="text-blue-500 cursor-pointer ml-1"
+            onClick={() => setShow(true)}
+          >
+            ,more
+          </span>
         )}
+        {hidden.length > 0 && show && <span>, {hidden.join(", ")}</span>}
       </span>
     );
   };
@@ -84,15 +73,17 @@ export function TableComponent({
   return (
     <Table
       headerStyles={{
-        Service: "min-w-[20rem] 2xl:min-w-[15vw]",
-        "Sub Services": "min-w-[14rem] 2xl:min-w-[10vw]",
-        Packages: "min-w-[14rem] 2xl:min-w-[10vw]",
+        "Service Id": "min-w-[10rem] 2xl:min-w-[10vw]",
+        Service: "min-w-[18rem] 2xl:min-w-[20vw]",
+        "Sub Services": "min-w-[14rem] 2xl:min-w-[18vw]",
+        Packages: "min-w-[14rem] 2xl:min-w-[18vw]",
         Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
         Status: "min-w-[10rem] 2xl:min-w-[15vw]",
         Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
         Action: "min-w-[10rem] 2xl:min-w-[10vw]",
       }}
       headers={[
+        "Service Id",
         "Service",
         "Sub Services",
         "Packages",
@@ -104,24 +95,27 @@ export function TableComponent({
       data={paginatedProducts}
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
-          return (
-            <p className="text-center py-10">Loading or no data available...</p>
-          );
+          return <p className="text-center py-10">Loading data...</p>;
         }
         switch (header) {
+          case "Service Id":
+            return item?.addServiceId;
           case "Service":
             return (
-              <div className="flex flex-col">
-                <div className="flex items-center justify-around space-x-2">
+              <div className="flex flex-row items-center space-x-4 pl-2">
+                {/* Image Section */}
+                <div className="w-12 h-12 2xl:w-[4vw] 2xl:h-[4vw] flex-shrink-0">
                   <Image
                     src={item?.imageUrl}
                     alt={item?.serviceName}
-                    className="w-12 h-12 rounded"
+                    className="w-full h-full rounded object-cover"
                     width={300}
-                    height={300}
+                    height={200}
                   />
-                  <span>{item?.serviceName}</span>
                 </div>
+
+                {/* Text Section */}
+                <span className="text-start">{item?.serviceName}</span>
               </div>
             );
           case "Sub Services": {
@@ -129,16 +123,14 @@ export function TableComponent({
             const namesString = subservices.map((s) => s.name).join(", ");
             return <RenderVisibleAndMore namesString={namesString} />;
           }
-
           case "Packages": {
-            //   .join(","); //   .map((items) => items.name) // return item.subservices[0]?.packages
             const subservices = item.subservices[0]?.packages || [];
             const namesString = subservices.map((s) => s.name).join(", ");
             return <RenderVisibleAndMore namesString={namesString} />;
           }
-
           case "Duration":
             return item?.subservices[0]?.packages[0]?.duration;
+
           case "Status":
             return (
               <span
@@ -154,21 +146,19 @@ export function TableComponent({
               </span>
             );
           case "Cost":
-            return `AED${item?.subservices[0]?.packages[0]?.price}`;
-
+            return `AED ${item?.subservices[0]?.packages[0]?.price}`;
           case "Action":
             return (
               <div className="flex justify-center gap-2 items-center">
-                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
                 <FiEdit
                   onClick={() => handleEditFormNavigate(item.id)}
-                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
                 />
                 <button
                   disabled={isPending}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

@@ -27,7 +27,7 @@ export function TableComponent({
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Product": "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -38,7 +38,7 @@ export function TableComponent({
       headers={[
         "Order ID",
         "Customer",
-        "Product(S)",
+        "Product",
         "Quantity",
         "Order Date",
         "Delivery Status",
@@ -58,8 +58,12 @@ export function TableComponent({
             return item.orderNumber;
           case "Customer":
             return item?.customerId?.name;
-          case "Product(S)":
-            return item?.orderItems[0]?.productId?.name;
+          case "Product":
+            const productName = item.orderItems[0]?.productId?.name || "";
+            return productName.length > 18
+              ? `${productName.slice(0, 18)}...`
+              : productName;
+
           case "Quantity":
             return item.orderItems[0]?.quantity;
           case "Order Date":
@@ -83,7 +87,9 @@ export function TableComponent({
               </span>
             );
           case "Total":
-            return `AED${item.totalAmount}`;
+            return item.totalAmount != null
+              ? `AED ${item.totalAmount}`
+              : "Null";
           case "Payment Status":
             return (
               <span
