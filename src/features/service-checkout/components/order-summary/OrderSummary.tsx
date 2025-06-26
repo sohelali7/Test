@@ -219,7 +219,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
                 customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
               />
               <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
-                {method}
+                 {method === "STRIPE" ? "Pay Online" : method}
               </span>
             </div>
           ))}
