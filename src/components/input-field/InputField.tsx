@@ -71,7 +71,7 @@ export const InputField: FC<InputFieldProps> = ({
           placeholder={placeholder}
           className={`w-full p-2 py-2 ${
             righticon || lefticon ? "px-12" : "px-4"
-          }  2xl:px-4 border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 
+          }  2xl:px-[3vw] border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 
            ${error ? "border-[#7a7878]" : "border-[#7a7878]"}`} // change border color based on figma
           required={required}
           {...props}

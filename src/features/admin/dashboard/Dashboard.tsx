@@ -1,16 +1,16 @@
 "use client";
 // Importing dashboard count and recent orders list components from the same folder
 import { DashboardCountCard } from "@/components";
-import {  OrderManagement, Registrations } from "./component";
+import { OrderManagement, Registrations } from "./component";
 import { NewRegistrationsCard } from "./component/graphcard";
 import {
   CoinsIcons,
-  OngoingIcon,
   OrdersIcon,
+  TotalIcon,
   TotalIcons,
 } from "@/features/icons";
 import { ReactNode } from "react";
-import { AdminDashboardCountQuery, useAuthStore, } from "@/services";
+import { AdminDashboardCountQuery, useAuthStore } from "@/services";
 interface IStat {
   label: string;
   value: number | string;
@@ -22,19 +22,19 @@ export function AdminDashBoard() {
   const { data: dashboardData } = AdminDashboardCountQuery();
   const { activeSession } = useAuthStore();
   const user = activeSession?.user;
-  // AdminDashBoard Component 
+  // AdminDashBoard Component
   const stats: IStat[] = [
     {
       label: "Total Users",
       value: `${dashboardData?.totalUsers ?? 0}`,
       color: "cardGreen",
-      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <TotalIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Total Revenue",
       value: dashboardData?.totalRevenue ?? 0,
       color: "cardGreen",
-      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Total Order",
@@ -46,7 +46,7 @@ export function AdminDashBoard() {
       label: "Total Sellers",
       value: dashboardData?.activeSellers ?? 0,
       color: "cardGreen",
-      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
   ];
   return (
@@ -87,7 +87,7 @@ export function AdminDashBoard() {
       </div>
 
       {/* RecentOrdersList displays a list of the most recent orders */}
-      <OrderManagement/>
+      <OrderManagement />
     </div>
   );
 }
