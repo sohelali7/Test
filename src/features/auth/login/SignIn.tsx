@@ -104,7 +104,9 @@ export function SignIn() {
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
-
+  const handleNavigateSignup = () => {
+    router.push("./sign-up/vendor");
+  };
   return (
     <div className="flex h-[97vh] w-full">
       <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
@@ -208,14 +210,21 @@ export function SignIn() {
                   {loginApiError.description}
                 </div>
               )}
-
-              <div
-                onClick={() => setShowForgotPassword(true)}
-                className="text-right text-[1rem] 2xl:text-[1.1vw] font-medium text-purple-600 mb-4 cursor-pointer"
-              >
-                Forgot Password?
+              <div className="flex flex-col justify-center items-start">
+                <div className=" flex flex-row text-start  text-[1rem] 2xl:text-[1.1vw] font-medium text-signuptext mb-4 cursor-pointer">
+                  <span>New here? </span>
+                  {""}
+                  <span className="underline " onClick={handleNavigateSignup}>
+                    Create your account now !
+                  </span>
+                </div>
+                <div
+                  onClick={() => setShowForgotPassword(true)}
+                  className="text-start text-[1rem] 2xl:text-[1.1vw] font-medium text-customLightPurple mb-4 cursor-pointer"
+                >
+                  Forgot Password?
+                </div>
               </div>
-
               <Button
                 customeclass=""
                 title="Login"

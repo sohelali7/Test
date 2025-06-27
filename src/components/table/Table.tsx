@@ -124,7 +124,7 @@ export function Table<T>({
             >
               {headers.map((header, colIndex) => (
                 <td key={colIndex} className="text-center px-3 py-2">
-                  {renderCell(item, header, rowIndex)} {/* ✅ index passed */}
+                  {renderCell(item, header, rowIndex)} {/* index passed */}
                 </td>
               ))}
             </tr>

@@ -111,14 +111,14 @@ export function DashboardCount() {
     return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
   }
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
+    <div>
       {/* heading title  */}
       <div>
         <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold">
           Welcome Back Jay
         </h1>
         <p className="text-[1.1rem]  md:text-[1.5rem] 2xl:text-[1.5vw] font-medium text-textgraycolor">
-          welcome to vendor dashboard{" "}
+          welcome to vendor dashboard
         </p>
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-4 2xl:gap-[1vw] mt-2 2xl:mt-[1.5vw]">
@@ -138,7 +138,6 @@ export function DashboardCount() {
       <div className="flex lg:flex-row flex-col mt-4 2xl:mt-[1.2vw] gap-[1rem] w-[100%]">
         {/* Ongoing and Total Services */}
         <div className="xl:w-[24%] lg:w-[36%]">
-          {" "}
           <div className="grid lg:grid-cols-1 md:grid-cols-2  gap-4 ">
             {serviceStats.map((stat, i) => (
               <DashboardCountCard

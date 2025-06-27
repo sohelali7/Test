@@ -12,3 +12,6 @@ export * from "./reports";
 export * from "./admin-order-management";
 export * from "./admin-orderdetails";
 export * from "./bookingdetails-admin";
+export * from "./support-management"
+export * from "./admin-refund-details"
+export * from "./admin-support-view"

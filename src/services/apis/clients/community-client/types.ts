@@ -142,11 +142,20 @@ export interface INewArrivalResponse {
   data: TNewArrival[];
 }
 
+export interface TFreshPicksResponseData {
+  products: TNewArrival[];
+  summary: {
+    totalProducts: number;
+    totalQuantity: number;
+    totalRevenue: number;
+  };
+}
+
 export interface IFreshPicksResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: TFreshPicksResponseData;
 }
 
 export type TElectronic = {
@@ -291,7 +300,11 @@ export interface IOrderHistory {
   updated_at: string;
   orderNumber: string;
   totalAmount: number;
-  orderStatus: "Pending" | "In Progress" | "Completed" | "Cancelled";
+  orderStatus:  | "PENDING"
+    | "PROCESSING"
+    | "ON_THE_WAY"
+    | "COMPLETED"
+    | string;
   paymentMethod: "Pending" | "In Progress" | "Completed" | "Cancelled";
   deliveryMethod: string;
   paymentStatus: string;

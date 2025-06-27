@@ -41,7 +41,8 @@ const config: Config = {
         limeGreen:"#0BB42A",
         iconGray:"#C2C6CE",
         lightOrange:"#FFA600",
-        bgFooter:'#003434'
+        bgFooter:'#003434',
+        signuptext:'#034A9F'
       },
     },
   },

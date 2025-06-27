@@ -96,10 +96,12 @@ export const SubService: React.FC<Props> = ({
         return (
           <div
             key={field.id}
-            className="shadow-lg rounded-lg bg-white p-4 mb-4"
+            className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw] mb-4"
           >
             <div className="flex justify-between items-center pb-2 mb-4">
-              <h2 className="text-lg font-semibold mb-4">Sub Service</h2>
+              <h2 className="text-lg font-semibold mb-4 2xl:text-[1.3vw]">
+                Sub Service
+              </h2>
               <div className="flex space-x-2">
                 {fields.length > 1 && (
                   <button
@@ -107,7 +109,7 @@ export const SubService: React.FC<Props> = ({
                     onClick={() => remove(index)}
                     className="bg-purple-200 text-white p-2 rounded-md hover:bg-purple-600"
                   >
-                    <FiMinus />
+                    <FiMinus className="2xl:w-[1.8vw] 2xl:h-[1.8vw]" />
                   </button>
                 )}
                 <button
@@ -115,7 +117,7 @@ export const SubService: React.FC<Props> = ({
                   onClick={addSubservice}
                   className="bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600"
                 >
-                  <FiPlus />
+                  <FiPlus className="2xl:w-[1.8vw] 2xl:h-[1.8vw]" />
                 </button>
               </div>
             </div>

@@ -22,8 +22,8 @@ export const PricingDiscounts: React.FC<PricingDiscountsProps> = ({
   errors,
 }) => {
   return (
-    <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
+    <div className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw]">
+      <h2 className="text-[1.1rem] 2xl:text-[1.3vw] font-bold mb-4">
         Pricing & Discounts
       </h2>
 

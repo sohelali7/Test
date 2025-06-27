@@ -2,7 +2,7 @@
 import React, { ReactNode } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import {  ImageRegistry } from "@/constants";
+import { ImageRegistry } from "@/constants";
 
 // interface for sidebar links
 interface SidebarLink {
@@ -23,14 +23,13 @@ export function CommonSidebar({
   sidebarLinks,
   setSidebarVisible,
 }: SidebarProps) {
-
   // Get the current pathname and router from Next.js
   const pathName = usePathname();
   const route = useRouter();
 
   /**
    * Handle navigation to the home page when the logo is clicked.
-   * 
+   *
    * This will push the user to the root URL (`/`).
    */
   const handleNavigation = () => {
@@ -47,7 +46,10 @@ export function CommonSidebar({
     setSidebarVisible(false); // Close the sidebar after redirecting
   };
   return (
-    <aside className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen lg:h-full bg-darkPurple ">
+    <aside
+      className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen lg:w-[16rem] xl:w-full  lg:h-full
+     bg-darkPurple "
+    >
       {/* Logo section */}
       <div className="flex justify-center items-center self-center w-[70%] xl:w-[60%] 2xl:w-[50%]">
         <Image
@@ -57,15 +59,13 @@ export function CommonSidebar({
           onClick={handleNavigation}
         />
       </div>
-       {/* Sidebar links */}
+      {/* Sidebar links */}
       <ul className="flex flex-col gap-2 overflow-scroll sidebar-link-container">
         {sidebarLinks?.map((link) => {
-        
           const isActive = pathName === link?.path;
           return (
             <li key={link.id}>
               <div
-        
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
                 className={` flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
                   isActive
@@ -73,10 +73,10 @@ export function CommonSidebar({
                     : "text-white"
                 }`}
               >
-                <span className=" ">
-                {link?.grayIcon}
+                <span className=" ">{link?.grayIcon}</span>
+                <span className="text-[1.2rem] 2xl:text-[1.2vw]">
+                  {link?.name}
                 </span>
-                <span className="text-[1.2rem] 2xl:text-[1.2vw]">{link?.name}</span>
               </div>
             </li>
           );
