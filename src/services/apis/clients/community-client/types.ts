@@ -142,11 +142,20 @@ export interface INewArrivalResponse {
   data: TNewArrival[];
 }
 
+export interface TFreshPicksResponseData {
+  products: TNewArrival[];
+  summary: {
+    totalProducts: number;
+    totalQuantity: number;
+    totalRevenue: number;
+  };
+}
+
 export interface IFreshPicksResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: TFreshPicksResponseData;
 }
 
 export type TElectronic = {

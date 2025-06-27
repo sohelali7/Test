@@ -15,11 +15,11 @@ export const useFreshPicksQuery = () => {
     queryFn: COMMUNITY_CLIENT.fetchFreshPicksList,
     networkMode: "always",
   });
-
   return {
     error,
     isError,
-    data,
+    productData: data?.products,
+    productSummary: data?.summary,
     isLoading,
     isPending,
     freshPicksRefetch: refetch,

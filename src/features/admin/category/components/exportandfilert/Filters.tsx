@@ -63,7 +63,7 @@ export function Filters({
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
-          rightIcon={<GoDownload />}
+          rightIcon={<GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />}
         />
       </div>
     </div>

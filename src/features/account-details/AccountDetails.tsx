@@ -29,7 +29,7 @@ export function AccountDetails() {
     },
     onErrorCallback: () => {
       // console.error("Account update failed:", error);
-      toast.error("Failed to update account.",);
+      toast.error("Failed to update account.");
     },
   });
 
@@ -139,13 +139,15 @@ export function AccountDetails() {
           <div>
             <label className="block text-gray-600">Mobile</label>
             <InputField
-              type="email"
+              type="mobile"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              name="email"
+              name="mobile"
               className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
-              placeholder="Enter your email"
+              placeholder="Enter your mobile"
               required
+              minLength={7}
+              maxLength={12}
             />
           </div>
         </div>

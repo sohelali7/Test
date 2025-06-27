@@ -216,8 +216,8 @@ export function Inventorys({
         onClick={handleSubmit(onSubmit)}
       />
 
-      <div className="shadow-lg rounded-lg bg-white p-[1rem]">
-        <h2 className="text-[1.3rem] font-semibold mb-4">
+      <div className="shadow-lg rounded-lg bg-white p-[1rem] 2xl:p-[2vw]">
+        <h2 className="text-[1.3rem] 2xl:text-[1.3vw]  font-semibold mb-4">
           General Information
         </h2>
         <div onSubmit={handleSubmit(onSubmit)} className="space-y-4">

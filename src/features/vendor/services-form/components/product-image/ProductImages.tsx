@@ -60,8 +60,8 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
     <div className="rounded-lg bg-white p-4">
       <div className="flex flex-col lg:flex-row justify-between items-center border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
         {!productImage && (
-          <div className="bg-[#E0F7FA] p-3 rounded-lg">
-            <UploadIcon customSize="text-cyan-600 text-2xl" />
+          <div className="bg-[#E0F7FA] p-3 2xl:p-[1.3vw] rounded-lg ">
+            <UploadIcon customSize="text-cyan-600 text-2xl 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
           </div>
         )}
 
@@ -77,7 +77,9 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
             />
           </div>
         ) : (
-          <p>Drag & drop an image or click to upload</p>
+          <p className="text-lg 2xl:text-[1.2vw] 2xl:py-[2vw] ">
+            Drag & drop an image or click to upload
+          </p>
         )}
 
         <div className="flex justify-center items-center mt-2">
@@ -89,7 +91,7 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
             onChange={handleBrowseFiles}
           />
           <div
-            className="bg-purple-200 px-4 py-2 cursor-pointer rounded-lg text-purple-500 text-[1rem] 2xl:text-[1vw]"
+            className="bg-purple-200 px-4 py-2 2xl:px-[1.5vw] text-lg 2xl:text-[1.2vw] 2xl:py-[1vw] cursor-pointer rounded-lg text-purple-500 "
             onClick={() => fileInputRef.current?.click()}
           >
             <span>Upload</span>
