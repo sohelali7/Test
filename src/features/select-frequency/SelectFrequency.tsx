@@ -23,14 +23,14 @@ export function SelectFrequency() {
   // ✅ Use correct type
   const [selected, setSelected] = useState<FrequencyType>("One-time");
   const [location, setLocation] = useState("");
-  const [zipcode, setZipcode] = useState("");
+  // const [zipcode, setZipcode] = useState("");
   const [note, setNote] = useState("");
 
   const handleNavigate = () => {
     addItem({
       frequency: selected,
       customerAddress: location,
-      customerZipcode: zipcode,
+      // customerZipcode: zipcode,
       note: note,
     });
 
@@ -75,7 +75,7 @@ export function SelectFrequency() {
 
         <div className="my-4 space-y-3 w-full md:w-[33rem] 2xl:w-[33vw] ">
           <div className="flex flex-col md:flex-row gap-3 ">
-            <div className="w-full md:w-3/4 xl:w-3/4 2xl:w-[23vw]">
+            <div className="w-full">
               <InputField
                 label="Address"
                 type="text"
@@ -86,7 +86,7 @@ export function SelectFrequency() {
                 className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
               />
             </div>
-            <div className="w-full md:w-1/4 xl:w-1/4 2xl:w-[10vw]">
+            {/* <div className="w-full md:w-1/4 xl:w-1/4 2xl:w-[10vw]">
               <InputField
                 label="Zipcode"
                 type="text"
@@ -96,7 +96,7 @@ export function SelectFrequency() {
                 onChange={(e) => setZipcode(e.target.value)}
                 className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
               />
-            </div>
+            </div> */}
           </div>
           <div>
             <label>Note</label>

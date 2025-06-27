@@ -1,10 +1,9 @@
 "use client";
 import { useState } from "react";
-import { Pagination, SubCategoryTable } from "./components";
+import { Filters, Pagination, SubCategoryTable } from "./components";
 import {
   Button,
   ModalCard,
-  TableFilterButton,
   VendorHeadingTitle,
 } from "@/components";
 
@@ -52,12 +51,7 @@ export const AdminSubCategory = () => {
     }));
   };
 
-  const filterStatus = (status: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      status,
-    }));
-  };
+
 
   const handleExport = () => {
     const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
@@ -115,11 +109,11 @@ export const AdminSubCategory = () => {
 
       {/* Filters and Table */}
       <div className="bg-white rounded-lg shadow-md p-5">
-        <TableFilterButton
+        <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
-          filterStatus={filterStatus}
+          
         />
 
         <SubCategoryTable

@@ -7,7 +7,7 @@ import { COMMUNITY_CLIENT } from "../communityClient";
 /**
  * This is to track the Account Create mutation keys in react query cache.
  */
-const MUT_UPDATE_REGISTRATION_STATUS = "update-booking-status-mutation-key";
+const MUT_UPDATE_REGISTRATION_STATUS = "update-registration-mutation-key";
 
 interface IUpdateRegistrationStatusOptions {
   onSuccessCallback: (data: IUpdateRegistrationStatusResponseData) => void;

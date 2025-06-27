@@ -45,15 +45,6 @@ export function Services() {
     // route.push(`/cleaning-service?id=${id}`);
   };
 
-  // const handleNavigate = (tab) => {
-  //   setActiveTab(tab?.serviceName);
-  //   if (tab?.subCategory) {
-  //     addItem({ addServiceId: tab?.id });
-  //     route.push(`/property-maintenances?id=${tab?.id}`);
-  //   } else {
-  //     route.push(`/cleaning-service?id=${tab?.id}`);
-  //   }
-  // };
   return (
     <div className="bg-white px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
       <div className="">
@@ -86,27 +77,13 @@ export function Services() {
                   <Image
                     src={tab.imageUrl}
                     alt={tab.serviceName}
-                    width={112} // equivalent to 7rem
-                    height={80} // equivalent to 5rem
-                    className="transition-colors duration-300 text-2xl mb-1 w-[7rem] h-[5rem] 2xl:w-[11vw] 2xl:h-[6vw]"
-                  />
-
-                  {/* <Icon
-                    customSize="text-2xl mb-1 w-[7rem] h-[5rem] 2xl:w-[11vw] 2xl:h-[6vw]"
-                    stroke={activeTab === tab.name ? "purple" : "black"}
-                    fill={activeTab === tab.name ? "purple" : "black"} // add this for filled icons
-                    className="transition-colors duration-300"
-                  /> */}
-                </div>
-                <div>
-                  <p className="text-1rem 2xl:text-[1vw]">{tab.serviceName}</p>
-                  {/* src={`/icons/${tab.imageUrl}`}
-                    onClick={() => handleNavigate(tab.id, tab.subCategory)}
-                    alt=""
                     width={100}
                     height={100}
                     className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
-                  /> */}
+                   />
+                </div>
+                <div>
+                  <p className="text-1rem 2xl:text-[1vw]">{tab.serviceName}</p>
                 </div>
               </div>
             );
