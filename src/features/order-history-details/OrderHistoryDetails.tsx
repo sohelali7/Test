@@ -62,7 +62,7 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
         </div>
         {/* Progress bar for order status */}
         <div className="py-2 2xl:py-[0.5vw]">
-          <ProgressBar />
+          <ProgressBar data={data} />
         </div>
         {/* Order details including items list */}
         <OrderDetails orderItems={orderItem} setOrderItems={setOrderItem} />
@@ -72,10 +72,10 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
           <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
             <AddressCard
               title={"Billing Address"}
-              name={data?.customerId?.name}
-              address={data.customerId.address}
-              email={data.customerId.email}
-              phone={data.customerId.phoneNumber}
+              name={data?.billingAddress.fullName}
+              address={data.billingAddress.addressLine1}
+              email={data.billingAddress.email}
+              phone={data.billingAddress.phone}
             />
             <div className="md:border-r" />
             <AddressCard

@@ -300,7 +300,11 @@ export interface IOrderHistory {
   updated_at: string;
   orderNumber: string;
   totalAmount: number;
-  orderStatus: "Pending" | "In Progress" | "Completed" | "Cancelled";
+  orderStatus:  | "PENDING"
+    | "PROCESSING"
+    | "ON_THE_WAY"
+    | "COMPLETED"
+    | string;
   paymentMethod: "Pending" | "In Progress" | "Completed" | "Cancelled";
   deliveryMethod: string;
   paymentStatus: string;

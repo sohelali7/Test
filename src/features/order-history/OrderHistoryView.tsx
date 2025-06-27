@@ -88,18 +88,23 @@ export function OrderHistoryView() {
                 return (
                   <span
                     className={
-                      item?.paymentStatus === "Completed"
-                        ? "text-green-500"
-                        : item.paymentStatus === "Pending"
-                        ? "text-yellow-500"
-                        : item.paymentStatus === "In Progress"
-                        ? "text-green-300"
-                        : item.paymentStatus === "Cancelled"
-                        ? "text-red-500"
+                      item.orderStatus === "PENDING"
+                        ? "text-lightOrange"
+                        : item.orderStatus === "PROCESSING"
+                        ? "text-green-400"
+                        : item.orderStatus === "ON_THE_WAY"
+                        ? "text-blue-500"
+                        : item.orderStatus === "COMPLETED"
+                        ? "text-limeGreen"
                         : ""
                     }
+                    //                 | "PENDING"
+                    // | "PROCESSING"
+                    // | "ON_THE_WAY"
+                    // | "COMPLETED"
+                    // | string;
                   >
-                    {item.paymentStatus}
+                    {item.orderStatus}
                   </span>
                 );
               case "Action":
