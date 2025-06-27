@@ -1,1 +1,1 @@
-export { SignUp } from "./VendorSignUp";
+export { VendorSignUp } from "./VendorSignUp";

@@ -1,1 +1,0 @@
-export { BankAccountDetailsForm } from "./BankAccountDetailsForm";
