@@ -98,11 +98,6 @@ export function OrderHistoryView() {
                         ? "text-limeGreen"
                         : ""
                     }
-                    //                 | "PENDING"
-                    // | "PROCESSING"
-                    // | "ON_THE_WAY"
-                    // | "COMPLETED"
-                    // | string;
                   >
                     {item.orderStatus}
                   </span>
