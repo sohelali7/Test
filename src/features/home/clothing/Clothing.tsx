@@ -9,6 +9,7 @@ import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { UnionIcon } from "@/features/icons";
+import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 
 /**
  * Clothing Component
@@ -27,7 +28,14 @@ export function Clothing() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
-
+const [wishlist, setWishlist] = useState<string[]>([]);
+const toggleWishlist = (productId: string) => {
+  setWishlist((prev) =>
+    prev.includes(productId)
+      ? prev.filter((id) => id !== productId) // remove
+      : [...prev, productId] // add
+  );
+};
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -133,6 +141,27 @@ export function Clothing() {
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
               >
+                <button
+    onClick={() => toggleWishlist(product.id)}
+    className="absolute top-2 right-2 z-50 p-2 rounded-full bg-white shadow-md"
+  >
+    {wishlist.includes(product.id) ? (
+      <AiFillHeart className="text-red-500 text-xl" />
+    ) : (
+      <AiOutlineHeart className="text-gray-500 text-xl" />
+    )}
+  </button>
+                {product.discount != null && (
+              <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
+                <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
+                  New
+                </h5>
+                <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
+                  {product?.discount} %
+                </span>
+              </div>
+            )}
+            
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
                     src={product?.gallery[0]}
