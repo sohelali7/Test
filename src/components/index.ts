@@ -20,11 +20,9 @@ export * from "./common-sidebar-layout";
 export * from "./commonHeader";
 export * from "./dashboard-count-card";
 export * from "./vendor-heading-title";
-export * from "./pagination";
 export * from "./vendor-table-filter-button";
-export * from "./vendor-table-pagination";
+export * from "./table-pagination";
 export * from "./modal-card";
 export * from "./toggle-switch-btn";
 
 export * from "./notification-dropdown";
-

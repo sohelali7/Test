@@ -1,10 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
-import { Button, Pagination, VendorHeadingTitle } from "@/components";
+import { Button, PaginationControls, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
+import { useGetVendorListQuery } from "@/services";
+
 
 export function AdminInventoryManagement() {
   const route = useRouter();
@@ -27,6 +29,7 @@ export function AdminInventoryManagement() {
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
+  const { data: vendorList } = useGetVendorListQuery();
   // Filtering logic
   const filteredProducts = useMemo(() => {
     if (!serviceData) return [];
@@ -37,6 +40,11 @@ export function AdminInventoryManagement() {
       const matchesSearch = searchTerm
         ? product.productName?.toLowerCase().includes(searchTerm) ||
           product.id?.toLowerCase().includes(searchTerm) ||
+          product?.category.name?.toLowerCase().includes(searchTerm) ||
+          product?.stockQuantity
+            ?.toString()
+            .toLowerCase()
+            .includes(searchTerm) ||
           product.supplier?.toLowerCase().includes(searchTerm)
         : true;
 
@@ -48,7 +56,7 @@ export function AdminInventoryManagement() {
     });
   }, [serviceData, filters]);
 
-  // Pagination logic
+  // PaginationControls logic
   const paginatedProducts = useMemo(() => {
     return filteredProducts?.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
@@ -106,7 +114,7 @@ export function AdminInventoryManagement() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
@@ -118,10 +126,16 @@ export function AdminInventoryManagement() {
         />{" "}
         <div className="flex flex-wrap gap-2">
           <div className="relative w-48">
-            <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
-              <option>Select Vendor</option>
-              <option>Vendor A</option>
-              <option>Vendor B</option>
+            <select
+              className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 
+            2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-black"
+            >
+              <option value="">Select Vendor</option>
+              {vendorList?.map((vendor) => (
+                <option key={vendor.id} value={vendor.id}>
+                  {vendor?.name}
+                </option>
+              ))}
             </select>
           </div>
           <Button
@@ -149,8 +163,13 @@ export function AdminInventoryManagement() {
           shouldRenderFallback={shouldRenderFallback}
         />
 
-        {/* Reusable Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* Reusable PaginationControls Component */}
+
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );

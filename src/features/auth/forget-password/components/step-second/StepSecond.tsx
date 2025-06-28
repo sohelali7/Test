@@ -62,27 +62,30 @@ export function StepSecond({ onNext, onPrev }: StepThreeProps) {
   };
 
   return (
-    <section>
+    <section className="flex flex-col gap-4 2xl:gap-[1vw] justify-center items-center">
       {/* OTP input component */}
-      <OTPInput
-        value={otp}
-        onChange={handleChangeOpt}
-        autoFocus
-        OTPLength={6}
-        otpType="number"
-        secure
-        inputStyles={{
-          width: "3rem",
-          height: "3.5rem",
-          fontSize: "1.25rem",
-          border: "1px solid gray",
-          borderRadius: "8px",
-        }}
-      />
+      <div className="flex flex-col gap-2 2xl:gap-[0.5vw] w-full lg:w-[25em] 2xl:w-[30vw] justify-center ">
+        <OTPInput
+          value={otp}
+          onChange={handleChangeOpt}
+          autoFocus
+          OTPLength={6}
+          otpType="number"
+          
+          inputStyles={{
+            width: "3rem",
+            height: "3.5rem",
+            fontSize: "1.25rem",
+            border: "1px solid gray",
+            borderRadius: "8px",
+          }}
+        />
 
-      {/* Show validation error if exists */}
-      {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-
+        {/* Show validation error if exists */}
+        {error && (
+          <p className="text-red-500 text-sm 2xl:text-[1.2vw] mt-2">{error}</p>
+        )}
+    
       {/* Buttons for Cancel and Verify */}
       <div className="flex gap-4 mt-4">
         {/* Cancel button to go back to the previous step */}
@@ -104,6 +107,7 @@ export function StepSecond({ onNext, onPrev }: StepThreeProps) {
           variant="purple"
         />
       </div>
+        </div>
     </section>
   );
 }

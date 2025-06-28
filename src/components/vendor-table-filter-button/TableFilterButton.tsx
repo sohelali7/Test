@@ -59,13 +59,14 @@ export function TableFilterButton({
         />
       </div>
 
-      <div className="flex gap-4 items-center">
+      <div className="flex gap-2 items-center">
         {/* Custom styled select with icon */}
         <div className="relative">
           <select
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
-            className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
+            className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
+             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]"
           >
             <option value="">Filter</option>
 
@@ -91,7 +92,7 @@ export function TableFilterButton({
                   On The Way
                 </option>
                 <option
-                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  className="text-[1rem] 2xl:text-[0.8vw] xl:pl-8"
                   value="COMPLETED"
                 >
                   Completed
@@ -127,8 +128,10 @@ export function TableFilterButton({
         </div>
 
         {/* Export Button */}
+
         <Button
-          customeclass="2xl:py-[0.4vw] py-[0.5rem]"
+          customeclass="py-[0.5rem]"
+          heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}

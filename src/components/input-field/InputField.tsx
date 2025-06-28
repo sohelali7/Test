@@ -86,7 +86,7 @@ export const InputField: FC<InputFieldProps> = ({
           </span>
         )}
       </div>
-      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+      {error && <p className="text-red-500 text-[1rem] 2xl:text-[1.1vw] mt-1">{error}</p>}
     </div>
   );
 };

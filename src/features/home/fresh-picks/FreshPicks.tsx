@@ -28,11 +28,9 @@ export function FreshPicks() {
     // router.push(`/product${data}`);
   };
 
-  // if (shouldRenderFallback) {
-  //   return <p className="text-center py-10">Loading data...</p>;
-  // }
-  console.log("Fetch fresh picks data", productData);
-  console.log(shouldRenderFallback);
+  if (!shouldRenderFallback) {
+    return <p className="text-center py-10">Loading data...</p>;
+  }
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">

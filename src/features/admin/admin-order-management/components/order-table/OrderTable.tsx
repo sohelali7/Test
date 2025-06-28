@@ -50,7 +50,7 @@ export function OrderTable({
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Product: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -91,20 +91,24 @@ export function OrderTable({
             return (
               <span
                 className={
-                  item.deliveryMethod === "Delivered"
+                  item.orderStatus === "PENDING"
+                    ? "text-lightOrange"
+                    : item.orderStatus === "PROCESSING"
+                    ? "text-limeGreen"
+                    : item.orderStatus === "ON_THE_WAY"
+                    ? "text-blue-500"
+                    : item.orderStatus === "COMPLETED"
                     ? "text-green-500"
-                    : item.deliveryMethod === "Cancelled"
-                    ? "text-red-500"
-                    : item.deliveryMethod === "Pending"
-                    ? "text-yellow-500"
-                    : "text-blue-500" // New status color
+                    : "text-gray-500"
                 }
               >
-                {item.deliveryMethod}
+                {item.orderStatus}
               </span>
             );
           case "Total":
-            return `AED${item.totalAmount}`;
+            return item.totalAmount != null
+              ? `AED ${item.totalAmount}`
+              : "Null";
           case "Payment Status":
             return (
               <span

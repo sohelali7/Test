@@ -87,8 +87,13 @@ export function ReportChart(): JSX.Element {
       </div>
 
       {/* Pie Chart Container */}
-      <div className="w-[20.9rem] h-[21rem] p-4 bg-white shadow-lg rounded-lg ml-4">
-        <h2 className="text-[2vw] font-bold mb-2">Order & Booking</h2>
+      <div
+        className="w-[20.9rem] h-[21rem]  p-4
+       bg-white shadow-lg rounded-lg ml-4"
+      >
+        <h2 className="text-[2vw] font-semibold mb-2 flex justify-center">
+          Order & Booking
+        </h2>
         <div className="h-[15rem]">
           {/* Render the Pie Chart */}
           <Pie

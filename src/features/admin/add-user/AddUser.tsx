@@ -47,7 +47,14 @@ export function AddUser({
     },
   });
 
-  const { register, handleSubmit, setValue, watch, reset } = form;
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors },
+  } = form;
   const router = useRouter();
 
   // Initialize form with edit data + set selected image from URL
@@ -66,12 +73,8 @@ export function AddUser({
       });
 
       if (editData.photo) {
-      
-            setSelectedImage(editData.photo);
-            setIsFormInitialized(true);
-      
-          
-       
+        setSelectedImage(editData.photo);
+        setIsFormInitialized(true);
       } else {
         setIsFormInitialized(true);
       }
@@ -209,24 +212,23 @@ export function AddUser({
       onUploadImages(formData);
     }
   };
-  
-  
-    const { onUploadImages } = useUploadImagesToS3Mutation({
-      onSuccessCallback: (uploadedUrls) => {
-        setSelectedImage(uploadedUrls[0]);
-      },
-      onErrorCallback: (err) => {
-        console.error("Error uploading images:", err.message);
-      },
-    });
+
+  const { onUploadImages } = useUploadImagesToS3Mutation({
+    onSuccessCallback: (uploadedUrls) => {
+      setSelectedImage(uploadedUrls[0]);
+    },
+    onErrorCallback: (err) => {
+      console.error("Error uploading images:", err.message);
+    },
+  });
 
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle
-        title={editData ? "Edit Seller" : "Add Seller"}
+        title={editData ? "Edit Seller" : "Account"}
         breadcrumbs={[
           { label: "Dashboard", href: "/admin/dashboard" },
-          { label: editData ? "Edit Seller" : "Add Seller" },
+          { label: editData ? "Edit Seller" : "Account" },
         ]}
         showButton
         buttonTitle={editData ? "Update" : "Save"}
@@ -242,9 +244,7 @@ export function AddUser({
           <div className="w-[6rem] h-[6rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
             {selectedImage.includes("https") ? (
               <Image
-                src={
-                selectedImage
-                }
+                src={selectedImage}
                 alt="Profile"
                 width={100}
                 height={100}
@@ -271,7 +271,8 @@ export function AddUser({
             <InputField
               label="Full Name"
               type="text"
-              {...register("fullName", { required: true })}
+              {...register("fullName", { required: "Full Name is required" })}
+              error={errors.fullName?.message?.toString()}
               placeholder="Enter your full name"
             />
           </div>
@@ -282,7 +283,10 @@ export function AddUser({
               <InputField
                 label="Store Name"
                 type="text"
-                {...register("storeName", { required: true })}
+                {...register("storeName", {
+                  required: "Store Name is required",
+                })}
+                error={errors.storeName?.message?.toString()}
                 placeholder="Enter Store Name"
               />
             </div>
@@ -295,7 +299,8 @@ export function AddUser({
             <InputField
               label="Email"
               type="email"
-              {...register("email", { required: true })}
+              {...register("email", { required: "Email is required" })}
+              error={errors.email?.message?.toString()}
               placeholder="Enter your email"
             />
           </div>
@@ -304,7 +309,8 @@ export function AddUser({
             <InputField
               label="Mobile"
               type="tel"
-              {...register("phoneNumber", { required: true })}
+              {...register("phoneNumber", { required: "Mobile is required" })}
+              error={errors.phoneNumber?.message?.toString()}
               placeholder="Enter your mobile number"
             />
           </div>
@@ -316,11 +322,13 @@ export function AddUser({
               <InputField
                 label="Password"
                 type={showPassword ? "text" : "password"}
-                {...register("password")}
                 placeholder="Enter Password"
+                {...register("password", { required: "Password is required" })}
+                error={errors.password?.message?.toString()}
               />
+
               <span
-                className="absolute right-3 top-[66%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
+                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <AiOutlineEye /> : <AiOutlineEyeInvisible />}
@@ -331,14 +339,17 @@ export function AddUser({
               <InputField
                 label="Confirm Password"
                 type={showConfirmPassword ? "text" : "password"}
+                placeholder="Enter Password"
                 {...register("confirmPassword", {
+                  required: "Confirm Password is required",
                   validate: (value) =>
                     value === watch("password") || "Passwords do not match",
                 })}
-                placeholder="Enter Password"
+                error={errors.confirmPassword?.message?.toString()}
               />
+
               <span
-                className="absolute right-3 top-[66%] 2xl:top-[70%] -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
+                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
                 {showConfirmPassword ? (
@@ -357,7 +368,7 @@ export function AddUser({
           </label>
           <textarea
             {...register("address", { required: true })}
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring-2 focus:ring-purple-500"
             placeholder="Enter your address"
           />
         </div>

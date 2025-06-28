@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Table, VendorHeadingTitle, VendorTablePagination } from "@/components";
+import { Table, VendorHeadingTitle, PaginationControls } from "@/components";
 import { useAdminRefundQuery } from "@/services";
 import * as XLSX from "xlsx";
 import { Filters } from "./component";
@@ -22,7 +22,7 @@ export const RefundReturn = () => {
     name: "",
   });
 
-  // State for pagination
+  // State for PaginationControls
   const [page, setPage] = useState(1);
   const pageSize = 5; // Number of items per page
 
@@ -54,7 +54,7 @@ export const RefundReturn = () => {
     [filteredServices, page]
   );
 
-  // Calculate total pages for pagination
+  // Calculate total pages for PaginationControls
   const totalPages = Math.ceil(filteredServices.length / pageSize);
 
   // Function: Handles filter input changes
@@ -107,7 +107,7 @@ export const RefundReturn = () => {
     // "Refund Method": "refundMethod",
   };
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
@@ -170,13 +170,11 @@ export const RefundReturn = () => {
 
           renderCell={(item, header, index) => {
             console.log(item);
-            if (shouldRenderFallback) {
-              return (
-                <p className="text-center py-10">
-                  Loading or no data available...
-                </p>
-              );
-            }
+             if (shouldRenderFallback) {
+            return (
+              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+            );
+          }
             switch (header) {
               case "Sr. No":
                 return index + 1;
@@ -256,8 +254,8 @@ export const RefundReturn = () => {
           }}
         />
 
-        {/* Pagination Component */}
-        <VendorTablePagination
+        {/* PaginationControls Component */}
+        <PaginationControls
           page={page}
           setPage={setPage}
           totalPages={totalPages}

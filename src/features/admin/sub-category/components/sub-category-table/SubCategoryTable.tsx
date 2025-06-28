@@ -25,15 +25,6 @@ export function SubCategoryTable({
   singleSubCategoryRefetch,
   onEditSubCategory,
 }: TableProps) {
-  // const [editVendorId, setEditVendorId] = useState<string | null>(null);
-  // const [editName, setEditName] = useState<string>("");
-  // const [editStoreName, setEditStoreName] = useState<string>("");
-  // const [editEmail, setEditEmail] = useState<string>("");
-  // const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
-  // const [editAddress, setEditAddress] = useState<string>("");
-  // const [editPhoto, setEditPhoto] = useState<string>("");
-  // const [editStatus, setEditStatus] = useState<string>("");
-  // const route = useRouter();
 
   const handleDeleteSuccessCallback = (data: IDeleteSubCategoryResponse) => {
     toast.success(data.message);
@@ -54,7 +45,6 @@ export function SubCategoryTable({
     onDeleteSubCategory(id);
   };
   const handleUpdateForm = (item: TSubCategory) => {
-    // route.push(`/admin/add-user/${id}`);
     onEditSubCategory(item);
   };
 

@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
-import { Pagination, VendorHeadingTitle } from "@/components";
+import { PaginationControls, VendorHeadingTitle } from "@/components";
 import { useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
@@ -10,7 +10,7 @@ import { formatDate } from "@/services/apis/helpers";
 /**
  * ProductManagement Component
  *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
+ * This component manages the inventory data, including filtering, PaginationControls, and exporting data.
  *
  * Features:
  * - Filters products based on search input.
@@ -66,7 +66,7 @@ export function ProductManagement() {
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
     [filteredProducts, page]
   );
-  // Calculate the total number of pages for pagination
+  // Calculate the total number of pages for PaginationControls
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   /**
@@ -155,8 +155,12 @@ export function ProductManagement() {
           shouldRenderFallback={shouldRenderFallback}
           ProductManagementListRefetch={ProductManagementListRefetch}
         />
-        {/* Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* PaginationControls Component */}
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );
