@@ -49,7 +49,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
       </button>
 
       {isOpen && (
-        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10 h-[10rem] overflow-y-scroll scroll-smooth">
+        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10 h-[4rem] overflow-y-scroll scroll-smooth">
           {options?.map((option, index) => (
             <li
               key={index}
