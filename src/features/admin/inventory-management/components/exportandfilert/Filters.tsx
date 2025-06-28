@@ -53,12 +53,12 @@ export function Filters({
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-between items-center w-[16.1rem] md:w-[17rem] 2xl:w-[17vw] gap-2">
+      <div className="flex justify-between items-center w-[16rem] 2xl:w-[17vw] gap-">
         <div className="relative">
           <select
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
-            className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
+            className="appearance-none border p-3  pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
           >
             <option value="">Filter</option>
 

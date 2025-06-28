@@ -38,32 +38,34 @@ export function Filters({
         }
       />
       <div className="flex justify-between items-center w-[15rem] 2xl:w-[17vw]">
-         <div className="relative">
-                 <select
-                   value={filters.status}
-                   onChange={(e) => filterStatus(e.target.value)}
-                   className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
-                 >
-                   <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
-                     Filter
-                   </option>
-                   <option className="text-[1rem] 2xl:text-[0.8vw]" value="active">
-                     Active
-                   </option>
-                   <option className="text-[1rem] 2xl:text-[0.8vw]" value="inactive">
-                     Inactive
-                   </option>
-                 </select>
-                 <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
-                   <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
-                 </div>
-               </div>
+        <div className="relative">
+          <select
+            value={filters.status}
+            onChange={(e) => filterStatus(e.target.value)}
+            className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
+          >
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
+              Filter
+            </option>
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="active">
+              Active
+            </option>
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="inactive">
+              Inactive
+            </option>
+          </select>
+          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+            <MdOutlineFilterList className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          </div>
+        </div>
         <Button
           customeclass=""
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
-          rightIcon={<GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />}
+          rightIcon={
+            <GoDownload className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          }
         />
       </div>
     </div>

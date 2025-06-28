@@ -120,15 +120,15 @@ export function AdminSupportManagement() {
         <div className="flex flex-wrap gap-2">
           <div className="relative w-60">
             {/* Left Icon */}
-            <div className="absolute inset-y-0 left-0 flex items-center justify-center pl-3 pointer-events-none">
-              <div className="w-[4rem] h-[4rem] bg-purple-100 rounded flex items-center justify-center">
+            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+              <div className="w-10 h-10 bg-purple-100  flex items-center justify-center">
                 <SelectVendorIcon customSize="w-10 h-10" />
               </div>
             </div>
 
             {/* Select Dropdown */}
             <div>
-              <select className="w-full pl-12 pr-8 py-3 text-sm text-gray-700 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none bg-white">
+              <select className="w-full pl-16 pr-8 py-3 text-sm text-gray-700 border border-gray-300 rounded focus:outline-none  appearance-none bg-white">
                 <option>Select Vendor</option>
                 <option>Vendor A</option>
                 <option>Vendor B</option>

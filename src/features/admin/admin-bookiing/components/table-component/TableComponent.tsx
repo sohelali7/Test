@@ -85,10 +85,14 @@ export function TableComponent({
             return item?.totalAmount;
           case "Action":
             return (
+              
+              <div className="flex justify-center items-center">
+        
               <IoEyeOutline
                 className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                 onClick={() => handleNavigate(item.id)} // Go to details page
               />
+              </div>
             );
 
           default:

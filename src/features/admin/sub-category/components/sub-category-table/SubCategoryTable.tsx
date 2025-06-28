@@ -81,7 +81,7 @@ export function SubCategoryTable({
 
           case "Action":
             return (
-              <div className="flex justify-around items-center gap-2">
+              <div className="flex justify-center items-center gap-2">
                 <button onClick={() => handleUpdateForm(item)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-6 h-6  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
