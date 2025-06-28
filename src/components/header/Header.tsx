@@ -23,7 +23,6 @@ export function Header() {
   const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
-
   /* Fetching categories */
   const {
     data: categoryData,
@@ -45,6 +44,7 @@ export function Header() {
   const [selected, setSelected] = useState(countries[0]);
 
   const handleNavigateHome = () => router.push("/");
+
   const handleWishlistClick = () => {
     if (activeSession?.user?.role === "user") {
       toast.warning("Please log in.");
@@ -54,6 +54,7 @@ export function Header() {
       router.push("/sign-in");
     }
   };
+  
   const handleUserClick = () => {
     if (activeSession?.user?.role === "user") {
       removeSession();
@@ -310,19 +311,19 @@ export function Header() {
           {isCategoryDropdownOpen && (
             <div className="absolute top-full left-0 z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
               <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
-                {["Mockups", "Templates", "Design", "Logos"].map((item) => (
-                  <li key={item}>
-                    <button
-                      onClick={() => {
-                        setSelectedCategory(item);
-                        setIsCategoryDropdownOpen(false);
-                      }}
-                      className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
-                    >
-                      {item}
-                    </button>
-                  </li>
-                ))}
+                  {categoryData?.map((item) => (
+                    <li key={item.id}>
+                      <button
+                        onClick={() => {
+                          setSelectedCategory(item.name);
+                          setIsCategoryDropdownOpen(false);
+                        }}
+                        className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
+                      >
+                        {item.name}
+                      </button>
+                    </li>
+                  ))}
               </ul>
             </div>
           )}

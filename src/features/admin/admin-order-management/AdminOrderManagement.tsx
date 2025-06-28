@@ -142,10 +142,10 @@ export function AdminOrderManagement() {
         Order Management
       </h3> */}
       <VendorHeadingTitle
-        title="Manage User"
+        title="Orders & Services"
         breadcrumbs={[
           { label: "Dashboard", href: "/admin/orders" },
-          { label: "Order Management" },
+          { label: "Orders & Services" },
         ]}
       />
 

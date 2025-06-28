@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
 import { Pagination, VendorHeadingTitle } from "@/components";
-import { useProductManagementListQuery } from "@/services";
+import { useAuthStore, useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { formatDate } from "@/services/apis/helpers";
@@ -118,11 +118,13 @@ export function ProductManagement() {
     XLSX.utils.book_append_sheet(workbook, worksheet, "Products Management");
     XLSX.writeFile(workbook, "ProductsManagement.xlsx");
   };
-
+const {activeSession} = useAuthStore();
   const handleNavigate = () => {
-    route.push("/vendor/add-product");
+    const role = (activeSession?.user?.role as "admin" | "vendor") || "vendor"; // fallback safe
+    const basePath = role === "admin" ? "admin" : "vendor";
+    route.push(`/${basePath}/add-product`);
   };
-
+  
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }

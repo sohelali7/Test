@@ -3,9 +3,9 @@ import React from "react";
 type TUserIconProps = {
   width?: number;
   height?: number;
-  fill?:string;
-  
-  customSize?: string
+  fill?: string;
+
+  customSize?: string;
 };
 
 /**
@@ -13,17 +13,17 @@ type TUserIconProps = {
  * A user icon with two main paths for the head and shoulders.
  */
 export function OrderHistoryIcon({
-  width = 20,
-  height = 20,
-  fill="#fff",
+  // width = 20,
+  // height = 20,
+  fill = "#fff",
   customSize = "",
 }: TUserIconProps) {
   return (
     <svg
       fill="#fff"
-      height={height}
+      width=""
+      height=""
       viewBox="0 0 16 20"
-      width={width}
       xmlns="http://www.w3.org/2000/svg"
       className={customSize}
     >

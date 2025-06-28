@@ -79,8 +79,8 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
   }, [editData]);
 
   return (
-    <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-4">
+    <div className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw]">
+      <h2 className="text-[1.1rem] 2xl:text-[1.3vw] font-bold mb-4">
         General Information
       </h2>
 
@@ -94,15 +94,15 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
         required
       />
       {errors?.name && (
-        <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+        <p className="text-red-600 text-sm 2xl:text-[1.2vw] mt-1">
           {errors.name.message}
         </p>
       )}
 
       {/* Category and Subcategory Dropdowns */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-1 xl:py-4">
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1.2vw]">
             Category
           </label>
           <Dropdown
@@ -115,12 +115,12 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           />
         </div>
         {errors?.category && (
-          <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+          <p className="text-red-600 text-sm 2xl:text-[1.2vw] mt-1">
             {errors?.category?.message}
           </p>
         )}
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1.2vw]">
             Sub Category
           </label>
           <Dropdown
@@ -133,22 +133,22 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
           />
         </div>
         {errors?.subcategory && (
-          <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+          <p className="text-red-600 text-sm 2xl:text-[1.2vw] mt-1">
             {errors?.subcategory?.message}
           </p>
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-1 xl:py-4">
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw] ">
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1.2vw] ">
             Tags
           </label>
           <div className="flex flex-wrap gap-2 mt-2 ">
             {tags.map((tag, index) => (
               <div
                 key={index}
-                className="flex items-center bg-gray-200 text-[1rem] 2xl:text-[1vw]  px-3 py-1 rounded-full"
+                className="flex items-center bg-gray-200 text-[1rem] 2xl:text-[1.2vw]  px-3 py-1 rounded-full"
               >
                 <span>{tag}</span>
                 <button
@@ -166,11 +166,11 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type a tag and press Enter"
-            className="mt-2 w-full border border-gray-300 rounded px-3 2xl:py-[0.6vw] py-2 focus:outline-none focus:ring-2 2xl:text-[1vw] text-[1rem] focus:ring-blue-500"
+            className="mt-2 w-full border border-gray-300 rounded px-3 2xl:py-[0.6vw] py-2 focus:outline-none focus:ring-2 2xl:text-[1.2vw] text-[1rem] focus:ring-blue-500"
           />
 
           {errors?.popularTags && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1.2vw] mt-1">
               {errors?.popularTags?.message}
             </p>
           )}
@@ -178,7 +178,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
       </div>
 
       {/* Brand and SKU Dropdowns */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-1 xl:py-4">
         <div>
           <InputField
             label="Brand Name"
@@ -189,7 +189,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             required
           />
           {errors?.brandName && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1.2vw] mt-1">
               {errors?.brandName?.message}
             </p>
           )}
@@ -204,7 +204,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             required
           />
           {errors?.sku && (
-            <p className="text-red-600 text-[1rem] 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-[1rem] 2xl:text-[1.2vw] mt-1">
               {errors?.sku?.message}
             </p>
           )}
@@ -212,20 +212,20 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
       </div>
 
       {/* Product Details Textarea */}
-      <div className="py-4">
-        <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+      <div className="py-1 xl:py-4">
+        <label className="block text-gray-600 text-[1rem] 2xl:text-[1.2vw]">
           Details
         </label>
         <textarea
           name="description"
           value={description}
           onChange={(e) => handleChange("description", e.target.value)}
-          className="flex items-center justify-center w-full p-2 border rounded text-[1rem] 2xl:text-[1vw]"
+          className="flex items-center justify-center w-full p-2 border rounded text-[1rem] 2xl:text-[1.2vw]"
           placeholder="Write your message"
           required
         />
         {errors?.description && (
-          <p className="text-red-600 text-[1rem] 2xl:text-[1vw] mt-1">
+          <p className="text-red-600 text-[1rem] 2xl:text-[1.2vw] mt-1">
             {errors?.description?.message}
           </p>
         )}

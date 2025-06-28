@@ -51,26 +51,37 @@ export function OrderManagement() {
     const dataToFilter = selectedOption === "order" ? orderData : bookingData;
 
     return dataToFilter.filter((product) => {
-      if (!filters.search) return true;
-
       const searchTerm = filters.search.toLowerCase();
+      const statusFilter = filters.status.toLowerCase();
 
       if (selectedOption === "order") {
         const order = product as TVendorOrderListResponseData;
-        return (
+
+        const matchesSearch =
+          !searchTerm ||
           order.orderNumber?.toLowerCase().includes(searchTerm) ||
-          order.customerId.name?.toLowerCase().includes(searchTerm)
-        );
+          order.customerId.name?.toLowerCase().includes(searchTerm);
+
+        const matchesStatus =
+          !statusFilter ||
+          order.orderStatus?.toLowerCase().includes(statusFilter);
+
+        return matchesSearch && matchesStatus;
       }
 
       if (selectedOption === "booking") {
         const booking = product as TMyBookingListResponseData;
-        return (
+
+        const matchesSearch =
+          !searchTerm ||
           booking.id?.toLowerCase().includes(searchTerm) ||
           booking.serviceName?.toLowerCase().includes(searchTerm) ||
-          booking.customerName?.toLowerCase().includes(searchTerm) ||
-          booking.status?.toLowerCase().includes(searchTerm)
-        );
+          booking.customerName?.toLowerCase().includes(searchTerm);
+
+        const matchesStatus =
+          !statusFilter || booking.status?.toLowerCase().includes(statusFilter);
+
+        return matchesSearch && matchesStatus;
       }
 
       return true;
@@ -112,7 +123,14 @@ export function OrderManagement() {
     isBookingLoading || isBookingError || bookingHasNoData;
   console.log(shouldRenderBookingFallback);
 
-  function filterStatus(status: string): void {
+  function filterOrderStatus(status: string): void {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  }
+
+  function filterBookingStatus(status: string): void {
     setFilters((prev) => ({
       ...prev,
       status,
@@ -134,7 +152,9 @@ export function OrderManagement() {
         switchOptions={["order", "booking"]}
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val.toLowerCase())}
-        filterStatus={filterStatus}
+        filterStatus={
+          selectedOption === "order" ? filterOrderStatus : filterBookingStatus
+        }
       />
 
       {/*  Show table based on selection */}

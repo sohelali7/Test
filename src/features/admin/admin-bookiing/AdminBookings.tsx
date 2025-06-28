@@ -100,10 +100,20 @@ export function AdminBookings() {
    * Exports the filtered products list as a JSON file
    */
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const transformedData = filteredProducts.map((item, index) => ({
+      "Sr. No": index + 1,
+      "Order ID": item?.orderId || "",
+      Customer: item?.customerName || "",
+      Service: item?.serviceName || "",
+      "Order Date": item?.orderDate || "",
+      Status: item?.orderBookStatus || "",
+      "Total Amount (AED)": item?.totalAmount || "0",
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Booking Management");
+    XLSX.writeFile(workbook, "Booking Management.xlsx");
   };
 
   return (

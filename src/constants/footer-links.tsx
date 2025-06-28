@@ -26,14 +26,14 @@ interface PaymentIcon {
 export const quickLinks: LinkItem[] = [
   { name: "Home", href: "/" },
   // { name: "Shop", href: "#" },
-  { name: "Product", href: "#" },
+  { name: "Product", href: "/product" },
   // { name: "Articles", href: "#" },
   { name: "Contact Us", href: "/contact" },
 ];
 
 export const infoLinks: LinkItem[] = [
   { name: "About", href: "/about-us" },
-  { name: "Shipping Policy", href: "#" },
+  { name: "Shipping Policy", href: "/shipping-policy" },
   { name: "Return & Refund", href: "#" },
   { name: "Support", href: "/faqs" },
   { name: "FAQs", href: "/faqs" },

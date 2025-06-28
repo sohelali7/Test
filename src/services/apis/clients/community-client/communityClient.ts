@@ -2153,7 +2153,7 @@ change password for user
   public updateAssignOrderVendor = async (
     payload: IUpdateOrderVendorPayload
   ) => {
-    const response = await this.patch<
+    const response = await this.post<
       IUpdateOrderVendorResponse,
       IUpdateOrderVendorPayload
     >(updateAssignOrderVendorUrl(), payload, {

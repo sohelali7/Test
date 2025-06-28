@@ -102,7 +102,7 @@ export function StepOne({ onNext, goBack }: StepOneProps) {
             type="button"
             className="text-primary text-md 2xl:text-[1.125vw] py-2 2xl:py-[0.5vw] px-4 2xl:px-[1vw] border border-primary rounded-md"
             title="Cancel"
-            variant="white"
+            variant="purpleOutline"
           />
           <Button
             variant="purple"
