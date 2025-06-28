@@ -4,6 +4,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import {
   IProductManagementListResponseData,
   IVendorDeleteProductResponse,
+  useAuthStore,
   useDeleteProductsMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
@@ -36,6 +37,10 @@ export function TableComponent({
 }: TableProps) {
   const router = useRouter();
 
+  const {activeSession} = useAuthStore();
+
+  
+
   const handleDeleteProduct = (id: string) => {
     onDeleteProducts(id);
   };
@@ -54,9 +59,15 @@ export function TableComponent({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
-  const handleUpdateForm = (id: string) => {
-    router.push(`/vendor/add-product/${id}`);
-  };
+
+  const roleData = activeSession?.user?.role;
+    type UserRole = "admin" | "vendor";
+
+    const handleUpdateForm = (id: string, role: UserRole) => {
+      const basePath = role === "admin" ? "admin" : "vendor";
+      router.push(`/${basePath}/add-product/${id}`);
+    };
+    
 
   return (
     <Table
@@ -121,9 +132,13 @@ export function TableComponent({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">
+              <div className="flex justify-center items-center gap-2">
                 {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
-                <div onClick={() => handleUpdateForm(item?.id)}>
+                <div
+                  onClick={() =>
+                    handleUpdateForm(item?.id, roleData as UserRole)
+                  }
+                >
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </div>
                 <button

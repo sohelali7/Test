@@ -5,6 +5,7 @@ import { Button, Pagination, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
+import { ChevronDownIcon } from "lucide-react";
 
 export function AdminInventoryManagement() {
   const route = useRouter();
@@ -117,12 +118,13 @@ export function AdminInventoryManagement() {
           ]}
         />{" "}
         <div className="flex flex-wrap gap-2">
-          <div className="relative w-48">
-            <select className="w-full border border-gray-300 rounded px-3 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+          <div className="relative w-48 2xl:w-[12vw]">
+            <select className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
               <option>Select Vendor</option>
               <option>Vendor A</option>
               <option>Vendor B</option>
             </select>
+            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
           </div>
           <Button
             customeclass=""

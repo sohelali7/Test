@@ -37,6 +37,7 @@ export const RecentOrdersList = () => {
       const matchesSearch = searchTerm
         ? product?.customerId?.name?.toLowerCase().includes(searchTerm) ||
           product?.category?.toLowerCase().includes(searchTerm) ||
+          product?.orderNumber?.toLowerCase().includes(searchTerm) ||
           product?.orderItems[0]?.productId?.name
             ?.toLowerCase()
             .includes(searchTerm) ||
@@ -90,6 +91,17 @@ export const RecentOrdersList = () => {
   if (shouldRenderFallback) {
     return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
   }
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    // "Request Id ": "id",
+    "Order ID": "orderNumber",
+    Customer: "customerId",
+    Product: "orderItems",
+    // Quantity: "orderItems[0]?.quantity",
+    "Order Date": "created_at", 
+    "Delivery Status": "orderStatus",
+    Total: "totalAmount",
+    "Payment Status": "paymentStatus",
+  };
   return (
     <div className="bg-white rounded-lg shadow-md p-5 mt-5">
       {/* Section Title */}
@@ -107,6 +119,8 @@ export const RecentOrdersList = () => {
 
       {/* Table Component */}
       <Table
+        columnKeyMap={columnKeyMap}
+        variant="short"
         headerStyles={{
           "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -119,6 +133,17 @@ export const RecentOrdersList = () => {
           Action: "min-w-[8rem] 2xl:min-w-[8vw]",
         }}
         headers={[
+          "Order ID",
+          "Customer",
+          "Product",
+          "Quantity",
+          "Order Date",
+          "Delivery Status",
+          "Total",
+          "Payment Status",
+          "Action",
+        ]}
+        sortable={[
           "Order ID",
           "Customer",
           "Product",

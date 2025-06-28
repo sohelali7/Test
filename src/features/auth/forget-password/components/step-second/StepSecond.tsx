@@ -91,7 +91,7 @@ export function StepSecond({ onNext, onPrev }: StepThreeProps) {
           type="button"
           onClick={onPrev}
           title="Cancel"
-          variant="white"
+          variant="purpleOutline"
           className="border border-primary px-4 py-2 rounded-md text-primary"
         />
 

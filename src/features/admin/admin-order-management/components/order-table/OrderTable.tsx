@@ -50,7 +50,7 @@ export function OrderTable({
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Product": "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -61,7 +61,7 @@ export function OrderTable({
       headers={[
         "Order ID",
         "Customer",
-        "Product(S)",
+        "Product",
         "Quantity",
         "Order Date",
         "Delivery Status",
@@ -81,7 +81,7 @@ export function OrderTable({
             return item.orderNumber;
           case "Customer":
             return item?.customerId?.name;
-          case "Product(S)":
+          case "Product":
             return item?.orderItems[0]?.productId?.name;
           case "Quantity":
             return item.orderItems[0]?.quantity;
@@ -119,7 +119,7 @@ export function OrderTable({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">
+              <div className="flex justify-center items-center gap-2">
                 <div
                   className=" flex justify-center cursor-pointer text-gray-500"
                   onClick={() => handleNavigate(item.id)}

@@ -9,6 +9,7 @@ import {
   TAdminCustomerListResponseData,
   useAddVendorAndUserMutation,
   useUpdateVendorCustomerListMutation,
+  useUploadImagesToS3Mutation,
 } from "@/services";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -18,7 +19,7 @@ import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-// import { Route } from "lucide-react";
+
 
 export function AddUser({
   editData,
@@ -26,7 +27,7 @@ export function AddUser({
   editData?: TAdminAddUserResponseData;
 }) {
   const paramId = useSearchParams().get("selected") as string;
-  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [selectedImage, setSelectedImage] = useState<string>("");
   const [isFormInitialized, setIsFormInitialized] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -65,18 +66,12 @@ export function AddUser({
       });
 
       if (editData.photo) {
-        fetch(editData.photo)
-          .then((res) => res.blob())
-          .then((blob) => {
-            const file = new File([blob], "existing-image.jpg", {
-              type: blob.type,
-            });
-            setSelectedImage(file);
+      
+            setSelectedImage(editData.photo);
             setIsFormInitialized(true);
-          })
-          .catch(() => {
-            setIsFormInitialized(true);
-          });
+      
+          
+       
       } else {
         setIsFormInitialized(true);
       }
@@ -90,11 +85,11 @@ export function AddUser({
     setValue("status", status);
   };
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      setSelectedImage(e.target.files[0]);
-    }
-  };
+  // const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   if (e.target.files && e.target.files.length > 0) {
+  //     setSelectedImage(e.target.files[0]);
+  //   }
+  // };
 
   const handleSuccessCallback = (data: TAddVendorUserResponseData[]) => {
     toast.success(data[0]?.message || "created successfully");
@@ -141,7 +136,7 @@ export function AddUser({
         phoneNumber: data.phoneNumber,
         address: data.address,
         status: data.status,
-        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+        photo: selectedImage ? selectedImage : editData?.photo || "",
       };
     } else {
       vendorPayload = {
@@ -152,7 +147,7 @@ export function AddUser({
         address: data.address,
         status: data.status,
         password: data.password,
-        photo: selectedImage ? selectedImage.name : data?.photo || "",
+        photo: selectedImage ? selectedImage : data?.photo || "",
       };
     }
 
@@ -165,7 +160,7 @@ export function AddUser({
         address: data.address,
         status: data.status,
         password: data.password,
-        photo: selectedImage ? selectedImage.name : editData?.photo || "",
+        photo: selectedImage ? selectedImage : editData?.photo || "",
       };
     } else {
       customerPayload = {
@@ -175,7 +170,7 @@ export function AddUser({
         address: data.address,
         status: data.status,
         password: data.password,
-        photo: selectedImage ? selectedImage.name : data?.photo || "",
+        photo: selectedImage ? selectedImage : data?.photo || "",
       };
     }
 
@@ -191,6 +186,39 @@ export function AddUser({
       router.push("/admin/manage-users");
     }
   };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const file = e.target.files[0];
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        return;
+      }
+
+      if (file.size > 1 * 1024 * 1024) {
+        alert(
+          "File size exceeds the 1MB limit. Please select a smaller image."
+        );
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("gallery", file);
+
+      onUploadImages(formData);
+    }
+  };
+  
+  
+    const { onUploadImages } = useUploadImagesToS3Mutation({
+      onSuccessCallback: (uploadedUrls) => {
+        setSelectedImage(uploadedUrls[0]);
+      },
+      onErrorCallback: (err) => {
+        console.error("Error uploading images:", err.message);
+      },
+    });
 
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
@@ -212,9 +240,11 @@ export function AddUser({
 
         <div className="flex flex-col items-center mb-8 ">
           <div className="w-[6rem] h-[6rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
-            {selectedImage ? (
+            {selectedImage.includes("https") ? (
               <Image
-                src={URL.createObjectURL(selectedImage)}
+                src={
+                selectedImage
+                }
                 alt="Profile"
                 width={100}
                 height={100}
@@ -229,7 +259,7 @@ export function AddUser({
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={handleImageChange}
+                onChange={handleImageChange} // 👈 connected to updated logic
               />
             </label>
           </div>
@@ -293,11 +323,7 @@ export function AddUser({
                 className="absolute right-3 top-[66%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? (
-                  <AiOutlineEye />
-                ) : (
-                  <AiOutlineEyeInvisible />
-                )}
+                {showPassword ? <AiOutlineEye /> : <AiOutlineEyeInvisible />}
               </span>
             </div>
 

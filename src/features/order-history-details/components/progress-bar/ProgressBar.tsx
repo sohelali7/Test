@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { TgetOrderDetailResponseData } from "@/services";
 import { BiCheckCircle } from "react-icons/bi";
 
 const steps = [
@@ -10,10 +10,30 @@ const steps = [
   { id: 4, label: "Delivered" },
 ];
 
-export function ProgressBar() {
-  const [currentStep] = useState(2);
+interface CustomerDetailsProps {
+  data: TgetOrderDetailResponseData;
+}
+
+export function ProgressBar({ data }: CustomerDetailsProps) {
+  const getCurrentStep = (status: string): number => {
+    switch (status) {
+      case "PENDING":
+        return 1;
+      case "PROCESSING":
+        return 2;
+      case "ON_THE_WAY":
+        return 3;
+      case "COMPLETED":
+        return 4;
+      default:
+        return 0; 
+    }
+  };
+
+  const currentStep = getCurrentStep(data.orderStatus);
+
   return (
-    <div className="w-full flex flex-col items-center  md:p-4 py-4 ">
+    <div className="w-full flex flex-col items-center md:p-4 py-4">
       <div className="w-full flex items-center justify-between">
         {steps.map((step, index) => (
           <div
@@ -28,6 +48,7 @@ export function ProgressBar() {
                 } transition-all`}
               />
             )}
+
             {/* Step Circle */}
             <div
               className={`w-8 h-8 md:w-10 md:h-10 2xl:w-[2.5vw] 2xl:h-[2.5vw] flex items-center justify-center rounded-full ${

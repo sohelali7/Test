@@ -5,9 +5,10 @@ import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
 import {
-  IDeleteProductResponse,
+
+  IDeleteSubCategoryResponse,
   TSubCategory,
-  useDeleteCategoryMutation,
+  useDeleteSubCategoryMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
@@ -34,7 +35,7 @@ export function SubCategoryTable({
   // const [editStatus, setEditStatus] = useState<string>("");
   // const route = useRouter();
 
-  const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
+  const handleDeleteSuccessCallback = (data: IDeleteSubCategoryResponse) => {
     toast.success(data.message);
     singleSubCategoryRefetch();
   };
@@ -43,14 +44,14 @@ export function SubCategoryTable({
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteCategory } =
-    useDeleteCategoryMutation({
+  const { isPending: productDelete, onDeleteSubCategory } =
+    useDeleteSubCategoryMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
 
   const handleDeleteProduct = (id: string) => {
-    onDeleteCategory(id);
+    onDeleteSubCategory(id);
   };
   const handleUpdateForm = (item: TSubCategory) => {
     // route.push(`/admin/add-user/${id}`);
@@ -80,7 +81,7 @@ export function SubCategoryTable({
 
           case "Action":
             return (
-              <div className="flex justify-around items-center gap-2">
+              <div className="flex justify-center items-center gap-2">
                 <button onClick={() => handleUpdateForm(item)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-6 h-6  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>

@@ -468,7 +468,7 @@ export const getCategoryDetailByIdUrl = (id: string) =>
 
 export const updateCategoryUrl = (id: string) => `/admin/categories/${id}`; //put
 
-export const deleteCategoryUrl = (id: string) => `/admin/subcategories/${id}`; //delete
+export const deleteCategoryUrl = (id: string) => `/admin/categories/${id}`; //delete
 
 // SubCategory hooks.....
 export const fetchAllSubCategoryUrl = () => "/admin/subcategories"; //Get
@@ -485,7 +485,7 @@ export const deleteSubCategoryUrl = (id: string) =>
   `/admin/subcategories/${id}`; //delete
 export const updateAssignBookingVendorUrl = () =>
   `/services/bookings/assign-vendor`;
-export const updateAssignOrderVendorUrl = () => `orders/assign-order`;
+export const updateAssignOrderVendorUrl = () => `/orders/assign-order`;
 
 export const postCreateBillingUrl = () => "/orders/create-order";
 

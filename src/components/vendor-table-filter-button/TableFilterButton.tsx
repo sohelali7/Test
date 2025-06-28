@@ -67,26 +67,62 @@ export function TableFilterButton({
             onChange={(e) => filterStatus(e.target.value)}
             className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
           >
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
-              Filter
-            </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PENDING">
-              Pending
-            </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PROCESSING">
-              Processing
-            </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="ON_THE_WAY">
-              On The Way
-            </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="COMPLETED">
-              Completed
-            </option>
-            
+            <option value="">Filter</option>
+
+            {/* Conditionally different options */}
+            {selectedSwitch === "order" ? (
+              <>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="PENDING"
+                >
+                  Pending
+                </option>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="PROCESSING"
+                >
+                  Processing
+                </option>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="ON_THE_WAY"
+                >
+                  On The Way
+                </option>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="COMPLETED"
+                >
+                  Completed
+                </option>
+              </>
+            ) : (
+              <>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="Pending"
+                >
+                  Pending
+                </option>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="Accepted"
+                >
+                  Accepted
+                </option>
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="Rejected"
+                >
+                  Rejected
+                </option>
+              </>
+            )}
           </select>
 
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
-            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+            <MdOutlineFilterList className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
         </div>
 
@@ -97,7 +133,7 @@ export function TableFilterButton({
           variant="CustomBtn"
           onClick={handleExport}
           rightIcon={
-            <GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+            <GoDownload className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           }
         />
       </div>

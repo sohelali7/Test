@@ -98,9 +98,9 @@ export const RefundReturn = () => {
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    "Request Id ": "id",
-    customer: "customer",
-    "product Name": "product",
+    // "Request Id ": "id",
+    Customer: "customer",
+    "Product Name": "product",
     Reason: "reason",
     "Request Date": "requestDate",
     Status: "status",
@@ -134,7 +134,7 @@ export const RefundReturn = () => {
           variant="short"
           headerStyles={{
             "Sr. No": "min-w-[8rem] 2xl:min-w-[10vw]",
-            "Request Id": "min-w-[10rem] 2xl:min-w-[10vw]",
+            // "Request Id": "min-w-[10rem] 2xl:min-w-[10vw]",
             Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
             Reason: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -145,7 +145,7 @@ export const RefundReturn = () => {
           }}
           headers={[
             "Sr. No",
-            "Request Id",
+            // "Request Id",
             "Customer",
             "Product Name",
             "Reason",
@@ -155,7 +155,8 @@ export const RefundReturn = () => {
             "Action",
           ]}
           sortable={[
-            "Request Id",
+            "Sr. No",
+            // "Request Id",
             "Customer",
             "Product Name",
             "Reason",
@@ -167,7 +168,7 @@ export const RefundReturn = () => {
           data={paginatedProducts}
           // Rendering table cells dynamically based on column header
 
-          renderCell={(item, header,index) => {
+          renderCell={(item, header, index) => {
             console.log(item);
             if (shouldRenderFallback) {
               return (
@@ -179,8 +180,8 @@ export const RefundReturn = () => {
             switch (header) {
               case "Sr. No":
                 return index + 1;
-              case "Request Id":
-                return item.id;
+              // case "Request Id":
+              //   return item.id;
               case "Customer":
                 return item?.customer?.name;
               case "Product Name":
