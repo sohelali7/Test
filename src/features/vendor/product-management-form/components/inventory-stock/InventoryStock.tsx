@@ -68,10 +68,9 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
       processFiles(selectedFiles);
     }
   };
-  console.log("first", selectBarImage);
   return (
-    <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className="text-[1.1rem] 2xl:text-[1.1vw] font-semibold mb-1">
+    <div className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw]">
+      <h2 className="text-[1.1rem] 2xl:text-[1.3vw] font-bold mb-1">
         Inventory & Stock
       </h2>
 
@@ -92,7 +91,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
             }}
           />
           {errors?.stockQuantity && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1.1vw] mt-1">
               {errors.stockQuantity.message}
             </p>
           )}
@@ -112,7 +111,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
             }}
           />
           {errors?.lowStockAlert && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1.1vw] mt-1">
               {errors.lowStockAlert.message}
             </p>
           )}
@@ -131,32 +130,32 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
             onChange={(e) => handleChange("manageStock", e.target.value)}
           />
           {errors?.manageStock && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1.1vw] mt-1">
               {errors.manageStock.message}
             </p>
           )}
         </div>
 
         <div>
-          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw] mb-2">
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1.1vw] mb-2 2xl:my-[0.4vw]">
             Barcode / QR Code
           </label>
 
           {selectBarImage ? (
-            <div className="flex items-center gap-4 mb-2 ">
-              <div className="w-[11rem] ">
+            <div className="flex items-center gap-4 mb-2  ">
+              <div className="w-[11rem]  ">
                 <Image
                   src={selectBarImage}
                   alt="Barcode"
                   width={100}
                   height={100}
-                  className="w-full h-full object-contain border p-3 rounded text-[1rem] 2xl:text-[1vw] "
+                  className="w-full h-full object-contain border p-3 rounded text-[1rem] 2xl:text-[1.1vw] "
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setSelectBarImage("")}
-                className="text-red-500 hover:underline flex justify-end items-end text-[1rem] 2xl:text-[1vw] "
+                className="text-red-500 hover:underline flex justify-end items-end text-[1rem] 2xl:text-[1.1vw] "
               >
                 Replace
               </button>
@@ -178,12 +177,13 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
                 readOnly
                 onClick={handleFakeInputClick}
                 placeholder="Upload"
-                className="w-full border placeholder:text-blue-500  border-gray-500 rounded px-3 py-2 cursor-pointer"
+                className="w-full 2xl:text-[1.1vw] 2xl:h-[3vw] border  placeholder:text-blue-500 
+                 border-gray-500 rounded px-3 py-2 cursor-pointer"
               />
             </div>
           )}
           {errors?.barcode && (
-            <p className="text-red-600 text-sm 2xl:text-[1vw] mt-1">
+            <p className="text-red-600 text-sm 2xl:text-[1.1vw] mt-1">
               {errors.barcode.message}
             </p>
           )}

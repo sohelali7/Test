@@ -20,8 +20,8 @@ export const DeliveryPackaging: React.FC<DeliveryPackagingProps> = ({
   errors,
 }) => {
   return (
-    <div className="shadow-lg rounded-lg bg-white p-4">
-      <h2 className="text-lg font-semibold mb-4">Delivery & Packaging</h2>
+    <div className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw]">
+      <h2 className="text-lg 2xl:text-[1.3vw] font-bold mb-4">Delivery & Packaging</h2>
 
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>

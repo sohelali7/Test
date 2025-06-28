@@ -69,10 +69,11 @@ export const InputField: FC<InputFieldProps> = ({
           onChange={onChange}
           onClick={onIconClick}
           placeholder={placeholder}
-          className={`w-full p-2 py-2 ${
-            righticon || lefticon ? "px-12" : "px-4"
-          }  2xl:px-[3vw] border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none  focus:ring-2 
-           ${error ? "border-[#7a7878]" : "border-[#7a7878]"}`} // change border color based on figma
+          className={`w-full 2xl:h-[3vw] p-2 py-2 
+  ${lefticon ? "pl-12 2xl:pl-[3vw]" : "pl-4"} 
+  ${righticon ? "pr-12 2xl:pr-[3vw]" : "pr-4"} 
+  2xl:px-[1vw] border text-[1rem] 2xl:text-[1.1vw] rounded-md ${customClassName} mt-1 focus:outline-none focus:ring-2 
+  ${error ? "border-[#7a7878]" : "border-[#7a7878]"}`} // change border color based on figma
           required={required}
           {...props}
         />

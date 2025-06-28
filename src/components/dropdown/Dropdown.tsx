@@ -13,9 +13,9 @@ export const Dropdown: React.FC<IDropdownProps> = ({
   options,
   placeholder = "Select an option",
   onSelect,
-  selected, 
+  selected,
 }) => {
-  const [internalSelected, setInternalSelected] = useState<string>(""); 
+  const [internalSelected, setInternalSelected] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
 
   // Pre-fill selected value from props
@@ -37,7 +37,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
     <div className="relative inline-block w-full">
       <button
         type="button"
-        className="w-full px-4 py-2 2xl:py-[0.7vw] text-left border rounded-lg bg-gray-100 mt-2 flex justify-between items-center text-[1rem] 2xl:text-[1vw]"
+        className="w-full 2xl:h-[3vw] px-4 py-2 2xl:py-[0.7vw] text-left border rounded-lg bg-gray-100 mt-2 flex justify-between items-center text-[1rem] 2xl:text-[1vw]"
         onClick={toggleDropdown}
       >
         <span>{internalSelected || placeholder}</span>
@@ -53,7 +53,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
           {options?.map((option, index) => (
             <li
               key={index}
-              className={`px-4 py-2 cursor-pointer bg-white text-[1rem] 2xl:text-[1vw] ${
+              className={`px-4 py-2 cursor-pointer bg-white text-[1rem] 2xl:text-[1.2vw] ${
                 internalSelected === option ? "bg-purple-100" : ""
               }`}
               onClick={() => handleSelect(option)}
