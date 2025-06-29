@@ -1,1 +1,1 @@
-export {PaginationControls} from"./PaginationControls"
+// export {Pagination} from"./Pagination"

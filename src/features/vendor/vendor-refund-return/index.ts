@@ -1,1 +1,1 @@
-export {RefundReturn} from "./VendorRefundReturn"
+export {VendorRefundReturn} from "./VendorRefundReturn"

@@ -3,7 +3,7 @@ export * from "./manage-users";
 export * from "./inventory-management";
 export * from "./services";
 export * from "./services-form";
-export * from "./refund-return";
+export * from "./admin-refund-return";
 export * from "./add-user";
 
 export * from "./category";
