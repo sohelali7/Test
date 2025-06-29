@@ -1,6 +1,5 @@
-// Filters.tsx
 import { CiSearch } from "react-icons/ci";
-// import { IoFilterSharp } from "react-icons/io5";
+
 import { GoDownload } from "react-icons/go";
 import { Button, InputField } from "@/components";
 import { MdOutlineFilterList } from "react-icons/md";
@@ -73,7 +72,7 @@ export function Filters({
           </select>
           
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
-            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+            <MdOutlineFilterList className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
         </div>
         <Button

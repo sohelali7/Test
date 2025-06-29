@@ -47,6 +47,7 @@ export function PaymentDetails({ data }: IBookingDetailsProps) {
             <span className="text-black font-bold">#TS45203156</span>
           </p>
         </div>
+        
       </div>
     </section>
   );

@@ -1,34 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useCheckoutCreateBillingMutation, useCartStore, useCreateAddBookingMutation, ICreateBillingResponseData } from "@/services";
+import { useCheckoutCreateBillingMutation, useCartStore, useCreateAddBookingMutation } from "@/services";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 
 export function PaymentSuccess() {
   const router = useRouter();
   const { clearCart } = useCartStore();
-  const [orderId, setOrderId] = useState<string | null>(null);
-  const [orderNumber, setOrderNumber] = useState<string | null>(null);
 
   const { onCreateBilling } = useCheckoutCreateBillingMutation({
-    onSuccessCallback: (data: { data: ICreateBillingResponseData }) => {
-      // Extract order id and order number from response
-      const id = data.data?.id;
-      const number = data.data?.orderNumber;
-      setOrderId(id);
-      setOrderNumber(number);
-      toast.success(`Order created! Order ID: ${number}`);
+    onSuccessCallback: (data) => {
+      toast.success(data.message);
+      // Clear the pending order from sessionStorage
       sessionStorage.removeItem('pendingOrder');
+      // Clear the cart after successful order creation
       clearCart();
-      // Auto-redirect after 2 seconds
-      setTimeout(() => {
-        if (id) router.push(`/customer/order-history/${id}`);
-      }, 2000);
+      router.push("/thankyou");
     },
     onErrorCallback: (error: IApiError) => {
       toast.error(error.message);
+      // Clear the pending order from sessionStorage
       sessionStorage.removeItem('pendingOrder');
       router.push("/payment-failed");
     },
@@ -99,21 +92,7 @@ export function PaymentSuccess() {
   Your payment has been processed successfully. We&apos;re now creating your order...
 </p>
 
-        {orderNumber && (
-          <div className="mt-4">
-            <p className="text-green-700 font-bold">
-              Your Order Number: {orderNumber}
-            </p>
-            <button
-              className="mt-2 px-4 py-2 bg-purple-600 text-white rounded"
-              onClick={() => orderId && router.push(`/customer/order-history/${orderId}`)}
-            >
-              Track Order
-            </button>
-          </div>
-        )}
-
-        <div className="flex justify-center mt-4">
+        <div className="flex justify-center">
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
         </div>
       </div>

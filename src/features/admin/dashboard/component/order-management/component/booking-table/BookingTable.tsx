@@ -115,7 +115,7 @@ export function BookingTable({
             return item?.totalAmount;
           case "Action":
             return (
-              <div className="flex justify-around items-center">
+              <div className="flex justify-center items-center gap-2">
                 {/* View details icon */}
                 <IoEyeOutline
                   className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] "

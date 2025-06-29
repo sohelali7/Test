@@ -123,7 +123,7 @@ export function OrderTable({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">
+              <div className="flex justify-center items-center gap-2">
                 <div
                   className=" flex justify-center cursor-pointer text-gray-500"
                   onClick={() => handleNavigate(item.id)}

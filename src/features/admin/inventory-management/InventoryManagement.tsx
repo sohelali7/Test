@@ -6,6 +6,7 @@ import { useVendorInventoryQuery } from "@/services/apis/clients/community-clien
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { useGetVendorListQuery } from "@/services";
+import { ChevronDownIcon } from "lucide-react";
 
 
 export function AdminInventoryManagement() {
@@ -137,6 +138,7 @@ export function AdminInventoryManagement() {
                 </option>
               ))}
             </select>
+            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
           </div>
           <Button
             customeclass=""
