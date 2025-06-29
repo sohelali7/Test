@@ -209,7 +209,7 @@ export function Supports() {
               onClick={handleSubmit}
               disabled={isPending}
               title="send"
-              heightClass="h-[3rem] 2xl:h-[3vw]"x
+              heightClass="h-[3rem] 2xl:h-[3vw]"
               widthClass="w-[8rem] 2xl:w-[9vw]"
             />
           </div>
