@@ -28,7 +28,7 @@ export function FreshPicks() {
     // router.push(`/product${data}`);
   };
 
-  if (!shouldRenderFallback) {
+  if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }
 
