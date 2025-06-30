@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
-import { Pagination, VendorHeadingTitle } from "@/components";
+import { Dropdown, PaginationControls, VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 // import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
@@ -15,7 +15,7 @@ export function AdminSupportManagement() {
   // Ensure data is always an array
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const serviceData = data ?? [];
-
+  const [selectedVendor, setSelectedVendor] = useState<string>("");
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -49,7 +49,7 @@ export function AdminSupportManagement() {
     });
   }, [serviceData, filters]);
 
-  // Pagination logic
+  // PaginationControls logic
   const paginatedProducts = useMemo(() => {
     return filteredProducts?.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
@@ -109,51 +109,28 @@ export function AdminSupportManagement() {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
       {/* heading title and buttons */}
-      <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
+      <div className="flex flex-row justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
           title="Support Management"
           breadcrumbs={[
             { label: "Dashboard", href: "/admin/dashboard" },
             { label: "Support Management" },
           ]}
-        />{" "}
-        <div className="flex flex-wrap gap-2">
-          <div className="relative w-60">
-            {/* Left Icon */}
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-              <div className="w-10 h-10 bg-purple-100  flex items-center justify-center">
-                <SelectVendorIcon customSize="w-10 h-10" />
-              </div>
+        />
+        <Dropdown
+          options={["Vendor A", "Vendor B"]}
+          placeholder="Select Vendor"
+          selected={selectedVendor}
+          onSelect={(value) => setSelectedVendor(value)}
+          leftIcon={
+            <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+              <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
             </div>
-
-            {/* Select Dropdown */}
-            <div>
-              <select className="w-full pl-16 pr-8 py-3 text-sm text-gray-700 border border-gray-300 rounded focus:outline-none  appearance-none bg-white">
-                <option>Select Vendor</option>
-                <option>Vendor A</option>
-                <option>Vendor B</option>
-              </select>
-            </div>
-            <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-              <svg
-                className="w-4 h-4 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path d="M19 9l-7 7-7-7" />
-              </svg>
-            </div>
-          </div>
-          {/* <Button
-            customeclass=""
-            variant="purple"
-            title="Add Inventory"
-            onClick={handleNavigate}
-          /> */}
-        </div>
+          }
+          className="w-[18vw] 2xl:w-[18vw]"
+        />
       </div>
+
       {/* inventory table */}
       <div className="bg-white rounded-lg shadow-md p-5">
         {/* Reusable Filters Component */}
@@ -171,8 +148,8 @@ export function AdminSupportManagement() {
           shouldRenderFallback={shouldRenderFallback}
         />
 
-        {/* Reusable Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* Reusable PaginationControls Component */}
+        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>
   );

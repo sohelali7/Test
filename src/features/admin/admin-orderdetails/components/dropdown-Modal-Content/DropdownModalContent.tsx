@@ -22,11 +22,8 @@ export function DropdownModalContent({
   onCancel,
   orderId,
 }: DropdownModalContentProps) {
-  const [selectedStaff, setSelectedStaff] = useState<string | null>(null); // name
-  const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null); // id
-
-  console.log("BookingId", orderId);
-
+  const [selectedStaff, setSelectedStaff] = useState<string | null>(null); 
+  const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null); 
   const { isError, isLoading, data } = useAdminVendorListQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;

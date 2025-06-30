@@ -2,7 +2,6 @@
 
 import { ChangeEvent, useState } from "react";
 import Image from "next/image";
-import { IoMailOutline } from "react-icons/io5";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -20,6 +19,7 @@ import { Button, InputField } from "@/components";
 import { ForgetPassword } from "../forget-password";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { CiLock } from "react-icons/ci";
+import { EmailIcon } from "@/features/icons";
 
 type Errors = Partial<Record<keyof FormData, string>>;
 
@@ -138,7 +138,7 @@ export function SignIn() {
       </div>
 
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 p-6 xl:px-[8rem]">
-        <div className="w-[15rem] 2xl:w-[20vw]">
+        <div className="w-[12rem] 2xl:w-[18vw]">
           <Image
             src={ImageRegistry.AsraeLogo}
             alt="Asraq Logo"
@@ -156,7 +156,7 @@ export function SignIn() {
           <ForgetPassword goBack={() => setShowForgotPassword(false)} />
         ) : (
           <>
-            <div className="w-full 2xl:w-[40rem] mt-6">
+            <div className="w-full 2xl:w-[30vw] mt-6">
               {loginError && (
                 <p className="text-red-500 text-center mt-4">{loginError}</p>
               )}
@@ -170,9 +170,10 @@ export function SignIn() {
                     handleInputChange("email", e.target.value)
                   }
                   error={errors.email}
-                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
+                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] 
+                  border-2 border-gray-300 rounded-xl 2xl:text-[1.3vw] "
                   lefticon={
-                    <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                    <EmailIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
                   }
                 />
               </div>
@@ -187,7 +188,8 @@ export function SignIn() {
                     handleInputChange("password", e.target.value)
                   }
                   error={errors.password}
-                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 pr-12"
+                  customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw]
+                   border-2 border-gray-300 pr-12 rounded-xl 2xl:text-[1.3vw] "
                   lefticon={
                     <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
                   }

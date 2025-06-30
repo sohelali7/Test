@@ -23,12 +23,9 @@ export function AccountDetails() {
   const { isError, isLoading, data } = useVendorGetAccountQuery();
   const { isPending, onUpdateAccount } = useUpdateVendorAccountMutation({
     onSuccessCallback: (data) => {
-      console.log("Account updated successfully:", data);
-
-      toast.success("Account updated successfully!");
+      toast.success( data.message || "Account updated successfully!");
     },
     onErrorCallback: () => {
-      // console.error("Account update failed:", error);
       toast.error("Failed to update account.");
     },
   });

@@ -139,3 +139,9 @@ export function errorLogger({
     // TODO: Log this as a crash & MS teams alert
   }
 }
+
+
+  export const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };

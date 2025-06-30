@@ -43,13 +43,13 @@ export function ShoppingCart() {
   };
 
   // Calculate subtotal price
-  const subtotal: number = items.reduce(
+  const subtotal: number = items?.reduce(
     (sum, p) => sum + Number(p.price) * Number(p.productQuantity || 1),
     0
   );
 
   // Total discount amount on all items
-  const discountAmount = items.reduce((sum, item) => {
+  const discountAmount = items?.reduce((sum, item) => {
     const price = Number(item.price);
     const quantity = item.productQuantity || 1;
     const itemDiscountPercent = Number(item.discount) || 0;

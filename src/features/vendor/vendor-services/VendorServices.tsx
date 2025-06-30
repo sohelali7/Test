@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Filters, Pagination, TableComponent } from "./components";
-import { VendorHeadingTitle } from "@/components";
+import { Filters, TableComponent } from "./components";
+import { PaginationControls, VendorHeadingTitle } from "@/components";
 import { useVendorServiceListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
@@ -10,7 +10,7 @@ import * as XLSX from "xlsx";
  * VendorServices Component
  *
  * This component fetches and displays a list of vendor services with filtering,
- * pagination, and export functionality.
+ * PaginationControls, and export functionality.
  */
 export function VendorServices() {
   const route = useRouter();
@@ -33,7 +33,7 @@ export function VendorServices() {
     search: "",
   });
 
-  // State for pagination
+  // State for PaginationControls
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
@@ -90,13 +90,21 @@ export function VendorServices() {
    */
   const handleExport = () => {
     const transformedData = filteredServices.map((item, index) => {
+      // Safe subservices access
       const subservices = item?.subservices || [];
+
+      // Collect all Subservice Names
       const subserviceNames = subservices.map((s) => s.name).join(", ");
 
-      const packages = subservices[0]?.packages || [];
-      const packageNames = packages.map((p) => p.name).join(", ");
-      const duration = packages[0]?.duration || "";
-      const price = packages[0]?.price || "";
+      // Collect all Package Names from first subservice (as per your table logic)
+      const firstSubservicePackages = subservices[0]?.packages || [];
+      const packageNames = firstSubservicePackages
+        .map((p) => p.name)
+        .join(", ");
+
+      // Duration & Price from first package of first subservice
+      const duration = firstSubservicePackages[0]?.duration || "";
+      const price = firstSubservicePackages[0]?.price || "";
 
       return {
         "Sr. No": index + 1,
@@ -146,7 +154,7 @@ export function VendorServices() {
           VendorServiceListRefetch={VendorServiceListRefetch}
           shouldRenderFallback={shouldRenderFallback}
         />
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
       </div>
     </div>
   );

@@ -69,8 +69,10 @@ export function Electronics() {
               hover:shadow-md transition-shadow duration-300 
               flex flex-col md:flex-row-reverse md:items-end md:justify-center gap-8 py-2"
             >
-              <div className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 
-              2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0">
+              <div
+                className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 
+              2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0"
+              >
                 <Image
                   src={product?.gallery[0]}
                   alt={product.name}
@@ -87,8 +89,10 @@ export function Electronics() {
                       : product.name}
                   </span>
                 </h2>
-                <a className="text-customLightPurple hover:underline underline
-                 underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
+                <a
+                  onClick={handleMoreProduct}
+                  className="text-customLightPurple hover:underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
+                >
                   Collection →
                 </a>
               </div>

@@ -18,20 +18,14 @@ import { useRouter } from "next/navigation";
 interface TableProps {
   paginatedProducts: TAdminVendorListResponseData[];
   AdminVendorListRefetch: () => void;
+  shouldRenderFallback: boolean;
 }
 
 export function VendorTable({
   paginatedProducts,
   AdminVendorListRefetch,
+  shouldRenderFallback,
 }: TableProps) {
-  // const [editVendorId, setEditVendorId] = useState<string | null>(null);
-  // const [editName, setEditName] = useState<string>("");
-  // const [editStoreName, setEditStoreName] = useState<string>("");
-  // const [editEmail, setEditEmail] = useState<string>("");
-  // const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
-  // const [editAddress, setEditAddress] = useState<string>("");
-  // const [editPhoto, setEditPhoto] = useState<string>("");
-  // const [editStatus, setEditStatus] = useState<string>("");
   const route = useRouter();
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
@@ -46,72 +40,15 @@ export function VendorTable({
     route.push(`/admin/add-user/${id}`);
   };
 
-  // const handleUpdateSuccessCallback = () => {
-  //   setEditVendorId(null);
-  //   resetEditFields();
-  //   AdminVendorListRefetch();
-  //   toast.success("Vendor updated successfully");
-  // };
-
-  // const handleUpdateErrorCallback = (error: IApiError) => {
-  //   toast.error(error.message);
-  // };
-
-  // const resetEditFields = () => {
-  //   setEditName("");
-  //   setEditStoreName("");
-  //   setEditEmail("");
-  //   setEditPhoneNumber("");
-  //   setEditAddress("");
-  //   setEditPhoto("");
-  //   setEditStatus("");
-  // };
-
   const { isPending: productDelete, onDeleteVendorList } =
     useAdminDeleteVendorListMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  // const { isPending, onUpdateVendorCustomerList } =
-  //   useUpdateVendorCustomerListMutation({
-  //     onSuccessCallback: handleUpdateSuccessCallback,
-  //     onErrorCallback: handleUpdateErrorCallback,
-  //   });
-
   const handleDeleteProduct = (id: string) => {
     onDeleteVendorList(id);
   };
-
-  // const handleEditVendor = (item: TAdminVendorListResponseData) => {
-  //   setEditVendorId(item.id);
-  //   setEditName(item.name || "");
-  //   setEditStoreName(item.name || ""); // Assuming "name" is also seller name
-  //   setEditEmail(item.email || "");
-  //   setEditPhoneNumber(item.phoneNumber || "");
-  //   setEditAddress(item.address || "");
-  //   setEditPhoto(item.photo || "");
-  //   setEditStatus(item.status || "");
-  // };
-
-  // const handleUpdateVendor = () => {
-  //   if (!editVendorId) return;
-
-  //   const payload = {
-  //     listId: editVendorId,
-  //     payload: {
-  //       storeName: editStoreName,
-  //       fullName: editName,
-  //      email: editEmail,
-  //       phoneNumber: editPhoneNumber,
-  //       address: editAddress,
-  //       photo: editPhoto,
-  //       status: editStatus,
-  //     },
-  //   };
-
-  //   onUpdateVendorCustomerList(payload);
-  // };
 
   return (
     <Table
@@ -135,8 +72,11 @@ export function VendorTable({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-        // const isEditing = editVendorId === item.id;
-
+        if (shouldRenderFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "Id":
             return item.userId;
@@ -172,15 +112,15 @@ export function VendorTable({
             );
           case "Action":
             return (
-              <div className="flex justify-center items-center gap-2">
+              <div className="flex justify-around items-center">
                 <button onClick={() => handleUpdateForm(item.id)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.7vw] 2xl:h-[1.7vw]" />
                 </button>
               </div>
             );
