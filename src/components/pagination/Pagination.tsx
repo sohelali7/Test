@@ -1,7 +1,7 @@
 /**
- * Pagination Component
+ * PaginationControls Component
  *
- * This reusable component provides pagination controls for navigating through multiple pages.
+ * This reusable component provides PaginationControls controls for navigating through multiple pages.
  * Users can switch pages using next/previous buttons or select a specific page from a dropdown.
  *
  * Props:
@@ -26,7 +26,7 @@ interface PaginationProps {
   className?: string;
 }
 
-export function Pagination({
+export function PaginationControls({
   page,
   setPage,
   totalPages,

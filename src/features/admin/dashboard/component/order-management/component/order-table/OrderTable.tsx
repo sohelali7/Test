@@ -50,7 +50,7 @@ export function OrderTable({
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Products: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -61,7 +61,7 @@ export function OrderTable({
       headers={[
         "Order ID",
         "Customer",
-        "Product",
+        "Products",
         "Quantity",
         "Order Date",
         "Delivery Status",
@@ -81,7 +81,7 @@ export function OrderTable({
             return item.orderNumber;
           case "Customer":
             return item?.customerId?.name;
-          case "Product":
+          case "Products":
             return item?.orderItems[0]?.productId?.name;
           case "Quantity":
             return item.orderItems[0]?.quantity;
@@ -106,7 +106,9 @@ export function OrderTable({
               </span>
             );
           case "Total":
-            return `AED${item.totalAmount}`;
+            return item.totalAmount != null
+              ? `AED ${item.totalAmount}`
+              : "Null";
           case "Payment Status":
             return (
               <span

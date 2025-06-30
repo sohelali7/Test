@@ -5,7 +5,7 @@ interface PaginationProps {
   totalPages: number;
 }
 
-export function Pagination({ page, setPage, totalPages }: PaginationProps) {
+export function PaginationControls({ page, setPage, totalPages }: PaginationProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mt-4 text-[1rem] 2xl:text-[1vw] font-medium">
       <span className="mr-4 md:mx-4 text-textGray ">

@@ -1,7 +1,7 @@
 "use client"; // Enables client-side rendering in Next.js
 
 import { useMemo, useState } from "react"; // Importing hooks for state management and memoization
-import { Table, TableFilterButton, VendorTablePagination } from "@/components"; // Importing custom table components
+import { Table, TableFilterButton, PaginationControls } from "@/components"; // Importing custom table components
 import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
 import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
 import { useVendorGetRecentOrderQuery } from "@/services"; // Importing API hook for fetching recent orders
@@ -28,7 +28,7 @@ export const RecentOrdersList = () => {
     search: "",
   });
 
-  // State for pagination
+  // State for PaginationControls
   const [page, setPage] = useState(1);
   const pageSize = 5; // Number of items per page
   // Toggle switch state
@@ -57,7 +57,7 @@ export const RecentOrdersList = () => {
     [filteredProducts, page]
   );
 
-  // Calculate total pages for pagination
+  // Calculate total pages for PaginationControls
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   // Function: Handles filter input changes
@@ -189,8 +189,8 @@ export const RecentOrdersList = () => {
         }}
       />
 
-      {/* Pagination Component */}
-      <VendorTablePagination
+      {/* PaginationControls Component */}
+      <PaginationControls
         page={page}
         setPage={setPage}
         totalPages={totalPages}

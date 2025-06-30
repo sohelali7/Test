@@ -1,7 +1,10 @@
 "use client";
 
 import { Table } from "@/components";
-import { useAdminNewRegistrationsQuery, useAdminUpdateRegistrationStatusMutation } from "@/services";
+import {
+  useAdminNewRegistrationsQuery,
+  useAdminUpdateRegistrationStatusMutation,
+} from "@/services";
 import { RxCross2 } from "react-icons/rx";
 import { WhiteSuccessIcon } from "@/features/icons";
 import { toast } from "react-toastify";
@@ -23,8 +26,7 @@ export function Registrations() {
   const hasNoData = !productData.length;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-
-  const { onUpdateRegistrationStatus,isPending } =
+  const { onUpdateRegistrationStatus, isPending } =
     useAdminUpdateRegistrationStatusMutation({
       onSuccessCallback: (response) => {
         // Show toast with response message
@@ -37,12 +39,12 @@ export function Registrations() {
     });
 
   // Show a fallback loading or error message
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
-  }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[25vw] overflow-hidden md:w-[43rem] lg:w-[21.2rem] xl:w-[42.5rem] 2xl:w-[55.5vw]">
+    <div
+      className="bg-white rounded-lg shadow-md p-5 w-full h-[25rem] 2xl:h-[25vw] 
+    overflow-hidden md:w-[43rem] xl:w-[42.5rem] 2xl:w-[55.5vw]"
+    >
       {/* Header section */}
       <div className="flex md:flex-row flex-col justify-between md:items-center">
         <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold mb-4">
@@ -63,6 +65,11 @@ export function Registrations() {
           headers={["Id", "Seller Name", "Store Name", "Email", "Action"]}
           data={productData}
           renderCell={(item, header) => {
+            if (shouldRenderFallback) {
+              return (
+                <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+              );
+            }
             switch (header) {
               case "Id":
                 return item.userId;

@@ -1,12 +1,14 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, ReactNode } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 interface IDropdownProps {
   options: string[];
   placeholder?: string;
   onSelect: (value: string) => void;
-  selected?: string; // Optional selected prop for prefill
+  selected?: string;
+  className?: string;
+  leftIcon?: ReactNode;
 }
 
 export const Dropdown: React.FC<IDropdownProps> = ({
@@ -14,11 +16,12 @@ export const Dropdown: React.FC<IDropdownProps> = ({
   placeholder = "Select an option",
   onSelect,
   selected,
+  className = "",
+  leftIcon,
 }) => {
   const [internalSelected, setInternalSelected] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
 
-  // Pre-fill selected value from props
   useEffect(() => {
     if (selected) {
       setInternalSelected(selected);
@@ -34,22 +37,37 @@ export const Dropdown: React.FC<IDropdownProps> = ({
   };
 
   return (
-    <div className="relative inline-block w-full">
+    <div className={`relative inline-block w-full ${className}`}>
       <button
         type="button"
-        className="w-full 2xl:h-[3vw] px-4 py-2 2xl:py-[0.7vw] text-left border rounded-lg bg-gray-100 mt-2 flex justify-between items-center text-[1rem] 2xl:text-[1vw]"
+        className="w-full 2xl:h-[3vw] py-3 pl-12 2xl:py-[0.7vw] text-left 
+        border rounded-lg bg-white 
+         flex justify-between items-center text-[1rem] 2xl:text-[1vw] relative z-10"
         onClick={toggleDropdown}
       >
-        <span>{internalSelected || placeholder}</span>
+        {leftIcon && (
+          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
+            {leftIcon}
+          </div>
+        )}
+
+        <span className={`${leftIcon ? "ml-1 2xl:pl-[2vw]" : "pl-0"}`}>
+          {internalSelected || placeholder}
+        </span>
+
         {isOpen ? (
-          <FaChevronUp className="text-[#9da4bf]" />
+          <FaChevronUp className="text-[#9da4bf] z-10" />
         ) : (
-          <FaChevronDown className="text-[#000]" />
+          <FaChevronDown className="text-[#000] z-10" />
         )}
       </button>
 
       {isOpen && (
-        <ul className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md z-10 h-[4rem] overflow-y-scroll scroll-smooth">
+        <ul
+          className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md 
+    z-[1000] h-[10rem] 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
+    overflow-y-scroll scroll-smooth"
+        >
           {options?.map((option, index) => (
             <li
               key={index}

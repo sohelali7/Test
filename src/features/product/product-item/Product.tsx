@@ -1,5 +1,5 @@
 "use client";
-import { CommonHero, Pagination, Rating } from "@/components";
+import { CommonHero, PaginationControls, Rating } from "@/components";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -188,8 +188,8 @@ console.log(shouldRenderFallback)
             </div>
               )}
 
-            {/* Pagination */}
-            <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+            {/* PaginationControls */}
+            <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
           </div>
         </div>
       </div>
