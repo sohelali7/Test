@@ -40,7 +40,6 @@ export function WishList() {
         headers={["PRODUCTS", "PRICE", "STOCK STATUS", "Action"]}
         data={data}
         renderCell={(item, header) => {
-          
           switch (header) {
             case "PRODUCTS":
               return (

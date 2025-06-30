@@ -13,21 +13,17 @@ import {
 import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
 import { useAllCategoryQuery, useAuthStore, useCartStore } from "@/services";
-import { IoLogOutOutline } from "react-icons/io5";
 import { toast } from "react-toastify";
 
 export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
 
-  const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
+  const [selectedCategory, setSelectedCategory] = useState("All categories");
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
   /* Fetching categories */
-  const {
-    data: categoryData,
-  } = useAllCategoryQuery();
-
+  const { data: categoryData } = useAllCategoryQuery();
 
   const { items } = useCartStore();
   const router = useRouter();
@@ -42,7 +38,7 @@ export function Header() {
   ];
 
   const [selected, setSelected] = useState(countries[0]);
-
+  const [showOptions, setShowOptions] = useState(false);
   const handleNavigateHome = () => router.push("/");
 
   const handleWishlistClick = () => {
@@ -54,14 +50,24 @@ export function Header() {
       router.push("/sign-in");
     }
   };
-  
-  const handleUserClick = () => {
-    if (activeSession?.user?.role === "user") {
+
+  const handleUserIconClick = () => {
+    setShowOptions(!showOptions);
+  };
+
+  const handleOptionSelect = (value: string) => {
+    if (value === "dashboard") {
+      router.push("/customer/account");
+    } else if (value === "logout") {
       removeSession();
+      toast.success("Logged out successfully");
+      router.push("/sign-in");
+    } else if (value === "login") {
       router.push("/sign-in");
     }
-    router.push("/sign-in");
+    setShowOptions(false);
   };
+
   const handleNavigate = () => {
     if (items.length === 0) {
       toast.warning("Your cart is empty!");
@@ -246,17 +252,43 @@ export function Header() {
       {/* Action Buttons */}
       <div className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3 z-10 flex justify-end 2xl:mt-2">
         <div
-          className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-md"
-          onClick={handleUserClick}
+          className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-lg"
+          onClick={handleUserIconClick}
         >
-          {activeSession?.user?.role === "user" ? (
-            <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.8vw] 2xl:h-[1.8vw] text-white 2xl:m-2 " />
-          ) : (
-            <div>
-              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
-            </div>
-          )}
+          {/* {activeSession?.user?.role === "user" ? ( */}
+          {/* <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.8vw] 2xl:h-[1.8vw] text-white 2xl:m-2" /> */}
+          {/* ) : ( */}
+          <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
+          {/* )} */}
         </div>
+
+        {showOptions && (
+          <ul className="absolute z-20 mt-[2.5rem] right-[7rem]   md:w-[7rem] md:right-[7rem] 2xl:right-[7vw] 2xl:mt-[3.3vw] 2xl:w-[7vw] bg-white rounded-md shadow-lg max-h-60 overflow-auto">
+            {activeSession?.user?.role === "user" ? (
+              <>
+                <li
+                  onClick={() => handleOptionSelect("dashboard")}
+                  className="cursor-pointer px-4 py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 hover:bg-gray-100"
+                >
+                  Dashboard
+                </li>
+                <li
+                  onClick={() => handleOptionSelect("logout")}
+                  className="cursor-pointer px-4 py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 hover:bg-gray-100"
+                >
+                  Logout
+                </li>
+              </>
+            ) : (
+              <li
+                onClick={() => handleOptionSelect("login")}
+                className="cursor-pointer px-4 py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 hover:bg-gray-100"
+              >
+                Login
+              </li>
+            )}
+          </ul>
+        )}
         <Button
           variant="white-outline"
           leftIcon={<HeartIcon />}
@@ -311,19 +343,19 @@ export function Header() {
           {isCategoryDropdownOpen && (
             <div className="absolute top-full left-0 z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
               <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
-                  {categoryData?.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        onClick={() => {
-                          setSelectedCategory(item.name);
-                          setIsCategoryDropdownOpen(false);
-                        }}
-                        className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
-                      >
-                        {item.name}
-                      </button>
-                    </li>
-                  ))}
+                {categoryData?.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      onClick={() => {
+                        setSelectedCategory(item.name);
+                        setIsCategoryDropdownOpen(false);
+                      }}
+                      className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
+                    >
+                      {item.name}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
           )}

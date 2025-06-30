@@ -10,7 +10,7 @@ import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
   ICreateWishListPayload,
-  ICreateWishListResponseData,
+  ICreateWishListResponse,
   IProductDetails,
   TCart,
   // TClothingProduct,
@@ -31,19 +31,6 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const router = useRouter();
   const { addItem } = useCartStore();
   const { activeSession } = useAuthStore();
-  // const { productId } = useParams<{ productId: string }>();
-  // const id = productId as string;
-
-  // const { isError, isLoading, data } = useProductDetailsQuery(id);
-
-  // const product = data;
-  // // console.log("vednorID", product?.vendorId?.id);
-
-  // const hasNoData = !product;
-
-  // const shouldRenderFallback = isLoading || isError || hasNoData;
-
-  // State to manage selected imag
 
   const [selectedImage, setSelectedImage] = useState(product?.gallery[0] || "");
 
@@ -64,7 +51,9 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
 
   const toggleFavorite = async () => {
     if (!activeSession?.user) {
+      toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
+
       return;
     }
 
@@ -77,10 +66,8 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
     onCreateWishList(body);
   };
 
-  const handleFavouriteSuccessCallback = (
-    product: ICreateWishListResponseData
-  ) => {
-    toast.success(product.message);
+  const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
+    toast.success(data?.message);
   };
 
   const handleFavouriteErrorCallback = (error: IApiError) => {
@@ -300,17 +287,19 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
             />
 
             {/* Wishlist Button */}
-            <button
+            <Button
+              customeclass="bg-[#e4f7f7] cursor-pointer rounded-full p-[0.8rem] 2xl:p-[1vw]"
               onClick={toggleFavorite}
-              className="bg-[#e4f7f7] cursor-pointer rounded-full p-[0.8rem] 2xl:p-[1vw]"
               disabled={isPending}
-              color={isFavorite ? "red" : "1dc4c4"}
-            >
-              <HeartIcon
-                fill="#1dc4c4"
-                customSize={`text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw] `}
-              />
-            </button>
+              color={isFavorite ? "bg-red-600" : "#1dc4c4"}
+              leftIcon={
+                <HeartIcon
+                  fill={isFavorite ? "#dc2626" : "none"}
+                  // stroke={isFavorite ? "#dc2626" : "#1dc4c4"}
+                  customSize="text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
+                />
+              }
+            />
           </div>
         </div>
 

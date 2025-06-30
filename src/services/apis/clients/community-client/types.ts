@@ -300,11 +300,7 @@ export interface IOrderHistory {
   updated_at: string;
   orderNumber: string;
   totalAmount: number;
-  orderStatus:  | "PENDING"
-    | "PROCESSING"
-    | "ON_THE_WAY"
-    | "COMPLETED"
-    | string;
+  orderStatus: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED" | string;
   paymentMethod: "Pending" | "In Progress" | "Completed" | "Cancelled";
   deliveryMethod: string;
   paymentStatus: string;
@@ -774,8 +770,7 @@ export type ICreateWishListResponseData = {
   id: string;
   name: string;
   image: string[];
-  href: string;
-  message: string;
+  // message: string;
 };
 
 export interface ICreateWishListResponse {

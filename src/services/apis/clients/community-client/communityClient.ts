@@ -852,7 +852,7 @@ export class CommunityClient extends ApiClient {
     }
 
     // TODO: Remove this comment once the isMock is removed above.
-    return response?.data?.data;
+    return response?.data;
   };
 
   public fetchVendorInventoryList = async () => {

@@ -4,8 +4,8 @@ type THeartIconProps = {
   // width?: number;
   // height?: number;
   fill?: string;
-  customSize?:string;
-  stroke?:string
+  customSize?: string;
+  stroke?: string;
 };
 
 /**
@@ -16,7 +16,7 @@ export function HeartIcon({
   // width = 20,
   // height = 20,
   stroke = "#fff",
-  fill = "white", // default fill is white
+  fill = "", 
   customSize = "",
 }: THeartIconProps) {
   return (
