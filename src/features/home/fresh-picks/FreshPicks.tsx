@@ -5,7 +5,12 @@ import { SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
-import { TNewArrival, useAuthStore, useCartStore, useFreshPicksQuery } from "@/services";
+import {
+  TNewArrival,
+  useAuthStore,
+  useCartStore,
+  useFreshPicksQuery,
+} from "@/services";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { useState } from "react";
@@ -18,11 +23,10 @@ import { useState } from "react";
  */
 export function FreshPicks() {
   const router = useRouter();
-    const { activeSession } = useAuthStore();
-    const { addItem, items, updateItemQuantity } = useCartStore();
+  const { activeSession } = useAuthStore();
+  const { addItem, items, updateItemQuantity } = useCartStore();
   // Fetch fresh picks data using a query hook
-  const {  productData } = useFreshPicksQuery();
-
+  const { productData } = useFreshPicksQuery();
 
   const { sale, image } = SingleFreshPics;
   const [, setQuantities] = useState<{
@@ -62,7 +66,7 @@ export function FreshPicks() {
     }
   };
 
-   const handleIncrement = (itemId: string) => {
+  const handleIncrement = (itemId: string) => {
     setQuantities((prevState) => {
       const currentQuantity = prevState[itemId]?.productQuantity || 0;
       const newQuantity = currentQuantity + 1;
@@ -158,7 +162,10 @@ export function FreshPicks() {
                 </div>
 
                 {/* Shopping Icon */}
-                <div className="rounded-full bg-lightGray p-2 cursor-pointer"  onClick={() => handleAddToCart(product)}>
+                <div
+                  className="rounded-full bg-lightGray p-2 cursor-pointer"
+                  onClick={() => handleAddToCart(product)}
+                >
                   <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </div>
               </div>
