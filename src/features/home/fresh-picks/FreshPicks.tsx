@@ -5,8 +5,10 @@ import { SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
-import { useFreshPicksQuery } from "@/services";
+import { TNewArrival, useAuthStore, useCartStore, useFreshPicksQuery } from "@/services";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { useState } from "react";
 
 /**
  * FreshPicks Component
@@ -16,21 +18,62 @@ import { useRouter } from "next/navigation";
  */
 export function FreshPicks() {
   const router = useRouter();
+    const { activeSession } = useAuthStore();
+    const { addItem, items, updateItemQuantity } = useCartStore();
   // Fetch fresh picks data using a query hook
-  const { isError, isLoading, productData } = useFreshPicksQuery();
-  const hasNoData = !productData;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-  // Destructure properties from the highlighted SingleFreshPics
+  const {  productData } = useFreshPicksQuery();
+
+
   const { sale, image } = SingleFreshPics;
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    Array.isArray(items)
+      ? items.reduce((acc, item) => {
+          acc[item.id] = { productQuantity: 1 };
+          return acc;
+        }, {} as { [key: string]: { productQuantity: number } })
+      : {}
+  );
 
   const handleMoreProduct = () => {
     router.push(`/product`);
     // router.push(`/product${data}`);
   };
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading data...</p>;
-  }
+  const handleAddToCart = (item: TNewArrival) => {
+    if (!activeSession) {
+      toast.warning("Please log in to add items to your cart.");
+      router.push("/sign-in");
+    } else {
+      const hashProductInCart = items.find((i) => i.id === item.id);
+      if (hashProductInCart) {
+        // already in cart
+      } else {
+        handleIncrement(item.id);
+
+        addItem({
+          ...item,
+          vendorId:
+            typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
+        });
+        toast.success("add to cart successfully.");
+      }
+    }
+  };
+
+   const handleIncrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = currentQuantity + 1;
+
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
+  };
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
@@ -115,7 +158,7 @@ export function FreshPicks() {
                 </div>
 
                 {/* Shopping Icon */}
-                <div className="rounded-full bg-lightGray p-2">
+                <div className="rounded-full bg-lightGray p-2 cursor-pointer"  onClick={() => handleAddToCart(product)}>
                   <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </div>
               </div>
