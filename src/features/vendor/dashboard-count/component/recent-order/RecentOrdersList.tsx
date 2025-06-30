@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Table, TableFilterButton,} from "@/components";
+import { Table } from "@/components";
 import { IoEyeOutline } from "react-icons/io5";
 import { useVendorGetRecentOrderQuery } from "@/services";
 import { formatDateTime } from "@/utils";
 import * as XLSX from "xlsx";
 import { useRouter } from "next/navigation";
-import { PaginationControls } from "@/components/pagination/Pagination";
-
+import { PaginationControls } from "@/components/table-pagination";
+import { Filters } from "../exportandfilert";
 
 export const RecentOrdersList = () => {
   // Fetching recent orders from the API
@@ -78,10 +78,21 @@ export const RecentOrdersList = () => {
 
   // Function: Exports filtered data as Excel
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const exportData = filteredProducts.map((item) => ({
+      "Order ID": item.orderNumber,
+      Customer: item?.customerId?.name || "",
+      Product: item.orderItems[0]?.productId?.name || "",
+      Quantity: item.orderItems[0]?.quantity || "",
+      "Order Date": formatDateTime(item.created_at, "date"),
+      "Delivery Status": item.orderStatus,
+      Total: item.totalAmount != null ? `AED ${item.totalAmount}` : "Null",
+      "Payment Status": item.paymentStatus,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(exportData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "RecentOrders");
-    XLSX.writeFile(workbook, "RecentOrders.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Recent Orders");
+    XLSX.writeFile(workbook, "Recent Orders.xlsx");
   };
 
   function filterStatus(status: string): void {
@@ -116,7 +127,7 @@ export const RecentOrdersList = () => {
       </h3>
 
       {/* Table Filters (Search, Export, etc.) */}
-      <TableFilterButton
+      <Filters
         filters={filters}
         handleFilterChange={handleFilterChange}
         handleExport={handleExport}
@@ -222,7 +233,6 @@ export const RecentOrdersList = () => {
                   >
                     <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                   </div>
-                  {/* <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" /> */}
                 </div>
               );
             default:

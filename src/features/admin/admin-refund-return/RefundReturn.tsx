@@ -169,7 +169,6 @@ export const RefundReturn = () => {
           // Rendering table cells dynamically based on column header
 
           renderCell={(item, header, index) => {
-            console.log(item);
              if (shouldRenderFallback) {
             return (
               <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
