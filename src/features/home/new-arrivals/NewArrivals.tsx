@@ -129,7 +129,7 @@ export function NewArrivals() {
               <Rating rating={Math.round(product.rating)} />
               <div className="flex items-center gap-4">
                 <p className="font-semibold text-purple-600 text-[14px] 2xl:text-[1vw]">
-                  {`AED${product.price}`}
+                  {`AED ${product.price}`}
                 </p>
                 <p className="line-through text-gray-500 text-[14px] 2xl:text-[1vw]">
                   {product.originalPrice}
