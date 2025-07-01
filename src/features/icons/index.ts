@@ -129,3 +129,4 @@ export * from "./BoxModel";
 export * from "./ProcessModelIcon";
 export * from "./SelectVendorIcon"
 export * from "./TotalIcon"
+export * from "./SalesIcon"
