@@ -170,7 +170,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
   ) => {
     setValue(`subservices.${subIndex}.packages.${pkgIndex}.image`, value);
   };
-
+console.log("object",editData?.imageUrl)
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       <VendorHeadingTitle
@@ -201,7 +201,7 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
           control={control}
           errors={errors}
           setValue={setValue}
-          getValues={getValues} // yeh zarur bhejo
+          getValues={getValues}
           browserSubServiceImage={handleSubSeriveImage}
           browserPackagesImage={handleSetPackageImage}
         />

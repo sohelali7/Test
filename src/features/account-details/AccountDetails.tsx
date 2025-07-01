@@ -81,13 +81,13 @@ export function AccountDetails() {
         buttonTitle="Save"
         disabled={isPending}
       />
-      <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[2vw]">
+      <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[3vw]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
           General Information
         </h2>
 
         <div className="flex flex-col items-center mb-4 relative">
-          <div className="w-[6rem] h-[6rem] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
+          <div className="w-[6rem] h-[6rem] 2xl:w-[6vw] 2xl:h-[6vw] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
             <Image
               src={profileImage}
               alt="Profile"
@@ -95,8 +95,8 @@ export function AccountDetails() {
               height={100}
               className="w-full h-full object-contain rounded-full"
             />
-            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer">
-              <FaCamera className="text-purple-500 w-5 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
+            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer ">
+              <FaCamera className="text-purple-500 w-5 h-4 2xl:w-[1.3vw] 2xl:h-[1.3vw] " />
               <input
                 type="file"
                 accept="image/*"
@@ -108,13 +108,15 @@ export function AccountDetails() {
         </div>
 
         <div>
-          <label className="block text-gray-600">Full Name</label>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            Full Name
+          </label>
           <InputField
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             name="fullName"
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-1 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your full name"
             required
           />
@@ -122,25 +124,29 @@ export function AccountDetails() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-gray-600">Email</label>
+            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+              Email
+            </label>
             <InputField
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               name="email"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your email"
               required
             />
           </div>
           <div>
-            <label className="block text-gray-600">Mobile</label>
+            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+              Mobile
+            </label>
             <InputField
               type="mobile"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               name="mobile"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your mobile"
               required
               minLength={7}
@@ -150,12 +156,14 @@ export function AccountDetails() {
         </div>
 
         <div>
-          <label className="block text-gray-600">Address</label>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            Address
+          </label>
           <textarea
             name="Address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your address"
             required
           />

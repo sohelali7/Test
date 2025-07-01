@@ -95,6 +95,7 @@ export function AddProductForm({
     handleSubmit,
     setValue,
     formState: { errors },
+    
   } = useForm<ProductFormData>();
   const { data: brandData } = useVendorBrandQuery();
   const { data: categoryData, isLoading, isError } = useAllCategoryQuery();
@@ -256,20 +257,16 @@ export function AddProductForm({
     }
 
     // Popular Tags validation
-    if (
-      !formData.popularTags ||
-      !Array.isArray(formData.popularTags) ||
-      formData.popularTags.length === 0 ||
-      formData.popularTags.some((tag) => tag.trim() === "")
-    ) {
+    if (!formData.popularTags || formData.popularTags.length === 0) {
       setError("popularTags", {
         type: "manual",
-        message: "At least one valid popular tag is required",
+        message: "At least one tag is required",
       });
       isValid = false;
     } else {
       clearErrors("popularTags");
     }
+    
 
     // Gallery images validation
     if (selectImage.length === 0) {
