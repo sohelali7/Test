@@ -60,7 +60,7 @@ export function Filters({
             </option>
           </select>
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
-            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+            <MdOutlineFilterList className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
         </div>
         <Button
@@ -70,7 +70,7 @@ export function Filters({
           variant="CustomBtn"
           onClick={handleExport}
           rightIcon={
-            <GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+            <GoDownload className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           }
         />
       </div>

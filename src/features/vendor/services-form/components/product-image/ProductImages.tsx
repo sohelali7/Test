@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
 import { UploadIcon } from "@/features/icons";
@@ -15,9 +15,15 @@ export const ProductImages: React.FC<ProductImageUploaderProps> = ({
   showImage,
 }) => {
   const [productImage, setProductImage] = useState<string | null>(
-    showImage || null
+    showImage || ""
   );
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (showImage) {
+      setProductImage(showImage);
+    }
+  }, [showImage]);
 
   const { onUploadImages } = useUploadImagesToS3Mutation({
     onSuccessCallback: (uploadedUrls) => {
