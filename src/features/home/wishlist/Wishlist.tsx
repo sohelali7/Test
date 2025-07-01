@@ -1,5 +1,5 @@
 "use client";
-import { CommonHero, Pagination, Rating } from "@/components";
+import { CommonHero, PaginationControls, Rating } from "@/components";
 // import { ProductsData } from "@/constants";
 import { ShoppingIcon, WishlistSidebar } from "@/features";
 import Image from "next/image";
@@ -34,7 +34,7 @@ export function Wishlist() {
   // State to manage sidebar visibility
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
-  // Pagination logic
+  // PaginationControls logic
   const paginatedProducts = useMemo(() => {
     return data?.slice((page - 1) * pageSize, page * pageSize);
   }, [data, page]);
@@ -201,8 +201,8 @@ export function Wishlist() {
                 </div>
               ))}
             </div>
-            {/* Reusable Pagination Component */}
-            <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+            {/* Reusable PaginationControls Component */}
+            <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
           </div>
         </div>
       </div>

@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
-import { CategoryTable, Filters, Pagination } from "./components";
+import { CategoryTable, Filters } from "./components";
 import {
   Button,
   ModalCard,
+  PaginationControls,
   VendorHeadingTitle,
 } from "@/components";
 // import { useRouter } from "next/navigation";
@@ -54,7 +55,6 @@ export const AdminCategory = () => {
     }));
   };
 
- 
   const handleExport = () => {
     const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
     const workbook = XLSX.utils.book_new();
@@ -64,7 +64,7 @@ export const AdminCategory = () => {
 
   // Modal control states
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editCategory, setEditCategory] = useState<TCategory | null >(null);
+  const [editCategory, setEditCategory] = useState<TCategory | null>(null);
 
   const handleAddCategory = () => {
     setEditCategory(null);
@@ -86,7 +86,7 @@ export const AdminCategory = () => {
   };
 
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* Heading and Button */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
@@ -112,7 +112,6 @@ export const AdminCategory = () => {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
-          
         />
 
         <CategoryTable
@@ -121,7 +120,11 @@ export const AdminCategory = () => {
           categoryRefetch={categoryRefetch}
         />
 
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
 
       {/* Modal */}

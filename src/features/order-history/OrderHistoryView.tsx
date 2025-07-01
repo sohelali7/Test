@@ -22,11 +22,9 @@ export function OrderHistoryView() {
   const ordersHistoryData = data ?? [];
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
+ 
 
-  // if (shouldRenderFallback) {
-  //   // return <p className="text-center py-10">Loading or no data available...</p>;
-  // }
+  
 
   // Calculate total pages
   const totalPages: number = Math.ceil(
@@ -77,6 +75,11 @@ export function OrderHistoryView() {
             item: IOrderHistory,
             header: string
           ): JSX.Element | string | null => {
+             if (!shouldRenderFallback) {
+            return (
+              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+            );
+          }
             switch (header) {
               case "Order ID":
                 return item.orderNumber;

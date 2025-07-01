@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
-import { Filters, Pagination, SubCategoryTable } from "./components";
+import { Filters, SubCategoryTable } from "./components";
 import {
   Button,
   ModalCard,
+  PaginationControls,
   VendorHeadingTitle,
 } from "@/components";
 
@@ -122,7 +123,7 @@ export const AdminSubCategory = () => {
           singleSubCategoryRefetch={singleSubCategoryRefetch}
         />
 
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
       </div>
 
       {/* Modal */}

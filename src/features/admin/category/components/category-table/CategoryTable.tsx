@@ -22,17 +22,8 @@ interface TableProps {
 export function CategoryTable({
   paginatedProducts,
   categoryRefetch,
-  onEditCategory
+  onEditCategory,
 }: TableProps) {
-  // const [editVendorId, setEditVendorId] = useState<string | null>(null);
-  // const [editName, setEditName] = useState<string>("");
-  // const [editStoreName, setEditStoreName] = useState<string>("");
-  // const [editEmail, setEditEmail] = useState<string>("");
-  // const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
-  // const [editAddress, setEditAddress] = useState<string>("");
-  // const [editPhoto, setEditPhoto] = useState<string>("");
-  // const [editStatus, setEditStatus] = useState<string>("");
-  // const route = useRouter();
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
     categoryRefetch();
@@ -44,29 +35,8 @@ export function CategoryTable({
 
   const handleUpdateForm = (item: TCategory) => {
     // route.push(`/admin/add-user/${id}`);
-    onEditCategory(item)
+    onEditCategory(item);
   };
-
-  // const handleUpdateSuccessCallback = () => {
-  //   setEditVendorId(null);
-  //   resetEditFields();
-  //   AdminVendorListRefetch();
-  //   toast.success("Vendor updated successfully");
-  // };
-
-  // const handleUpdateErrorCallback = (error: IApiError) => {
-  //   toast.error(error.message);
-  // };
-
-  // const resetEditFields = () => {
-  //   setEditName("");
-  //   setEditStoreName("");
-  //   setEditEmail("");
-  //   setEditPhoneNumber("");
-  //   setEditAddress("");
-  //   setEditPhoto("");
-  //   setEditStatus("");
-  // };
 
   const { isPending: productDelete, onDeleteCategory } =
     useDeleteCategoryMutation({
@@ -74,53 +44,17 @@ export function CategoryTable({
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  // const { isPending, onUpdateVendorCustomerList } =
-  //   useUpdateVendorCustomerListMutation({
-  //     onSuccessCallback: handleUpdateSuccessCallback,
-  //     onErrorCallback: handleUpdateErrorCallback,
-  //   });
-
   const handleDeleteProduct = (id: string) => {
     onDeleteCategory(id);
   };
-
-  // const handleEditVendor = (item: TAdminVendorListResponseData) => {
-  //   setEditVendorId(item.id);
-  //   setEditName(item.name || "");
-  //   setEditStoreName(item.name || ""); // Assuming "name" is also seller name
-  //   setEditEmail(item.email || "");
-  //   setEditPhoneNumber(item.phoneNumber || "");
-  //   setEditAddress(item.address || "");
-  //   setEditPhoto(item.photo || "");
-  //   setEditStatus(item.status || "");
-  // };
-
-  // const handleUpdateVendor = () => {
-  //   if (!editVendorId) return;
-
-  //   const payload = {
-  //     listId: editVendorId,
-  //     payload: {
-  //       storeName: editStoreName,
-  //       fullName: editName,
-  //      email: editEmail,
-  //       phoneNumber: editPhoneNumber,
-  //       address: editAddress,
-  //       photo: editPhoto,
-  //       status: editStatus,
-  //     },
-  //   };
-
-  //   onUpdateVendorCustomerList(payload);
-  // };
 
   return (
     <Table
       headerStyles={{
         Id: "min-w-[10rem] 2xl:min-w-[8vw]",
-        "Category Name": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Category Name": "min-w-[15rem] 2xl:min-w-[10vw]",
 
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[5vw]",
       }}
       headers={["Id", "Category Name", "Action"]}
       data={paginatedProducts}
@@ -130,10 +64,8 @@ export function CategoryTable({
         switch (header) {
           case "Id":
             return item.id;
-
           case "Category Name":
             return item?.name;
-
           case "Action":
             return (
               <div className="flex justify-center items-center gap-2">
@@ -144,7 +76,7 @@ export function CategoryTable({
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem]  2xl:w-[1.8vw] 2xl:h-[1.8vw]" />
                 </button>
               </div>
             );

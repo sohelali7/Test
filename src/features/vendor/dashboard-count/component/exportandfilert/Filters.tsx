@@ -1,35 +1,22 @@
 // Filters.tsx
-
 import { CiSearch } from "react-icons/ci";
-// import { IoFilterSharp } from "react-icons/io5";
 import { GoDownload } from "react-icons/go";
 import { Button, InputField } from "@/components";
 import { MdOutlineFilterList } from "react-icons/md";
 
-/**
- * Filters Component
- *
- * This component renders a search input field and action buttons for filtering and exporting data.
- *
- * Props:
- * - filters: Object containing filter values (Order ID, Customer, Category, Products, Status, Search)
- * - handleFilterChange: Function to update filter state when input changes
- * - handleExport: Function to handle exporting filtered data
- */
-
 interface FiltersProps {
   filters: {
-    search: string;
-    customer: string;
-    id: string;
+    Orderid: string;
+    Customer: string;
+    category: string;
+    products: string;
     status: string;
-    name: string;
+    search: string;
   };
   handleFilterChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleExport: () => void;
   filterStatus: (status: string) => void;
 }
-
 export function Filters({
   filters,
   handleFilterChange,
@@ -38,54 +25,52 @@ export function Filters({
 }: FiltersProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mb-4">
-      {/* Search Input Field */}
       <InputField
         type="text"
         name="search"
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] w-full"
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-
-      {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-between items-center w-[16rem] 2xl:w-[17vw] gap-4">
+      <div className="flex justify-between items-center w-[16.1rem] md:w-[17rem] 2xl:w-[17vw]">
         <div className="relative">
           <select
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
-            className="appearance-none border p-3 pr-8 rounded 2xl:px-[1.4vw] 2xl:py-[1.2vw] 2xl:text-[1.1vw]"
-          >
+             className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
+             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]" >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter
             </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="pending">
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PENDING">
               Pending
             </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="Approved">
-              Approved
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="PROCESSING">
+              Processing
             </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="Refunded">
-              Refunded
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="ON_THE_WAY">
+              On The Way
             </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="Rejected">
-              Rejected
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="COMPLETED">
+              Completed
             </option>
           </select>
           <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
-            <MdOutlineFilterList className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
           </div>
         </div>
         <Button
-          customeclass=""
+          customeclass="py-[0.5rem]"
+          heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
           rightIcon={
-            <GoDownload className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
           }
         />
       </div>

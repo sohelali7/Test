@@ -1,7 +1,7 @@
 /**
- * Pagination Component
+ * PaginationControls Component
  * 
- * This component provides pagination controls for navigating through pages.
+ * This component provides PaginationControls controls for navigating through pages.
  * It allows users to switch pages using next/previous buttons or select a specific page from a dropdown.
  * 
  * Props:
@@ -22,7 +22,7 @@ interface PaginationProps {
   totalPages: number;
 }
 
-export function Pagination({ page, setPage, totalPages }: PaginationProps) {
+export function PaginationControls({ page, setPage, totalPages }: PaginationProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mt-4 text-[1rem] 2xl:text-[1vw] font-medium">
       <span className="mx-4 text-textGray ">

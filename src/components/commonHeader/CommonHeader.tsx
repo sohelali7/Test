@@ -44,7 +44,7 @@ export const CommonHeader = () => {
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         >
           <div>
-            <p className="text-gray-700 text-[0.8rem] md:text-[1rem] 2xl:text-[1vw]">
+            <p className="text-gray-700 text-[0.8rem] md:text-[1rem] 2xl:text-[1.2vw]">
               Hello
             </p>
             <h1 className="text-gray-900 font-semibold text-[0.9rem] md:text-[1.1rem] 2xl:text-[1.1vw]">
@@ -52,14 +52,14 @@ export const CommonHeader = () => {
             </h1>
           </div>
           <button className="mb-5">
-            <IconRegistry.PolygonIcon customSize="w-[0.5rem] 2xl:w-[0.9vw]" />
+            <IconRegistry.PolygonIcon customSize="w-[0.9rem] 2xl:w-[0.9vw]" />
           </button>
         </div>
 
         {/* Dropdown Menu */}
         {isDropdownOpen && (
-          <div className="absolute right-0 top-12 bg-white shadow-lg rounded-lg py-2 w-40 border">
-            <ul className="text-sm text-gray-700">
+          <div className="absolute right-0 top-12 2xl:top-[3.1vw] bg-white shadow-lg rounded-lg py-2 w-40 2xl:w-[12vw] border">
+            <ul className="text-[1rem] 2xl:text-[1.2vw] text-gray-700 ">
               {/* <li
                 className="px-4 py-2 hover:bg-gray-100"
                 onClick={handleProfileNavigation}

@@ -54,7 +54,6 @@ export function DropdownModalContent({
       bookingId,
       vendorId: selectedStaffId, // send ID not name
     };
-    console.log("payload::",payload)
     onUpdateVendor(payload); // Send payload with ID
     onConfirm();
   };

@@ -133,7 +133,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
   // }
-  console.log("ttttttt", product?.category?.name);
+
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       {/* Images Section */}

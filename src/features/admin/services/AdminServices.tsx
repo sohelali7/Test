@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import {
+  Dropdown,
   Table,
-  TableFilterButton,
   VendorHeadingTitle,
-  VendorTablePagination,
+  PaginationControls,
 } from "@/components";
 import { IoEyeOutline } from "react-icons/io5";
 import { FiEdit } from "react-icons/fi";
@@ -13,12 +13,22 @@ import { useRouter } from "next/navigation";
 import { useAdminGetAllServicesQuery, useGetVendorListQuery } from "@/services";
 import Image from "next/image";
 import * as XLSX from "xlsx";
+import { Filters } from "./components";
 
 // Component: Displays recent orders in a table format
 export const AdminServices = () => {
   const router = useRouter();
-  const [filters, setFilters] = useState({ search: "", status: "", name: "" });
-  const [selectedVendor, setSelectedVendor] = useState(""); // FIXED: Moved outside
+  const [filters, setFilters] = useState({
+    search: "",
+    status: "",
+    Id: "",
+    Services: "",
+    Category: "",
+    "Sub Services": "",
+    Duration: "",
+    Status: "",
+  });
+  const [selectedVendor, setSelectedVendor] = useState("");
   const { isError, isLoading, data } = useAdminGetAllServicesQuery();
   const serviceData = useMemo(() => data ?? [], [data]);
   const hasNoData = !serviceData;
@@ -37,10 +47,6 @@ export const AdminServices = () => {
 
   const [page, setPage] = useState(1);
   const pageSize = 5;
-
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedVendor(e.target.value);
-  };
 
   const filterStatus = (status: string) => {
     setFilters((prev) => ({
@@ -83,17 +89,34 @@ export const AdminServices = () => {
   };
 
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredServices);
+    const transformedData = filteredServices.map((item, index) => {
+      const subservices = item?.subservices || [];
+      const firstSub = subservices[0] || {};
+      const firstPackage = firstSub?.packages?.[0] || {};
+
+      return {
+        "Sr. No": index + 1,
+        Id: item?.addServiceId || "",
+        "Service Name": firstSub?.name || "",
+        Category: item?.serviceName || "",
+        "Sub Services Count": subservices.length || 0,
+        Duration: firstPackage?.duration || "",
+        Status: item?.status || "",
+        "Cost (AED)": firstPackage?.price || "",
+      };
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Services");
-    XLSX.writeFile(workbook, "Services.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Services Management");
+    XLSX.writeFile(workbook, "ServicesManagement.xlsx");
   };
 
   const handleEditFormNavigate = (id: string) => {
     router.push(`/admin/services/${id}`);
   };
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
+    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}
       <div className="flex flex-wrap justify-between items-center mb-6 gap-4">
         <VendorHeadingTitle
@@ -105,25 +128,20 @@ export const AdminServices = () => {
         />
         <div className="flex flex-wrap gap-2">
           <div className="relative sm:w-[20rem] w-[17rem]">
-            <select
-              value={selectedVendor}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
-            >
-              <option value="">Select Vendor</option>
-              {vendorList.map((vendor) => (
-                <option key={vendor.id} value={vendor.name}>
-                  {vendor.name}
-                </option>
-              ))}
-            </select>
+            <Dropdown
+              options={vendorList.map((vendor) => vendor.name)}
+              placeholder="Select Vendor"
+              selected={selectedVendor}
+              onSelect={(value) => setSelectedVendor(value)}
+              className="w-full rounded text-sm text-gray-700 bg-white"
+            />
           </div>
         </div>
       </div>
 
       {/* service table */}
       <div className="bg-white rounded-lg shadow-md p-5 mt-5">
-        <TableFilterButton
+        <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
@@ -212,7 +230,7 @@ export const AdminServices = () => {
           }}
         />
 
-        <VendorTablePagination
+        <PaginationControls
           page={page}
           setPage={setPage}
           totalPages={totalPages}

@@ -15,12 +15,14 @@ import { formatDate } from "@/services/apis/helpers";
 // Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: TAdminVendorListResponseData[];
+  shouldRenderFallback: boolean;
   AdminCustomerListRefetch: () => void;
 }
 
 export function CustomerTable({
   paginatedProducts,
   AdminCustomerListRefetch,
+  shouldRenderFallback,
 }: TableProps) {
   const route = useRouter();
 
@@ -132,8 +134,11 @@ export function CustomerTable({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-        // const isEditing = editCustomerId === item.id;
-
+        if (shouldRenderFallback) {
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "ID":
             return item.userId;
@@ -164,14 +169,14 @@ export function CustomerTable({
             return (
               <div className="flex justify-center items-center gap-2">
                 <button onClick={() => handleUpdateForm(item.id)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
                 </button>
 
                 <button
                   onClick={() => handleDeleteProduct(item.id)}
                   disabled={productDelete}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
               </div>
             );

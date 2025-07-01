@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -12,9 +12,31 @@ import {
 } from "@/constants";
 import { ArrowRightIcon } from "@/features";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { validateEmail } from "@/utils";
 
 export function Footer() {
   const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+
+  //for get email value function
+  const handleSubmit = () => {
+    if (!email.trim()) {
+      setError("Email is required.");
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      setError("Please enter a valid email.");
+      return;
+    }
+
+    setError("");
+    console.log("Valid email submitted:", email);
+    // Call API or further logic here
+  };
+
   const handleNavigatePrivacy = () => {
     router.push("/privacy-policy");
   };
@@ -85,12 +107,21 @@ export function Footer() {
             <input
               type="email"
               placeholder="Enter your email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError(""); // Clear error as user types
+              }}
               className="flex-grow px-4 py-2 2xl:text-[1vw] 2xl:px-[1vw] 2xl:py-[0.5vw] text-black outline-none"
             />
-            <span className="bg-skyBlue p-2 2xl:p-[0.5vw] m-1 2xl:m-[0.25vw] rounded-full">
+            <span
+              onClick={handleSubmit}
+              className="bg-skyBlue p-2 2xl:p-[0.5vw] m-1 2xl:m-[0.25vw] rounded-full cursor-pointer"
+            >
               <ArrowRightIcon />
             </span>
           </div>
+          {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
       </div>
       <div className="flex flex-col xl:flex-row items-center justify-between gap-6 mt-10 2xl:mt-[2.5vw] border-t border-[#6C7275] pt-4 2xl:pt-[1vw] text-center text-sm">
