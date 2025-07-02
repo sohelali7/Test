@@ -48,7 +48,7 @@ export function DropdownModalContent({
           description:
             "You're about to move this order from 'Confirmed' to 'Processing'. Have you started preparing the items?",
           nextStatus: "PROCESSING",
-          buttonLabel: "Yes, Start Processing",
+          buttonLabel: "Yes, Start Now",
         };
       case "PROCESSING":
         return {
