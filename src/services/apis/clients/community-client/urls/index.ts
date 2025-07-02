@@ -514,3 +514,15 @@ export const CancelOrderByIdUrl = (id: string) => `/orders/${id}/cancel`;
 //create stripe payment url
 export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
 // export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;
+
+export const adminNewRegistrationCountUrl = (): string =>
+  "admin/report/new-registrations";
+
+export const adminTotalRevenueCountUrl = (): string => "admin/report/revenue?months=3";
+
+export const adminReportBookingCountUrl = (): string =>
+  "admin/report/order-booking?month=2025-06";
+
+export const adminSupportUrl = (): string => "/support";
+
+export const deleteSupportUrl = (id: string) => `/support/${id}`;

@@ -67,7 +67,7 @@ export { useAdminOrderReportBookingCountQuery } from "./useAdminOrderReportBooki
 export { useAdminVendorListQuery } from "./useAdminVendorListQuery";
 export { useAdminCustomerListQuery } from "./useAdminCustomerListQuery";
 
-export { AdminDashboardCountQuery } from "./AdminDashboardCountQuery";
+
 export { useAdminNewRegistrationsQuery } from "./useAdminNewRegistrationsQuery";
 export { useAdminRefundQuery } from "./useAdminRefundQuery";
 export { useDeleteServiceMutation } from "./useDeleteServiceMutation";
@@ -143,3 +143,9 @@ export { useUpdateOrderCancelMutation } from "./useUpdateOrderCancelMutation";
 
 export { useMarkAsReadNotificationMutation } from "./useMarkAsReadNotificationMutation";
 export {useHandleWhatsAppMutation} from "./useHandleWhatsAppMutation"
+export { useAdminNewRegistrationCountQuery } from "./useAdminNewRegistrationCountQuery";
+export { useAdminTotalRevenueCountQuery } from "./useAdminTotalRevenueCountQuery";
+export { useAdminReportBookingCountQuery } from "./useAdminReportBookingCountQuery";
+export { useAdminDashboardCountQuery } from "./useAdminDashboardCountQuery";
+export { useAdminGetSupportListQuery } from "./useAdminGetSupportListQuery";
+export { useDeleteAdminSupportMutation } from "./useDeleteAdminSupportMutation";
