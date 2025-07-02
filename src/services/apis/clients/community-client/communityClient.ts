@@ -160,6 +160,11 @@ import {
   IRegisterCleanerRequestPayload,
   IRegisterResponse,
   IRegisterVendorRequestPayload,
+  INewRegistrationCountResponse,
+  ITotalRevenueCountResponse,
+  IReportBookingCountResponse,
+  ISupportResponse,
+  IDeleteSupportResponse,
 } from "./types";
 
 import {
@@ -290,6 +295,11 @@ import {
   postCreateOfferUrl,
   postUserRegisterUrl,
   postVendorRegisterUrl,
+  adminNewRegistrationCountUrl,
+  adminTotalRevenueCountUrl,
+  adminReportBookingCountUrl,
+  adminSupportUrl,
+  deleteSupportUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2372,6 +2382,68 @@ change password for user
     return response?.data;
   };
 
+  public adminNewRegistrationCount = async () => {
+    const response = await this.get<INewRegistrationCountResponse>(
+      adminNewRegistrationCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public adminTotalRevenueCount = async () => {
+    const response = await this.get<ITotalRevenueCountResponse>(
+      adminTotalRevenueCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public adminReportBookingCount = async () => {
+    const response = await this.get<IReportBookingCountResponse>(
+      adminReportBookingCountUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public adminSupport = async () => {
+    const response = await this.get<ISupportResponse>(adminSupportUrl(), {
+      requiresAuth: false,
+    });
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data?.data;
+  };
+
+  public deleteSupportById = async (id: string) => {
+    const response = await this.del<IDeleteSupportResponse>(
+      deleteSupportUrl(id),
+      {
+        requiresAuth: true,
+      }
+    );
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
   public userRegister = async (payload: IRegisterCleanerRequestPayload) => {
     const response = await this.post<
       IRegisterResponse,
@@ -2387,7 +2459,7 @@ change password for user
 
     return response?.data;
   };
-  
+
   public vendorRegister = async (payload: IRegisterVendorRequestPayload) => {
     const response = await this.post<
       IRegisterResponse,

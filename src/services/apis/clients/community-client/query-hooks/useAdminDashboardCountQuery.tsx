@@ -9,16 +9,16 @@ const DASHBOARD_COUNT_QUERY_KEY = "admin-dashboard-query-key";
 /**
  * This hook fetches a list of all the new arrival in the bloom portal.
  */
-export const AdminDashboardCountQuery = () => {
+export const useAdminDashboardCountQuery = () => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
     queryKey: [DASHBOARD_COUNT_QUERY_KEY],
-    queryFn:() => COMMUNITY_CLIENT.adminDashboardCount(),
+    queryFn: () => COMMUNITY_CLIENT.adminDashboardCount(),
     networkMode: "always",
   });
 
   return {
     error,
-    isError, 
+    isError,
     data,
     isLoading,
     isPending,

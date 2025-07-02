@@ -2,9 +2,13 @@ import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
 import {
-  IDeleteProductResponse,
-  TVendorInventoryResponseData,
-  useDeleteInventoryMutation,
+ 
+  IDeleteSupportResponse,
+  TSupportResponseData,
+  
+  useDeleteAdminSupportMutation,
+  
+
 } from "@/services";
 import { IApiError } from "@/utils";
 // import { useRouter } from "next/navigation";
@@ -13,32 +17,32 @@ import { IoEyeOutline } from "react-icons/io5";
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: TVendorInventoryResponseData[];
-  VendorInventoryRefetch: () => void;
+  paginatedProducts: TSupportResponseData[];
+  supportRefetch: () => void;
   shouldRenderFallback: boolean;
 }
 
 export function TableComponent({
   paginatedProducts,
-  VendorInventoryRefetch,
+  supportRefetch,
   shouldRenderFallback,
 }: TableProps) {
   // const route = useRouter();
 
   const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id);
+    onDeleteSupport(id);
   };
-  const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
+  const handleDeleteSuccessCallback = (data: IDeleteSupportResponse) => {
     toast.success(data.message);
-    VendorInventoryRefetch();
+    supportRefetch();
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteInventory } =
-    useDeleteInventoryMutation({
+  const { isPending: supportDelete, onDeleteSupport } =
+    useDeleteAdminSupportMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
@@ -49,12 +53,12 @@ export function TableComponent({
   return (
     <Table
       headerStyles={{
-        "User ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "User ID": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Full Name": "min-w-[15rem] 2xl:min-w-[15vw]",
         Email: "min-w-[10rem] 2xl:min-w-[10vw]",
         Mobile: "min-w-[10rem] 2xl:min-w-[10vw]",
         Subject: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Message: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Message: "min-w-[15rem] 2xl:min-w-[15vw]",
         "User Type": "min-w-[10rem] 2xl:min-w-[10vw]",
         Status: "min-w-[10rem] 2xl:min-w-[10vw]",
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
@@ -73,40 +77,42 @@ export function TableComponent({
       data={paginatedProducts}
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
-            return (
-              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-            );
-          }
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "User ID":
             return item.id;
           case "Full Name":
-            return item.productName;
+            return item.fullName;
           case "Email":
-            return item.category?.name;
+            return item.email;
           case "Mobile":
-            return item.stockQuantity;
+            return item.mobile;
           case "Subject":
-            return `AED ${(+item.unitPrice || 0).toFixed(2)}`;
+            return item.subject;
           case "Message":
-            return `AED ${(+item.totalValue || 0).toFixed(2)}`;
-          case "User Type":
-            // If supplier is an object, extract the name or stringify it
-            return typeof item.supplier === "object"
-              ? item.supplier || "-"
-              : item.supplier;
+            return item.message;
+          // case "User Type":
+          //   // If supplier is an object, extract the name or stringify it
+          //   return typeof item. === "object"
+          //     ? item.supplier || "-"
+          //     : item.supplier;
           case "Status":
             return (
               <span
                 className={
-                  item?.status === "IN_STOCK"
+                  item?.status === "Accepted"
                     ? "text-green-500"
-                    : item.status === "OUT_OF_STOCK"
+                    : item?.status === "Rejected"
                     ? "text-red-500"
-                    : ""
+                    : item?.status === "Pending"
+                    ? "text-yellow-500"
+                    : "text-gray-400 "
                 }
               >
-                {item.status}
+                {item?.status}
               </span>
             );
           case "Action":
@@ -120,7 +126,7 @@ export function TableComponent({
                 </button>
 
                 <button
-                  disabled={productDelete}
+                  disabled={supportDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />

@@ -10,7 +10,7 @@ import {
   TotalIcons,
 } from "@/features/icons";
 import { ReactNode } from "react";
-import { AdminDashboardCountQuery, useAuthStore } from "@/services";
+import { useAdminDashboardCountQuery, useAuthStore } from "@/services";
 interface IStat {
   label: string;
   value: number | string;
@@ -19,9 +19,11 @@ interface IStat {
 }
 
 export function AdminDashBoard() {
-  const { data: dashboardData } = AdminDashboardCountQuery();
+  const { data: dashboardData } = useAdminDashboardCountQuery();
   const { activeSession } = useAuthStore();
   const user = activeSession?.user;
+
+  
   // AdminDashBoard Component
   const stats: IStat[] = [
     {

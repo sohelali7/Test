@@ -3240,3 +3240,68 @@ export interface IRegisterResponse {
   message: string;
   data: IRegisterResponseData;
 }
+export type TNewRegistrationCountResponseData = {
+
+  date: string; 
+  count: number;
+};
+
+//interface for fetch dashboard count
+export interface INewRegistrationCountResponse {
+ 
+  status: string;
+  message: string;
+  data: TNewRegistrationCountResponseData[];
+}
+
+export type TTotalRevenueCountResponseData = {
+  month: string;
+  buyer: number;
+  seller: number;
+  totalRevenue: number;
+};
+
+//interface for fetch dashboard count
+export interface ITotalRevenueCountResponse {
+  status: string;
+  message: string;
+
+  data: TTotalRevenueCountResponseData[];
+}
+
+export type TReportBookingCountResponseData = {
+  orders: number;
+  bookings: number;
+};
+
+//interface for fetch dashboard count
+export interface IReportBookingCountResponse {
+  status: string;
+  message: string;
+  data: TReportBookingCountResponseData;
+}
+
+export type TSupportResponseData = {
+  id: string;
+  created_at: string; 
+  updated_at: string; 
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+  status: string;
+};
+
+//interface for fetch dashboard count
+export interface ISupportResponse {
+ success: boolean;
+  message: string;
+  data: TSupportResponseData[];
+}
+
+export interface IDeleteSupportResponse {
+  status: string;
+  message: string;
+}
+

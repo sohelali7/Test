@@ -2,15 +2,16 @@
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
 import { Dropdown, PaginationControls, VendorHeadingTitle } from "@/components";
-import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
+
 // import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { SelectVendorIcon } from "@/features/icons";
+import { useAdminGetSupportListQuery } from "@/services";
 
 export function AdminSupportManagement() {
   // const route = useRouter();
-  const { isError, isLoading, data, VendorInventoryRefetch } =
-    useVendorInventoryQuery();
+  const { isError, isLoading, data, supportRefetch } =
+    useAdminGetSupportListQuery();
 
   // Ensure data is always an array
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -36,13 +37,13 @@ export function AdminSupportManagement() {
       const searchTerm = filters.search?.toLowerCase() || "";
 
       const matchesSearch = searchTerm
-        ? product.productName?.toLowerCase().includes(searchTerm) ||
+        ? product.fullName?.toLowerCase().includes(searchTerm) ||
           product.id?.toLowerCase().includes(searchTerm) ||
-          product.supplier?.toLowerCase().includes(searchTerm)
+          product.email?.toLowerCase().includes(searchTerm)
         : true;
 
       const matchesStatus = filters.status
-        ? product.status?.toLowerCase() === filters.status.toLowerCase()
+        ? product.mobile?.toLowerCase() === filters.status.toLowerCase()
         : true;
 
       return matchesSearch && matchesStatus;
@@ -75,22 +76,22 @@ export function AdminSupportManagement() {
   const handleExport = () => {
     const transformedData = filteredProducts.map((item, index) => ({
       "Sr. No": index + 1,
-      "Product ID": item.id || "",
-      "Product Name": item.productName || "",
-      Category: item.category?.name || "",
-      Quantity: item.stockQuantity || 0,
-      "Unit Price (AED)": (+item.unitPrice || 0).toFixed(2),
-      "Total Value (AED)": (+item.totalValue || 0).toFixed(2),
-      Supplier:
-        typeof item.supplier === "object"
-          ? item.supplier || "-"
-          : item.supplier || "-",
-      Status:
-        item.status === "IN_STOCK"
-          ? "In Stock"
-          : item.status === "OUT_OF_STOCK"
-          ? "Out of Stock"
-          : item.status || "",
+      "user ID": item.id || "",
+      "full Name": item.fullName || "",
+      email: item.email || "",
+      mobile: item.mobile || 0,
+      subject: item.subject,
+      message: item.message,
+      // "user Type":
+      //   typeof item.userType === "object"
+      //     ? item.supplier || "-"
+      //     : item.supplier || "-",
+      // Status:
+      //   item.status === "IN_STOCK"
+      //     ? "In Stock"
+      //     : item.status === "OUT_OF_STOCK"
+      //     ? "Out of Stock"
+      //     : item.status || "",
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(transformedData);
@@ -127,7 +128,7 @@ export function AdminSupportManagement() {
               <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
             </div>
           }
-          className="w-[18vw] 2xl:w-[18vw]"
+          className="w-[16vw] 2xl:w-[18vw]"
         />
       </div>
 
@@ -144,12 +145,16 @@ export function AdminSupportManagement() {
         {/* Table Component */}
         <TableComponent
           paginatedProducts={paginatedProducts}
-          VendorInventoryRefetch={VendorInventoryRefetch}
+          supportRefetch={supportRefetch}
           shouldRenderFallback={shouldRenderFallback}
         />
 
         {/* Reusable PaginationControls Component */}
-        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );
