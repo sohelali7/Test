@@ -1,34 +1,35 @@
 "use client";
 
 import { InputField } from "@/components";
-import { JSX, useState } from "react";
+import { ChangeEvent, JSX, useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { IAccountSetupForm } from "../../VendorSignUp";
 
 /**
  * Props for the `AccountSetupFormForm` component.
  */
-// interface AccountSetupFormProps {
-//   /**
-//    * The form data containing the input values for this step.
-//    */
-//   formData: IAccountSetupForm;
+interface AccountSetupFormProps {
+  /**
+   * The form data containing the input values for this step.
+   */
+  formData: IAccountSetupForm;
 
-//   /**
-//    * The error messages for form fields in this step.
-//    */
-//   errors: Partial<IAccountSetupForm>;
+  /**
+   * The error messages for form fields in this step.
+   */
+  errors: Partial<IAccountSetupForm>;
 
-//   /**
-//    * Callback function to handle input changes.
-//    *
-//    * @param {string} field - The name of the field being updated.
-//    * @param {string} value - The new value for the field.
-//    */
-//   handleInputChange: (
-//     field: keyof AccountSetupFormProps["formData"],
-//     value: string
-//   ) => void;
-// }
+  /**
+   * Callback function to handle input changes.
+   *
+   * @param {string} field - The name of the field being updated.
+   * @param {string} value - The new value for the field.
+   */
+  handleInputChange: (
+    field: keyof AccountSetupFormProps["formData"],
+    value: string
+  ) => void;
+}
 
 /**
  * `AccountSetupForm` component renders the third step of the sign-up process,
@@ -37,12 +38,11 @@ import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
  * @param {AccountSetupFormProps} props - Props containing form data, errors, and a handler for input changes.
  * @returns {JSX.Element} The rendered third step of the form.
  */
-export const AccountSetupForm = (): //   {
-//   formData,
-//   errors,
-//   handleInputChange,
-// }: AccountSetupFormProps
-JSX.Element => {
+export const AccountSetupForm = ({
+  formData,
+  errors,
+  handleInputChange,
+}: AccountSetupFormProps): JSX.Element => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -59,33 +59,43 @@ JSX.Element => {
       <InputField
         placeholder="Name"
         customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
-        name="name"
-        // value={formData.name}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("name", e.target.value)
-        // }
-        // error={errors.name}
+        name="fullName"
+        value={formData.fullName}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("fullName", e.target.value)
+        }
+        error={errors.fullName}
       />
       <InputField
         placeholder="User Name"
         customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
         name="username"
-        // value={formData.username}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("username", e.target.value)
-        // }
-        // error={errors.username}
+        value={formData.username}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("username", e.target.value)
+        }
+        error={errors.username}
       />
 
       <InputField
         placeholder="Email"
         name="email"
-        // value={formData.email}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("email", e.target.value)
-        // }
-        // error={errors.email}
+        value={formData.email}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("email", e.target.value)
+        }
+        error={errors.email}
         customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 "
+      />
+      <InputField
+        placeholder="Mobile no."
+        customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
+        name="phoneNumber"
+        value={formData.phoneNumber}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("phoneNumber", e.target.value)
+        }
+        error={errors.phoneNumber}
       />
 
       <InputField
@@ -93,11 +103,11 @@ JSX.Element => {
         placeholder="Address"
         name="address"
         type="address"
-        // value={formData.address}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("address", e.target.value)
-        // }
-        // error={errors.address}
+        value={formData.address}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("address", e.target.value)
+        }
+        error={errors.address}
       />
 
       <div className="relative">
@@ -105,18 +115,20 @@ JSX.Element => {
           placeholder="Password"
           name="password"
           type={showPassword ? "text" : "password"}
-          // value={formData.password}
-          // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-          //   handleInputChange("password", e.target.value)
-          // }
-          // error={errors.password}
+          value={formData.password}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            handleInputChange("password", e.target.value)
+          }
+          minLength={8}
+          maxLength={15}
+          error={errors.password}
           customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
           righticon={
             <div onClick={handleButtonChange} className="cursor-pointer">
               {showPassword ? (
-                <AiOutlineEye className="2xl:text-[1.8vw]" />
+                <AiOutlineEye className="text-[1.5rem] 2xl:text-[1.8vw]" />
               ) : (
-                <AiOutlineEyeInvisible className="2xl:text-[1.8vw]" />
+                <AiOutlineEyeInvisible className=" text-[1.5rem] 2xl:text-[1.8vw]" />
               )}
             </div>
           }
@@ -128,21 +140,22 @@ JSX.Element => {
         name="passwordConfirm"
         type={showConfirmPassword ? "text" : "password"}
         customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
-        // value={formData.passwordConfirm}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("passwordConfirm", e.target.value)
-        // }
-        // error={errors.passwordConfirm}
-
+        value={formData.confirmPassword}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("confirmPassword", e.target.value)
+        }
+        minLength={8}
+        maxLength={15}
+        error={errors.confirmPassword}
         righticon={
           <div
             className="cursor-pointer"
             onClick={handleConfirmPPasswordButtonChange}
           >
             {showConfirmPassword ? (
-              <AiOutlineEye className="2xl:text-[1.8vw]" />
+              <AiOutlineEye className=" text-[1.5rem] 2xl:text-[1.8vw]" />
             ) : (
-              <AiOutlineEyeInvisible className="2xl:text-[1.8vw]" />
+              <AiOutlineEyeInvisible className="text-[1.5rem] 2xl:text-[1.8vw]" />
             )}
           </div>
         }

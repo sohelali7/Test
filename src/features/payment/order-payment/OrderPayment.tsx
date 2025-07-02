@@ -6,8 +6,13 @@ import { PaymentIcon } from "@/features/icons";
 import { useCheckoutCreateBillingMutation, useCartStore } from "@/services";
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
-
-export function OrderPayment() {
+import { useRouter } from "next/navigation";
+interface OrderPaymentProps {
+  orderid: string | null;
+  trackId: string | null;
+}
+export function OrderPayment({ orderid, trackId }: OrderPaymentProps) {
+  const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
   const { clearCart } = useCartStore();
 
@@ -52,6 +57,14 @@ export function OrderPayment() {
     processPendingOrder();
   }, [onCreateBilling]);
 
+  const handleNavigate = (trackId: string | null) => {
+    if (trackId) {
+      router.push(`/customer/order-history/${trackId}`);
+    } else {
+      toast.error("Invalid tracking ID");
+    }
+  };
+
   return (
     <div className="flex justify-center items-center p-4">
       <div className="bg-white p-6 text-center w-full">
@@ -77,7 +90,7 @@ export function OrderPayment() {
               <p className="text-black md:text-nowrap text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">
                 Your order
                 <span className="text-customLightPurple font-medium 2xl:px-3 px-1 ">
-                  #1234
+                  {orderid}
                 </span>
                 has been placed successfully!
               </p>
@@ -94,7 +107,8 @@ export function OrderPayment() {
             variant="teal"
             title="Track Order"
             widthClass="w-[50%] mx-auto flex justify-center mt-3"
-            //   className="2xl:w-10 2xl:h-10 2xl:mb-16 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+            onClick={() => handleNavigate(trackId)}
+            // className="2xl:w-10 2xl:h-10 2xl:mb-16 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
           />
         )}
       </div>

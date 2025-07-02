@@ -497,7 +497,7 @@ export const getNotificationsUrl = () => "/notifications"; //Get
 
 export const markAsReadNotificationUrl = () => "/notifications/read-all"; //mark as read notification
 
-export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//delete notification url
+export const deleteNotificationUrl = (id: string) => `/notifications/${id}`; //delete notification url
 
 export const updateRegistrationStatusUrl = (id: string): string =>
   `/admin/update-user-status/${id}`;
@@ -513,4 +513,16 @@ export const updateOrderDeliveryStatusUrl = (id: string) =>
 export const CancelOrderByIdUrl = (id: string) => `/orders/${id}/cancel`;
 //create stripe payment url
 export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
-// export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;
+
+//add address api endpoint
+export const postCreateOfferUrl = () => "/offers";
+/**
+ * post register api url.
+ * @returns url endpoint
+ */
+export const postUserRegisterUrl = () => "auth/register-user";
+/**
+ * post register api url.
+ * @returns url endpoint
+ */
+export const postVendorRegisterUrl = () => "auth/register-vendor";

@@ -43,10 +43,9 @@ export function Header() {
 
   const handleWishlistClick = () => {
     if (activeSession?.user?.role === "user") {
-      toast.warning("Please log in.");
       router.push("/wishlist");
     } else {
-      removeSession();
+      toast.warning("Please log in.");
       router.push("/sign-in");
     }
   };
@@ -255,11 +254,7 @@ export function Header() {
           className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-lg"
           onClick={handleUserIconClick}
         >
-          {/* {activeSession?.user?.role === "user" ? ( */}
-          {/* <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.8vw] 2xl:h-[1.8vw] text-white 2xl:m-2" /> */}
-          {/* ) : ( */}
           <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
-          {/* )} */}
         </div>
 
         {showOptions && (

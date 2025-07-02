@@ -53,7 +53,6 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
     if (!activeSession?.user) {
       toast.warning("Please log in to add items to your cart.");
       router.push("/sign-in");
-
       return;
     }
 
@@ -200,10 +199,16 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
           <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            AED{productData?.oldPrice?.toFixed(2) ?? "0.00"}
+            AED{" "}
+            {typeof productData?.oldPrice === "number"
+              ? productData.oldPrice.toFixed(2)
+              : "0.00"}
           </span>
           <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
-            AED{product?.price?.toFixed(2) ?? "0.00"}
+            AED{" "}
+            {typeof product?.price === "number"
+              ? product.price.toFixed(2)
+              : "0.00"}
           </span>
           <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {product?.discount ?? "0"}% OFF
@@ -294,8 +299,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
               color={isFavorite ? "bg-red-600" : "#1dc4c4"}
               leftIcon={
                 <HeartIcon
-                  fill={isFavorite ? "#dc2626" : "none"}
-                  // stroke={isFavorite ? "#dc2626" : "#1dc4c4"}
+                  fill={isFavorite ? "#dc2626" : "skyBlue"}
                   customSize="text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
                 />
               }

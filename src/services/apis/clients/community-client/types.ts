@@ -118,6 +118,7 @@ export type TNewArrival = {
   popularTags: string[] | null;
   offer: string | null;
   vendorId: Vendor;
+  isFavorite: boolean;
 };
 
 export interface Vendor {
@@ -389,6 +390,7 @@ export type IProductList = {
   gallery: string[];
   price: number;
   name: string;
+  isFavorite: boolean;
 };
 
 export interface IPackagesResponse {
@@ -502,6 +504,7 @@ export type IProductFilter = {
   quantity: number;
   status: string;
   updated_at: string;
+  isFavorite: boolean;
 };
 
 export interface IProductFilterResponse {
@@ -542,6 +545,7 @@ export type TClothingProduct = {
   offer: string;
   stockQuantity?: number;
   vendorId: string;
+  isFavorite: boolean;
 };
 
 export interface IClothingResponse {
@@ -2891,6 +2895,7 @@ interface IOrderItems {
   vendorId: string;
 }
 export interface ICreateBillingPayload {
+  id?: string;
   customerId: string;
   paymentMethod: "COD" | "STRIPE" | string;
   deliveryMethod: "STANDARD" | "EXPRESS" | string;
@@ -2906,6 +2911,7 @@ export interface ICreateBillingPayload {
     postalCode: string;
     country: string;
   };
+  orderNumber?: string;
   orderNote: string;
   orderItems: IOrderItems[];
 }
@@ -3168,4 +3174,69 @@ export type IUpdateRegistrationStatusPayload = {
 export interface ICancelOrderResponse {
   status: string;
   message: string;
+}
+
+//interface for limited edition payload
+export interface IDiscountDataPayload {
+  name: string;
+  discount: number;
+  startDate?: string;
+  endDate?: string;
+  status?: boolean;
+  time: string;
+}
+
+//interface for limited edition offer  response
+export interface IDiscountDataResponseData {
+  status: string;
+  message: string;
+  data: IDiscountDataPayload;
+}
+
+export interface IRegisterCleanerRequestPayload {
+  fullName: string;
+  email: string;
+  phoneNumber?: string;
+  address: string;
+}
+
+export interface IRegisterVendorRequestPayload {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  username: string;
+  password: string;
+  confirmPassword: string;
+  accountNumber: string;
+  iban: string;
+  bankAddress: string;
+  swiftCode: string;
+  recipientName: string;
+  businessName: string;
+  businessEmail: string;
+  businessAddress: string;
+  registrationId: string;
+  businessLicense: string;
+  city: string;
+  country: string;
+  role: string;
+  agreeTermsAndCondition: boolean;
+}
+
+export type TRegisterRequestPayload =
+  | IRegisterCleanerRequestPayload
+  | IRegisterVendorRequestPayload;
+export interface IRegisterError {
+  success: string;
+  errorData: string;
+}
+export interface IRegisterResponseData {
+  status: string;
+  message: string;
+}
+export interface IRegisterResponse {
+  success: string;
+  message: string;
+  data: IRegisterResponseData;
 }

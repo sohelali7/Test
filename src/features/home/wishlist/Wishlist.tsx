@@ -1,5 +1,5 @@
 "use client";
-import { CommonHero, PaginationControls, Rating } from "@/components";
+import { Button, CommonHero, PaginationControls, Rating } from "@/components";
 // import { ProductsData } from "@/constants";
 import { ShoppingIcon, WishlistSidebar } from "@/features";
 import Image from "next/image";
@@ -7,10 +7,18 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 
-import { useWishListQuery } from "@/services";
+import {
+  ICreateWishListPayload,
+  ICreateWishListResponse,
+  useAddRemoveFavoriteMutation,
+  useWishListQuery,
+} from "@/services";
 import { useRouter } from "next/navigation";
 
-import { Heart, Eye } from "lucide-react";
+import { Eye } from "lucide-react";
+import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
+import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
 
 /**
  * Product component renders the product listing page
@@ -18,7 +26,6 @@ import { Heart, Eye } from "lucide-react";
  */
 export function Wishlist() {
   const route = useRouter();
-  const [liked, setLiked] = useState(false);
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
@@ -26,8 +33,29 @@ export function Wishlist() {
     route.push(`/product/${id}`);
   };
 
+  const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
+    toast.success(data?.message);
+  };
+
+  const handleFavouriteErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { isPending, onCreateWishList } = useAddRemoveFavoriteMutation({
+    onSuccessCallback: handleFavouriteSuccessCallback,
+    onErrorCallback: handleFavouriteErrorCallback,
+  });
+
+  const toggleWishlist = (id: string, isFavorite: boolean) => {
+    const body: ICreateWishListPayload = {
+      productId: id,
+      action: isFavorite ? "remove" : "add",
+    };
+    onCreateWishList(body);
+    wishListRefetch();
+  };
   // Fetch product listing data using custom hook
-  const { isError, isLoading, data } = useWishListQuery();
+  const { isError, isLoading, data, wishListRefetch } = useWishListQuery();
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
@@ -139,10 +167,10 @@ export function Wishlist() {
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 2xl:gap-[1vw]">
               {paginatedProducts?.map((item) => (
                 <div
-                  onClick={() => handleProduct(item.id)}
                   // href={`/product/${product.id}`}
                   key={item.id}
-                  className=" relative border border-gray rounded-lg 2xl:rounded-[0.5vw] shadow-sm p-2 2xl:p-[0.5vw] 2xl:w-full md:w-full flex flex-col justify-center items-center "
+                  className=" relative border border-gray rounded-lg 2xl:rounded-[0.5vw] shadow-sm 
+                  p-2 2xl:p-[0.5vw] 2xl:w-full md:w-full flex flex-col justify-center items-center "
                 >
                   {/* Product Image */}
                   <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
@@ -154,23 +182,29 @@ export function Wishlist() {
                       className="w-full h-auto object-cover rounded-lg 2xl:rounded-[0.5vw]"
                     />
                   </div>
-                  <div className="absolute  top-2 right-2 flex flex-col items-center gap-2">
+                  <div className="absolute top-2 right-2 flex flex-col 
+                  items-center gap-2">
                     <button
-                      onClick={() => setLiked(!liked)}
+                      disabled={isPending}
+                      onClick={() =>
+                        toggleWishlist(item.product.id, item.product.isFavorite)
+                      }
                       className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
                     >
-                      <Heart
+                      {item.product.isFavorite ? (
+                        <AiFillHeart className="text-red-500 text-xl" />
+                      ) : (
+                        <AiOutlineHeart className="text-gray-500 text-xl" />
+                      )}
+                    </button>
+
+                    <Button customeclass="p-1 bg-white rounded-full shadow hover:scale-110 transition">
+                      <Eye
                         size={20}
-                        className={`${
-                          item.product.isFavorite
-                            ? "fill-red-500 text-red-500"
-                            : "text-gray-500"
-                        }`}
+                        className="text-gray-600"
+                        onClick={() => handleProduct(item.id)}
                       />
-                    </button>
-                    <button className="p-1 bg-white rounded-full shadow hover:scale-110 transition">
-                      <Eye size={20} className="text-gray-600" />
-                    </button>
+                    </Button>
                   </div>
 
                   <div className="w-full">
@@ -202,7 +236,11 @@ export function Wishlist() {
               ))}
             </div>
             {/* Reusable PaginationControls Component */}
-            <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+            <PaginationControls
+              page={page}
+              setPage={setPage}
+              totalPages={totalPages}
+            />
           </div>
         </div>
       </div>

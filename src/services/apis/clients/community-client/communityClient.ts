@@ -155,6 +155,11 @@ import {
   IUpdateOrderDeliveryStatusPayload,
   IUpdateOrderDeliveryStatusResponseData,
   ICancelOrderResponse,
+  IDiscountDataPayload,
+  IDiscountDataResponseData,
+  IRegisterCleanerRequestPayload,
+  IRegisterResponse,
+  IRegisterVendorRequestPayload,
 } from "./types";
 
 import {
@@ -282,6 +287,9 @@ import {
   updateOrderDeliveryStatusUrl,
   CancelOrderByIdUrl,
   markAsReadNotificationUrl,
+  postCreateOfferUrl,
+  postUserRegisterUrl,
+  postVendorRegisterUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2344,6 +2352,55 @@ change password for user
     if (!response?.success) {
       throw response?.errorData;
     }
+    return response?.data;
+  };
+
+  /**
+   * add limited edition offer api url
+   */
+  public postCreateLimitedOffer = async (payload: IDiscountDataPayload) => {
+    const response = await this.post<
+      IDiscountDataResponseData,
+      IDiscountDataPayload
+    >(postCreateOfferUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
+  public userRegister = async (payload: IRegisterCleanerRequestPayload) => {
+    const response = await this.post<
+      IRegisterResponse,
+      IRegisterCleanerRequestPayload,
+      IApiError
+    >(postUserRegisterUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+
+    return response?.data;
+  };
+  
+  public vendorRegister = async (payload: IRegisterVendorRequestPayload) => {
+    const response = await this.post<
+      IRegisterResponse,
+      IRegisterVendorRequestPayload,
+      IApiError
+    >(postVendorRegisterUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+
     return response?.data;
   };
 }

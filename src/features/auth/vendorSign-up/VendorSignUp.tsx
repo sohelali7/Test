@@ -1,51 +1,43 @@
 "use client";
 
 import { JSX, useState } from "react";
-// import Image from "next/image";
 import { Button, InputField } from "@/components";
-
-// import { IApiError } from "@/utils";
-// import {
-//   IRegisterResponse,
-//   IRegisterVendorRequestPayload,
-//   useRegisterMutation,
-// } from "@/services";
+import { IApiError } from "@/utils";
+import {
+  IRegisterResponse,
+  IRegisterVendorRequestPayload,
+  useVendorRegisterMutation,
+} from "@/services";
 import Link from "next/link";
 import {
   AccountSetupForm,
   BankAccountDetailsForm,
   BusinessDetailsForm,
 } from "./components";
-// import { toast } from "react-toastify";
+import { toast } from "react-toastify";
 import Image from "next/image";
 import { ImageRegistry } from "@/constants";
-
-export interface IBasicInformationForm {
-  phoneNumber: string;
-  businessType: string;
-  trnNumber: string;
-  agreeTermsAndCondition: boolean;
-}
-
-export interface IBusinessDetailsForm {
-  businessEmail: string;
-  businessName: string;
-  businessAddress: string;
-  country: string;
-  businessLicense: string;
-  city: string;
-  registrationId: string;
-}
+import { useRouter } from "next/navigation";
 
 export interface IAccountSetupForm {
-  name: string;
+  fullName: string;
   address: string;
   username: string;
   email: string;
   password: string;
-  passwordConfirm: string;
+  confirmPassword: string;
+  phoneNumber: string;
 }
 
+export interface IBusinessDetailsForm {
+  businessName: string;
+  businessEmail: string;
+  businessAddress: string;
+  registrationId: string;
+  businessLicense: string;
+  country: string;
+  city: string;
+}
 export interface IBankAccountAccountDetail {
   accountNumber: string;
   iban: string;
@@ -55,167 +47,167 @@ export interface IBankAccountAccountDetail {
   agreeTermsAndCondition: boolean;
 }
 
-// type Errors = Partial<Record<keyof IRegisterVendorRequestPayload, string>>;
+type Errors = Partial<Record<keyof IRegisterVendorRequestPayload, string>>;
 
 export function VendorSignUp(): JSX.Element {
-  //   const router = useRouter();
+  const router = useRouter();
   const [step, setStep] = useState<number>(1);
-  //   const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [isCheckboxEnabled, setIsCheckboxEnabled] = useState<boolean>(false);
-  //   const [formData, setFormData] = useState<IRegisterVendorRequestPayload>({
-  //     name: "",
-  //     address: "",
-  //     username: "",
-  //     email: "",
-  //     phoneNumber: "",
-  //     password: "",
-  //     passwordConfirm: "",
-  //     role: "vendor",
-  //     businessName: "",
-  //     businessEmail: "",
-  //     businessType: "",
-  //     businessAddress: "",
-  //     country: "",
-  //     city: "",
-  //     registrationId: "",
-  //     businessLicense: "",
-  //     tradeLicense: "",
-  //     isVendorApproved: "pending",
-  //     accountNumber: "",
-  //     passport: "",
-  //     vatCertificate: "",
-  //     iban: "",
-  //     bankAddress: "",
-  //     swiftCode: "",
-  //     photo: "",
-  //     recipientName: "",
-  //     trnNumber: "",
-  //     agreeTermsAndCondition: isCheckboxEnabled,
-  //   });
+  const [formData, setFormData] = useState<IRegisterVendorRequestPayload>({
+    fullName: "",
+    email: "",
+    phoneNumber: "",
+    address: "",
+    username: "",
+    password: "",
+    confirmPassword: "",
+    accountNumber: "",
+    iban: "",
+    bankAddress: "",
+    swiftCode: "",
+    recipientName: "",
+    businessName: "",
+    businessEmail: "",
+    businessAddress: "",
+    registrationId: "",
+    businessLicense: "",
+    city: "",
+    country: "",
+    role: "vendor",
+    agreeTermsAndCondition: isCheckboxEnabled,
+  });
 
-  //   const handleInputChange = <T extends keyof IRegisterVendorRequestPayload>(
-  //     field: T,
-  //     value: string | File | null
-  //   ): void => {
-  //     setFormData((prev) => ({ ...prev, [field]: value }));
+  const handleInputChange = <T extends keyof IRegisterVendorRequestPayload>(
+    field: T,
+    value: string | File | null
+  ): void => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
 
-  //     // Clear error if the value is not empty or null
-  //     if (
-  //       (typeof value === "string" && value.trim() !== "") ||
-  //       value instanceof File
-  //     ) {
-  //       setErrors((prev) => ({
-  //         ...prev,
-  //         [field]: undefined,
-  //       }));
-  //     }
-  //   };
+    // Clear error if the value is not empty or null
+    if (
+      (typeof value === "string" && value.trim() !== "") ||
+      value instanceof File
+    ) {
+      setErrors((prev) => ({
+        ...prev,
+        [field]: undefined,
+      }));
+    }
+  };
 
   const handlePriv = () => {
     setStep((prev) => prev - 1);
   };
 
   const handleNext = () => {
-    // if (validateStep()) {
-    setStep((prev) => prev + 1);
-    // }
+    if (validateStep()) {
+      setStep((prev) => prev + 1);
+    }
   };
 
-  //   const handleSuccessCallback = (data: IRegisterResponse) => {
-  //     toast.success(data.message);
-  //     router.push("/sign-in");
-  //   };
+  const handleSuccessCallback = (data: IRegisterResponse) => {
+    toast.success(data.message);
+    router.push(`/sign-in`);
+  };
 
-  //   const handleErrorCallback = (error: IApiError) => {
-  //     toast.success(error.message);
-  //     setStep(1);
-  //   };
+  const handleErrorCallback = (error: IApiError) => {
+    toast.success(error.message);
+    setStep(1);
+  };
 
-  //   const { isPending, onRegisterProfile } = useRegisterMutation({
-  //     onSuccessCallback: handleSuccessCallback,
-  //     onErrorCallback: handleErrorCallback,
-  //   });
+  const { isPending, onRegisterProfile } = useVendorRegisterMutation({
+    onSuccessCallback: handleSuccessCallback,
+    onErrorCallback: handleErrorCallback,
+  });
 
-  // const handleSubmit = (): void => {
-  //   if (validateStep()) {
-  //     const body: IRegisterVendorRequestPayload = {
-  //       ...formData,
-  //       agreeTermsAndCondition: isCheckboxEnabled,
-  //     };
-  //     onRegisterProfile(body);
-  //   }
-  // };
+  const handleSubmit = (): void => {
+    if (validateStep()) {
+      const body: IRegisterVendorRequestPayload = {
+        ...formData,
+        agreeTermsAndCondition: isCheckboxEnabled,
+      };
+      console.log(body);
+      onRegisterProfile(body);
+    }
+  };
 
-  //   const validateStep = (): boolean => {
-  //     const newErrors: Errors = {};
-  //     if (step === 1) {
-  //       if (!formData.email.trim()) newErrors.email = "Email is required.";
-  //       if (!formData.name.trim()) newErrors.name = "Name is required.";
-  //       if (!formData.address.trim()) newErrors.address = "Address is required."; //  fixed this line
-  //       if (!formData.username.trim())
-  //         newErrors.username = "Username is required.";
-  //       if (!formData.password.trim())
-  //         newErrors.password = "Password is required.";
-  //       if (!formData.passwordConfirm.trim()) {
-  //         newErrors.passwordConfirm = "Confirm Password is required."; //  handle empty confirm
-  //       } else if (formData.password !== formData.passwordConfirm) {
-  //         newErrors.passwordConfirm = "Passwords do not match."; //  handle mismatch
-  //       }
-  //     } else if (step === 2) {
-  //       if (!formData.businessName.trim())
-  //         newErrors.businessName = "Business name is required.";
-  //       if (!formData.businessEmail.trim())
-  //         newErrors.businessEmail = "Business Email is required.";
-  //       if (!formData.businessAddress.trim())
-  //         newErrors.businessAddress = "Address is required.";
-  //       if (!formData.registrationId.trim())
-  //         newErrors.registrationId = "Registration ID is required.";
-  //       if (!formData.tradeLicense.trim())
-  //         newErrors.tradeLicense = "Trade License File upload is required.";
-  //       if (!formData.city) newErrors.city = "City upload is required.";
-  //       if (!formData.country) newErrors.country = "Country upload is required.";
-  //     } else if (step === 3) {
-  //       if (!formData.accountNumber.trim())
-  //         newErrors.accountNumber = "Account number is required.";
-  //       if (!formData.iban.trim()) newErrors.iban = "IBAN is required.";
-  //       if (!formData.bankAddress.trim())
-  //         newErrors.bankAddress = "Bank address is required.";
-  //       if (!formData.swiftCode.trim())
-  //         newErrors.swiftCode = "SWIFT code is required.";
-  //       if (!formData.recipientName.trim())
-  //         newErrors.recipientName = "Recipient name is required.";
-  //     }
-  //     setErrors(newErrors);
-  //     return Object.keys(newErrors).length === 0;
-  //   };
+  const validateStep = (): boolean => {
+    const newErrors: Errors = {};
 
-  //   const accountSetupForm: IAccountSetupForm = {
-  //     name: formData.name,
-  //     username: formData.username,
-  //     email: formData.email,
-  //     address: formData.address,
-  //     password: formData.password,
-  //     passwordConfirm: formData.passwordConfirm,
-  //   };
+    if (step === 1) {
+      if (!formData.email.trim()) newErrors.email = "Email is required.";
+      if (!formData.fullName.trim())
+        newErrors.fullName = "Full Name is required.";
+      if (!formData.phoneNumber.trim())
+        newErrors.phoneNumber = "Phone Number is required.";
+      if (!formData.address.trim()) newErrors.address = "Address is required.";
+      if (!formData.username.trim())
+        newErrors.username = "Username is required.";
+      if (!formData.password.trim())
+        newErrors.password = "Password is required.";
+      if (!formData.confirmPassword.trim()) {
+        newErrors.confirmPassword = "Confirm Password is required.";
+      } else if (formData.password !== formData.confirmPassword) {
+        newErrors.confirmPassword = "Passwords do not match.";
+      }
+    } else if (step === 2) {
+      if (!formData.businessName.trim())
+        newErrors.businessName = "Business Name is required.";
+      if (!formData.businessEmail.trim())
+        newErrors.businessEmail = "Business Email is required.";
+      if (!formData.businessAddress.trim())
+        newErrors.businessAddress = "Business Address is required.";
+      if (!formData.registrationId.trim())
+        newErrors.registrationId = "Registration ID is required.";
+      if (!formData.businessLicense.trim())
+        newErrors.businessLicense = "Business License is required.";
+      if (!formData.city.trim()) newErrors.city = "City is required.";
+      if (!formData.country.trim()) newErrors.country = "Country is required.";
+    } else if (step === 3) {
+      if (!formData.accountNumber.trim())
+        newErrors.accountNumber = "Account Number is required.";
+      if (!formData.iban.trim()) newErrors.iban = "IBAN is required.";
+      if (!formData.bankAddress.trim())
+        newErrors.bankAddress = "Bank Address is required.";
+      if (!formData.swiftCode.trim())
+        newErrors.swiftCode = "SWIFT Code is required.";
+      if (!formData.recipientName.trim())
+        newErrors.recipientName = "Recipient Name is required.";
+    }
 
-  //   const businessDetailsForm: IBusinessDetailsForm = {
-  //     businessName: formData.businessName,
-  //     businessEmail: formData.businessEmail,
-  //     businessAddress: formData.businessAddress,
-  //     registrationId: formData.registrationId,
-  //     businessLicense: formData.businessLicense,
-  //     country: formData.country,
-  //     city: formData.city,
-  //   };
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
-  //   const bankAccountDetail: IBankAccountAccountDetail = {
-  //     accountNumber: formData.accountNumber,
-  //     iban: formData.iban,
-  //     bankAddress: formData.bankAddress,
-  //     swiftCode: formData.swiftCode,
-  //     recipientName: formData.recipientName,
-  //     agreeTermsAndCondition: false,
-  //   };
+  const accountSetupForm: IAccountSetupForm = {
+    fullName: formData.fullName,
+    phoneNumber: formData.phoneNumber,
+    username: formData.username,
+    email: formData.email,
+    address: formData.address,
+    password: formData.password,
+    confirmPassword: formData.confirmPassword,
+  };
+
+  const businessDetailsForm: IBusinessDetailsForm = {
+    businessName: formData.businessName,
+    businessEmail: formData.businessEmail,
+    businessAddress: formData.businessAddress,
+    registrationId: formData.registrationId,
+    businessLicense: formData.businessLicense,
+    country: formData.country,
+    city: formData.city,
+  };
+
+  const bankAccountDetail: IBankAccountAccountDetail = {
+    accountNumber: formData.accountNumber,
+    iban: formData.iban,
+    bankAddress: formData.bankAddress,
+    swiftCode: formData.swiftCode,
+    recipientName: formData.recipientName,
+    agreeTermsAndCondition: formData.agreeTermsAndCondition ?? false,
+  };
 
   return (
     <div className="flex h-[97vh] w-full">
@@ -265,26 +257,23 @@ export function VendorSignUp(): JSX.Element {
         </div>
         {step === 1 && (
           <AccountSetupForm
-          // formData={accountSetupForm}
-          // errors={errors}
-          // handleInputChange={handleInputChange}
+            formData={accountSetupForm}
+            errors={errors}
+            handleInputChange={handleInputChange}
           />
         )}
         {step === 2 && (
           <BusinessDetailsForm
-          // formData={businessDetailsForm}
-          // errors={errors}
-          // handleInputChange={handleInputChange}
-          // handleLicenseFileUpload={handleLicenseFileUpload}
-          // handleCertificateFileUpload={handleCertificateFileUpload}
-          // handlePassportFileUpload={handlePassportFileUpload}
+            formData={businessDetailsForm}
+            errors={errors}
+            handleInputChange={handleInputChange}
           />
         )}
         {step === 3 && (
           <BankAccountDetailsForm
-          // formData={bankAccountDetail}
-          // errors={errors}
-          // handleInputChange={handleInputChange}
+            formData={bankAccountDetail}
+            errors={errors}
+            handleInputChange={handleInputChange}
           />
         )}
 
@@ -339,8 +328,8 @@ export function VendorSignUp(): JSX.Element {
                 customeclass="w-full"
                 variant="purple"
                 title="Submit"
-                // onClick={handleSubmit}  // Uncomment when backend is ready
-                disabled={!isCheckboxEnabled}
+                onClick={handleSubmit} // Uncomment when backend is ready
+                disabled={!isCheckboxEnabled || isPending}
               />
             </>
           )}

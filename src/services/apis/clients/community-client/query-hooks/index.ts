@@ -142,4 +142,7 @@ export { useUpdateOrderDeliveryStatusMutation } from "./useUpdateOrderDeliverySt
 export { useUpdateOrderCancelMutation } from "./useUpdateOrderCancelMutation";
 
 export { useMarkAsReadNotificationMutation } from "./useMarkAsReadNotificationMutation";
-export {useHandleWhatsAppMutation} from "./useHandleWhatsAppMutation"
+export { useHandleWhatsAppMutation } from "./useHandleWhatsAppMutation";
+export { useAddLimitedEditionMutation } from "./useAddLimitedEditionMutation";
+export { useUserRegisterMutation } from "./useUserRegisterMutation";
+export { useVendorRegisterMutation } from "./useVendorRegisterMutation";

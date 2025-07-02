@@ -80,7 +80,7 @@ export function SignIn() {
 
     // Direct Navigate for Fast Experience
     if (role === "user") {
-      router.replace("/customer/account");
+      router.replace("/");
     } else if (role === "vendor") {
       router.replace("/vendor/dashboard");
     } else if (role === "admin") {

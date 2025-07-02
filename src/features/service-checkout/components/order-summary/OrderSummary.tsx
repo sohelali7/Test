@@ -2,7 +2,7 @@
 
 import { Button, InputField } from "@/components";
 import { useState } from "react";
-import { RiShoppingBag3Fill } from "react-icons/ri";
+// import { RiShoppingBag3Fill } from "react-icons/ri";
 import Image from "next/image";
 import {
   ICreateBookingPayload,
@@ -128,7 +128,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       onCreateBooking(payload);
     } else if (paymentMethod === "STRIPE") {
       // Save booking payload for after payment
-      sessionStorage.setItem('pendingBooking', JSON.stringify(payload));
+      sessionStorage.setItem("pendingBooking", JSON.stringify(payload));
       const stripePayload: ICreatePaymentPayload = {
         items: matchedPackage.map((item) => ({
           price: Number(item.price),
@@ -219,7 +219,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
                 customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
               />
               <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
-                 {method === "STRIPE" ? "Pay Online" : method}
+                {method === "STRIPE" ? "Pay Online" : method}
               </span>
             </div>
           ))}
@@ -230,17 +230,17 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       <Button
         customeclass=""
         variant="teal"
-        title="Check Out"
+        title="Pay Now"
         widthClass="w-[100%] "
         onClick={() => handleSubmit()}
         disabled={isLoading || isPaymentPending}
-        leftIcon={
-          <RiShoppingBag3Fill
-            size={20}
-            fill="#ffff"
-            className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
-          />
-        }
+        // leftIcon={
+        //   <RiShoppingBag3Fill
+        //     size={20}
+        //     fill="#ffff"
+        //     className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+        //   />
+        // }
       />
     </div>
   );

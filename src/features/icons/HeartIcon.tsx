@@ -16,7 +16,7 @@ export function HeartIcon({
   // width = 20,
   // height = 20,
   stroke = "#fff",
-  fill = "", 
+  fill = "white", // default fill is white
   customSize = "",
 }: THeartIconProps) {
   return (
