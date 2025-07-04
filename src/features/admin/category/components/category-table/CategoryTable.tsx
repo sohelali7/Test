@@ -47,9 +47,15 @@ export function CategoryTable({
   const handleDeleteProduct = (id: string) => {
     onDeleteCategory(id);
   };
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    Id: "id",
+    "Category Name": "name",
+  };
 
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         Id: "min-w-[10rem] 2xl:min-w-[8vw]",
         "Category Name": "min-w-[15rem] 2xl:min-w-[10vw]",
@@ -57,6 +63,7 @@ export function CategoryTable({
         Action: "min-w-[8rem] 2xl:min-w-[5vw]",
       }}
       headers={["Id", "Category Name", "Action"]}
+      sortable={["Id", "Category Name", "Action"]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         // const isEditing = editVendorId === item.id;

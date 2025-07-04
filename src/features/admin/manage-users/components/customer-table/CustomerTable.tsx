@@ -112,8 +112,19 @@ export function CustomerTable({
     route.push(`/admin/add-user/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "ID": "id",
+    "Full Name": "fullName",
+    "Email": "email",
+    "Mobile": "phoneNumber",
+    "Created": "created_at",
+    "Status": "status",
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         Id: "min-w-[25rem] 2xl:min-w-[8vw]",
         "Full Name": "min-w-[25rem] 2xl:min-w-[8vw]",
@@ -124,6 +135,15 @@ export function CustomerTable({
         Action: "min-w-[8rem]",
       }}
       headers={[
+        "ID",
+        "Full Name",
+        "Email",
+        "Mobile",
+        "Created",
+        "Status",
+        "Action",
+      ]}
+      sortable={[
         "ID",
         "Full Name",
         "Email",

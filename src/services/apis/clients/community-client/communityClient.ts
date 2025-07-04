@@ -160,6 +160,7 @@ import {
   IReportBookingCountResponse,
   ISupportResponse,
   IDeleteSupportResponse,
+  ISupportListResponse,
 
 } from "./types";
 
@@ -293,6 +294,7 @@ import {
   adminReportBookingCountUrl,
   adminSupportUrl,
   deleteSupportUrl,
+  fetchSupportListByIdUrl,
   
 } from "./urls";
 import { IApiError } from "@/utils";
@@ -2419,6 +2421,21 @@ change password for user
       throw response?.errorData;
     }
     return response?.data;
+  };
+
+  public fetchSupportDetailsByIdList = async (id: string) => {
+    const response = await this.get<ISupportListResponse>(
+      fetchSupportListByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
   };
 }
 

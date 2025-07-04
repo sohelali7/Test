@@ -526,3 +526,5 @@ export const adminReportBookingCountUrl = (): string =>
 export const adminSupportUrl = (): string => "/support";
 
 export const deleteSupportUrl = (id: string) => `/support/${id}`;
+
+export const fetchSupportListByIdUrl = (id: string) => `/support/${id}`;

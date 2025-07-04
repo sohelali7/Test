@@ -149,3 +149,4 @@ export { useAdminReportBookingCountQuery } from "./useAdminReportBookingCountQue
 export { useAdminDashboardCountQuery } from "./useAdminDashboardCountQuery";
 export { useAdminGetSupportListQuery } from "./useAdminGetSupportListQuery";
 export { useDeleteAdminSupportMutation } from "./useDeleteAdminSupportMutation";
+export { useAdminSupportDetailsByIdQuery } from "./useAdminSupportDetailsByIdQuery";

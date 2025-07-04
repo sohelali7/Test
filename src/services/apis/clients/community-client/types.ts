@@ -3240,3 +3240,20 @@ export interface IDeleteSupportResponse {
   message: string;
 }
 
+export interface ISupportListResponse {
+  status: boolean;
+  message: string;
+  data: TadminGetSupportDetailsResponseData;
+}
+
+export interface TadminGetSupportDetailsResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  fullName: string | null;
+  email: string | null;
+  mobile: string | null;
+  subject: string | null;
+  message: string;
+  status: "Pending" | "Accepted" | "Rejected";
+}

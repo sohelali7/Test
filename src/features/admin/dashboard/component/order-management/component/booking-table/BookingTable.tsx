@@ -55,8 +55,19 @@ export function BookingTable({
     route.push(`/admin/booking/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Order Id":"orderId",
+    Customer:"customerName",
+    Service:"serviceName",
+    "Order Date":"orderDate",
+    Status:"status",
+    Total:"totalAmount",
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       // Column-specific style overrides
       headerStyles={{
         "Order Id": "min-w-[12rem] 2xl:min-w-[8vw]",
@@ -69,6 +80,15 @@ export function BookingTable({
       }}
       // Table column headers
       headers={[
+        "Order Id",
+        "Customer",
+        "Service",
+        "Order Date",
+        "Status",
+        "Total",
+        "Action",
+      ]}
+      sortable={[
         "Order Id",
         "Customer",
         "Service",
@@ -128,7 +148,6 @@ export function BookingTable({
                 >
                   <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>
-                
               </div>
             );
         }
