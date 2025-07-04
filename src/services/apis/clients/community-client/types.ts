@@ -262,11 +262,28 @@ export interface IUltimateFashionResponse {
   data: TNewArrival[];
 }
 
+export interface IOffer {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  discount: number;
+  startDate: string;
+  endDate: string;
+  status: boolean;
+  image: string;
+  time: string;
+  offerCategory: string;
+}
+
 export interface ILimitedEditionResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: IOffer[];
 }
 
 export interface ISupportDeskResponse {
@@ -3178,12 +3195,17 @@ export interface ICancelOrderResponse {
 
 //interface for limited edition payload
 export interface IDiscountDataPayload {
-  name: string;
-  discount: number;
+  name?: string;
+  discount?: number;
   startDate?: string;
   endDate?: string;
   status?: boolean;
-  time: string;
+  time?: string;
+  image?: string;
+  title?: string | null;
+  subtitle?: string | null;
+  description?: string | null;
+  offerCategory?: string | null;
 }
 
 //interface for limited edition offer  response
@@ -3241,14 +3263,12 @@ export interface IRegisterResponse {
   data: IRegisterResponseData;
 }
 export type TNewRegistrationCountResponseData = {
-
-  date: string; 
+  date: string;
   count: number;
 };
 
 //interface for fetch dashboard count
 export interface INewRegistrationCountResponse {
- 
   status: string;
   message: string;
   data: TNewRegistrationCountResponseData[];
@@ -3283,8 +3303,8 @@ export interface IReportBookingCountResponse {
 
 export type TSupportResponseData = {
   id: string;
-  created_at: string; 
-  updated_at: string; 
+  created_at: string;
+  updated_at: string;
   fullName: string;
   email: string;
   mobile: string;
@@ -3295,7 +3315,7 @@ export type TSupportResponseData = {
 
 //interface for fetch dashboard count
 export interface ISupportResponse {
- success: boolean;
+  success: boolean;
   message: string;
   data: TSupportResponseData[];
 }
@@ -3304,4 +3324,3 @@ export interface IDeleteSupportResponse {
   status: string;
   message: string;
 }
-

@@ -125,7 +125,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
       {/* Images Section */}
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
         {/* Main product image */}
-        <div className="h-[20rem] ">
+        <div className=" w-[20rem] h-[20rem] 2xl:w-[20vw] 2xl:h-[20vw] ">
           {selectedImage && (
             <Image
               src={selectedImage}
@@ -199,16 +199,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
           <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            AED{" "}
-            {typeof productData?.oldPrice === "number"
-              ? productData.oldPrice.toFixed(2)
-              : "0.00"}
+            AED {Number(productData?.oldPrice || 0).toFixed(2)}
           </span>
           <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
-            AED{" "}
-            {typeof product?.price === "number"
-              ? product.price.toFixed(2)
-              : "0.00"}
+            AED {Number(product?.price || 0).toFixed(2)}
           </span>
           <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {product?.discount ?? "0"}% OFF

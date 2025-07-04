@@ -1,10 +1,11 @@
+"use client";
+
 import { CommonHero } from "@/components";
 import {
   ProductDetailsHero,
   ProductTabDetails,
   RelatedProduct,
 } from "./product-components";
-// import { console } from "inspector";
 import { useProductDetailsQuery } from "@/services";
 import { useParams } from "next/navigation";
 

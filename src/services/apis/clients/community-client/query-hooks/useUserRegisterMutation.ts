@@ -45,6 +45,6 @@ export const useUserRegisterMutation = ({
   return {
     error,
     isPending,
-    onRegisterProfile: mutate,
+    onUserRegisterProfile: mutate,
   };
 };

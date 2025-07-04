@@ -87,7 +87,7 @@ export const fetchOrderHistoryListUrl = () => `orders/customerOrders`;
  * Fetches the URL to retrieve limited edition products.
  * @returns {string} API endpoint for fetching limited edition products.
  */
-export const fetchLimitedEditionListUrl = () => "/";
+export const fetchLimitedEditionListUrl = () => "/offers";
 
 /**
  * Fetches the URL to retrieve ultimate fashion products.

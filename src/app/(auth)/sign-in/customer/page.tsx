@@ -29,7 +29,7 @@ export default function userSignInPage() {
   return (
     <main>
       <Suspense fallback={<div>Loading...</div>}>
-        <SignIn />
+        <SignIn role="customer" />
       </Suspense>
     </main>
   );

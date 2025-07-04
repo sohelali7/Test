@@ -1,3 +1,5 @@
+"use client";
+
 // import { FailedPayment } from "./failed-payment";
 import { useSearchParams } from "next/navigation";
 import { OrderPayment } from "./order-payment";

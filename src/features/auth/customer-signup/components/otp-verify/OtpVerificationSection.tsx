@@ -2,16 +2,29 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { useState, useRef } from "react";
-// import { Button } from "@/components";
+import { ICommonApiResponse, useVerifyOTPMutation } from "@/services";
+import { toast } from "react-toastify";
+import { IApiError } from "@/utils";
+import { IAccountSetupForm } from "../../CustomerSignUp";
+import { Button } from "@/components";
 
 type TOtpForm = {
   otp: string;
 };
 
-export function OtpVerificationSection() {
+interface AccountSetupFormProps {
+  formData: IAccountSetupForm;
+  otp: string;
+  setIsOtpVerified: (val: boolean) => void;
+}
+
+export function OtpVerificationSection({
+  formData,
+  otp: generatedOtp,
+  setIsOtpVerified,
+}: AccountSetupFormProps) {
   const { control, handleSubmit, setValue } = useForm<TOtpForm>();
   const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
-
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   const handleChange = (index: number, value: string) => {
@@ -28,22 +41,55 @@ export function OtpVerificationSection() {
     setValue("otp", updatedOtp.join(""));
   };
 
-  // Use mutation hook for Verify OTP API
-  // const { onVerifyOtp } = useVerifyOTPMutation({
-  //   onSuccessCallback: handleSuccessCallback,
-  //   onErrorCallback: handleErrorCallback,
-  // });
+  const handleSuccessCallback = (data: ICommonApiResponse) => {
+    toast.success(data?.message || "OTP verified successfully");
+    setIsOtpVerified(true);
+  };
 
-  // const onSubmit = (data: TOtpVerifyValues) => {
-  //   // Call your API when form is submitted
-  //   onVerifyOtp({
-  //     email: activeEmail?.email || "",
-  //     otp: data.otp,
-  //   });
-  // };
+  const handleErrorCallback = (error: IApiError) => {
+    const response = error.response as { data?: { message?: string } };
+    const errMsg =
+      response?.data?.message ||
+      error?.message ||
+      "OTP verification failed. Please try again.";
+    toast.error(errMsg);
+  };
+
+  const { onVerifyOtp } = useVerifyOTPMutation({
+    onSuccessCallback: handleSuccessCallback,
+    onErrorCallback: handleErrorCallback,
+  });
+
   const onSubmit = (data: TOtpForm) => {
-    console.log("Submitted OTP:", data.otp);
-    // API Call or any logic here
+    if (data.otp === generatedOtp) {
+      toast.success("OTP matched successfully.");
+      setIsOtpVerified(true);
+    } else {
+      toast.error("Incorrect OTP. Please try again.");
+      setIsOtpVerified(false);
+    }
+    const body = {
+      email: formData?.email || "",
+      otp: data.otp,
+    };
+    onVerifyOtp(body);
+  };
+
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>,
+    index: number
+  ) => {
+    if (e.key === "Backspace") {
+      const newOtp = [...otp];
+      if (otp[index] !== "") {
+        newOtp[index] = "";
+        setOtp(newOtp);
+      } else if (index > 0) {
+        newOtp[index - 1] = "";
+        setOtp(newOtp);
+        inputRefs.current[index - 1]?.focus();
+      }
+    }
   };
 
   return (
@@ -62,12 +108,12 @@ export function OtpVerificationSection() {
             maxLength={1}
             value={digit}
             onChange={(e) => handleChange(index, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(e, index)}
             className="border border-gray-400 w-10 h-10 2xl:w-[3vw] 2xl:h-[3vw] text-center text-lg rounded focus:outline-primary"
           />
         ))}
       </div>
 
-      {/* Hidden field for react-hook-form integration */}
       <Controller
         name="otp"
         control={control}
@@ -87,12 +133,20 @@ export function OtpVerificationSection() {
           </>
         )}
       />
+
       <div className="text-[1rem] 2xl:text-[1.2vw]">
         <span>Haven&apos;t received the OTP?</span>{" "}
-        <span className="text-customLightPurple underline cursor-pointer"> Click here to resend.</span>
+        <span className="text-customLightPurple underline cursor-pointer">
+          Click here to resend.
+        </span>
       </div>
 
-      {/* <Button customeclass="" type="submit" title="Verify OTP" /> */}
+      <Button
+        title="Verify OTP"
+        type="submit"
+        variant="purple"
+        customeclass="bg-primary text-white py-2 px-4 rounded mt-2 w-fit"
+      />
     </form>
   );
 }

@@ -1,179 +1,138 @@
 "use client";
 
 import { JSX, useState } from "react";
-// import Image from "next/image";
+import Image from "next/image";
 import { Button, InputField } from "@/components";
-
-// import { IApiError } from "@/utils";
-// import {
-//   IRegisterResponse,
-//   IRegisterVendorRequestPayload,
-//   useRegisterMutation,
-// } from "@/services";
+import { IApiError } from "@/utils";
+import {
+  IRegisterResponse,
+  IRegisterVendorRequestPayload,
+  useUserRegisterMutation,
+} from "@/services";
 import Link from "next/link";
 import { AccountSetupForm, OtpVerificationSection } from "./components";
-// import { toast } from "react-toastify";
-import Image from "next/image";
+import { toast } from "react-toastify";
 import { ImageRegistry } from "@/constants";
-
-export interface IBasicInformationForm {
-  phoneNumber: string;
-  businessType: string;
-  trnNumber: string;
-  agreeTermsAndCondition: boolean;
-}
+import { IRegisterCleanerRequestPayload } from "@/services";
+import { useRouter } from "next/navigation";
 
 export interface IAccountSetupForm {
-  name: string;
-  address: string;
-  username: string;
+  fullName: string;
   email: string;
-  password: string;
-  passwordConfirm: string;
+  phoneNumber?: string;
+  address: string;
 }
 
-// type Errors = Partial<Record<keyof IRegisterVendorRequestPayload, string>>;
+type Errors = Partial<Record<keyof IRegisterVendorRequestPayload, string>>;
 
 export function CustomerSignUp(): JSX.Element {
-  //   const router = useRouter();
+  const router = useRouter();
   const [step, setStep] = useState<number>(1);
-  //   const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [isCheckboxEnabled, setIsCheckboxEnabled] = useState<boolean>(false);
-  //   const [formData, setFormData] = useState<IRegisterVendorRequestPayload>({
-  //     name: "",
-  //     address: "",
-  //     username: "",
-  //     email: "",
-  //     phoneNumber: "",
-  //     password: "",
-  //     passwordConfirm: "",
-  //     role: "vendor",
-  //     businessName: "",
-  //     businessEmail: "",
-  //     businessType: "",
-  //     businessAddress: "",
-  //     country: "",
-  //     city: "",
-  //     registrationId: "",
-  //     businessLicense: "",
-  //     tradeLicense: "",
-  //     isVendorApproved: "pending",
-  //     accountNumber: "",
-  //     passport: "",
-  //     vatCertificate: "",
-  //     iban: "",
-  //     bankAddress: "",
-  //     swiftCode: "",
-  //     photo: "",
-  //     recipientName: "",
-  //     trnNumber: "",
-  //     agreeTermsAndCondition: isCheckboxEnabled,
-  //   });
+  const [isOtpVerified, setIsOtpVerified] = useState<boolean>(false);
+  const [generatedOtp, setOtp] = useState<string>("");
 
-  //   const handleInputChange = <T extends keyof IRegisterVendorRequestPayload>(
-  //     field: T,
-  //     value: string | File | null
-  //   ): void => {
-  //     setFormData((prev) => ({ ...prev, [field]: value }));
+  const [formData, setFormData] = useState<IRegisterCleanerRequestPayload>({
+    fullName: "",
+    email: "",
+    phoneNumber: "",
+    address: "",
+  });
 
-  //     // Clear error if the value is not empty or null
-  //     if (
-  //       (typeof value === "string" && value.trim() !== "") ||
-  //       value instanceof File
-  //     ) {
-  //       setErrors((prev) => ({
-  //         ...prev,
-  //         [field]: undefined,
-  //       }));
-  //     }
-  //   };
+  const handleInputChange = <T extends keyof IRegisterCleanerRequestPayload>(
+    field: T,
+    value: string | File | null
+  ): void => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+
+    if (
+      (typeof value === "string" && value.trim() !== "") ||
+      value instanceof File
+    ) {
+      setErrors((prev) => ({
+        ...prev,
+        [field]: undefined,
+      }));
+    }
+  };
 
   const handlePriv = () => {
     setStep((prev) => prev - 1);
   };
 
-  const handleNext = () => {
-    // if (validateStep()) {
-    setStep((prev) => prev + 1);
-    // }
+  const generateOtp = (length: number = 6): string => {
+    let otp = "";
+    for (let i = 0; i < length; i++) {
+      otp += Math.floor(Math.random() * 10);
+    }
+    return otp;
   };
 
-  //   const handleSuccessCallback = (data: IRegisterResponse) => {
-  //     toast.success(data.message);
-  //     router.push("/sign-in");
-  //   };
+  const handleNext = () => {
+    if (validateStep()) {
+      if (step === 1) {
+        const generated = generateOtp();
+        setOtp(generated);
+        alert(`OTP sent to your email: ${generated}`);
+        console.log("Generated OTP:", generated);
+      }
+      setStep((prev) => prev + 1);
+    }
+  };
 
-  //   const handleErrorCallback = (error: IApiError) => {
-  //     toast.success(error.message);
-  //     setStep(1);
-  //   };
+  const handleSuccessCallback = (data: IRegisterResponse) => {
+    toast.success(data.message);
+    router.push("/sign-in");
+  };
 
-  //   const { isPending, onRegisterProfile } = useRegisterMutation({
-  //     onSuccessCallback: handleSuccessCallback,
-  //     onErrorCallback: handleErrorCallback,
-  //   });
+  const handleErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+    setStep(1);
+  };
 
-  // const handleSubmit = (): void => {
-  //   if (validateStep()) {
-  //     const body: IRegisterVendorRequestPayload = {
-  //       ...formData,
-  //       agreeTermsAndCondition: isCheckboxEnabled,
-  //     };
-  //     onRegisterProfile(body);
-  //   }
-  // };
+  const { isPending, onUserRegisterProfile } = useUserRegisterMutation({
+    onSuccessCallback: handleSuccessCallback,
+    onErrorCallback: handleErrorCallback,
+  });
 
-  //   const validateStep = (): boolean => {
-  //     const newErrors: Errors = {};
-  //     if (step === 1) {
-  //       if (!formData.email.trim()) newErrors.email = "Email is required.";
-  //       if (!formData.name.trim()) newErrors.name = "Name is required.";
-  //       if (!formData.address.trim()) newErrors.address = "Address is required."; //  fixed this line
-  //       if (!formData.username.trim())
-  //         newErrors.username = "Username is required.";
-  //       if (!formData.password.trim())
-  //         newErrors.password = "Password is required.";
-  //       if (!formData.passwordConfirm.trim()) {
-  //         newErrors.passwordConfirm = "Confirm Password is required."; //  handle empty confirm
-  //       } else if (formData.password !== formData.passwordConfirm) {
-  //         newErrors.passwordConfirm = "Passwords do not match."; //  handle mismatch
-  //       }
-  //     } else if (step === 2) {
-  //       if (!formData.businessName.trim())
-  //         newErrors.businessName = "Business name is required.";
-  //       if (!formData.businessEmail.trim())
-  //         newErrors.businessEmail = "Business Email is required.";
-  //       if (!formData.businessAddress.trim())
-  //         newErrors.businessAddress = "Address is required.";
-  //       if (!formData.registrationId.trim())
-  //         newErrors.registrationId = "Registration ID is required.";
-  //       if (!formData.tradeLicense.trim())
-  //         newErrors.tradeLicense = "Trade License File upload is required.";
-  //       if (!formData.city) newErrors.city = "City upload is required.";
-  //       if (!formData.country) newErrors.country = "Country upload is required.";
-  //     } else if (step === 3) {
-  //       if (!formData.accountNumber.trim())
-  //         newErrors.accountNumber = "Account number is required.";
-  //       if (!formData.iban.trim()) newErrors.iban = "IBAN is required.";
-  //       if (!formData.bankAddress.trim())
-  //         newErrors.bankAddress = "Bank address is required.";
-  //       if (!formData.swiftCode.trim())
-  //         newErrors.swiftCode = "SWIFT code is required.";
-  //       if (!formData.recipientName.trim())
-  //         newErrors.recipientName = "Recipient name is required.";
-  //     }
-  //     setErrors(newErrors);
-  //     return Object.keys(newErrors).length === 0;
-  //   };
+  const handleSubmit = (): void => {
+    if (validateStep() && isOtpVerified) {
+      const body: IRegisterCleanerRequestPayload = {
+        ...formData,
+      };
+      onUserRegisterProfile(body);
+    } else if (!isOtpVerified) {
+      toast.error("Please verify OTP before submitting.");
+    }
+  };
 
-  //   const accountSetupForm: IAccountSetupForm = {
-  //     name: formData.name,
-  //     username: formData.username,
-  //     email: formData.email,
-  //     address: formData.address,
-  //     password: formData.password,
-  //     passwordConfirm: formData.passwordConfirm,
-  //   };
+  const validateStep = (): boolean => {
+    const newErrors: Errors = {};
+    if (step === 1) {
+      if (!formData.email.trim()) newErrors.email = "Email is required.";
+      if (!formData.fullName.trim())
+        newErrors.fullName = "Full Name is required.";
+      if (!formData.address.trim()) newErrors.address = "Address is required.";
+      if (!formData.phoneNumber || !formData.phoneNumber.trim()) {
+        newErrors.phoneNumber = "Phone Number is required.";
+      } else if (
+        formData.phoneNumber.trim().length < 7 ||
+        formData.phoneNumber.trim().length > 15
+      ) {
+        newErrors.phoneNumber = "Phone Number must be between 7 to 15 digits.";
+      }
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const accountSetupForm: IAccountSetupForm = {
+    fullName: formData.fullName,
+    email: formData.email,
+    phoneNumber: formData.phoneNumber,
+    address: formData.address,
+  };
 
   return (
     <div className="flex h-[97vh] w-full">
@@ -205,6 +164,7 @@ export function CustomerSignUp(): JSX.Element {
           </div>
         </div>
       </div>
+
       {/* Form container */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 p-6 xl:px-[8rem]">
         <div className="flex flex-col items-center justify-center">
@@ -221,25 +181,23 @@ export function CustomerSignUp(): JSX.Element {
             Sign Up
           </h1>
         </div>
+
         {step === 1 && (
           <AccountSetupForm
-          // formData={accountSetupForm}
-          // errors={errors}
-          // handleInputChange={handleInputChange}
-          />
-        )}
-        {step === 2 && (
-          <OtpVerificationSection
-          // formData={businessDetailsForm}
-          // errors={errors}
-          // handleInputChange={handleInputChange}
-          // handleLicenseFileUpload={handleLicenseFileUpload}
-          // handleCertificateFileUpload={handleCertificateFileUpload}
-          // handlePassportFileUpload={handlePassportFileUpload}
+            formData={accountSetupForm}
+            errors={errors}
+            handleInputChange={handleInputChange}
           />
         )}
 
-        {/* Navigation buttons */}
+        {step === 2 && (
+          <OtpVerificationSection
+            formData={accountSetupForm}
+            otp={generatedOtp}
+            setIsOtpVerified={setIsOtpVerified}
+          />
+        )}
+
         {step === 2 ? (
           <div className="flex flex-row 2xl:items-center gap-2 mt-6 2xl:mt-5 ">
             <InputField
@@ -260,6 +218,7 @@ export function CustomerSignUp(): JSX.Element {
             </Link>
           </div>
         ) : null}
+
         <div className="flex mt-2 w-[18rem] lg:w-[25rem] xl:w-full gap-4">
           {step < 2 ? (
             <>
@@ -290,8 +249,8 @@ export function CustomerSignUp(): JSX.Element {
                 customeclass="w-full"
                 variant="purple"
                 title="Submit"
-                // onClick={handleSubmit}  // Uncomment when backend is ready
-                disabled={!isCheckboxEnabled}
+                onClick={handleSubmit}
+                disabled={!isCheckboxEnabled || !isOtpVerified || isPending}
               />
             </>
           )}

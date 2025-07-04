@@ -104,7 +104,7 @@ export function VendorSignUp(): JSX.Element {
     if (validateStep()) {
       setStep((prev) => prev + 1);
     }
-  };
+  }; 
 
   const handleSuccessCallback = (data: IRegisterResponse) => {
     toast.success(data.message);

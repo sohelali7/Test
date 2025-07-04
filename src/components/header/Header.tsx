@@ -46,7 +46,7 @@ export function Header() {
       router.push("/wishlist");
     } else {
       toast.warning("Please log in.");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     }
   };
 
@@ -60,9 +60,9 @@ export function Header() {
     } else if (value === "logout") {
       removeSession();
       toast.success("Logged out successfully");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     } else if (value === "login") {
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     }
     setShowOptions(false);
   };

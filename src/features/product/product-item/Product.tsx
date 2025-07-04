@@ -170,7 +170,7 @@ export function Product() {
             </div>
 
             {/* Product Grid */}
-            {!shouldRenderFallback ? (
+            {shouldRenderFallback ? (
               <p className="text-center py-10">
                 Loading or no data available...
               </p>

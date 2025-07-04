@@ -4,7 +4,7 @@ import { CoinsIcons, OrdersIcon, TotalIcons } from "@/features";
 import { DashboardCountCard } from "@/components";
 import { ReactNode } from "react";
 import { IconRegistry } from "@/constants";
-import { SalesIcons, WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
+import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
 import {
   useDashboardCountQuery,
   useUpdateBookingStatusMutation,
@@ -12,6 +12,7 @@ import {
 } from "@/services";
 import { formatNameDate, formatTime } from "@/services/apis/helpers";
 import { toast } from "react-toastify";
+import { SalesIcons } from "@/features/icons/SalesIcon";
 
 //interface for dashboard count data
 interface IStat {
@@ -57,8 +58,6 @@ export function DashboardCount() {
     // Call the mutation function to update status, if available
     onUpdateBookingStatus({ id, payload });
   };
-
-  
 
   //data for dashboard count
   const stats: IStat[] = [

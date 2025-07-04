@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
@@ -35,6 +35,14 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
   const [selectedImage, setSelectedImage] = useState(
     formData?.gallery?.[0] || ""
   );
+
+  useEffect(() => {
+    if (selectImage && selectImage.length > 0) {
+      setProductImage(selectImage[0]);
+      setSelectedImage(selectImage[0]);
+      setCurrentIndex(0);
+    }
+  }, [selectImage]);
 
   const { onUploadImages } = useUploadImagesToS3Mutation({
     onSuccessCallback: (uploadedUrls) => {
@@ -162,7 +170,9 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
             </div>
           </div>
         ) : (
-          <p className="2xl:text-[1.2vw]" >Drag & drop an image or click to upload</p>
+          <p className="2xl:text-[1.2vw]">
+            Drag & drop an image or click to upload
+          </p>
         )}
 
         {/* Hidden Input for Image Upload */}

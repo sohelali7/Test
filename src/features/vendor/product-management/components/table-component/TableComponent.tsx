@@ -12,10 +12,8 @@ import { formatDate } from "@/services/apis/helpers";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/navigation";
-import { MdAdd } from "react-icons/md";
-import { useState } from "react";
-import { ModalCard } from "@/components";
-import { DropdownModalContent } from "../dropdown-Modal-Content";
+
+
 
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
@@ -31,21 +29,12 @@ export function TableComponent({
   const router = useRouter();
   const { activeSession } = useAuthStore();
 
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [selectedStaff, setSelectedStaff] = useState("");
 
   const handleDeleteProduct = (id: string) => {
     onDeleteProducts(id);
   };
 
-  const handleCancel = () => {
-    setIsEditModalOpen(false);
-    setSelectedStaff("");
-  };
-
-  const handleAssign = () => {
-    setIsEditModalOpen(false);
-  };
+ 
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
     toast.success(data.message);
     ProductManagementListRefetch();
@@ -134,11 +123,7 @@ export function TableComponent({
             case "Action":
               return (
                 <div className="flex justify-center items-center gap-2">
-                  {roleData === "admin" && (
-                    <div onClick={() => setIsEditModalOpen(true)}>
-                      <MdAdd className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                    </div>
-                  )}
+                  
                   <div
                     onClick={() =>
                       handleUpdateForm(item?.id, roleData as UserRole)
@@ -160,20 +145,7 @@ export function TableComponent({
         }}
       />
 
-      {roleData === "admin" && (
-        <ModalCard
-          isOpen={isEditModalOpen}
-          onClose={() => setIsEditModalOpen(false)}
-          title="Edit Product"
-        >
-          <DropdownModalContent
-            selected={selectedStaff}
-            onChange={setSelectedStaff}
-            onCancel={handleCancel}
-            onConfirm={handleAssign}
-          />
-        </ModalCard>
-      )}
+     
     </>
   );
 }
