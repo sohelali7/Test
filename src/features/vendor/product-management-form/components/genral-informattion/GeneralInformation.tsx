@@ -166,7 +166,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type a tag and press Enter"
-            className="mt-2 w-full border border-gray-300 rounded px-3 2xl:py-[0.6vw] py-2 focus:outline-none focus:ring-2 2xl:text-[1.2vw] text-[1rem] focus:ring-blue-500"
+            className="mt-2 w-full border border-gray-300 rounded px-3 2xl:py-[0.6vw] py-2 focus:outline-none focus:ring2 2xl:text-[1.2vw] text-[1rem] focus:ringblue-500"
           />
 
           {errors?.popularTags && (

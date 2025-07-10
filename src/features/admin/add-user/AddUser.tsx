@@ -241,7 +241,7 @@ export function AddUser({
         </h2>
 
         <div className="flex flex-col items-center mb-8 ">
-          <div className="w-[6rem] h-[6rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
+          <div className="w-[8rem] h-[8rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
             {selectedImage.includes("https") ? (
               <Image
                 src={selectedImage}
@@ -259,7 +259,7 @@ export function AddUser({
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={handleImageChange} // 👈 connected to updated logic
+                onChange={handleImageChange}
               />
             </label>
           </div>
@@ -328,7 +328,7 @@ export function AddUser({
               />
 
               <span
-                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
+                className="absolute right-3 top-[52%] 2xl:top-[53%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <AiOutlineEye /> : <AiOutlineEyeInvisible />}
@@ -349,7 +349,7 @@ export function AddUser({
               />
 
               <span
-                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
+                className="absolute right-3 top-[52%] 2xl:top-[53%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
                 {showConfirmPassword ? (
@@ -368,7 +368,7 @@ export function AddUser({
           </label>
           <textarea
             {...register("address", { required: true })}
-            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring2 focus:ringpurple-500"
             placeholder="Enter your address"
           />
         </div>

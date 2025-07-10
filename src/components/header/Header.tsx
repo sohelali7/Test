@@ -12,29 +12,30 @@ import {
 } from "@/features/icons";
 import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
-import { useAllCategoryQuery, useAuthStore, useCartStore } from "@/services";
+import {
+  useAllCategoryQuery,
+  useAllProductSearchListingQuery,
+  useAuthStore,
+  useCartStore,
+} from "@/services";
 import { IoLogOutOutline } from "react-icons/io5";
 import { toast } from "react-toastify";
 
 export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
-
-  const [selectedCategory, setSelectedCategory] = useState("All categories"); // ✅ NEW
+  const [selectedCategory, setSelectedCategory] = useState("All categories");
+  const [searchInput, setSearchInput] = useState("");
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
-  /* Fetching categories */
-  const {
-    data: categoryData,
-  } = useAllCategoryQuery();
 
-
+  const { data: categoryData } = useAllCategoryQuery();
   const { items } = useCartStore();
   const router = useRouter();
   const { activeSession, removeSession } = useAuthStore();
 
   const countries = [
-    { label: "Dubai1 20300", value: "Dubai" },
+    { label: "Dubai", value: "Dubai" },
     { label: "United States", value: "US" },
     { label: "Canada", value: "CA" },
     { label: "France", value: "FR" },
@@ -54,7 +55,7 @@ export function Header() {
       router.push("/sign-in");
     }
   };
-  
+
   const handleUserClick = () => {
     if (activeSession?.user?.role === "user") {
       removeSession();
@@ -62,6 +63,7 @@ export function Header() {
     }
     router.push("/sign-in");
   };
+
   const handleNavigate = () => {
     if (items.length === 0) {
       toast.warning("Your cart is empty!");
@@ -69,14 +71,13 @@ export function Header() {
     }
     router.push("/shopping-cart");
   };
+
   const toggleCategoryDropdown = () =>
     setIsCategoryDropdownOpen((prev) => !prev);
   const toggleCountryDropdown = () =>
     setIsLocationDropdownOpen((prev) => !prev);
 
-  const handleCountrySelect = (
-    country: React.SetStateAction<{ label: string; value: string }>
-  ) => {
+  const handleCountrySelect = (country: { label: string; value: string }) => {
     setSelected(country);
     setIsLocationDropdownOpen(false);
   };
@@ -96,12 +97,32 @@ export function Header() {
         setIsLocationDropdownOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  const { data: allProductFilter, refetchAllProductListingFilter } =
+    useAllProductSearchListingQuery(searchInput)
+  
+
+    const handleSearch = () => {
+      if (!searchInput.trim()) return;
+      refetchAllProductListingFilter();
+    };
+
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
+  useEffect(() => {
+    if (allProductFilter) {
+      console.log("Filtered Products:", allProductFilter);
+    }
+  }, [allProductFilter]);
 
   return (
     <div className="p-4 bg-customPurple relative lg:flex lg:justify-around gap-3 2xl:justify-between">
@@ -226,6 +247,10 @@ export function Header() {
           <div className="relative w-full mt-0">
             <input
               type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              onKeyDown={handleKeyPress}
+              onClick={handleSearch}
               className="block p-2.5 w-full lg:w-[15rem] xl:w-[25rem] 2xl:w-[28vw] text-gray-900 bg-white 
               rounded-e-lg border border-gray-300
                dark:bg-gray-700 dark:border-none
@@ -253,7 +278,7 @@ export function Header() {
             <IoLogOutOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[1.8vw] 2xl:h-[1.8vw] text-white 2xl:m-2 " />
           ) : (
             <div>
-              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
+              <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3 " />
             </div>
           )}
         </div>
@@ -311,25 +336,29 @@ export function Header() {
           {isCategoryDropdownOpen && (
             <div className="absolute top-full left-0 z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
               <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
-                  {categoryData?.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        onClick={() => {
-                          setSelectedCategory(item.name);
-                          setIsCategoryDropdownOpen(false);
-                        }}
-                        className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
-                      >
-                        {item.name}
-                      </button>
-                    </li>
-                  ))}
+                {categoryData?.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      onClick={() => {
+                        setSelectedCategory(item.name);
+                        setIsCategoryDropdownOpen(false);
+                      }}
+                      className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 text-left"
+                    >
+                      {item.name}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
           )}
         </div>
         <div className="relative w-full h-full order-2">
           <input
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            onKeyDown={handleKeyPress}
+            onClick={handleSearch}
             type="search"
             className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white h-full"
             placeholder="Search anything"

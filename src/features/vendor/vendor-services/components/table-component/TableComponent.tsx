@@ -70,8 +70,49 @@ export function TableComponent({
     );
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Service Id": "addServiceId",
+    Services: "subservices",
+    Category: "serviceName",
+    Status: "status",
+  };
+
+  const customSortHandlers: Record<
+    string,
+    (
+      a: (typeof paginatedProducts)[number],
+      b: (typeof paginatedProducts)[number]
+    ) => number
+  > = {
+    Services: (a, b) =>
+      (a.subservices[0]?.name || "").localeCompare(
+        b.subservices[0]?.name || ""
+      ),
+
+    "Sub Services": (a, b) =>
+      (a.subservices?.length || 0) - (b.subservices?.length || 0),
+
+    Duration: (a, b) =>
+      Number(a.subservices[0]?.packages?.[0]?.duration || 0) -
+      Number(b.subservices[0]?.packages?.[0]?.duration || 0),
+
+    Cost: (a, b) =>
+      Number(a.subservices[0]?.packages?.[0]?.price || 0) -
+      Number(b.subservices[0]?.packages?.[0]?.price || 0),
+
+    // 🆕 Packages - by first package name (if applicable)
+    Packages: (a, b) =>
+      (a.subservices[0]?.packages?.[0]?.name || "").localeCompare(
+        b.subservices[0]?.packages?.[0]?.name || ""
+      ),
+  };
+
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      customSortHandlers={customSortHandlers}
+      variant="short"
       headerStyles={{
         "Service Id": "min-w-[10rem] 2xl:min-w-[10vw]",
         Service: "min-w-[18rem] 2xl:min-w-[20vw]",
@@ -85,6 +126,16 @@ export function TableComponent({
       headers={[
         "Service Id",
         "Service",
+        "Sub Services",
+        "Packages",
+        "Duration",
+        "Status",
+        "Cost",
+        "Action",
+      ]}
+      sortable={[
+        "Service Id",
+        "Services",
         "Sub Services",
         "Packages",
         "Duration",

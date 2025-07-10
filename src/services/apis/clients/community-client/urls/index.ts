@@ -518,7 +518,8 @@ export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
 export const adminNewRegistrationCountUrl = (): string =>
   "admin/report/new-registrations";
 
-export const adminTotalRevenueCountUrl = (): string => "admin/report/revenue?months=3";
+export const adminTotalRevenueCountUrl = (months: string): string =>
+  `admin/report/revenue?months=${months}`;
 
 export const adminReportBookingCountUrl = (): string =>
   "admin/report/order-booking?month=2025-06";
@@ -528,3 +529,14 @@ export const adminSupportUrl = (): string => "/support";
 export const deleteSupportUrl = (id: string) => `/support/${id}`;
 
 export const fetchSupportListByIdUrl = (id: string) => `/support/${id}`;
+
+export const getDownloadInvoiceUrl = (invoiceId: string) => `/invoices/${invoiceId}`;
+export const createDownloadInvoiceUrl = (invoiceId: string) =>
+  `invoices/generate/${invoiceId}`;
+
+export const getAllProductListingUrl = (filterData: string) =>
+  `/products/search?query=?${filterData}`;
+
+export const updateRefundStatusUrl = (id: string) => `/admin/${id}`;
+
+export const updateSupportStatusUrl = (id: string) => `/support/${id}`;

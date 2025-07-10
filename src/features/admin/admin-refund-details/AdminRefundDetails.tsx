@@ -1,6 +1,6 @@
 "use client";
 
-import { Table, VendorHeadingTitle } from "@/components";
+import { Dropdown, Table, VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants";
 import {
   CallingIcon,
@@ -9,11 +9,18 @@ import {
   MessageIcon,
   ShopIcon,
 } from "@/features";
-import { TCustomerGetRefundDetailsResponseData } from "@/services";
+import {
+  IInvoice,
+  TCustomerGetRefundDetailsResponseData,
+  useDownloadInvoiceMutation,
+  useUpdateRefundStatusMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
 
 import Image from "next/image";
+import { useState } from "react";
 // import Image from "next/image";
-import { BiChevronDown } from "react-icons/bi";
+// import { BiChevronDown } from "react-icons/bi";
 
 interface CustomerDetailsProps {
   data: TCustomerGetRefundDetailsResponseData;
@@ -22,9 +29,48 @@ interface CustomerDetailsProps {
 export function AdminRefundDetails({ data }: CustomerDetailsProps) {
   // const orderNumber = "ORD123456";
   // const status = "Pending";
+    const statusOptions = ["Pending", "Approved", "Rejected"] as const;
+    type StatusType = (typeof statusOptions)[number];
+  
+    // ✅ Step 2: Enforce correct typing on state
+    const [status, setStatus] = useState<StatusType>(data.status as StatusType);
 
- 
-console.log("object",data)
+  const handleDownloadSuccessCallback = (data: IInvoice) => {
+    if (data?.pdfPath) {
+      window.open(data.pdfPath, "_blank");
+    } else {
+      alert("Download link is not available.");
+    }
+  };
+
+  const handleDownloadErrorCallback = (error: IApiError) => {
+    console.log(error);
+    if (
+      error?.message === "Invoice can only be generated for completed orders"
+    ) {
+      alert("Invoice can only be generated for completed orders.");
+    } else {
+      alert("An error occurred while downloading the invoice.");
+    }
+  };
+
+  const handleDownloadInvoice = () => {
+    onDownloadInvoice(data?.id as string);
+  };
+
+  const { onDownloadInvoice } = useDownloadInvoiceMutation({
+    onSuccessCallback: handleDownloadSuccessCallback,
+    onErrorCallback: handleDownloadErrorCallback,
+  });
+
+   const { onUpdateRefundStatus } = useUpdateRefundStatusMutation({
+     onSuccessCallback: (res) => {
+       console.log("Status updated successfully", res);
+     },
+     onErrorCallback: (err) => {
+       console.error("Failed to update status", err.message);
+     },
+   });
   return (
     <div className="p-8 bg-cardGray rounded-xl m-2 space-y-8">
       {/* Header */}
@@ -38,16 +84,27 @@ console.log("object",data)
         />
 
         <div className="flex flex-col sm:flex-row gap-4 items-end sm:items-center">
-          <div className="flex items-center bg-white px-4 py-2 rounded-lg shadow-sm">
-            <span className="text-sm font-medium ">Status:</span>
-            <span className="text-lightOrange font-medium mx-2">
-              {data?.status}
-            </span>
-            <BiChevronDown className="text-gray-400 text-lg" />
+          <div className="w-[200px]">
+            <Dropdown
+              options={statusOptions as unknown as string[]}
+              selected={status}
+              placeholder="Select status"
+              onSelect={(newStatus) => {
+                const updatedStatus = newStatus as StatusType;
+                setStatus(updatedStatus);
+                onUpdateRefundStatus({
+                  id: data.id,
+                  payload: { status: updatedStatus },
+                });
+              }}
+            />
           </div>
-          <button className="flex items-center bg-white shadow-sm px-4 py-2 rounded-lg gap-2">
-            <IconRegistry.InvoiceIcon customSize="w-4 h-4" />
-            <span className="text-sm font-medium">Download Invoice</span>
+          <button
+            className="flex items-center bg-white shadow-sm px-4 py-2 rounded-lg gap-2"
+            onClick={handleDownloadInvoice}
+          >
+            <IconRegistry.InvoiceIcon customSize="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+            <span className="text-[1rem] 2xl:text-[1vw] font-medium">Download Invoice</span>
           </button>
         </div>
       </div>
@@ -90,9 +147,7 @@ console.log("object",data)
             <div className="h-6 w-6">
               <CallingIcon />
             </div>
-            <span className="2xl:text-[0.8vw]">
-              {data.customerPhoneNumber}
-            </span>
+            <span className="2xl:text-[0.8vw]">{data.customerPhoneNumber}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="h-6 w-6">

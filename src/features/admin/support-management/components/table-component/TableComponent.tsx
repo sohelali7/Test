@@ -110,7 +110,7 @@ export function TableComponent({
         }
         switch (header) {
           case "User ID":
-            return item.id;
+            return item.supportId;
           case "Full Name":
             return item.fullName;
           case "Email":
@@ -121,21 +121,31 @@ export function TableComponent({
             return item.subject;
           case "Message":
             return item.message;
-          // case "User Type":
-          //   // If supplier is an object, extract the name or stringify it
-          //   return typeof item. === "object"
-          //     ? item.supplier || "-"
-          //     : item.supplier;
+          case "User Type":
+            return (
+              <span
+                className={
+                  item?.userType === "Customer"
+                    ? "text-darkGreen"
+                    : item?.userType === "Vendor"
+                    ? "text-freshLightPurple"
+                    : "text-gray-400"
+                }
+              >
+                {item?.userType}
+              </span>
+            );
+
           case "Status":
             return (
               <span
                 className={
-                  item?.status === "Accepted"
-                    ? "text-green-500"
+                  item?.status === "Approved"
+                    ? "text-limeGreen"
                     : item?.status === "Rejected"
-                    ? "text-red-500"
+                    ? "text-darkRed"
                     : item?.status === "Pending"
-                    ? "text-yellow-500"
+                    ? "text-freshLightPurple"
                     : "text-gray-400 "
                 }
               >

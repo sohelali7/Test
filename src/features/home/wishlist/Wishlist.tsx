@@ -99,7 +99,7 @@ export function Wishlist() {
                   <select
                     id="sort"
                     name="sort"
-                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring2 focus:ringpurple-500 focus:outline-none"
                   >
                     <option
                       value="latest"

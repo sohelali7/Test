@@ -1,11 +1,12 @@
 "use client";
 
-import { VendorHeadingTitle } from "@/components";
-
+import { Dropdown, VendorHeadingTitle } from "@/components";
 import { CallingIcon, MessageIcon } from "@/features";
-import { TadminGetSupportDetailsResponseData } from "@/services";
-// import Image from "next/image";
-import { BiChevronDown } from "react-icons/bi";
+import {
+  TadminGetSupportDetailsResponseData,
+  useUpdateSupportStatusMutation,
+} from "@/services";
+import { useState } from "react";
 
 interface adminSupportDetailsProps {
   data: TadminGetSupportDetailsResponseData;
@@ -14,9 +15,25 @@ interface adminSupportDetailsProps {
 export function AdminSupportView({ data }: adminSupportDetailsProps) {
   const orderNumber = "ORD123456";
 
+  // ✅ Step 1: Use literal union type
+  const statusOptions = ["Pending", "Approved", "Rejected"] as const;
+  type StatusType = (typeof statusOptions)[number];
+
+  // ✅ Step 2: Enforce correct typing on state
+  const [status, setStatus] = useState<StatusType>(data.status as StatusType);
+
   const dummyData = {
     order: { orderNumber: "ORD123456" },
   };
+
+  const { onUpdateSupportStatus, } = useUpdateSupportStatusMutation({
+    onSuccessCallback: (res) => {
+      console.log("Status updated successfully", res);
+    },
+    onErrorCallback: (err) => {
+      console.error("Failed to update status", err.message);
+    },
+  });
 
   return (
     <div className="p-8 bg-cardGray rounded-xl m-2 space-y-8">
@@ -31,12 +48,20 @@ export function AdminSupportView({ data }: adminSupportDetailsProps) {
         />
 
         <div className="flex flex-col sm:flex-row gap-4 items-end sm:items-center">
-          <div className="flex items-center bg-white px-4 py-2 rounded-lg shadow-sm">
-            <span className="text-sm font-medium ">Status:</span>
-            <span className="text-lightOrange font-medium mx-2">
-              {data.status}
-            </span>
-            <BiChevronDown className="text-gray-400 text-lg" />
+          <div className="w-[200px]">
+            <Dropdown
+              options={statusOptions as unknown as string[]}
+              selected={status}
+              placeholder="Select status"
+              onSelect={(newStatus) => {
+                const updatedStatus = newStatus as StatusType
+                setStatus(updatedStatus);
+                onUpdateSupportStatus({
+                  id: data.id,
+                  payload: { status: updatedStatus },
+                });
+              }}
+            />
           </div>
         </div>
       </div>

@@ -61,11 +61,14 @@ export function Filters({
             className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
              2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]"
           >
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
+              Filter
+            </option>
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="Pending">
               Pending
             </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="Accepted">
-              Accepted
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="Approved">
+              Approved
             </option>
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="Rejected">
               Rejected

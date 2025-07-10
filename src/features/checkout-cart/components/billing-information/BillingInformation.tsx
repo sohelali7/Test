@@ -237,7 +237,7 @@ export function BillingInformation({ setInfo }: Props) {
           <label className="py-2">Order Note(optional)</label>
           <textarea
             placeholder="Notes about your order, e.g. special notes for delivery"
-            className="w-full px-4 py-2 border rounded-md h-24 border-gray-500 focus:border-green-500 focus:ring-green-500 text-[1rem] 2xl:text-[1.1vw]"
+            className="w-full px-4 py-2 border rounded-md h-24 border-gray-500 focus:border-green-500 focus:ring green-500 text-[1rem] 2xl:text-[1.1vw]"
             {...register("orderNote")}
           />
         </div>

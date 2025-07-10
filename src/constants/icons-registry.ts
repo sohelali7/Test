@@ -18,7 +18,8 @@ import {
   ServicesIcon,
   SidebarSettingIcon,
   SidebarSupportIcon,
-  
+  CategoryIcon,
+  SubCategoryIcon,
 } from "@/features";
 
 export const IconRegistry = {
@@ -40,5 +41,7 @@ export const IconRegistry = {
   InvoiceIcon,
   RefundIcon,
   ReportIcon,
-  ManageUserIcon
+  ManageUserIcon,
+  CategoryIcon,
+  SubCategoryIcon,
 };

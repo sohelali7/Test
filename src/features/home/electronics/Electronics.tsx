@@ -55,7 +55,7 @@ export function Electronics() {
               underline-offset-4
              text-[1rem] 2xl:text-[1.2vw]"
             >
-              Collection →
+              Shop Now →
             </a>
           </div>
         </div>

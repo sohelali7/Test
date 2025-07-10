@@ -96,8 +96,8 @@ export function AdminSupportManagement() {
 
     const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "InventoryManagement");
-    XLSX.writeFile(workbook, "InventoryManagement.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "SupportManagement");
+    XLSX.writeFile(workbook, "SupportManagement.xlsx");
   };
 
   //navigate page
@@ -123,7 +123,7 @@ export function AdminSupportManagement() {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
       {/* heading title and buttons */}
-      <div className="flex flex-row justify-between items-center mb-6 gap-4">
+      <div className="flex flex-col md:flex-row justify-between  items-center mb-6 gap-4">
         <VendorHeadingTitle
           title="Support Management"
           breadcrumbs={[
@@ -140,18 +140,20 @@ export function AdminSupportManagement() {
               : "No vendors available"}
           </div>
         ) : (
-          <Dropdown
-            options={vendorListData?.map((vendor) => vendor.name) || []}
-            placeholder="Select Vendor"
-            selected={selectedVendor}
-            onSelect={(value) => setSelectedVendor(value)}
-            leftIcon={
-              <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
-                <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
-              </div>
-            }
-            className="w-[20%] 2xl:w-[18vw]"
-          />
+          <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
+            <Dropdown
+              options={vendorListData?.map((vendor) => vendor.name) || []}
+              placeholder="Select Vendor"
+              selected={selectedVendor}
+              onSelect={(value) => setSelectedVendor(value)}
+              leftIcon={
+                <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+                  <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
+                </div>
+              }
+              className="w-[20%] 2xl:w-[18vw]"
+            />
+          </div>
         )}
       </div>
 

@@ -1,7 +1,10 @@
 "use client";
 
 import { Dropdown } from "@/components";
-import { useAdminOrderReportBookingCountQuery, useAdminTotalRevenueCountQuery } from "@/services";
+import {
+  useAdminOrderReportBookingCountQuery,
+  useAdminTotalRevenueCountQuery,
+} from "@/services";
 import {
   Chart as ChartJS,
   LineElement,
@@ -28,16 +31,19 @@ ChartJS.register(
   ArcElement
 );
 
-// Component definition
 export function ReportChart(): JSX.Element {
+  const [selectedDurationLabel, setSelectedDurationLabel] =
+    useState("1 months");
+  const [numeric, setNumeric] = useState(1);
+
+  const [selectedPieData, setSelectedPieData] = useState("");
+
   const { data } = useAdminOrderReportBookingCountQuery();
+  const { data: RevenueData, totalRevenueCountRefetch } =
+    useAdminTotalRevenueCountQuery(String(numeric));
 
-  const { data: RevenueData } = useAdminTotalRevenueCountQuery();
-  console.log("object", RevenueData);
-
-  // Line chart dataset configuration
   const lineData = {
-    labels: RevenueData?.map((item) => item.month), // ["May", "Jun", "Jul"]
+    labels: RevenueData?.map((item) => item.month),
     datasets: [
       {
         label: "Buyer",
@@ -49,10 +55,10 @@ export function ReportChart(): JSX.Element {
         pointStyle: "circle",
       },
       {
-        label: "Seller (Red)",
+        label: "Seller",
         data: RevenueData?.map((item) => item.seller),
         borderColor: "#08D110",
-        backgroundColor: " #08D110",
+        backgroundColor: "#08D110",
         tension: 0.5,
         pointRadius: 6,
         pointStyle: "circle",
@@ -65,35 +71,48 @@ export function ReportChart(): JSX.Element {
     datasets: [
       {
         label: "Orders vs Bookings",
-        data: data ? [data.orders, data.bookings] : [0, 0], // Values for order and booking
-        backgroundColor: ["#3E00C2", "#08D110"], // Pie slice colors
+        data: data ? [data.orders, data.bookings] : [0, 0],
+        backgroundColor: ["#3E00C2", "#08D110"],
         borderWidth: 1,
       },
     ],
   };
 
-  const [selectedLineData, setSelectedLineData] = useState("");
-  const [selectedPieData, setSelectedPieData] = useState("");
-
-  const handleDurationSelect = (value: string) => {
-    setSelectedLineData(value);
-    // Do something on selection, e.g., update API or state
+  // ✅ Duration dropdown logic
+  const durationOptions = ["1 month", "3 months", "6 months", "Year"];
+  const durationValueMap: Record<string, number> = {
+    "1 month": 1,
+    "3 months": 3,
+    "6 months": 6,
+    Year: 12,
   };
+
+  const handleDurationSelect = (selected: string) => {
+    setSelectedDurationLabel(selected);
+    const numeric = durationValueMap[selected];
+    // console.log("Numeric Duration Value:", numeric);
+    setNumeric(numeric);
+
+    setTimeout(() => {
+      totalRevenueCountRefetch();
+    }, 200);
+  };
+
   const handlePieSelect = (value: string) => {
     setSelectedPieData(value);
-    // Do something on selection, e.g., update API or state
+    console.log("Selected Pie Option:", value);
   };
 
-  const total =
-    RevenueData?.length === 2
-      ? RevenueData.map((item) => Number(item.totalRevenue) || 0)
-      : [0, 0];
-
+  const total = RevenueData
+    ? RevenueData.map((item) => Number(item.totalRevenue) || 0).reduce(
+        (acc, val) => acc + val,
+        0
+      )
+    : 0;
 
   return (
     <div className="flex flex-col xl:flex-row gap-4 ">
       {/* Line Chart Container */}
-
       <div className="h-[22rem] 2xl:w-[50vw] 2xl:h-[25vw] p-4 bg-white shadow-lg rounded-lg">
         <div className="flex justify-between items-center mb-2">
           <div>
@@ -106,17 +125,16 @@ export function ReportChart(): JSX.Element {
           </div>
           <div className="w-[8rem] 2xl:w-[8vw]">
             <Dropdown
-              options={["6 months", "12 months", "Yearly"]}
-              placeholder="This month"
+              options={durationOptions}
+              placeholder={selectedDurationLabel}
               onSelect={handleDurationSelect}
-              selected={selectedLineData}
-              className="w-[200px]" 
+              selected={selectedDurationLabel}
+              className="w-[200px]"
             />
           </div>
         </div>
 
         <div className="w-full md:w-[40rem] xl:w-[42rem] lg:h-[15rem] 2xl:w-[48vw] 2xl:h-[15vw] 2xl:text-[2vw]">
-          {/* Render the Line Chart */}
           <Line
             data={lineData}
             options={{
@@ -149,13 +167,12 @@ export function ReportChart(): JSX.Element {
               placeholder="This month"
               onSelect={handlePieSelect}
               selected={selectedPieData}
-              className="w-[200px]" // Adjust width as needed
+              className="w-[200px]"
             />
           </div>
         </div>
 
         <div className="flex justify-center items-center h-[15rem] 2xl:h-[20vw] gap-5">
-          {/* Pie Chart */}
           <div className="w-[15rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw]">
             <Pie
               data={pieData}

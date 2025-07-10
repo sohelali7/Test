@@ -216,11 +216,11 @@ export const RefundReturn = () => {
                   <span
                     className={
                       item.status === "Approved"
-                        ? "text-blue-500"
+                        ? "text-cardGreen"
                         : item.status === "Rejected"
-                        ? "text-red-500"
+                        ? "text-darkOrange"
                         : item.status === "Refunded"
-                        ? "text-green-600"
+                        ? "text-lightOrange"
                         : item.status === "Pending"
                         ? "text-yellow-500"
                         : ""
