@@ -1,14 +1,10 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { JSX, useState, startTransition } from "react";
 import Image from "next/image";
 import { Button, InputField } from "@/components";
 import { IApiError } from "@/utils";
-import {
-  IRegisterResponse,
-  IRegisterVendorRequestPayload,
-  useUserRegisterMutation,
-} from "@/services";
+import { IRegisterResponse, useUserRegisterMutation } from "@/services";
 import Link from "next/link";
 import { AccountSetupForm, OtpVerificationSection } from "./components";
 import { toast } from "react-toastify";
@@ -21,9 +17,11 @@ export interface IAccountSetupForm {
   email: string;
   phoneNumber?: string;
   address: string;
+  password: string;
+  confirmPassword: string;
 }
 
-type Errors = Partial<Record<keyof IRegisterVendorRequestPayload, string>>;
+type Errors = Partial<Record<keyof IRegisterCleanerRequestPayload, string>>;
 
 export function CustomerSignUp(): JSX.Element {
   const router = useRouter();
@@ -31,13 +29,13 @@ export function CustomerSignUp(): JSX.Element {
   const [errors, setErrors] = useState<Errors>({});
   const [isCheckboxEnabled, setIsCheckboxEnabled] = useState<boolean>(false);
   const [isOtpVerified, setIsOtpVerified] = useState<boolean>(false);
-  const [generatedOtp, setOtp] = useState<string>("");
-
   const [formData, setFormData] = useState<IRegisterCleanerRequestPayload>({
     fullName: "",
     email: "",
     phoneNumber: "",
     address: "",
+    password: "",
+    confirmPassword: "",
   });
 
   const handleInputChange = <T extends keyof IRegisterCleanerRequestPayload>(
@@ -45,7 +43,6 @@ export function CustomerSignUp(): JSX.Element {
     value: string | File | null
   ): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-
     if (
       (typeof value === "string" && value.trim() !== "") ||
       value instanceof File
@@ -61,51 +58,38 @@ export function CustomerSignUp(): JSX.Element {
     setStep((prev) => prev - 1);
   };
 
-  const generateOtp = (length: number = 6): string => {
-    let otp = "";
-    for (let i = 0; i < length; i++) {
-      otp += Math.floor(Math.random() * 10);
-    }
-    return otp;
-  };
-
   const handleNext = () => {
     if (validateStep()) {
-      if (step === 1) {
-        const generated = generateOtp();
-        setOtp(generated);
-        alert(`OTP sent to your email: ${generated}`);
-        console.log("Generated OTP:", generated);
-      }
-      setStep((prev) => prev + 1);
+      onUserRegisterProfile({ ...formData }); // ✅ Only once during step 1
     }
   };
 
-  const handleSuccessCallback = (data: IRegisterResponse) => {
-    toast.success(data.message);
-    router.push("/sign-in");
+  const handleSubmit = (): void => {
+    if (validateStep() && isOtpVerified && isCheckboxEnabled) {
+      toast.success("Registration complete. Redirecting to login...");
+      setTimeout(() => {
+        startTransition(() => {
+          router.push("/sign-in/customer");
+        });
+      }, 300);
+    }
   };
 
-  const handleErrorCallback = (error: IApiError) => {
+  const handleRegisterSuccessCallback = (data: IRegisterResponse) => {
+    toast.success(data.message);
+    setStep(2); // Only move forward after registration success
+  };
+
+  const handleRegisterErrorCallback = (error: IApiError) => {
     toast.error(error.message);
     setStep(1);
   };
 
-  const { isPending, onUserRegisterProfile } = useUserRegisterMutation({
-    onSuccessCallback: handleSuccessCallback,
-    onErrorCallback: handleErrorCallback,
-  });
-
-  const handleSubmit = (): void => {
-    if (validateStep() && isOtpVerified) {
-      const body: IRegisterCleanerRequestPayload = {
-        ...formData,
-      };
-      onUserRegisterProfile(body);
-    } else if (!isOtpVerified) {
-      toast.error("Please verify OTP before submitting.");
-    }
-  };
+  const { isPending: isLoading, onUserRegisterProfile } =
+    useUserRegisterMutation({
+      onSuccessCallback: handleRegisterSuccessCallback,
+      onErrorCallback: handleRegisterErrorCallback,
+    });
 
   const validateStep = (): boolean => {
     const newErrors: Errors = {};
@@ -114,15 +98,22 @@ export function CustomerSignUp(): JSX.Element {
       if (!formData.fullName.trim())
         newErrors.fullName = "Full Name is required.";
       if (!formData.address.trim()) newErrors.address = "Address is required.";
-      if (!formData.phoneNumber || !formData.phoneNumber.trim()) {
+      if (!formData.phoneNumber?.trim())
         newErrors.phoneNumber = "Phone Number is required.";
-      } else if (
-        formData.phoneNumber.trim().length < 7 ||
-        formData.phoneNumber.trim().length > 15
+      if (!formData.password?.trim())
+        newErrors.password = "Password is required.";
+      if (!formData.confirmPassword?.trim())
+        newErrors.confirmPassword = "Confirm Password is required.";
+
+      if (
+        formData.password &&
+        formData.confirmPassword &&
+        formData.password !== formData.confirmPassword
       ) {
-        newErrors.phoneNumber = "Phone Number must be between 7 to 15 digits.";
+        newErrors.confirmPassword = "Passwords do not match.";
       }
     }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -130,13 +121,15 @@ export function CustomerSignUp(): JSX.Element {
   const accountSetupForm: IAccountSetupForm = {
     fullName: formData.fullName,
     email: formData.email,
-    phoneNumber: formData.phoneNumber,
+    phoneNumber: formData.phoneNumber ?? "",
     address: formData.address,
+    password: formData.password ?? "",
+    confirmPassword: formData.confirmPassword ?? "",
   };
 
   return (
     <div className="flex h-[97vh] w-full">
-      {/* Header */}
+      {/* Left Graphic Section */}
       <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
         <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
@@ -165,10 +158,10 @@ export function CustomerSignUp(): JSX.Element {
         </div>
       </div>
 
-      {/* Form container */}
+      {/* Form Section */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 p-6 xl:px-[8rem]">
         <div className="flex flex-col items-center justify-center">
-          <div className="w-[15rem] 2xl:w-[20vw]">
+          <div className="w-[12rem] 2xl:w-[20vw]">
             <Image
               src={ImageRegistry.AsraeLogo}
               alt="Asraq Logo"
@@ -177,7 +170,7 @@ export function CustomerSignUp(): JSX.Element {
               className="w-full h-full"
             />
           </div>
-          <h1 className="text-[1.5rem] py-4 2xl:text-[2vw] font-semibold text-black ">
+          <h1 className="text-[1.5rem] py-2 2xl:text-[2vw] font-semibold text-black">
             Sign Up
           </h1>
         </div>
@@ -193,52 +186,31 @@ export function CustomerSignUp(): JSX.Element {
         {step === 2 && (
           <OtpVerificationSection
             formData={accountSetupForm}
-            otp={generatedOtp}
             setIsOtpVerified={setIsOtpVerified}
           />
         )}
 
+        {/* Action Buttons */}
         {step === 2 ? (
-          <div className="flex flex-row 2xl:items-center gap-2 mt-6 2xl:mt-5 ">
-            <InputField
-              type="checkbox"
-              name="agreeTermsAndCondition"
-              customClassName="2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-              onChange={(e) => {
-                setIsCheckboxEnabled(e.target.checked);
-              }}
-            />
-            <Link
-              href="/terms-condition"
-              target="_blank"
-              className="text-[1rem] 2xl:text-[1.2vw] "
-            >
-              By signing, I agree to the privacy policy and terms and
-              conditions.
-            </Link>
-          </div>
-        ) : null}
-
-        <div className="flex mt-2 w-[18rem] lg:w-[25rem] xl:w-full gap-4">
-          {step < 2 ? (
-            <>
-              {step > 1 && (
-                <Button
-                  customeclass="w-full "
-                  variant="purpleOutline"
-                  title="Back"
-                  onClick={handlePriv}
-                />
-              )}
-              <Button
-                customeclass="w-full rounded-xl "
-                variant="purple"
-                title="Next"
-                onClick={handleNext}
+          <div className="flex flex-col gap-2 w-full mt-6">
+            <div className="flex items-center gap-2">
+              <InputField
+                type="checkbox"
+                name="agreeTermsAndCondition"
+                customClassName="2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                onChange={(e) => setIsCheckboxEnabled(e.target.checked)}
               />
-            </>
-          ) : (
-            <>
+              <Link
+                href="/terms-condition"
+                target="_blank"
+                className="text-[1rem] 2xl:text-[1.2vw]"
+              >
+                By signing, I agree to the privacy policy and terms and
+                conditions.
+              </Link>
+            </div>
+
+            <div className="flex gap-4">
               <Button
                 customeclass="w-full"
                 variant="purpleOutline"
@@ -250,11 +222,21 @@ export function CustomerSignUp(): JSX.Element {
                 variant="purple"
                 title="Submit"
                 onClick={handleSubmit}
-                disabled={!isCheckboxEnabled || !isOtpVerified || isPending}
+                disabled={!isCheckboxEnabled || !isOtpVerified || isLoading}
               />
-            </>
-          )}
-        </div>
+            </div>
+          </div>
+        ) : (
+          <div className="flex gap-4 mt-4 w-full">
+            <Button
+              customeclass="w-full rounded-xl"
+              variant="purple"
+              disabled={isLoading}
+              title="Next"
+              onClick={handleNext}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

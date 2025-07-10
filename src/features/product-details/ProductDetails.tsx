@@ -41,7 +41,6 @@ export function ProductDetails() {
 
   const shouldRenderFallback = isLoading || isError || hasNoData;
   console.log(shouldRenderFallback);
-  console.log("ccccccccc--->", data);
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />

@@ -81,7 +81,7 @@ export function Wishlist() {
     { label: "Categories", href: "#" },
     { label: "Vegetables" },
   ];
-  if (shouldRenderFallback) {
+  if (!shouldRenderFallback) {
     return (
       <p className="text-center text-[1rem] 2xl:text-[1vw] py-10 2xl:py-[2.5vw]">
         Loading or no data available...

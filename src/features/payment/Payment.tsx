@@ -3,7 +3,7 @@
 // import { FailedPayment } from "./failed-payment";
 import { useSearchParams } from "next/navigation";
 import { OrderPayment } from "./order-payment";
-
+   
 export function Payment() {
   const orderid = useSearchParams().get("orderid");
   const trackId = useSearchParams().get("trackId");

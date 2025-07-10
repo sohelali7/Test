@@ -42,9 +42,7 @@ export function SignIn({ role }: ISignUpProps) {
   const [refresh, setRefresh] = useState<boolean>(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [selectRole, setSelectRole] = useState<"customer" | "vendor">(
-    "customer"
-  );
+  // const [selectRole, setSelectRole] = useState<string>(role);
 
   const handleInputChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -107,7 +105,7 @@ export function SignIn({ role }: ISignUpProps) {
     toast.error(errMsg);
   };
 
-  const { submitLogin } = useLoginMutation({
+  const { submitLogin, isPending: isLoading } = useLoginMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
@@ -115,12 +113,15 @@ export function SignIn({ role }: ISignUpProps) {
   //   router.push("./sign-up/vendor");
   // };
 
+  const nextRole = role === "customer" ? "vendor" : "customer";
+
   const handleSwitchRole = () => {
-    setSelectRole((prev) => {
-      const nextRole = prev === "customer" ? "vendor" : "customer";
-      router.push(`/sign-in/${nextRole}`);
-      return nextRole;
-    });
+    router.push(`/sign-in/${nextRole}`);
+  };
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Enter") {
+      handleSubmit();
+    }
   };
 
   return (
@@ -157,11 +158,7 @@ export function SignIn({ role }: ISignUpProps) {
         <div className="flex justify-end right-4 top-[2rem] absolute ">
           <Button
             customeclass=""
-            title={
-              role === "customer"
-                ? `Login as ${selectRole}`
-                : `Login as ${selectRole}`
-            }
+            title={`Login as ${nextRole}`}
             variant="purpleOutline"
             onClick={handleSwitchRole}
             widthClass="w-[10rem] 2xl:w-[13vw]"
@@ -220,6 +217,7 @@ export function SignIn({ role }: ISignUpProps) {
                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
                       handleInputChange("password", e.target.value)
                     }
+                    onKeyDown={handleKeyDown}
                     error={errors.password}
                     customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw]
                    border-2 border-gray-300 pr-12 rounded-xl 2xl:text-[1.3vw] "
@@ -275,6 +273,7 @@ export function SignIn({ role }: ISignUpProps) {
                 <Button
                   customeclass=""
                   title="Login"
+                  disabled={isLoading}
                   onClick={handleSubmit}
                   variant="purple"
                   widthClass="w-full"

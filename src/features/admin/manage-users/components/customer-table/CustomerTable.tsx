@@ -26,47 +26,6 @@ export function CustomerTable({
 }: TableProps) {
   const route = useRouter();
 
-  // const [editCustomerId, setEditCustomerId] = useState<string | null>(null);
-  // const [editFullName, setEditFullName] = useState<string>("");
-
-  // const [editEmail, setEditEmail] = useState<string>("");
-  // const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
-
-  // const [editPhoto, setEditPhoto] = useState<string>("");
-  // const [editStatus, setEditStatus] = useState<string>("");
-
-  // const resetEditFields = () => {
-  //   setEditFullName("");
-
-  //   setEditEmail("");
-  //   setEditPhoneNumber("");
-
-  //   setEditPhoto("");
-  //   setEditStatus("");
-  // };
-
-  // const handleEditCustomer = (item: TAdminVendorListResponseData) => {
-  //   setEditCustomerId(item.id);
-  //   setEditFullName(item.name || "");
-
-  //   setEditEmail(item.email || "");
-  //   setEditPhoneNumber(item.phoneNumber || "");
-
-  //   setEditPhoto(item.photo || "");
-  //   setEditStatus(item.status || "");
-  // };
-
-  // const handleUpdateSuccessCallback = () => {
-  //   toast.success("Vendor updated successfully");
-  //   resetEditFields();
-  //   setEditCustomerId(null);
-  //   AdminCustomerListRefetch();
-  // };
-
-  // const handleUpdateErrorCallback = (error: IApiError) => {
-  //   toast.error(error.message);
-  // };
-
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
     AdminCustomerListRefetch();
@@ -82,31 +41,9 @@ export function CustomerTable({
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  // const { isPending: isUpdating, onUpdateVendorCustomerList } =
-  //   useUpdateVendorCustomerListMutation({
-  //     onSuccessCallback: handleUpdateSuccessCallback,
-  //     onErrorCallback: handleUpdateErrorCallback,
-  //   });
-
   const handleDeleteProduct = (id: string) => {
     onDeleteVendorList(id);
   };
-
-  // const handleUpdateVendor = () => {
-  //   if (!editCustomerId) return;
-
-  //   const payload = {
-  //     listId: editCustomerId,
-  //     payload: {
-  //       fullName: editFullName,
-  //       email: editEmail,
-  //       phoneNumber: editPhoneNumber,
-  //       photo: editPhoto,
-  //       status: editStatus,
-  //     },
-  //   };
-  //   onUpdateVendorCustomerList(payload);
-  // };
 
   const handleUpdateForm = (id: string) => {
     route.push(`/admin/add-user/${id}`);

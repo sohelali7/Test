@@ -193,7 +193,7 @@ export const CustomerDetails = ({
                 | "PENDING"
                 | "PROCESSING"
                 | "ON_THE_WAY"
-                | "COMPLETED"
+                | "COMPLETED" 
             }
             onCancel={handleCancel}
             onSuccess={VendorMyBookingByIdRefetch}

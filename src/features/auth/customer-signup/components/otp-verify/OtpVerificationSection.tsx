@@ -14,18 +14,17 @@ type TOtpForm = {
 
 interface AccountSetupFormProps {
   formData: IAccountSetupForm;
-  otp: string;
   setIsOtpVerified: (val: boolean) => void;
 }
 
 export function OtpVerificationSection({
   formData,
-  otp: generatedOtp,
   setIsOtpVerified,
 }: AccountSetupFormProps) {
   const { control, handleSubmit, setValue } = useForm<TOtpForm>();
   const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+  const [otpDisable, setOtpDisable] = useState(false);
 
   const handleChange = (index: number, value: string) => {
     if (!/^[0-9]?$/.test(value)) return;
@@ -44,6 +43,7 @@ export function OtpVerificationSection({
   const handleSuccessCallback = (data: ICommonApiResponse) => {
     toast.success(data?.message || "OTP verified successfully");
     setIsOtpVerified(true);
+    setOtpDisable(true);
   };
 
   const handleErrorCallback = (error: IApiError) => {
@@ -61,17 +61,16 @@ export function OtpVerificationSection({
   });
 
   const onSubmit = (data: TOtpForm) => {
-    if (data.otp === generatedOtp) {
-      toast.success("OTP matched successfully.");
-      setIsOtpVerified(true);
-    } else {
-      toast.error("Incorrect OTP. Please try again.");
-      setIsOtpVerified(false);
+    if (data.otp.trim().length !== 6) {
+      toast.error("Please enter a valid 6-digit OTP.");
+      return;
     }
+
     const body = {
       email: formData?.email || "",
       otp: data.otp,
     };
+
     onVerifyOtp(body);
   };
 
@@ -89,6 +88,7 @@ export function OtpVerificationSection({
         setOtp(newOtp);
         inputRefs.current[index - 1]?.focus();
       }
+      setValue("otp", newOtp.join(""));
     }
   };
 
@@ -145,6 +145,7 @@ export function OtpVerificationSection({
         title="Verify OTP"
         type="submit"
         variant="purple"
+        disabled={otpDisable}
         customeclass="bg-primary text-white py-2 px-4 rounded mt-2 w-fit"
       />
     </form>

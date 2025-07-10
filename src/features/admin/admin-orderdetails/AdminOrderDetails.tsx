@@ -73,7 +73,7 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
         <ProductDetails customerdata={data} />
 
         {/* Payment details section */}
-        <PaymentDetails />
+          <PaymentDetails customerdata={data}/>
       </div>
     </div>
   );

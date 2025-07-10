@@ -1,7 +1,10 @@
 "use client";
 
 import { Dropdown } from "@/components";
-import { useAdminOrderReportBookingCountQuery, useAdminTotalRevenueCountQuery } from "@/services";
+import {
+  useAdminOrderReportBookingCountQuery,
+  useAdminTotalRevenueCountQuery,
+} from "@/services";
 import {
   Chart as ChartJS,
   LineElement,
@@ -49,7 +52,7 @@ export function ReportChart(): JSX.Element {
         pointStyle: "circle",
       },
       {
-        label: "Seller (Red)",
+        label: "Seller",
         data: RevenueData?.map((item) => item.seller),
         borderColor: "#08D110",
         backgroundColor: " #08D110",
@@ -89,11 +92,10 @@ export function ReportChart(): JSX.Element {
       ? RevenueData.map((item) => Number(item.totalRevenue) || 0)
       : [0, 0];
 
-
   return (
     <div className="flex flex-col xl:flex-row gap-4 ">
       {/* Line Chart Container */}
-    
+
       <div className="h-[22rem] 2xl:w-[50vw] 2xl:h-[25vw] p-4 bg-white shadow-lg rounded-lg">
         <div className="flex justify-between items-center mb-2">
           <div>
@@ -104,7 +106,7 @@ export function ReportChart(): JSX.Element {
               Total Revenue
             </p>
           </div>
-          <div className="w-[8rem] 2xl:w-[8vw]">
+          <div className="w-[10rem] 2xl:w-[8vw]">
             <Dropdown
               options={["6 months", "12 months", "Yearly"]}
               placeholder="Select months"

@@ -67,7 +67,7 @@ export function NewArrivals() {
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -133,18 +133,18 @@ export function NewArrivals() {
 
             {product.discount != null && (
               <div
-                className="pb-[1.5rem] absolute z-50 left-[1.5rem] flex flex-col 
+                className="pb-[1.7rem] absolute z-50 left-[1.5rem] flex flex-col 
               justify-between gap-4"
               >
                 <h5
                   className="flex justify-center text-[1rem] 2xl:text-[1.1vw] bg-white 
-                p-[0.5rem] 2xl:p-[0.5vw] font-semBold rounded-md"
+                 px-[0.7rem] 2xl:px-[0.7vw] font-semBold rounded-md"
                 >
                   New
                 </h5>
                 <span
                   className="flex justify-center bg-bgDiscount text-white 
-                p-[0.5rem] 2xl:p-[0.5vw] text-[1rem] 2xl:text-[1.1vw] rounded-md"
+                px-[0.7rem] 2xl:px-[0.7vw] text-[1rem] 2xl:text-[1.1vw] rounded-md"
                 >
                   {product?.discount}%
                 </span>

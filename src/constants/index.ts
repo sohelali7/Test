@@ -48,4 +48,5 @@ export * from "./admin-sidebar-links"
 
 export * from "./login"
 export * from "./shippingData"
+export * from "./sellerFaq"
 

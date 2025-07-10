@@ -37,6 +37,7 @@ export function Product() {
 
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log(shouldRenderFallback);
 
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
@@ -47,12 +48,12 @@ export function Product() {
     { label: "Vegetables" },
   ];
 
-  // ✅ Step 1: Filtered products
+  //  Step 1: Filtered products
   const filteredProducts = useMemo(() => {
     return isFilterActive ? allProductFilter : data ?? [];
   }, [data, isFilterActive, allProductFilter]);
 
-  // ✅ Step 2: Sorted products
+  //  Step 2: Sorted products
   const sortedProducts = useMemo(() => {
     const productsToSort = [...filteredProducts];
     switch (sortOption) {
@@ -170,80 +171,80 @@ export function Product() {
             </div>
 
             {/* Product Grid */}
-            {shouldRenderFallback ? (
+            {/* {shouldRenderFallback ? (
               <p className="text-center py-10">
                 Loading or no data available...
               </p>
-            ) : (
-              <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
-                {paginatedProducts.map((product) => (
+            ) : ( */}
+            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
+              {paginatedProducts.map((product) => (
+                <div
+                  key={product.id}
+                  className=" relative border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center cursor-pointer"
+                >
+                  <div className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] flex justify-center items-center ">
+                    {product.gallery?.[0] && (
+                      <Image
+                        src={product.gallery[0]}
+                        alt={product.name}
+                        width={400}
+                        height={400}
+                        className="w-full h-auto object-cover rounded-lg"
+                      />
+                    )}
+                  </div>
                   <div
-                    key={product.id}
-                    className=" relative border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center cursor-pointer"
-                  >
-                    <div className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] flex justify-center items-center ">
-                      {product.gallery?.[0] && (
-                        <Image
-                          src={product.gallery[0]}
-                          alt={product.name}
-                          width={400}
-                          height={400}
-                          className="w-full h-auto object-cover rounded-lg"
-                        />
-                      )}
-                    </div>
-                    <div
-                      className="absolute top-2 right-2 flex flex-col 
+                    className="absolute top-2 right-2 flex flex-col 
                                       items-center gap-2"
+                  >
+                    <button
+                      disabled={isPending}
+                      onClick={() =>
+                        toggleWishlist(product.id, product.isFavorite)
+                      }
+                      className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
                     >
-                      <button
-                        disabled={isPending}
-                        onClick={() =>
-                          toggleWishlist(product.id, product.isFavorite)
-                        }
-                        className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
-                      >
-                        {product.isFavorite ? (
-                          <AiFillHeart className="text-red-500 text-xl 2xl:text-[1.5vw]" />
-                        ) : (
-                          <AiOutlineHeart className="text-gray-500 text-xl 2xl:text-[1.5vw]" />
-                        )}
-                      </button>
+                      {product.isFavorite ? (
+                        <AiFillHeart className="text-red-500 text-xl 2xl:text-[1.5vw]" />
+                      ) : (
+                        <AiOutlineHeart className="text-gray-500 text-xl 2xl:text-[1.5vw]" />
+                      )}
+                    </button>
 
-                      <button className="p-1 bg-white rounded-full shadow hover:scale-110 transition">
-                        <Eye
-                          size={20}
-                          className="text-gray-600 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-                          onClick={() => handleProduct(product.id)}
-                        />
-                      </button>
-                    </div>
+                    <button className="p-1 bg-white rounded-full shadow hover:scale-110 transition">
+                      <Eye
+                        size={20}
+                        className="text-gray-600 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                        onClick={() => handleProduct(product.id)}
+                      />
+                    </button>
+                  </div>
 
-                    <div className="w-full">
-                      <div className="flex justify-between items-end">
-                        <div>
-                          <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
-                            {product.name}
-                          </h3>
-                          <Rating rating={Math.round(product.rating)} />
-                          <div className="flex items-center gap-4 2xl:gap-5">
-                            <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
-                              AED{product.price}
-                            </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
-                              AED{product.originalPrice}
-                            </p>
-                          </div>
+                  <div className="w-full">
+                    <div className="flex justify-between items-end">
+                      <div>
+                        <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                          {product.name}
+                        </h3>
+                        <Rating rating={Math.round(product.rating)} />
+                        <div className="flex items-center gap-4 2xl:gap-5">
+                          <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
+                            AED {product.price}
+                          </p>
+                          <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                            AED {product.originalPrice}
+                          </p>
                         </div>
-                        <div className="rounded-full bg-skyBlue p-2">
-                          <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
-                        </div>
+                      </div>
+                      <div className="rounded-full bg-skyBlue p-2">
+                        <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
                       </div>
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
+                </div>
+              ))}
+            </div>
+            {/* )} */}
 
             {/* PaginationControls */}
             <PaginationControls

@@ -86,7 +86,7 @@ export function Clothing() {
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -178,10 +178,16 @@ export function Clothing() {
                 </button>
                 {product.discount != null && (
                   <div className="flex flex-col justify-between gap-4 pb-[1.5rem] absolute z-50 left-[1.5rem]">
-                    <h5 className="flex justify-center text-[1rem] bg-white 2xl:text-[1.1vw] p-[0.5rem] 2xl:p-[0.5vw] space-y-2 rounded-md font-SemiBold">
+                    <h5
+                      className="flex justify-center text-[1rem] bg-white 2xl:text-[1.1vw] 
+                     px-[0.7rem] 2xl:px-[0.7vw] space-y-2 rounded-md font-SemiBold"
+                    >
                       New
                     </h5>
-                    <span className="flex justify-center bg-bgDiscount text-white p-[0.5rem] 2xl:p-[0.5vw] text-[1rem] 2xl:text-[1.1vw] rounded-md">
+                    <span
+                      className="flex justify-center bg-bgDiscount text-white
+                      px-[0.7rem] 2xl:px-[0.7vw] text-[1rem] 2xl:text-[1.1vw] rounded-md"
+                    >
                       {product?.discount}%
                     </span>
                   </div>

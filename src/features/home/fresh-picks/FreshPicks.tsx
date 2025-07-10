@@ -102,6 +102,7 @@ export function FreshPicks() {
                 customeclass=""
                 variant="teal"
                 title="Shop Now"
+                onClick={handleMoreProduct}
                 rightIcon={
                   <ArrowRightIcon
                     customMargin={2}

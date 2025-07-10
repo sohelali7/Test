@@ -1623,6 +1623,7 @@ export type TgetOrderDetailResponseData = {
   orderDate: string;
   deliveredAt: string;
   customerId: IUserdetails;
+  transactionId: string;
   orderItems: IOrderItem[];
   billingAddress: {
     fullName: string;
@@ -1768,6 +1769,7 @@ export interface TAdminGetBookingDetailsResponseData {
   deliveryMethod: string;
   paymentStatus: string;
   message: string;
+  transactionId: string;
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
@@ -1783,6 +1785,7 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   orderStatus: string;
   deliveryMethod: string;
   paymentStatus: string;
+  transactionId: string;
   paymentMethod: string;
   orderDate: string;
   message: string;
@@ -1966,30 +1969,11 @@ export type TAdminCustomerListResponseData = {
   id: string;
   name: string;
   created_at: string;
-  // updated_at: string;
-  // lastName: string;
   fullName: string;
   email: string;
   phoneNumber: string;
-  // businessType: string;
-  // userType: string;
-  // city: string;
-  // country: string;
   address: string;
-  // registrationId: string;
-  // businessLicense: string;
-  // username: string;
-  // role: string;
   photo: string;
-  // isVendorApproved: string;
-  // provider: string;
-  // providerId: string;
-  // authToken: string;
-  // refreshToken: string;
-  // isSocialLogin: string;
-  // otp: string;
-  // otpExpiresAt: string;
-  // isOtpVerified: string;
   status: string;
 };
 
@@ -2716,9 +2700,10 @@ export interface ICreateBookingPayload {
   totalAmount: number;
   subtotal: number;
   paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
-  subservices: string[]; // UUIDs
-  packages: string[]; // UUIDs
-  addServiceId: string; // UUID
+  subservices: string[];
+  packages: string[];
+  addServiceId?: string;
+  orderId?: string;
 }
 
 //interface for add address api response
@@ -2896,6 +2881,7 @@ export interface IWishListGetResponseData {
     image: string;
     status: string;
     gallery: string[];
+    created_at: string;
   };
 }
 
@@ -3016,6 +3002,9 @@ export interface TCustomerGetRefundDetailsResponseData {
   paymentMethod: string;
   orderPlacedDate: string;
   customer: Customer;
+  transactionId: string;
+  trackingNumber: string;
+  sellerName: string;
   product: Product;
   order: Order;
 }
@@ -3220,6 +3209,8 @@ export interface IRegisterCleanerRequestPayload {
   email: string;
   phoneNumber?: string;
   address: string;
+  password?: string;
+  confirmPassword?: string;
 }
 
 export interface IRegisterVendorRequestPayload {

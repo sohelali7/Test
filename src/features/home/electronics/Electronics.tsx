@@ -15,6 +15,9 @@ export function Electronics() {
     router.push(`/product?category=${id}`);
   };
 
+  const handleProduct = (id: string) => {
+    router.push(`/product/${id}`);
+  };
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }
@@ -54,8 +57,9 @@ export function Electronics() {
               className="text-customLightPurple hover:underline underline 
               underline-offset-4
              text-[1rem] 2xl:text-[1.2vw]"
+              onClick={() => handleProduct(data[0]?.id)}
             >
-              Collection →
+              Shop Now
             </a>
           </div>
         </div>
@@ -90,10 +94,10 @@ export function Electronics() {
                   </span>
                 </h2>
                 <a
-                  onClick={handleMoreProduct}
                   className="text-customLightPurple hover:underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
+                  onClick={() => handleProduct(product.id)}
                 >
-                  Collection →
+                  Shop Now
                 </a>
               </div>
             </div>

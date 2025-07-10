@@ -52,7 +52,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const toggleFavorite = async () => {
     if (!activeSession?.user) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
       return;
     }
 

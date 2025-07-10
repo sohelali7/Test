@@ -19,7 +19,6 @@ import { useHandleWhatsAppMutation } from "@/services";
  * - Adjusts layout and spacing for better appearance on different screen sizes.
  */
 export function ChatSupport() {
-
   const { handleWhatsAppClick } = useHandleWhatsAppMutation();
 
   return (
@@ -36,7 +35,13 @@ export function ChatSupport() {
           End-to-end payments and financial management in a single solution.
         </p>
         <div className=" mt-[7rem] w-full ">
-          <Button customeclass="" variant="teal" title="Chat Support" widthClass="w-full" onClick={handleWhatsAppClick} />
+          <Button
+            customeclass=""
+            variant="teal"
+            title="Chat Support"
+            widthClass="w-full"
+            onClick={handleWhatsAppClick}
+          />
         </div>
       </div>
     </div>

@@ -20,7 +20,6 @@ import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
-
 export function AddUser({
   editData,
 }: {
@@ -318,47 +317,43 @@ export function AddUser({
 
         {editData ? null : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div className="relative w-full">
-              <InputField
-                label="Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter Password"
-                {...register("password", { required: "Password is required" })}
-                error={errors.password?.message?.toString()}
-              />
-
-              <span
-                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <AiOutlineEye /> : <AiOutlineEyeInvisible />}
-              </span>
-            </div>
-
-            <div className="relative w-full">
-              <InputField
-                label="Confirm Password"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="Enter Password"
-                {...register("confirmPassword", {
-                  required: "Confirm Password is required",
-                  validate: (value) =>
-                    value === watch("password") || "Passwords do not match",
-                })}
-                error={errors.confirmPassword?.message?.toString()}
-              />
-
-              <span
-                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                {showConfirmPassword ? (
-                  <AiOutlineEye />
+            {/* Password */}
+            <InputField
+              label="Password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter Password"
+              {...register("password", { required: "Password is required" })}
+              error={errors.password?.message?.toString()}
+              righticon={
+                showPassword ? (
+                  <AiOutlineEye className="text-[1.5rem] 2xl:text-[1.5vw]" />
                 ) : (
-                  <AiOutlineEyeInvisible />
-                )}
-              </span>
-            </div>
+                  <AiOutlineEyeInvisible className="text-[1.5rem] 2xl:text-[1.5vw]" />
+                )
+              }
+              onButtonChange={() => setShowPassword((prev) => !prev)}
+            />
+
+            {/* Confirm Password */}
+            <InputField
+              label="Confirm Password"
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Enter Password"
+              {...register("confirmPassword", {
+                required: "Confirm Password is required",
+                validate: (value) =>
+                  value === watch("password") || "Passwords do not match",
+              })}
+              error={errors.confirmPassword?.message?.toString()}
+              righticon={
+                showConfirmPassword ? (
+                  <AiOutlineEye className="text-[1.5rem] 2xl:text-[1.5vw]" />
+                ) : (
+                  <AiOutlineEyeInvisible className="text-[1.5rem] 2xl:text-[1.5vw]" />
+                )
+              }
+              onButtonChange={() => setShowConfirmPassword((prev) => !prev)}
+            />
           </div>
         )}
 

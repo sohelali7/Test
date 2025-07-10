@@ -520,7 +520,7 @@ export const postCreateOfferUrl = () => "/offers";
  * post register api url.
  * @returns url endpoint
  */
-export const postUserRegisterUrl = () => "auth/register-user";
+export const postUserRegisterUrl = () => "/auth/register-user";
 /**
  * post register api url.
  * @returns url endpoint

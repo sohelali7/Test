@@ -3,24 +3,24 @@
 import { Button, InputField } from "@/components";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useServiceStore } from "@/services"; // ✅ Zustand store
+import { useServiceStore } from "@/services"; //  Zustand store
 
-// ✅ Define allowed frequency types
+// Define allowed frequency types
 type FrequencyType = "One-time" | "Weekly" | "Bi-weekly" | "Monthly";
 
-// ✅ Updated constants (fix label names)
+//  Updated constants (fix label names)
 const frequencies: { label: FrequencyType; discount: string }[] = [
   { label: "One-time", discount: "" },
-  { label: "Weekly", discount: "10% off" },
-  { label: "Bi-weekly", discount: "8% off" },
-  { label: "Monthly", discount: "5% off" },
+  { label: "Weekly", discount: "" },
+  { label: "Bi-weekly", discount: "" },
+  { label: "Monthly", discount: "" },
 ];
 
 export function SelectFrequency() {
   const router = useRouter();
   const { addItem } = useServiceStore();
 
-  // ✅ Use correct type
+  //  Use correct type
   const [selected, setSelected] = useState<FrequencyType>("One-time");
   const [location, setLocation] = useState("");
   // const [zipcode, setZipcode] = useState("");
@@ -61,7 +61,7 @@ export function SelectFrequency() {
               </button>
             ))}
           </div>
-          <div className="text-[1rem] 2xl:[1.5vw] text-gray-500 flex gap-[4rem] pl-[3rem] justify-between  ">
+          {/* <div className="text-[1rem] 2xl:[1.5vw] text-gray-500 flex gap-[4rem] pl-[3rem] justify-between  ">
             {frequencies.map((freq) => (
               <p
                 key={freq.label}
@@ -70,7 +70,7 @@ export function SelectFrequency() {
                 {freq.discount}
               </p>
             ))}
-          </div>
+          </div> */}
         </div>
 
         <div className="my-4 space-y-3 w-full md:w-[33rem] 2xl:w-[33vw] ">
@@ -110,7 +110,7 @@ export function SelectFrequency() {
         </div>
 
         <Button
-          title=" Next"
+          title="Next"
           customeclass=""
           variant="teal"
           widthClass="w-[20vw]"

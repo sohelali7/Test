@@ -49,55 +49,60 @@ export function Filters({
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] mb-2 "
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-      <div className="flex justify-between items-center w-[25rem] 2xl:w-[17vw]">
-        {roleData === "admin" && (
+      <div className="flex flex-col md:flex-row justify-between items-center w-full md:w-[24rem] 2xl:w-[17vw] gap-2 ">
+        <div>
+          {roleData === "admin" && (
+            <Button
+              customeclass="py-[0.5rem]"
+              heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
+              title="Add Offers"
+              variant="CustomBtn"
+              onClick={() => setIsEditModalOpen(true)}
+              rightIcon={
+                <MdAdd className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              }
+            />
+          )}
+        </div>
+        <div className="flex flex-row justify-between items-center gap-2">
+          <div className="relative">
+            <select
+              value={filters.status}
+              onChange={(e) => filterStatus(e.target.value)}
+              className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
+             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] focus:"
+            >
+              <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
+                Filter
+              </option>
+              <option className="text-[1rem] 2xl:text-[0.8vw]" value="active">
+                Active
+              </option>
+              <option className="text-[1rem] 2xl:text-[0.8vw]" value="inactive">
+                Inactive
+              </option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+              <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+            </div>
+          </div>
+
           <Button
             customeclass="py-[0.5rem]"
             heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
-            title="Add Offers"
+            title="Export"
             variant="CustomBtn"
-            onClick={() => setIsEditModalOpen(true)}
+            onClick={handleExport}
             rightIcon={
-              <MdAdd className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+              <GoDownload className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
             }
           />
-        )}
-        <div className="relative">
-          <select
-            value={filters.status}
-            onChange={(e) => filterStatus(e.target.value)}
-            className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
-             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] focus:"
-          >
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
-              Filter
-            </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="active">
-              Active
-            </option>
-            <option className="text-[1rem] 2xl:text-[0.8vw]" value="inactive">
-              Inactive
-            </option>
-          </select>
-          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
-            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
-          </div>
         </div>
-        <Button
-          customeclass="py-[0.5rem]"
-          heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
-          title="Export"
-          variant="CustomBtn"
-          onClick={handleExport}
-          rightIcon={
-            <GoDownload className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-          }
-        />
       </div>
       {roleData === "admin" && (
         <ModalCard

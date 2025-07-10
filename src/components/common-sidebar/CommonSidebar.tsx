@@ -64,16 +64,19 @@ export function CommonSidebar({
         {sidebarLinks?.map((link) => {
           const isActive = pathName === link?.path;
           return (
-            <li key={link.id}>
+            <li
+              key={link.id}
+              className={`flex justify-start items-center`}
+            >
               <div
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
-                className={` flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
+                className={`flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
                   isActive
                     ? "bg-customLightPurple rounded-md text-white font-semibold"
                     : "text-white"
                 }`}
               >
-                <span className=" ">{link?.grayIcon}</span>
+                <span>{link?.grayIcon}</span>
                 <span className="text-[1.2rem] 2xl:text-[1.2vw]">
                   {link?.name}
                 </span>

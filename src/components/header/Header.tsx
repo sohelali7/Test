@@ -30,7 +30,7 @@ export function Header() {
   const { activeSession, removeSession } = useAuthStore();
 
   const countries = [
-    { label: "Dubai1 20300", value: "Dubai" },
+    { label: "Dubai1", value: "Dubai" },
     { label: "United States", value: "US" },
     { label: "Canada", value: "CA" },
     { label: "France", value: "FR" },
@@ -185,10 +185,10 @@ export function Header() {
           <div className="p-1">
             <button
               onClick={toggleCategoryDropdown}
-              className="whitespace-nowrap items-center rounded-xl py-2 px-4 text-[1rem] 2xl:text-[1vw]
+              className="whitespace-nowrap justify-between items-center rounded-xl py-2 px-4 text-[1rem] 2xl:text-[1vw]
                font-medium text-gray-900 bg-gray-100 border border-gray-300 
               rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600
-               dark:text-white dark:border-gray-600 flex h-full"
+               dark:text-white dark:border-gray-600 flex h-full w-[10rem] 2xl:w-[10vw]  "
             >
               {selectedCategory}
               <svg

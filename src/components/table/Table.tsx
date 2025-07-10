@@ -6,14 +6,15 @@ import { useMemo, useState } from "react";
 export interface ITableProps<T> {
   headers: string[];
   data: T[];
-  renderCell: (item: T, header: string, index: number) => React.ReactNode; // ✅ index added here
+  renderCell: (item: T, header: string, index: number) => React.ReactNode; //  index added here
   headerStyles?: { [header: string]: string };
   sortable?: string[];
   variant?: "normal" | "short";
   columnKeyMap?: Record<string, keyof T>;
+  containerClassName?: string;
 }
 
-// ✅ Generic Reusable Table Component
+//  Generic Reusable Table Component
 export function Table<T>({
   headers,
   data,
@@ -22,6 +23,7 @@ export function Table<T>({
   sortable = [],
   variant = "normal",
   columnKeyMap = {},
+  containerClassName = "", // 👈 default empty
 }: ITableProps<T>): JSX.Element {
   const [sortedColumn, setSortedColumn] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
@@ -36,12 +38,10 @@ export function Table<T>({
       const aValue = a[dataKey];
       const bValue = b[dataKey];
 
-      // Number
       if (typeof aValue === "number" && typeof bValue === "number") {
         return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
       }
 
-      // Date check
       const aDate = new Date(aValue as string);
       const bDate = new Date(bValue as string);
       if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
@@ -50,7 +50,6 @@ export function Table<T>({
           : bDate.getTime() - aDate.getTime();
       }
 
-      // String
       if (typeof aValue === "string" && typeof bValue === "string") {
         return sortOrder === "asc"
           ? aValue.localeCompare(bValue)
@@ -63,7 +62,6 @@ export function Table<T>({
 
   const handleSort = (header: string) => {
     if (!columnKeyMap[header]) return;
-
     setSortOrder((prev) =>
       sortedColumn === header ? (prev === "asc" ? "desc" : "asc") : "asc"
     );
@@ -72,20 +70,13 @@ export function Table<T>({
 
   return (
     <div
-      className={`table-container overflow-x-auto rounded-xl ${
+      className={`table-container overflow-x-auto rounded-xl scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
         variant === "short"
           ? "text-[1rem] 2xl:text-[1.2vw]"
           : "text-[1rem] 2xl:text-[1.2vw]"
-      }`}
+      } ${containerClassName}`}
     >
-      <table
-        className={`min-w-full border border-gray-300 rounded-lg ${
-          variant === "short"
-            ? "text-[1rem] 2xl:text-[1.2vw]"
-            : "text-[1rem] 2xl:text-[1.2vw]"
-        }`}
-      >
-        {/* Table Header */}
+      <table className="min-w-full border border-gray-300 rounded-lg">
         <thead className="bg-gray-100 border-b">
           <tr>
             {headers.map((header, index) => (
@@ -111,7 +102,6 @@ export function Table<T>({
           </tr>
         </thead>
 
-        {/* Table Body */}
         <tbody>
           {sortedData.map((item, rowIndex) => (
             <tr
@@ -124,7 +114,7 @@ export function Table<T>({
             >
               {headers.map((header, colIndex) => (
                 <td key={colIndex} className="text-center px-3 py-2">
-                  {renderCell(item, header, rowIndex)} {/* index passed */}
+                  {renderCell(item, header, rowIndex)}
                 </td>
               ))}
             </tr>

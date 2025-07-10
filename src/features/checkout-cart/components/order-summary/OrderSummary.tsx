@@ -76,7 +76,6 @@ export function OrderSummary({ info, address }: Props) {
   const total = Math.round(subtotal - discountAmount);
 
   const handleCreateSuccess = (data: ICreateBillingResponseData) => {
-   
     toast.success(data.message);
     router.push(
       `/thankyou?orderid=${data.data.orderNumber}&trackId=${data.data.id}`

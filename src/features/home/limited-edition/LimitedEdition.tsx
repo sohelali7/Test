@@ -5,6 +5,7 @@ import { useLimitedEditionQuery } from "@/services";
 import { LimitedEditionData } from "@/constants/limited-edition";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface TimeLeft {
   hours: string;
@@ -13,6 +14,8 @@ interface TimeLeft {
 }
 
 export function LimitedEdition() {
+  const router = useRouter();
+
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     hours: "00",
     minutes: "00",
@@ -75,6 +78,10 @@ export function LimitedEdition() {
 
     return () => clearInterval(countdown);
   }, [data]);
+  
+  const handleMoreProduct = () => {
+    router.push(`/product`);
+  };
 
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
@@ -128,6 +135,7 @@ export function LimitedEdition() {
               title="Buy Now"
               variant="teal"
               widthClass="2xl:w-[10vw]"
+              onClick={handleMoreProduct}
             />
           </div>
         </>
