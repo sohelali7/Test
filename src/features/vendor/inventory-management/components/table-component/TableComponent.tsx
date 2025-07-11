@@ -46,8 +46,20 @@ export function TableComponent({
     route.push(`/vendor/add-inventory/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Product ID": "id",
+    "Product Name": "productName",
+    Category: "category",
+    Quantity: "stockQuantity",
+    "Unit Price": "unitPrice",
+    "Total Value": "totalValue",
+    Supplier: "supplier",
+    Status: "status",
+  };
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -60,6 +72,17 @@ export function TableComponent({
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
+        "Product ID",
+        "Product Name",
+        "Category",
+        "Quantity",
+        "Unit Price",
+        "Total Value",
+        "Supplier",
+        "Status",
+        "Action",
+      ]}
+      sortable={[
         "Product ID",
         "Product Name",
         "Category",

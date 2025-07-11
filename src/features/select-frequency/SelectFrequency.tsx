@@ -83,7 +83,7 @@ export function SelectFrequency() {
                 placeholder="Enter a Location"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+                className="w-full p-2 border rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
               />
             </div>
             {/* <div className="w-full md:w-1/4 xl:w-1/4 2xl:w-[10vw]">
@@ -94,7 +94,7 @@ export function SelectFrequency() {
                 placeholder="Zipcode"
                 value={zipcode}
                 onChange={(e) => setZipcode(e.target.value)}
-                className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+                className="w-full p-2 border rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
               />
             </div> */}
           </div>
@@ -104,7 +104,7 @@ export function SelectFrequency() {
               placeholder="Enter notes..."
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1.2vw]"
+              className="w-full p-2 border rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1.2vw]"
             />
           </div>
         </div>

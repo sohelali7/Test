@@ -5,7 +5,6 @@ import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEdit } from "react-icons/fi";
 import {
-
   IDeleteSubCategoryResponse,
   TSubCategory,
   useDeleteSubCategoryMutation,
@@ -25,7 +24,6 @@ export function SubCategoryTable({
   singleSubCategoryRefetch,
   onEditSubCategory,
 }: TableProps) {
-
   const handleDeleteSuccessCallback = (data: IDeleteSubCategoryResponse) => {
     toast.success(data.message);
     singleSubCategoryRefetch();
@@ -48,8 +46,16 @@ export function SubCategoryTable({
     onEditSubCategory(item);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    Id: "id",
+    "Sub Category": "name",
+    "Parent Category": "categoryId",
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         Id: "min-w-[10rem] 2xl:min-w-[8vw]",
         "Sub Category": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -57,6 +63,7 @@ export function SubCategoryTable({
         Action: "min-w-[5rem] 2xl:min-w-[8vw]",
       }}
       headers={["Id", "Sub Category", "Parent Category", "Action"]}
+      sortable={["Id", "Sub Category", "Parent Category", "Action"]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         switch (header) {

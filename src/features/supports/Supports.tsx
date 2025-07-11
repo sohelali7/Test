@@ -130,7 +130,7 @@ export function Supports() {
               name="fullName"
               value={formData.fullName}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Enter your full name"
               required
             />
@@ -145,7 +145,7 @@ export function Supports() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
                 placeholder="Enter your email"
                 required
               />
@@ -164,7 +164,7 @@ export function Supports() {
                 name="mobile"
                 value={formData.mobile}
                 onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
                 placeholder="Enter your mobile No."
                 required
               />
@@ -180,7 +180,7 @@ export function Supports() {
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Enter subject"
               required
             />
@@ -195,7 +195,7 @@ export function Supports() {
               name="message"
               value={formData.message}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Write your message"
               required
             />

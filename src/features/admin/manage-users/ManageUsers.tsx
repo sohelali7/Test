@@ -1,16 +1,18 @@
 "use client";
 import { useState } from "react";
 import { CustomerTable, VendorTable } from "./components";
-import { Button, PaginationControls, TableFilterButton, VendorHeadingTitle } from "@/components";
+import {
+  Button,
+  PaginationControls,
+  TableFilterButton,
+  VendorHeadingTitle,
+} from "@/components";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
-import {
-  useAdminCustomerListQuery,
-  useAdminVendorListQuery,
-  useGetVendorListQuery,
-} from "@/services";
-import { ChevronDownIcon } from "lucide-react";
+import { useAdminCustomerListQuery, useAdminVendorListQuery, useGetVendorListQuery } from "@/services";
+
 import { formatDate } from "@/services/apis/helpers";
+import { ChevronDownIcon } from "lucide-react";
 
 export const ManageUsers = () => {
   const router = useRouter();

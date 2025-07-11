@@ -1,10 +1,10 @@
-"use client"; 
+"use client";
 
 // Import necessary components and icons
 import { DashboardCountCard } from "@/components";
 import {
   CoinsIcons,
-  OngoingIcon,
+  ManageUserIcon,
   OrdersIcon,
   TotalIcons,
 } from "@/features/icons";
@@ -20,8 +20,6 @@ interface IStat {
   icon: ReactNode; // Icon component
 }
 
-
-
 // Main component
 export function ReportCard() {
   // Call the API hook to fetch admin dashboard count data
@@ -33,13 +31,13 @@ export function ReportCard() {
       label: "Active Vendors",
       value: `${data?.activeVendors ?? 0}`, // Add dollar sign and fallback
       color: "cardGreen",
-      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <ManageUserIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Refunds Processed",
       value: data?.refundsProcessed ?? 0,
       color: "cardGreen",
-      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Orders Completed",
@@ -51,7 +49,7 @@ export function ReportCard() {
       label: "Total Sales",
       value: data?.totalSales ?? 0,
       color: "cardGreen",
-      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
   ];
 
@@ -60,8 +58,8 @@ export function ReportCard() {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 2xl:gap-[1vw] mt-2 2xl:mt-[1.5vw]">
       {stats.map((stat, i) => (
         <DashboardCountCard
-          key={i} 
-          id={i} 
+          key={i}
+          id={i}
           label={stat.label}
           value={stat.value}
           color={stat.color}

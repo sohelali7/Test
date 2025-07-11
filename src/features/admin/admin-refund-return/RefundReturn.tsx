@@ -115,14 +115,16 @@ export const RefundReturn = () => {
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    // "Request Id ": "id",
+    "Sr. No": "id",
     Customer: "customer",
     "Product Name": "product",
     Reason: "reason",
     "Request Date": "requestDate",
     Status: "status",
+    // "Request Id": "id",
     // "Refund Method": "refundMethod",
   };
+  
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}
@@ -214,11 +216,11 @@ export const RefundReturn = () => {
                   <span
                     className={
                       item.status === "Approved"
-                        ? "text-blue-500"
+                        ? "text-cardGreen"
                         : item.status === "Rejected"
-                        ? "text-red-500"
+                        ? "text-darkOrange"
                         : item.status === "Refunded"
-                        ? "text-green-600"
+                        ? "text-lightOrange"
                         : item.status === "Pending"
                         ? "text-yellow-500"
                         : ""

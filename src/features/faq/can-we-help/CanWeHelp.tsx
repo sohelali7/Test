@@ -22,7 +22,7 @@ export function CanWeHelp({ activeTab, setActiveTab }: ICanWeHelpProps) {
             type="search"
             name="ask me"
             placeholder="Ask A question"
-            customClassName="border-none outline-none"
+            customClassName="border-none outline-none focus:ring-0 focus:border-transparent"
           />
         </div>
 

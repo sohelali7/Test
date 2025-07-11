@@ -165,6 +165,16 @@ import {
   IReportBookingCountResponse,
   ISupportResponse,
   IDeleteSupportResponse,
+  ISupportListResponse,
+  
+  IDownloadInvoiceResponseData,
+  ICreateDownloadInvoiceResponseData,
+
+  IProductSearchFilterResponse,
+  IUpdateRefundStatusPayload,
+  IUpdateRefundStatusResponseData,
+  IUpdateSupportStatusPayload,
+  IUpdateSupportStatusResponseData,
 } from "./types";
 
 import {
@@ -300,6 +310,12 @@ import {
   adminReportBookingCountUrl,
   adminSupportUrl,
   deleteSupportUrl,
+  fetchSupportListByIdUrl,
+  getDownloadInvoiceUrl,
+  createDownloadInvoiceUrl,
+  getAllProductListingUrl,
+  updateRefundStatusUrl,
+  updateSupportStatusUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2395,9 +2411,9 @@ change password for user
     return response?.data?.data;
   };
 
-  public adminTotalRevenueCount = async () => {
+  public adminTotalRevenueCount = async (months: string) => {
     const response = await this.get<ITotalRevenueCountResponse>(
-      adminTotalRevenueCountUrl(),
+      adminTotalRevenueCountUrl(months),
       {
         requiresAuth: false,
       }
@@ -2471,6 +2487,105 @@ change password for user
 
     if (!response?.success) {
       throw response?.error;
+    }
+
+    return response?.data;
+  };
+
+  public fetchSupportDetailsByIdList = async (id: string) => {
+    const response = await this.get<ISupportListResponse>(
+      fetchSupportListByIdUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
+  };
+
+  public postDownloadInvoice = async (payload: string) => {
+    const response = await this.post<IDownloadInvoiceResponseData>(
+      getDownloadInvoiceUrl(payload),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data?.data;
+  };
+
+  public postCreateDownloadInvoice = async (payload: string) => {
+    const response = await this.post<ICreateDownloadInvoiceResponseData>(
+      createDownloadInvoiceUrl(payload),
+      {
+        requiresAuth: true,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data?.data;
+  };
+
+  public getAllProductListingFilter = async (data: string) => {
+    const response = await this.get<IProductSearchFilterResponse>(
+      getAllProductListingUrl(data),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    // TODO: Remove this comment once the isMock is removed above.
+    return response?.data.data;
+  };
+
+  public updateRefundStatus = async (
+    id: string,
+    payload: IUpdateRefundStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateRefundStatusResponseData,
+      IUpdateRefundStatusPayload
+    >(updateRefundStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
+
+  public updateSupportStatus = async (
+    id: string,
+    payload: IUpdateSupportStatusPayload
+  ) => {
+    const response = await this.put<
+      IUpdateSupportStatusResponseData,
+      IUpdateSupportStatusPayload
+    >(updateSupportStatusUrl(id), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
     }
 
     return response?.data;

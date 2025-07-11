@@ -49,9 +49,19 @@ export function VendorTable({
   const handleDeleteProduct = (id: string) => {
     onDeleteVendorList(id);
   };
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Id": "id",
+    "Store Name": "storeName",
+    "Email": "email",
+    "Mobile": "phoneNumber",
+    "Created": "created_at",
+    "Status": "status",
+  };
 
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         Id: "min-w-[10rem] 2xl:min-w-[8vw]",
         "Store Name": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -62,6 +72,15 @@ export function VendorTable({
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
+        "Id",
+        "Store Name",
+        "Email",
+        "Mobile",
+        "Created",
+        "Status",
+        "Action",
+      ]}
+      sortable={[
         "Id",
         "Store Name",
         "Email",

@@ -6,12 +6,13 @@ import { useMemo, useState } from "react";
 export interface ITableProps<T> {
   headers: string[];
   data: T[];
-  renderCell: (item: T, header: string, index: number) => React.ReactNode; //  index added here
+  renderCell: (item: T, header: string, index: number) => React.ReactNode;
   headerStyles?: { [header: string]: string };
   sortable?: string[];
   variant?: "normal" | "short";
   columnKeyMap?: Record<string, keyof T>;
   containerClassName?: string;
+  customSortHandlers?: Record<string, (a: T, b: T) => number>; // ✅ NEW
 }
 
 //  Generic Reusable Table Component
@@ -24,12 +25,22 @@ export function Table<T>({
   variant = "normal",
   columnKeyMap = {},
   containerClassName = "", // 👈 default empty
+  customSortHandlers = {}, // ✅ NEW
 }: ITableProps<T>): JSX.Element {
   const [sortedColumn, setSortedColumn] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const sortedData = useMemo(() => {
     if (!sortedColumn) return [...data];
+
+    // ✅ Use custom sort handler if available
+    if (customSortHandlers?.[sortedColumn]) {
+      return [...data].sort((a, b) =>
+        sortOrder === "asc"
+          ? customSortHandlers[sortedColumn](a, b)
+          : customSortHandlers[sortedColumn](b, a)
+      );
+    }
 
     const dataKey = columnKeyMap[sortedColumn];
     if (!dataKey) return [...data];
@@ -42,6 +53,7 @@ export function Table<T>({
         return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
       }
 
+      // Date
       const aDate = new Date(aValue as string);
       const bDate = new Date(bValue as string);
       if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
@@ -58,10 +70,13 @@ export function Table<T>({
 
       return 0;
     });
-  }, [data, sortedColumn, sortOrder, columnKeyMap]);
+  }, [data, sortedColumn, sortOrder, columnKeyMap, customSortHandlers]);
 
   const handleSort = (header: string) => {
-    if (!columnKeyMap[header]) return;
+    const isSortable =
+      columnKeyMap[header] || customSortHandlers?.[header] ? true : false;
+    if (!isSortable) return;
+
     setSortOrder((prev) =>
       sortedColumn === header ? (prev === "asc" ? "desc" : "asc") : "asc"
     );
