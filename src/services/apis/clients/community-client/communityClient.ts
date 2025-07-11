@@ -166,15 +166,14 @@ import {
   ISupportResponse,
   IDeleteSupportResponse,
   ISupportListResponse,
-  
   IDownloadInvoiceResponseData,
   ICreateDownloadInvoiceResponseData,
-
   IProductSearchFilterResponse,
   IUpdateRefundStatusPayload,
   IUpdateRefundStatusResponseData,
   IUpdateSupportStatusPayload,
   IUpdateSupportStatusResponseData,
+  IPopularTagResponseData,
 } from "./types";
 
 import {
@@ -316,6 +315,7 @@ import {
   getAllProductListingUrl,
   updateRefundStatusUrl,
   updateSupportStatusUrl,
+  fetchAllPopularTagUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2492,6 +2492,23 @@ change password for user
     return response?.data;
   };
 
+  /**
+   * This fetches the list of All Popular Tag on the Asrae Marketplace.
+   */
+  public fetchAllPopularTag = async () => {
+    const response = await this.get<IPopularTagResponseData>(
+      fetchAllPopularTagUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data;
+  };
   public fetchSupportDetailsByIdList = async (id: string) => {
     const response = await this.get<ISupportListResponse>(
       fetchSupportListByIdUrl(id),

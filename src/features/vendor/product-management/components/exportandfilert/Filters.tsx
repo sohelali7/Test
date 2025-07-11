@@ -109,6 +109,7 @@ export function Filters({
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
           title="Edit Product"
+          height="h-[33rem] 2xl:h-[30vw]"
         >
           <DropdownModalContent
             selected={selectedStaff}

@@ -70,9 +70,9 @@ export function CommonSidebar({
             >
               <div
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
-                className={`flex items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
+                className={`flex w-full items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
                   isActive
-                    ? "bg-customLightPurple rounded-md text-white font-semibold"
+                    ? "bg-customLightPurple  text-white font-semibold"
                     : "text-white"
                 }`}
               >

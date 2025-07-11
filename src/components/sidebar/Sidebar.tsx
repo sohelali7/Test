@@ -30,7 +30,7 @@ export function Sidebar({ sidebarLinks }: SidebarProps) {
             <li key={index}>
               <button
                 onClick={() => handleRedirect(link.path)}
-                className={`w-full flex items-center gap-4 px-4 py-3
+                className={`w-full flex items-center gap-4 px-4 py-3  
            2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
              isActive
                ? "bg-[#E8F7F7] text-black font-semibold"

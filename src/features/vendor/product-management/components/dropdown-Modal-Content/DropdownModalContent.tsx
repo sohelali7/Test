@@ -91,7 +91,7 @@ export function DropdownModalContent({
       time: formatTimeToBackend(formData?.time),
       image: selectBarImage || "",
     };
-    console.log(payload)
+    console.log(payload);
     onCreateOffer(payload);
   };
 
@@ -104,7 +104,10 @@ export function DropdownModalContent({
   };
 
   return (
-    <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="space-y-4 h-[65vh] overflow-y-scroll scrollbar-hide"
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputField
           label="Title"

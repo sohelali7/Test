@@ -3452,3 +3452,16 @@ export type IUpdateSupportStatusResponseData = {
 export type IUpdateSupportStatusPayload = {
   status: "Approved" | "Pending" | "Rejected";
 };
+export type IPopularTagResponseData = {
+  name: string;
+};
+
+/**
+ * This API response of all the category on the platform
+ */
+export interface IPopularTagResponse {
+  status: boolean;
+  message: string;
+  success: true;
+  data: TServices[];
+}

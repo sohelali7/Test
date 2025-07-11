@@ -128,6 +128,7 @@ export const GeneralInformation: React.FC<GeneralInformationProps> = ({
             onSelect={(value) => {
               setSelectedSubCategory(value);
               handleSelectSubCategory(value);
+              handleChange("subcategoryId", value);
             }}
             placeholder={selectedSubCategory || "Select subcategory"}
           />

@@ -2,7 +2,7 @@
 
 import { Button } from "@/components";
 import { useLimitedEditionQuery } from "@/services";
-import { LimitedEditionData } from "@/constants/limited-edition";
+// import { LimitedEditionData } from "@/constants/limited-edition";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -25,12 +25,22 @@ export function LimitedEdition() {
   const { isError, isLoading, data } = useLimitedEditionQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
+  console.log("data>>>", data);
 
   useEffect(() => {
-    if (!data || data.length === 0 || !data[0]?.time) return;
+  if (!data || data.length === 0 || !data[0]?.time) return;
 
+  const storageKey = "limitedEditionExpiryTime";
+  let expiryTime: number;
+
+  // ✅ Step 1: Try to get from localStorage
+  const storedExpiry = localStorage.getItem(storageKey);
+
+  if (storedExpiry) {
+    expiryTime = parseInt(storedExpiry, 10);
+  } else {
+    // ✅ Step 2: Create new expiryTime only once
     const timeParts = data[0].time.split(":");
-
     if (timeParts.length !== 3) return;
 
     const hours = parseInt(timeParts[0], 10) || 0;
@@ -38,47 +48,46 @@ export function LimitedEdition() {
     const seconds = parseInt(timeParts[2], 10) || 0;
 
     const now = new Date().getTime();
-    const offerEndTime =
-      now + hours * 60 * 60 * 1000 + minutes * 60 * 1000 + seconds * 1000;
+    expiryTime = now + hours * 60 * 60 * 1000 + minutes * 60 * 1000 + seconds * 1000;
 
-    if (offerEndTime <= now) {
+    // ✅ Save it only first time
+    localStorage.setItem(storageKey, expiryTime.toString());
+  }
+
+  // ✅ Step 3: Start countdown timer
+  const countdown = setInterval(() => {
+    const now = new Date().getTime();
+    const timeRemaining = expiryTime - now;
+
+    if (timeRemaining <= 0) {
+      clearInterval(countdown);
       setTimeLeft({ hours: "00", minutes: "00", seconds: "00" });
+      localStorage.removeItem(storageKey); 
       return;
     }
 
-    const countdown = setInterval(() => {
-      const currentTime = new Date().getTime();
-      const timeDifference = offerEndTime - currentTime;
+    const displayHours = Math.floor((timeRemaining / (1000 * 60 * 60)) % 24)
+      .toString()
+      .padStart(2, "0");
+    const displayMinutes = Math.floor((timeRemaining / (1000 * 60)) % 60)
+      .toString()
+      .padStart(2, "0");
+    const displaySeconds = Math.floor((timeRemaining / 1000) % 60)
+      .toString()
+      .padStart(2, "0");
 
-      if (timeDifference > 0) {
-        const displayHours = Math.floor(
-          (timeDifference / (1000 * 60 * 60)) % 24
-        )
-          .toString()
-          .padStart(2, "0");
+    setTimeLeft({
+      hours: displayHours,
+      minutes: displayMinutes,
+      seconds: displaySeconds,
+    });
+  }, 1000);
 
-        const displayMinutes = Math.floor((timeDifference / (1000 * 60)) % 60)
-          .toString()
-          .padStart(2, "0");
 
-        const displaySeconds = Math.floor((timeDifference / 1000) % 60)
-          .toString()
-          .padStart(2, "0");
+  return () => clearInterval(countdown);
+// eslint-disable-next-line react-hooks/exhaustive-deps
+}, [data?.[0]?.time]); 
 
-        setTimeLeft({
-          hours: displayHours,
-          minutes: displayMinutes,
-          seconds: displaySeconds,
-        });
-      } else {
-        clearInterval(countdown);
-        setTimeLeft({ hours: "00", minutes: "00", seconds: "00" });
-      }
-    }, 1000);
-
-    return () => clearInterval(countdown);
-  }, [data]);
-  
   const handleMoreProduct = () => {
     router.push(`/product`);
   };
@@ -88,15 +97,18 @@ export function LimitedEdition() {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 bg-gray-900 text-white  p-4">
+    <div
+      className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8
+     bg-gray-900 text-white"
+    >
       {data[0] && (
         <>
           {/* Image Section */}
           <div className="relative w-full lg:w-[100%] h-[400px] 2xl:h-[30vw]">
             <Image
-              src={LimitedEditionData.image}
+              src={data[0]?.image}
               alt="Limited Edition Offer"
-              className="object-cover rounded-lg"
+              className="object-cover"
               fill
             />
           </div>

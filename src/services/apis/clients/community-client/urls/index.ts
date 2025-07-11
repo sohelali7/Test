@@ -33,6 +33,7 @@ export const fetchAllOfferUrl = () => "/offers";
  * Fetches the URL to retrieve all services.
  * @returns {string} API endpoint for fetching services.
  */
+
 export const fetchAllServicesUrl = () => "/services";
 
 /**
@@ -553,3 +554,8 @@ export const getAllProductListingUrl = (filterData: string) =>
 export const updateRefundStatusUrl = (id: string) => `/admin/${id}`;
 
 export const updateSupportStatusUrl = (id: string) => `/support/${id}`;
+/**
+ * Fetches the URL to retrieve all Popular tag.
+ * @returns {string} API endpoint for fetching Popular tag.
+ */
+export const fetchAllPopularTagUrl = () => "/services";
