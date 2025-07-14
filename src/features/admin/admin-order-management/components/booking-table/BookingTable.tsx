@@ -71,9 +71,20 @@ export function BookingTable({
     setIsModalOpen(false);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Order Id": "id",
+    "Customer": "customerName",
+     "Service": "serviceName",
+    "Order Date": "orderDate",
+    "Status": "status",
+    "Total": "totalAmount",
+  };
+
   return (
     <>
       <Table
+        columnKeyMap={columnKeyMap}
+        variant="short"
         headerStyles={{
           "Order Id": "min-w-[12rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -84,6 +95,15 @@ export function BookingTable({
           Action: "min-w-[8rem] 2xl:min-w-[8vw]",
         }}
         headers={[
+          "Order Id",
+          "Customer",
+          "Service",
+          "Order Date",
+          "Status",
+          "Total",
+          "Action",
+        ]}
+        sortable={[
           "Order Id",
           "Customer",
           "Service",

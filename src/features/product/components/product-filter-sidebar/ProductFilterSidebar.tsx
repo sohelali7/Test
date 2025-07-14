@@ -153,7 +153,7 @@ export function ProductFilterSidebar({
                   name="list-radio"
                   checked={selectedOptions["category"] === data.name}
                   onClick={() => handleSelect("category", data.name)}
-                  className="w-4 h-4 2xl:w-[2vw] 2xl:h-[1.5vw] border-purple-600 focus:ring-purple-500"
+                  className="w-4 h-4 2xl:w-[2vw] 2xl:h-[1.5vw] border-purple-600 focus:ringpurple-500"
                   style={{ accentColor: "#9333ea" }}
                 />
                 <label className="w-full py-3 ms-2 text-[0.9rem] 2xl:text-[1vw] font-medium text-black dark:text-black">
@@ -191,7 +191,7 @@ export function ProductFilterSidebar({
                 <input
                   type="checkbox"
                   onClick={() => handleSelect("rating", String(product.rating))}
-                  className="w-5 h-5 accent-purple-600 border-gray-300 rounded focus:ring-purple-500"
+                  className="w-5 h-5 accent-purple-600 border-gray-300 rounded focus:ringpurple-500"
                 />
                 <Rating rating={Math.round(product.rating ?? 0)} />
                 <label className="py-3 text-[0.9rem] 2xl:text-[1vw] font-medium text-black dark:text-black">

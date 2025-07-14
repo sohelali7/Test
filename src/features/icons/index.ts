@@ -133,3 +133,5 @@ export * from "./SalesIcon"
 export * from "./SelectVendorIcon";
 export * from "./TotalIcon";
 export * from "./EmailIcon";
+export * from "./CategoryIcon"
+export * from "./SubCategory"

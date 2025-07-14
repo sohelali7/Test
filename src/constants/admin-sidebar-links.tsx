@@ -73,7 +73,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     name: "Category",
     path: "/admin/category",
     grayIcon: (
-      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      <IconRegistry.CategoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
   {
@@ -81,7 +81,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     name: "Sub Category",
     path: "/admin/subcategory",
     grayIcon: (
-      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      <IconRegistry.SubCategoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
   {

@@ -1,29 +1,26 @@
 "use client";
 
-import { OrderDetails } from "@/features";
-import { useVendorOrderDetailsQuery } from "@/services";
+import { AdminRefundDetails } from "@/features";
+import { useCustomerRefundDetailsByIdQuery } from "@/services";
 import { useParams } from "next/navigation";
 
-/**
- * Page component for adding a new product.
- * This component renders the `Order Details` from vendor features.
- *
- * @
- * **/
-export default function VendorRefundDetailsPage() {
+export default function AdminRefundDetailsPage() {
   const { id } = useParams();
 
   // Directly assign since it's already a string
-  const RefundId = id as string;
-  const { isError, isLoading, data, RefetchOrderDetails } =
-    useVendorOrderDetailsQuery(RefundId);
+  const refundId = id as string;
 
-  // Ensure data is always an array
-  const shouldRenderFallback = isLoading || isError || !data;
+  // Fetch inventory details using the ID
+  const { isError, isLoading, data } =
+    useCustomerRefundDetailsByIdQuery(refundId);
+
+  // Determine if fallback content should be rendered
+  const hasNoData = !data;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <div className="text-center py-4">Loading Product...</div>;
   }
 
-  return <OrderDetails data={data} RefetchOrderDetails={RefetchOrderDetails} />;
+  return <AdminRefundDetails data={data} />;
 }

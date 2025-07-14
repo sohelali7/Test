@@ -26,8 +26,20 @@ export function TableComponent({
     route.push(`/admin/booking/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof myBookingListProducts)[0]> =
+    {
+      "Order Id": "orderId",
+      Customer: "customerName",
+      Service: "serviceName",
+      "Order Date": "orderDate",
+      Status: "status",
+      Total: "totalAmount",
+    };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       // Customize min-width for each column for responsiveness
       headerStyles={{
         "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
@@ -48,16 +60,25 @@ export function TableComponent({
         "Total",
         "Action",
       ]}
+      sortable={[
+        "Order Id",
+        "Customer",
+        "Service",
+        "Order Date",
+        "Status",
+        "Total",
+        "Action",
+      ]}
       // Data passed to table
       data={myBookingListProducts}
       // Render cell content based on column
       renderCell={(item, header) => {
         // Show loading or fallback message
         if (shouldRenderFallback) {
-            return (
-              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-            );
-          }
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "Order ID":
             return item?.orderId;
@@ -89,14 +110,12 @@ export function TableComponent({
             return item?.totalAmount;
           case "Action":
             return (
-              
               <div className="flex justify-center items-center">
-        
-              <IoEyeOutline
-                className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem]
+                <IoEyeOutline
+                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem]
                  2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-                onClick={() => handleNavigate(item.id)} // Go to details page
-              />
+                  onClick={() => handleNavigate(item.id)} // Go to details page
+                />
               </div>
             );
 

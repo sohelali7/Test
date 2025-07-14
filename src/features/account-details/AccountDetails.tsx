@@ -2,7 +2,7 @@
 
 import { InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
-import { useVendorGetAccountQuery } from "@/services";
+import { useUploadImagesToS3Mutation, useVendorGetAccountQuery } from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
@@ -38,6 +38,39 @@ export function AccountDetails() {
   const [profileImage, setProfileImage] = useState<string | StaticImageData>(
     ""
   );
+  const [selectedImage, setSelectedImage] = useState<string>("");
+
+   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files && e.target.files.length > 0) {
+        const file = e.target.files[0];
+  
+        if (!file.type.startsWith("image/")) {
+          alert("Please select a valid image file.");
+          return;
+        }
+  
+        if (file.size > 1 * 1024 * 1024) {
+          alert(
+            "File size exceeds the 1MB limit. Please select a smaller image."
+          );
+          return;
+        }
+  
+        const formData = new FormData();
+        formData.append("gallery", file);
+  
+        onUploadImages(formData);
+      }
+    };
+  
+    const { onUploadImages } = useUploadImagesToS3Mutation({
+      onSuccessCallback: (uploadedUrls) => {
+        setSelectedImage(uploadedUrls[0]);
+      },
+      onErrorCallback: (err) => {
+        console.error("Error uploading images:", err.message);
+      },
+    });
 
   // Populate form fields with fetched data
   useEffect(() => {
@@ -50,13 +83,7 @@ export function AccountDetails() {
     }
   }, [data]);
 
-  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setProfileImage(imageUrl);
-    }
-  };
+ 
 
   const handleUpdateClick = () => {
     if (!name || !email || !address) {
@@ -71,6 +98,8 @@ export function AccountDetails() {
   if (isLoading) return <p>Loading account details...</p>;
   if (isError) return <p>Error fetching account details.</p>;
 
+
+  
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle
@@ -89,7 +118,7 @@ export function AccountDetails() {
         <div className="flex flex-col items-center mb-4 relative">
           <div className="w-[6rem] h-[6rem] 2xl:w-[6vw] 2xl:h-[6vw] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
             <Image
-              src={profileImage}
+              src={selectedImage}
               alt="Profile"
               width={100}
               height={100}
@@ -116,7 +145,7 @@ export function AccountDetails() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             name="fullName"
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-1 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your full name"
             required
           />
@@ -132,7 +161,7 @@ export function AccountDetails() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               name="email"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your email"
               required
             />
@@ -146,7 +175,7 @@ export function AccountDetails() {
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               name="mobile"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your mobile"
               required
               minLength={7}
@@ -163,7 +192,7 @@ export function AccountDetails() {
             name="Address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your address"
             required
           />

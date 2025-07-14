@@ -96,6 +96,8 @@ export const CustomerDetails = ({
               className={`font-medium mx-2 text-[1rem] 2xl:text-[1vw] ${
                 currentStatus === "PENDING"
                   ? "text-lightOrange"
+                  : currentStatus === "PROCESSING"
+                  ? "text-blue-700"
                   : currentStatus === "ON_THE_WAY"
                   ? "text-[#9E59C9]"
                   : currentStatus === "COMPLETED"

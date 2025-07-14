@@ -22,12 +22,45 @@ export function TableComponent({
   const handleNavigate = (id: string) => {
     router.push(`/vendor/orders/${id}`);
   };
+
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Order ID": "orderNumber",
+
+    "Order Date": "created_at",
+    "Delivery Status": "orderStatus",
+    Total: "totalAmount",
+    "Payment Status": "paymentStatus",
+  };
+
+  const customSortHandlers: Record<
+    string,
+    (
+      a: (typeof paginatedProducts)[number],
+      b: (typeof paginatedProducts)[number]
+    ) => number
+  > = {
+    Customer: (a, b) =>
+      (a.customerId?.name || "").localeCompare(b.customerId?.name || ""),
+
+    Products: (a, b) =>
+      (a.orderItems?.[0]?.productId?.name || "").localeCompare(
+        b.orderItems?.[0]?.productId?.name || ""
+      ),
+
+    Quantity: (a, b) =>
+      Number(a.orderItems?.[0]?.quantity || 0) -
+      Number(b.orderItems?.[0]?.quantity || 0),
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      customSortHandlers={customSortHandlers}
+      variant="short"
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Products: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -38,7 +71,18 @@ export function TableComponent({
       headers={[
         "Order ID",
         "Customer",
-        "Product",
+        "Products",
+        "Quantity",
+        "Order Date",
+        "Delivery Status",
+        "Total",
+        "Payment Status",
+        "Action",
+      ]}
+      sortable={[
+        "Order ID",
+        "Customer",
+        "Products",
         "Quantity",
         "Order Date",
         "Delivery Status",

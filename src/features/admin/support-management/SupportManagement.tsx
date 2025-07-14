@@ -2,15 +2,16 @@
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
 import { Dropdown, PaginationControls, VendorHeadingTitle } from "@/components";
-import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
+
 // import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { SelectVendorIcon } from "@/features/icons";
+import { useAdminGetSupportListQuery, useGetVendorListQuery } from "@/services";
 
 export function AdminSupportManagement() {
   // const route = useRouter();
-  const { isError, isLoading, data, VendorInventoryRefetch } =
-    useVendorInventoryQuery();
+  const { isError, isLoading, data, supportRefetch } =
+    useAdminGetSupportListQuery();
 
   // Ensure data is always an array
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -36,9 +37,9 @@ export function AdminSupportManagement() {
       const searchTerm = filters.search?.toLowerCase() || "";
 
       const matchesSearch = searchTerm
-        ? product.productName?.toLowerCase().includes(searchTerm) ||
+        ? product.fullName?.toLowerCase().includes(searchTerm) ||
           product.id?.toLowerCase().includes(searchTerm) ||
-          product.supplier?.toLowerCase().includes(searchTerm)
+          product.email?.toLowerCase().includes(searchTerm)
         : true;
 
       const matchesStatus = filters.status
@@ -75,28 +76,28 @@ export function AdminSupportManagement() {
   const handleExport = () => {
     const transformedData = filteredProducts.map((item, index) => ({
       "Sr. No": index + 1,
-      "Product ID": item.id || "",
-      "Product Name": item.productName || "",
-      Category: item.category?.name || "",
-      Quantity: item.stockQuantity || 0,
-      "Unit Price (AED)": (+item.unitPrice || 0).toFixed(2),
-      "Total Value (AED)": (+item.totalValue || 0).toFixed(2),
-      Supplier:
-        typeof item.supplier === "object"
-          ? item.supplier || "-"
-          : item.supplier || "-",
-      Status:
-        item.status === "IN_STOCK"
-          ? "In Stock"
-          : item.status === "OUT_OF_STOCK"
-          ? "Out of Stock"
-          : item.status || "",
+      "user ID": item.id || "",
+      "full Name": item.fullName || "",
+      email: item.email || "",
+      mobile: item.mobile || 0,
+      subject: item.subject,
+      message: item.message,
+      // "user Type":
+      //   typeof item.userType === "object"
+      //     ? item.supplier || "-"
+      //     : item.supplier || "-",
+      // Status:
+      //   item.status === "IN_STOCK"
+      //     ? "In Stock"
+      //     : item.status === "OUT_OF_STOCK"
+      //     ? "Out of Stock"
+      //     : item.status || "",
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "InventoryManagement");
-    XLSX.writeFile(workbook, "InventoryManagement.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "SupportManagement");
+    XLSX.writeFile(workbook, "SupportManagement.xlsx");
   };
 
   //navigate page
@@ -106,10 +107,23 @@ export function AdminSupportManagement() {
   const hasNoData = !serviceData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
+  const {
+    isError: isVendorListError,
+    isLoading: isVendorListLoading,
+    data: vendorListData,
+  } = useGetVendorListQuery();
+
+  const isVendorListEmpty = !vendorListData;
+
+  const shouldShowVendorListFallback =
+    isVendorListLoading || isVendorListError || isVendorListEmpty;
+    console.log(shouldShowVendorListFallback);
+  
+
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
       {/* heading title and buttons */}
-      <div className="flex flex-row justify-between items-center mb-6 gap-4">
+      <div className="flex flex-col md:flex-row justify-between  items-center mb-6 gap-4">
         <VendorHeadingTitle
           title="Support Management"
           breadcrumbs={[
@@ -117,18 +131,30 @@ export function AdminSupportManagement() {
             { label: "Support Management" },
           ]}
         />
-        <Dropdown
-          options={["Vendor A", "Vendor B"]}
-          placeholder="Select Vendor"
-          selected={selectedVendor}
-          onSelect={(value) => setSelectedVendor(value)}
-          leftIcon={
-            <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
-              <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
-            </div>
-          }
-          className="w-[18vw] 2xl:w-[18vw]"
-        />
+        {shouldShowVendorListFallback ? (
+          <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
+            {isVendorListLoading
+              ? "Loading vendors..."
+              : isVendorListError
+              ? "Failed to load vendors"
+              : "No vendors available"}
+          </div>
+        ) : (
+          <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
+            <Dropdown
+              options={vendorListData?.map((vendor) => vendor.name) || []}
+              placeholder="Select Vendor"
+              selected={selectedVendor}
+              onSelect={(value) => setSelectedVendor(value)}
+              leftIcon={
+                <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+                  <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
+                </div>
+              }
+              className="w-[20%] 2xl:w-[18vw]"
+            />
+          </div>
+        )}
       </div>
 
       {/* inventory table */}
@@ -144,12 +170,16 @@ export function AdminSupportManagement() {
         {/* Table Component */}
         <TableComponent
           paginatedProducts={paginatedProducts}
-          VendorInventoryRefetch={VendorInventoryRefetch}
+          supportRefetch={supportRefetch}
           shouldRenderFallback={shouldRenderFallback}
         />
 
         {/* Reusable PaginationControls Component */}
-        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );

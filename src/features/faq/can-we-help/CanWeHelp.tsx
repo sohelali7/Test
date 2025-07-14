@@ -32,8 +32,7 @@ export function CanWeHelp() {
             type="search"
             name="ask me"
             placeholder="Ask A question"
-            
-            customClassName="border-none outline-none"
+            customClassName="border-none outline-none focus:ring-0 focus:border-transparent"
           />
         </div>
         {/* <div className="flex flex-col md:flex-row justify-center  items-center w-full gap-5 2xl:gap-[2vw]"> */}

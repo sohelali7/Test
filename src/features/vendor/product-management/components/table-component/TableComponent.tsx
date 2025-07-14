@@ -68,9 +68,21 @@ export function TableComponent({
       router.push(`/${basePath}/add-product/${id}`);
     };
     
+    const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+      "Product ID": "id",
+      "Product Name": "name",
+      Category: "category",
+      Quantity: "quantity",
+      Price: "price",
+      Offers: "discount",
+      "Date Added": "created_at",
+      Status: "status",
+    };
 
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         "Product ID": "min-w-[12rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[20rem] 2xl:min-w-[18vw]",
@@ -94,9 +106,20 @@ export function TableComponent({
         "Status",
         "Action",
       ]}
+      sortable={[
+        "Product ID",
+        "Product Name",
+        "Category",
+        "Quantity",
+        "Price",
+        "Offers",
+        "Date Added",
+        "Status",
+        "Action",
+      ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-       if (shouldRenderFallback) {
+        if (shouldRenderFallback) {
           return (
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );

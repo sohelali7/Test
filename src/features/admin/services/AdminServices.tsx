@@ -115,6 +115,36 @@ export const AdminServices = () => {
   const handleEditFormNavigate = (id: string) => {
     router.push(`/admin/services/${id}`);
   };
+
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    Id: "addServiceId",
+    Services: "subservices",
+    Category: "serviceName",
+    Status : "status",
+  };
+
+  const customSortHandlers: Record<
+    string,
+    (
+      a: (typeof paginatedProducts)[number],
+      b: (typeof paginatedProducts)[number]
+    ) => number
+  > = {
+    Services: (a, b) =>
+      (a.subservices[0]?.name || "").localeCompare(
+        b.subservices[0]?.name || ""
+      ),
+    "Sub Services": (a, b) =>
+      (a.subservices?.length || 0) - (b.subservices?.length || 0),
+    Duration: (a, b) =>
+      Number(a.subservices[0]?.packages?.[0]?.duration || 0) -
+      Number(b.subservices[0]?.packages?.[0]?.duration || 0),
+    Cost: (a, b) =>
+      Number(a.subservices[0]?.packages?.[0]?.price || 0) -
+      Number(b.subservices[0]?.packages?.[0]?.price || 0),
+  };
+
+  
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}
@@ -149,6 +179,9 @@ export const AdminServices = () => {
         />
 
         <Table
+          columnKeyMap={columnKeyMap}
+          customSortHandlers={customSortHandlers}
+          variant="short"
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",
             Services: "min-w-[20rem] 2xl:min-w-[20vw]",
@@ -160,6 +193,16 @@ export const AdminServices = () => {
             Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
           headers={[
+            "Id",
+            "Services",
+            "Category",
+            "Sub Services",
+            "Duration",
+            "Status",
+            "Cost",
+            "Action",
+          ]}
+          sortable={[
             "Id",
             "Services",
             "Category",

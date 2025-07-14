@@ -300,11 +300,7 @@ export interface IOrderHistory {
   updated_at: string;
   orderNumber: string;
   totalAmount: number;
-  orderStatus:  | "PENDING"
-    | "PROCESSING"
-    | "ON_THE_WAY"
-    | "COMPLETED"
-    | string;
+  orderStatus: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED" | string;
   paymentMethod: "Pending" | "In Progress" | "Completed" | "Cancelled";
   deliveryMethod: string;
   paymentStatus: string;
@@ -2426,6 +2422,7 @@ export type TVendorGetListResponseData = {
   photo: string;
   status: string;
   storeName?: string;
+
 };
 
 export interface IVendorGetListResponse {
@@ -3174,3 +3171,202 @@ export interface ICancelOrderResponse {
   status: string;
   message: string;
 }
+
+export type TNewRegistrationCountResponseData = {
+  date: string;
+  count: number;
+};
+
+//interface for fetch dashboard count
+export interface INewRegistrationCountResponse {
+  status: string;
+  message: string;
+  data: TNewRegistrationCountResponseData[];
+}
+
+export type TTotalRevenueCountResponseData = {
+  month: string;
+  buyer: number;
+  seller: number;
+  totalRevenue: number;
+};
+
+//interface for fetch dashboard count
+export interface ITotalRevenueCountResponse {
+  status: string;
+  message: string;
+
+  data: TTotalRevenueCountResponseData[];
+}
+
+export type TReportBookingCountResponseData = {
+  orders: number;
+  bookings: number;
+};
+
+//interface for fetch dashboard count
+export interface IReportBookingCountResponse {
+  status: string;
+  message: string;
+  data: TReportBookingCountResponseData;
+}
+
+export type TSupportResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+  status: string;
+  userType?: string;
+  supportId?: string;
+};
+
+//interface for fetch dashboard count
+export interface ISupportResponse {
+  success: boolean;
+  message: string;
+  data: TSupportResponseData[];
+}
+
+export interface IDeleteSupportResponse {
+  status: string;
+  message: string;
+}
+
+export interface ISupportListResponse {
+  status: boolean;
+  message: string;
+  data: TadminGetSupportDetailsResponseData;
+}
+
+export interface TadminGetSupportDetailsResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  fullName: string | null;
+  email: string | null;
+  mobile: string | null;
+  subject: string | null;
+  message: string;
+  status: "Pending" | "Accepted" | "Rejected";
+}
+
+export interface IDownloadInvoiceResponseData {
+  success: boolean;
+  message: string;
+  data: IInvoice;
+}
+
+export interface IInvoice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  invoiceNumber: string;
+  issueDate: string;
+  totalAmount: number;
+  status: string;
+  pdfPath: string;
+}
+
+export interface ICreateDownloadInvoiceResponseData {
+  success: boolean;
+  message: string;
+  data: IInvoice;
+}
+
+export interface ICreateInvoice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  invoiceNumber: string;
+  issueDate: string;
+  totalAmount: number;
+  status: string;
+  pdfPath: string;
+}
+
+
+
+export interface IUpdateProductSearchPayload {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  productId: string | null;
+  name: string;
+  description: string;
+  sku: string | null;
+  price: number;
+  discount: number | null;
+  tax: number | null;
+  finalPrice: number | null;
+  weightDimension: string | null;
+  stockQuantity: number | null;
+  quantity: number | null;
+  lowStockAlert: number | null;
+  manageStock: boolean;
+  barcode: string | null;
+  weight: number | null;
+  length: number | null;
+  material: string | null;
+  color: string | null;
+  width: number | null;
+  height: number | null;
+  packagingType: string | null;
+  shippingCharges: number | null;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags: string | null;
+  isFavorite: boolean;
+  brandName: string | null;
+  type: string | null;
+  variantPrices: string; 
+  size: string | null;
+  limitedEditionConfig: string 
+  category: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    categoryId: string | null;
+    name: string;
+  };
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    subCategoryId: string | null;
+    name: string;
+  };
+}
+
+export interface IProductSearchFilterResponse {
+  success: boolean;
+  message: string;
+  data: IUpdateProductSearchPayload;
+}
+
+export type IUpdateRefundStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+export type IUpdateRefundStatusPayload = {
+  status: "Approved" | "Pending" | "Rejected";
+
+};
+
+export type IUpdateSupportStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+export type IUpdateSupportStatusPayload = {
+  status: "Approved" | "Pending" | "Rejected";
+};
