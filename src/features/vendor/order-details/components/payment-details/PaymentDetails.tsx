@@ -46,7 +46,7 @@ export function PaymentDetails({ customerdata }: CustomerDetailsProps) {
           </p>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
             Transaction ID :
-            <span className="text-black font-bold">#TS45203156</span>
+            <span className="text-black font-bold">{customerdata.transactionId}</span>
           </p>
         </div>
       </div>

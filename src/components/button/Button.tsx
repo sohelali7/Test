@@ -78,11 +78,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`flex items-center justify-center rounded-md  ${customeclass} ${widthClass} ${heightClass} ${
+      className={`flex items-center justify-center rounded-md 
+       ${widthClass} ${heightClass} ${
         isIconOnly ? "p-2" : "2xl:px-[1vw] 2xl:py-[1vw] px-4 py-2"
       } space-x-2 ${variantClasses[variant]} ${
         disabled || isLoading ? "opacity-50 cursor-not-allowed" : ""
-      }`}
+      } ${customeclass}`}
       disabled={disabled || isLoading}
       {...props}
     >

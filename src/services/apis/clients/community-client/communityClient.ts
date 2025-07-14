@@ -155,21 +155,25 @@ import {
   IUpdateOrderDeliveryStatusPayload,
   IUpdateOrderDeliveryStatusResponseData,
   ICancelOrderResponse,
+  IDiscountDataPayload,
+  IDiscountDataResponseData,
+  IRegisterCleanerRequestPayload,
+  IRegisterResponse,
+  IRegisterVendorRequestPayload,
   INewRegistrationCountResponse,
   ITotalRevenueCountResponse,
   IReportBookingCountResponse,
   ISupportResponse,
   IDeleteSupportResponse,
   ISupportListResponse,
-  
   IDownloadInvoiceResponseData,
   ICreateDownloadInvoiceResponseData,
-
   IProductSearchFilterResponse,
   IUpdateRefundStatusPayload,
   IUpdateRefundStatusResponseData,
   IUpdateSupportStatusPayload,
   IUpdateSupportStatusResponseData,
+  IPopularTagResponse,
 } from "./types";
 
 import {
@@ -297,6 +301,9 @@ import {
   updateOrderDeliveryStatusUrl,
   CancelOrderByIdUrl,
   markAsReadNotificationUrl,
+  postCreateOfferUrl,
+  postUserRegisterUrl,
+  postVendorRegisterUrl,
   adminNewRegistrationCountUrl,
   adminTotalRevenueCountUrl,
   adminReportBookingCountUrl,
@@ -308,6 +315,7 @@ import {
   getAllProductListingUrl,
   updateRefundStatusUrl,
   updateSupportStatusUrl,
+  fetchAllPopularTagUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -878,7 +886,7 @@ export class CommunityClient extends ApiClient {
     }
 
     // TODO: Remove this comment once the isMock is removed above.
-    return response?.data?.data;
+    return response?.data;
   };
 
   public fetchVendorInventoryList = async () => {
@@ -2373,6 +2381,23 @@ change password for user
     return response?.data;
   };
 
+  /**
+   * add limited edition offer api url
+   */
+  public postCreateLimitedOffer = async (payload: IDiscountDataPayload) => {
+    const response = await this.post<
+      IDiscountDataResponseData,
+      IDiscountDataPayload
+    >(postCreateOfferUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+    return response?.data;
+  };
+
   public adminNewRegistrationCount = async () => {
     const response = await this.get<INewRegistrationCountResponse>(
       adminNewRegistrationCountUrl(),
@@ -2435,6 +2460,55 @@ change password for user
     return response?.data;
   };
 
+  public userRegister = async (payload: IRegisterCleanerRequestPayload) => {
+    const response = await this.post<
+      IRegisterResponse,
+      IRegisterCleanerRequestPayload,
+      IApiError
+    >(postUserRegisterUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+
+    return response?.data;
+  };
+
+  public vendorRegister = async (payload: IRegisterVendorRequestPayload) => {
+    const response = await this.post<
+      IRegisterResponse,
+      IRegisterVendorRequestPayload,
+      IApiError
+    >(postVendorRegisterUrl(), payload, {
+      requiresAuth: false,
+    });
+
+    if (!response?.success) {
+      throw response?.error;
+    }
+
+    return response?.data;
+  };
+
+  /**
+   * This fetches the list of All Popular Tag on the Asrae Marketplace.
+   */
+  public fetchAllPopularTag = async () => {
+    const response = await this.get<IPopularTagResponse>(
+      fetchAllPopularTagUrl(),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data.data;
+  };
   public fetchSupportDetailsByIdList = async (id: string) => {
     const response = await this.get<ISupportListResponse>(
       fetchSupportListByIdUrl(id),

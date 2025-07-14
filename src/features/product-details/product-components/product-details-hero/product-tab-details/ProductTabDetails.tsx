@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { ImageRegistry } from "@/constants";
-import { Button } from "@/components";
+// import Image from "next/image";
+// import { ImageRegistry } from "@/constants";
+// import { Button } from "@/components";
 import { tabData } from "@/constants/product-tab-details";
-import { PriceIcon, ProductLeafIcon } from "@/features/icons";
+// import { PriceIcon, ProductLeafIcon } from "@/features/icons";
 import { IProductDetails } from "@/services";
 import { Additional, Description, Reviews } from "./components";
 // import { PriceTagIcon } from "@/features/icons";
@@ -74,7 +74,7 @@ export function ProductTabDetails({ product }: IProductCardProps) {
       </div>
       <div>
         {/* Video and Offers Section */}
-        <div className="grid grid-cols-1 gap-2 mt-[5vw]">
+        {/* <div className="grid grid-cols-1 gap-2 mt-[5vw]">
           <div className="relative">
             <div className="w-full h-full">
               <Image
@@ -114,7 +114,7 @@ export function ProductTabDetails({ product }: IProductCardProps) {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

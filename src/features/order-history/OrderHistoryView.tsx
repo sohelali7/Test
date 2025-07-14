@@ -75,7 +75,7 @@ export function OrderHistoryView() {
             item: IOrderHistory,
             header: string
           ): JSX.Element | string | null => {
-             if (!shouldRenderFallback) {
+             if (shouldRenderFallback) {
             return (
               <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
             );

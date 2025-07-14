@@ -1,11 +1,13 @@
-"use client";
 
-import {  Payment } from "@/features";
+import { Suspense } from "react";
+import { Payment } from "@/features";
 
 export default function ThankyouPage() {
   return (
     <main>
-      <Payment/>
+      <Suspense fallback={<div>Loading...</div>}>
+        <Payment />
+      </Suspense>
     </main>
   );
 }

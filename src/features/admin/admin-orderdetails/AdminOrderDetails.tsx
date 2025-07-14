@@ -53,7 +53,7 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
 
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
-      {/* Page heading with breadcrumbs */}
+      
       <div className="flex flex-col xl:flex-row justify-between mb-[0.6rem]">
         <div>
           <VendorHeadingTitle
@@ -96,7 +96,9 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
       <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
         <CustomerDetails customerdata={data} />
         <ProductDetails customerdata={data} />
-        <PaymentDetails />
+
+        {/* Payment details section */}
+          <PaymentDetails customerdata={data}/>
       </div>
     </div>
   );

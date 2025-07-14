@@ -4,8 +4,8 @@ type THeartIconProps = {
   // width?: number;
   // height?: number;
   fill?: string;
-  customSize?:string;
-  stroke?:string
+  customSize?: string;
+  stroke?: string;
 };
 
 /**

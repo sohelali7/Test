@@ -19,7 +19,7 @@ interface InventoryStockProps {
 
 export const InventoryStock: React.FC<InventoryStockProps> = ({
   handleChange,
-  stockQuantity,
+  stockQuantity, 
   lowStockAlert,
   formData,
   setSelectBarImage,
@@ -31,6 +31,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
   const handleFakeInputClick = () => {
     fileInputRef.current?.click();
   };
+  
   const { onUploadImages } = useUploadImagesToS3Mutation({
     onSuccessCallback: (uploadedUrls) => {
       // Update the displayed images with the URLs returned from S3
@@ -68,6 +69,7 @@ export const InventoryStock: React.FC<InventoryStockProps> = ({
       processFiles(selectedFiles);
     }
   };
+
   return (
     <div className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw]">
       <h2 className="text-[1.1rem] 2xl:text-[1.3vw] font-bold mb-1">

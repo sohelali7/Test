@@ -10,7 +10,7 @@
      * ---------------------------------------------------------------------------
      * A custom Car-like icon with multiple paths for the design.
      */
-    export function InventoryIcon({ customSize = ""}: TIconProps) {
+    export function InventoryIcon({ customSize =""}: TIconProps) {
       return (
         <svg
           width="" 
@@ -25,6 +25,6 @@
       fill="white"
       fillOpacity={0.8}
     />
-        </svg>
-      );
+     </svg>
+    );
     }

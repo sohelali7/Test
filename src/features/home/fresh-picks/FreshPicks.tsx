@@ -41,8 +41,8 @@ export function FreshPicks() {
   );
 
   const handleMoreProduct = () => {
-    router.push(`/product`);
-    // router.push(`/product${data}`);
+    const id = "Clothing";
+    router.push(`/product?category=${id}`);
   };
 
   const handleAddToCart = (item: TNewArrival) => {
@@ -52,10 +52,8 @@ export function FreshPicks() {
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
-        // already in cart
       } else {
         handleIncrement(item.id);
-
         addItem({
           ...item,
           vendorId:
@@ -104,6 +102,7 @@ export function FreshPicks() {
                 customeclass=""
                 variant="teal"
                 title="Shop Now"
+                onClick={handleMoreProduct}
                 rightIcon={
                   <ArrowRightIcon
                     customMargin={2}

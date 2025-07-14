@@ -142,7 +142,10 @@ export { useUpdateOrderDeliveryStatusMutation } from "./useUpdateOrderDeliverySt
 export { useUpdateOrderCancelMutation } from "./useUpdateOrderCancelMutation";
 
 export { useMarkAsReadNotificationMutation } from "./useMarkAsReadNotificationMutation";
-export {useHandleWhatsAppMutation} from "./useHandleWhatsAppMutation"
+export { useHandleWhatsAppMutation } from "./useHandleWhatsAppMutation";
+export { useAddLimitedEditionMutation } from "./useAddLimitedEditionMutation";
+export { useUserRegisterMutation } from "./useUserRegisterMutation";
+export { useVendorRegisterMutation } from "./useVendorRegisterMutation";
 export { useAdminNewRegistrationCountQuery } from "./useAdminNewRegistrationCountQuery";
 export { useAdminTotalRevenueCountQuery } from "./useAdminTotalRevenueCountQuery";
 export { useAdminReportBookingCountQuery } from "./useAdminReportBookingCountQuery";
@@ -155,3 +158,4 @@ export { useCreateDownloadInvoiceMutation } from "./useCreateDownloadInvoiceMuta
 export { useAllProductSearchListingQuery } from "./useAllProductSearchListingQuery";
 export { useUpdateRefundStatusMutation } from "./useUpdateRefundStatusMutation";
 export { useUpdateSupportStatusMutation } from "./useUpdateSupportStatusMutation";
+export { useAllPopularTagQuery } from "./useAllPopularTagQuery";

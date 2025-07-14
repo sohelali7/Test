@@ -33,21 +33,24 @@ export function PaymentDetails({ data }: IBookingDetailsProps) {
                 <ShopIcon customSize="w-full h-full" />
               </div>
               <div>
-                <h3 className="font-semibold 2xl:text-[0.8vw]">UrbanNest</h3>
-                <p className="text-sm 2xl:text-[0.7vw]">Seller Name</p>
+                <h3 className="text-sm 2xl:text-[0.7vw]">Seller Name</h3>
+                <p className="font-semibold 2xl:text-[0.8vw]">
+                  {data?.orderItems[0]?.vendorId?.name}
+                </p>
               </div>
             </div>
           </div>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
             Payment Status :{" "}
-            <span className="text-limeGreen font-semibold">Paid</span>
+            <span className="text-limeGreen font-semibold">
+              {data?.paymentStatus}
+            </span>
           </p>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
             Transaction ID :{" "}
-            <span className="text-black font-bold">#TS45203156</span>
+            <span className="text-black font-bold">{data.transactionId}</span>
           </p>
         </div>
-        
       </div>
     </section>
   );

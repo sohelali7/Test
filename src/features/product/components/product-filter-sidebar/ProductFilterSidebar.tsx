@@ -1,13 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { discountData, ProductRatings, ProductTags } from "@/constants";
+import { ProductRatings } from "@/constants";
 import { FilterIcon } from "@/features";
 import { RxCross1 } from "react-icons/rx";
 import { Button, Rating } from "@/components";
-import Image from "next/image";
+// import Image from "next/image";
 import {
   IProductFilter,
   useAllCategoryQuery,
+  useAllPopularTagQuery,
   useProductFilterQuery,
 } from "@/services";
 import { PriceRangeSidebar } from "../price-range-sidebar";
@@ -22,7 +23,7 @@ interface IProductFilterSidebarProps {
 // Tag interface for handling tag selection
 interface ITag {
   id: string;
-  label: string;
+  name: string;
 }
 
 export function ProductFilterSidebar({
@@ -72,7 +73,7 @@ export function ProductFilterSidebar({
       maxPrice: String(maxPrice),
     };
 
-    // ✅ Check if min > max or invalid
+    // Check if min > max or invalid
     if (Number(minPrice) > Number(maxPrice)) {
       setAllProductFilter([]); // Don't show anything
       return;
@@ -97,7 +98,7 @@ export function ProductFilterSidebar({
 
   // Handles selecting or deselecting a tag
   const handleSelectTag = (tag: ITag) => {
-    handleSelect("tags", tag.label);
+    handleSelect("tags", tag.name);
     if (selectedTags.includes(tag.id)) {
       // Remove tag if already selected
       setSelectedTags((prev) => prev.filter((id) => id !== tag.id));
@@ -112,6 +113,15 @@ export function ProductFilterSidebar({
   const hasNoData = !data || data.length <= 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
+  // Fetch all available popular tag using API hook
+  const {
+    isError: tagerror,
+    isLoading: tagloading,
+    data: productTags,
+  } = useAllPopularTagQuery();
+  const hasNoTagData = !productTags || productTags.length === 0;
+  const tagShouldRenderFallback = tagloading || tagerror || hasNoTagData;
+  
   // Show loading fallback if API is loading or errored
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading...</p>;
@@ -207,29 +217,32 @@ export function ProductFilterSidebar({
       <div className="w-full bg-gray-300 h-[1px] my-4"></div>
 
       {/* Tag filter (multi-select) */}
-      <div className="tag-filter">
-        <h3 className="mb-3 font-bold text-[1rem] 2xl:text-[1vw]">
-          Popular tag
-        </h3>
-        <div className="flex flex-wrap gap-3">
-          {ProductTags.map((tag) => (
-            <div
-              key={tag.id}
-              onClick={() => handleSelectTag(tag)}
-              className={`px-3 py-1 text-[0.9rem] 2xl:text-[1vw] rounded-full ${
-                selectedTags.includes(tag.id)
-                  ? "bg-purple-600 text-white"
-                  : "bg-lightGray text-black"
-              }`}
-            >
-              {tag.label}
-            </div>
-          ))}
+
+      {tagShouldRenderFallback ? null : (
+        <div className="tag-filter">
+          <h3 className="mb-3 font-bold text-[1rem] 2xl:text-[1vw]">
+            Popular tag
+          </h3>
+          <div className="flex flex-wrap gap-3">
+            {productTags?.map((tag) => (
+              <div
+                key={tag.id}
+                onClick={() => handleSelectTag(tag)}
+                className={`px-3 py-1 text-[0.9rem] 2xl:text-[1vw] rounded-full ${
+                  selectedTags.includes(tag.id)
+                    ? "bg-purple-600 text-white"
+                    : "bg-lightGray text-black"
+                }`}
+              >
+                {tag.name}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Discount images (optional promotional banners) */}
-      <div>
+      {/* <div>
         {discountData.map((item, index) => (
           <div key={index} className="">
             <div className="w-40% md:w-10% h-40% mt-4">
@@ -241,7 +254,7 @@ export function ProductFilterSidebar({
             </div>
           </div>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -16,7 +16,8 @@ import {
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
-import { UnionIcon } from "@/features/icons";
+// import { UnionIcon } from "@/features/icons";
+import { RiShoppingBag3Fill } from "react-icons/ri";
 
 type BillingFormInputs = {
   firstName: string;
@@ -53,7 +54,6 @@ export function OrderSummary({ info, address }: Props) {
   const { items, clearCart } = useCartStore();
 
   const orderData = items;
-  console.log("OrderSummaryitem", orderData);
 
   const subtotal = orderData?.reduce(
     (acc, product) =>
@@ -77,7 +77,9 @@ export function OrderSummary({ info, address }: Props) {
 
   const handleCreateSuccess = (data: ICreateBillingResponseData) => {
     toast.success(data.message);
-    router.push("/thankyou");
+    router.push(
+      `/thankyou?orderid=${data.data.orderNumber}&trackId=${data.data.id}`
+    );
     clearCart();
   };
 
@@ -159,7 +161,7 @@ export function OrderSummary({ info, address }: Props) {
         firstName: info?.firstName || "",
         lastName: info?.lastName || "",
         email: info?.email || "",
-        companyName:info?.companyName || "",
+        companyName: info?.companyName || "",
         phone: info?.phoneNumber?.toString() || "",
         addressLine1: info?.streetAddress || "",
         addressLine2: info?.shipToDifferentAddress || "",
@@ -204,6 +206,7 @@ export function OrderSummary({ info, address }: Props) {
       onCreatePayment(stripePayload);
     }
   };
+
   return (
     <div className="p-4 rounded-lg border border-gray-300">
       <h2 className=" text-[1rem] 2xl:text-[1.5vw] 2xl:leading-[1vw] 2xl:my-[1.5vw]">
@@ -286,7 +289,7 @@ export function OrderSummary({ info, address }: Props) {
                 customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
               />
               <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
-                 {method === "STRIPE" ? "Pay Online" : method}
+                {method === "STRIPE" ? "Pay Online" : method}
               </span>
             </div>
           ))}
@@ -300,7 +303,13 @@ export function OrderSummary({ info, address }: Props) {
         onClick={() => handleSubmit()}
         widthClass="w-[100%] "
         disabled={isPending || isPaymentPending}
-        leftIcon={<UnionIcon customSize="h-[1.2rem] w-[1.2rem] 2xl:w-[1.3vw] 2xl:h-[1.3vw]" />}
+        leftIcon={
+          <RiShoppingBag3Fill
+            size={20}
+            fill="#ffff"
+            className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+          />
+        }
       />
     </div>
   );

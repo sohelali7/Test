@@ -10,7 +10,7 @@ const SignIn = dynamic(
   { ssr: false }
 );
 
-export default function SignInPage() {
+export default function userSignInPage() {
   // const router = useRouter();
 
   // const { activeSession } = useAuthStore();
@@ -29,7 +29,7 @@ export default function SignInPage() {
   return (
     <main>
       <Suspense fallback={<div>Loading...</div>}>
-        <SignIn />
+        <SignIn role="customer" />
       </Suspense>
     </main>
   );

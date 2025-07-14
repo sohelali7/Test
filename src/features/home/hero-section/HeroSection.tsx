@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components";
 import { UnionIcon } from "@/features/icons";
 import Image from "next/image";

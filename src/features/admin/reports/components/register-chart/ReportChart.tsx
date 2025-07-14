@@ -113,6 +113,7 @@ export function ReportChart(): JSX.Element {
   return (
     <div className="flex flex-col xl:flex-row gap-4 ">
       {/* Line Chart Container */}
+
       <div className="h-[22rem] 2xl:w-[50vw] 2xl:h-[25vw] p-4 bg-white shadow-lg rounded-lg">
         <div className="flex justify-between items-center mb-2">
           <div>
@@ -123,7 +124,7 @@ export function ReportChart(): JSX.Element {
               Total Revenue
             </p>
           </div>
-          <div className="w-[8rem] 2xl:w-[8vw]">
+          <div className="w-[10rem] 2xl:w-[8vw]">
             <Dropdown
               options={durationOptions}
               placeholder={selectedDurationLabel}

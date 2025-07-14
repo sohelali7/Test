@@ -24,7 +24,7 @@ export function ServiceCategory() {
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {
       toast.warning("Please log in to add service to your cart.");
-      route.push("/sign-in");
+      route.push("/sign-in/customer");
     } else {
       if (subCategory) {
         addItem({ addServiceId: id });

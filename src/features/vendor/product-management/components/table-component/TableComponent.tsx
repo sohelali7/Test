@@ -13,41 +13,27 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/navigation";
 
-/**
- * Interface defining the props for the TableComponent.
- * @property {IProductManagementListResponseData[]} paginatedProducts - The list of products to be displayed in the table.
- */
-
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
   ProductManagementListRefetch: () => void;
   shouldRenderFallback: boolean;
 }
 
-/**
- * TableComponent - A reusable table component for displaying product details.
- *
- * @param {TableProps} props - The properties object.
- * @returns {JSX.Element} - The table component displaying product data.
- */
 export function TableComponent({
   paginatedProducts,
   ProductManagementListRefetch,
   shouldRenderFallback,
 }: TableProps) {
   const router = useRouter();
-
-  const {activeSession} = useAuthStore();
-
-  
+  const { activeSession } = useAuthStore();
 
   const handleDeleteProduct = (id: string) => {
     onDeleteProducts(id);
   };
+
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
     toast.success(data.message);
     ProductManagementListRefetch();
-    // router.push("/vendor/product-management");
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
@@ -61,23 +47,23 @@ export function TableComponent({
     });
 
   const roleData = activeSession?.user?.role;
-    type UserRole = "admin" | "vendor";
+  type UserRole = "admin" | "vendor";
 
-    const handleUpdateForm = (id: string, role: UserRole) => {
-      const basePath = role === "admin" ? "admin" : "vendor";
-      router.push(`/${basePath}/add-product/${id}`);
-    };
-    
-    const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-      "Product ID": "id",
-      "Product Name": "name",
-      Category: "category",
-      Quantity: "quantity",
-      Price: "price",
-      Offers: "discount",
-      "Date Added": "created_at",
-      Status: "status",
-    };
+  const handleUpdateForm = (id: string, role: UserRole) => {
+    const basePath = role === "admin" ? "admin" : "vendor";
+    router.push(`/${basePath}/add-product/${id}`);
+  };
+
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Product ID": "id",
+    "Product Name": "name",
+    Category: "category",
+    Quantity: "quantity",
+    Price: "price",
+    Offers: "discount",
+    "Date Added": "created_at",
+    Status: "status",
+  };
 
   return (
     <Table
@@ -141,6 +127,26 @@ export function TableComponent({
             return formatDate(item?.created_at);
           case "Status":
             return (
+              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+            );
+        }
+        switch (header) {
+          case "Product ID":
+            return item?.productId;
+          case "Product Name":
+            return item?.name;
+          case "Category":
+            return item?.category?.name;
+          case "Quantity":
+            return item?.quantity;
+          case "Price":
+            return item?.price;
+          case "Offers":
+            return `${item?.discount}%`;
+          case "Date Added":
+            return formatDate(item?.created_at);
+          case "Status":
+            return (
               <span
                 className={
                   item?.status === "Delivered"
@@ -156,7 +162,6 @@ export function TableComponent({
           case "Action":
             return (
               <div className="flex justify-center items-center gap-2">
-                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
                 <div
                   onClick={() =>
                     handleUpdateForm(item?.id, roleData as UserRole)
@@ -173,6 +178,7 @@ export function TableComponent({
               </div>
             );
           default:
+            return null;
         }
       }}
     />
