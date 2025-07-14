@@ -115,12 +115,11 @@ export function Header() {
     };
   }, []);
 
-  const { data: allProductFilter, refetchAllProductListingFilter } =
+  const { data: allProductFilter } =
     useAllProductSearchListingQuery(searchInput);
 
   const handleSearch = () => {
-    if (!searchInput.trim()) return;
-    refetchAllProductListingFilter();
+    router.push(`/product?category=${selectedCategory}`)
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -269,8 +268,10 @@ export function Header() {
               placeholder="Search anything"
             />
             <button
+              onClick={handleSearch}
               type="submit"
-              className="absolute top-[0.4rem] right-[0.4rem] text-white bg-customLightPurple p-2 2xl:p-[0.7vw] rounded-lg hover:bg-purple-800"
+              className="absolute top-[0.4rem] right-[0.4rem] text-white bg-customLightPurple
+               p-2 2xl:p-[0.7vw] rounded-lg hover:bg-purple-800"
             >
               <SearchIcon customSize="w-[1.2rem] 2xl:w-[1.2vw] h-[1.2rem] 2xl:h-[1.2vw]" />
               <span className="sr-only">Search</span>

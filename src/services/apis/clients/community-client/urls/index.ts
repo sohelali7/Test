@@ -544,7 +544,8 @@ export const deleteSupportUrl = (id: string) => `/support/${id}`;
 
 export const fetchSupportListByIdUrl = (id: string) => `/support/${id}`;
 
-export const getDownloadInvoiceUrl = (invoiceId: string) => `/invoices/${invoiceId}`;
+export const getDownloadInvoiceUrl = (invoiceId: string) =>
+  `/invoices/${invoiceId}`;
 export const createDownloadInvoiceUrl = (invoiceId: string) =>
   `invoices/generate/${invoiceId}`;
 
@@ -558,4 +559,4 @@ export const updateSupportStatusUrl = (id: string) => `/support/${id}`;
  * Fetches the URL to retrieve all Popular tag.
  * @returns {string} API endpoint for fetching Popular tag.
  */
-export const fetchAllPopularTagUrl = () => "/services";
+export const fetchAllPopularTagUrl = () => "/product-tag";

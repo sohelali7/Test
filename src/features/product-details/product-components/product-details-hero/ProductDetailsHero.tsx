@@ -29,24 +29,43 @@ interface IProductCardProps {
 
 export function ProductDetailsHero({ product }: IProductCardProps) {
   const router = useRouter();
-  const { addItem } = useCartStore();
+  const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
   const { activeSession } = useAuthStore();
+
+  const hasProductInCart = items?.find((item) => item?.id === product?.id);
 
   const [selectedImage, setSelectedImage] = useState(product?.gallery[0] || "");
 
   // State to manage product details including quantity
-  const [productData, setProductData] = useState({ ...product, quantity: 1 });
   const [isFavorite, setIsFavorite] = useState(product?.isFavorite ?? false);
 
   // Calculate subtotal price
-  const subtotal: number = productData?.price || 1 * productData.quantity;
+  // const subtotal: number = productData?.price || 1 * productData.quantity;
+  
+  const handleIncrement = () => {
+    const productId = product.id;
+    if (hasProductInCart) {
+      if (hasProductInCart.productQuantity < 10) {
+        const newQuantity = hasProductInCart.productQuantity + 1;
+        updateItemQuantity(productId, newQuantity);
+      } else {
+        toast.warning("Max add 10 product!");
+      }
+    } else {
+      handleAddToCart();
+    }
+  };
 
-  // Function to update quantity with min limit of 1
-  const updateQuantity = (change: number) => {
-    setProductData((prevProduct) => ({
-      ...prevProduct,
-      quantity: Math.max(1, prevProduct.quantity + change),
-    }));
+  const handleDecrement = () => {
+    const productId = product.id;
+    if (hasProductInCart) {
+      if (hasProductInCart?.productQuantity > 1) {
+        const newQuantity = hasProductInCart?.productQuantity - 1;
+        updateItemQuantity(productId, newQuantity);
+      } else if (hasProductInCart?.productQuantity === 1) {
+        removeItem(productId);
+      }
+    }
   };
 
   const toggleFavorite = async () => {
@@ -78,11 +97,20 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
     onErrorCallback: handleFavouriteErrorCallback,
   });
 
+  const handleNavigateToCart = () => {
+    if (hasProductInCart) {
+      router.push("/shopping-cart");
+      toast.success("Item added to cart!");
+    } else {
+      handleAddToCart();
+    }
+  };
+
   const handleAddToCart = () => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
-    } else {
+      router.push("/sign-in/customer");
+    } else if (!hasProductInCart) {
       const cartItem: TCart = {
         id: product?.id as string,
         vendorId: product?.vendorId?.id as string,
@@ -91,8 +119,8 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         name: product?.name as string,
         description: product?.description as string,
         price: product?.price as number,
-        productQuantity: product?.productQuantity as number,
-        quantity: productData?.quantity as number,
+        productQuantity: 1,
+        quantity: product?.quantity as number,
         discount: product?.discount as number,
         gallery: product?.gallery || [],
         isApproved: product?.isApproved as boolean,
@@ -104,12 +132,13 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         offer: (product?.offer as string) || "",
         popularTags: product?.popularTags || [],
       };
-
       addItem(cartItem);
+    } else {
       router.push("/shopping-cart");
       toast.success("Item added to cart!");
     }
   };
+
   useEffect(() => {
     if (product?.gallery?.length) {
       setSelectedImage(product.gallery[0]);
@@ -178,28 +207,28 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
             {product?.name}
           </h1>
           <p className="text-green-600 bg-green-100 rounded-md p-1 text-[1.2rem] 2xl:text-[1vw]">
-            {productData?.status}
+            {product?.status}
           </p>
         </div>
         {/* Rating and SKU */}
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
           <div className="flex justify-center items-center">
             <div className=" mb-1">
-              <Rating rating={productData?.rating || 1} />
+              <Rating rating={product?.rating || 1} />
             </div>
             <p className="px-4 text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-              {productData?.review} <span className="pl-2">Review</span>
+              {product?.review} <span className="pl-2">Review</span>
             </p>
           </div>
           <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            SKU:{productData?.sku}
+            SKU:{product?.sku}
           </p>
         </div>
 
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
           <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            AED {Number(productData?.oldPrice || 0).toFixed(2)}
+            AED {Number(product?.oldPrice || 0).toFixed(2)}
           </span>
           <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
             AED {Number(product?.price || 0).toFixed(2)}
@@ -245,23 +274,23 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         {/* Quantity and Buttons */}
         <div className="flex md:flex-row flex-col justify-start items-center gap-5">
           {/* Quantity Selector */}
-          <div className="flex items-center gap-2 border-2 border-gray-300 rounded-full p-[0.5rem] 2xl:p-[0.8vw]">
+          <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full">
             <div
-              onClick={() => updateQuantity(-1)}
+              className="inline-flex justify-center items-center cursor-pointer  bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+              onClick={handleDecrement}
               aria-label="Decrease"
-              className="border-2 border-gray-300 bg-gray-300 rounded-full cursor-pointer "
             >
-              <AiOutlineMinus className="text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]   bg-gray-300 rounded-full" />
+              <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
             </div>
-            <div className="text-[1rem] 2xl:text-[1.2vw] px-1 2xl:px-[1vw]">
-              {subtotal}
+            <div className="w-4 text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
+              {hasProductInCart?.productQuantity || 1}
             </div>
             <div
-              onClick={() => updateQuantity(1)}
-              aria-label="Increase "
-              className=" border-2 border-gray-300 bg-gray-300 rounded-full cursor-pointer"
+              className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+              onClick={handleIncrement}
+              aria-label="Increase"
             >
-              <AiOutlinePlus className="text-2xl  w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw] " />
+              <AiOutlinePlus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
             </div>
           </div>
 
@@ -276,7 +305,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
               }
               disabled={product?.stockQuantity === 0}
               widthClass=" md:w-[18rem] 2xl:w-[25vw]"
-              onClick={handleAddToCart}
+              onClick={handleNavigateToCart}
               leftIcon={
                 <RiShoppingBag3Fill
                   fill="#ffff"
@@ -311,7 +340,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
         <p className="text-[1rem] 2xl:text-[1.2vw]">
           Tags:
           <span className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            {productData?.tags?.join(", ") ?? "N/A"}
+            {product?.tags?.join(", ") ?? "N/A"}
           </span>
         </p>
       </div>

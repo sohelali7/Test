@@ -63,6 +63,10 @@ export function CustomerSignUp(): JSX.Element {
       onUserRegisterProfile({ ...formData }); // ✅ Only once during step 1
     }
   };
+ const handleBack =()=>{
+  router.back()
+ }   
+
 
   const handleSubmit = (): void => {
     if (validateStep() && isOtpVerified && isCheckboxEnabled) {
@@ -227,14 +231,24 @@ export function CustomerSignUp(): JSX.Element {
             </div>
           </div>
         ) : (
-          <div className="flex gap-4 mt-4 w-full">
-            <Button
-              customeclass="w-full rounded-xl"
-              variant="purple"
-              disabled={isLoading}
-              title="Next"
-              onClick={handleNext}
-            />
+          <div className="flex justify-between items-center w-full gap-4 " >
+            <div className="flex gap-4 mt-4 w-full">
+              <Button
+                customeclass="w-full rounded-xl"
+                variant="purpleOutline"
+                title="Back"
+                onClick={handleBack}
+              />
+            </div>
+            <div className="flex gap-4 mt-4 w-full">
+              <Button
+                customeclass="w-full rounded-xl"
+                variant="purple"
+                disabled={isLoading}
+                title="Next"
+                onClick={handleNext}
+              />
+            </div>
           </div>
         )}
       </div>

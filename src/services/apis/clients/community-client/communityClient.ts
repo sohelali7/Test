@@ -173,7 +173,7 @@ import {
   IUpdateRefundStatusResponseData,
   IUpdateSupportStatusPayload,
   IUpdateSupportStatusResponseData,
-  IPopularTagResponseData,
+  IPopularTagResponse,
 } from "./types";
 
 import {
@@ -2496,7 +2496,7 @@ change password for user
    * This fetches the list of All Popular Tag on the Asrae Marketplace.
    */
   public fetchAllPopularTag = async () => {
-    const response = await this.get<IPopularTagResponseData>(
+    const response = await this.get<IPopularTagResponse>(
       fetchAllPopularTagUrl(),
       {
         requiresAuth: false,
@@ -2507,7 +2507,7 @@ change password for user
       throw response?.errorData;
     }
 
-    return response?.data;
+    return response?.data.data;
   };
   public fetchSupportDetailsByIdList = async (id: string) => {
     const response = await this.get<ISupportListResponse>(

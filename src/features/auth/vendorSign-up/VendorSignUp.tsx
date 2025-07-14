@@ -96,6 +96,9 @@ export function VendorSignUp(): JSX.Element {
     }
   };
 
+  const handleBack = () => {
+    router.back();
+  };
   const handlePriv = () => {
     setStep((prev) => prev - 1);
   };
@@ -104,7 +107,7 @@ export function VendorSignUp(): JSX.Element {
     if (validateStep()) {
       setStep((prev) => prev + 1);
     }
-  }; 
+  };
 
   const handleSuccessCallback = (data: IRegisterResponse) => {
     toast.success(data.message);
@@ -300,7 +303,7 @@ export function VendorSignUp(): JSX.Element {
         ) : null}
         <div className="flex mt-2 w-[18rem] lg:w-[25rem] xl:w-full gap-4">
           {step < 3 ? (
-            <>
+            <div className="flex justify-between items-center w-full gap-4 ">
               {step > 1 && (
                 <Button
                   customeclass="w-full "
@@ -309,13 +312,20 @@ export function VendorSignUp(): JSX.Element {
                   onClick={handlePriv}
                 />
               )}
+
+              <Button
+                customeclass="w-full "
+                variant="purpleOutline"
+                title="Back"
+                onClick={handleBack}
+              />
               <Button
                 customeclass="w-full rounded-xl "
                 variant="purple"
                 title="Next"
                 onClick={handleNext}
               />
-            </>
+            </div>
           ) : (
             <>
               <Button

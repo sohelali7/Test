@@ -408,6 +408,7 @@ export type IProductList = {
   price: number;
   name: string;
   isFavorite: boolean;
+  productQuantity:number
 };
 
 export interface IPackagesResponse {
@@ -507,6 +508,7 @@ export interface IProductDetailsResponse {
 }
 
 export type IProductFilter = {
+  popularTags: never[];
   rating: number;
   originalPrice: number;
   created_at: string;
@@ -522,6 +524,8 @@ export type IProductFilter = {
   status: string;
   updated_at: string;
   isFavorite: boolean;
+  productQuantity?:number
+  
 };
 
 export interface IProductFilterResponse {
@@ -2426,7 +2430,6 @@ export type TVendorGetListResponseData = {
   photo: string;
   status: string;
   storeName?: string;
-
 };
 
 export interface IVendorGetListResponse {
@@ -3371,8 +3374,6 @@ export interface ICreateInvoice {
   pdfPath: string;
 }
 
-
-
 export interface IUpdateProductSearchPayload {
   id: string;
   created_at: string;
@@ -3409,9 +3410,9 @@ export interface IUpdateProductSearchPayload {
   isFavorite: boolean;
   brandName: string | null;
   type: string | null;
-  variantPrices: string; 
+  variantPrices: string;
   size: string | null;
-  limitedEditionConfig: string 
+  limitedEditionConfig: string;
   category: {
     id: string;
     created_at: string;
@@ -3441,7 +3442,6 @@ export type IUpdateRefundStatusResponseData = {
 };
 export type IUpdateRefundStatusPayload = {
   status: "Approved" | "Pending" | "Rejected";
-
 };
 
 export type IUpdateSupportStatusResponseData = {
@@ -3453,6 +3453,7 @@ export type IUpdateSupportStatusPayload = {
   status: "Approved" | "Pending" | "Rejected";
 };
 export type IPopularTagResponseData = {
+  id: string;
   name: string;
 };
 
@@ -3462,6 +3463,5 @@ export type IPopularTagResponseData = {
 export interface IPopularTagResponse {
   status: boolean;
   message: string;
-  success: true;
-  data: TServices[];
+  data: IPopularTagResponseData[];
 }

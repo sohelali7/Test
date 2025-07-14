@@ -158,3 +158,4 @@ export { useCreateDownloadInvoiceMutation } from "./useCreateDownloadInvoiceMuta
 export { useAllProductSearchListingQuery } from "./useAllProductSearchListingQuery";
 export { useUpdateRefundStatusMutation } from "./useUpdateRefundStatusMutation";
 export { useUpdateSupportStatusMutation } from "./useUpdateSupportStatusMutation";
+export { useAllPopularTagQuery } from "./useAllPopularTagQuery";

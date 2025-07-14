@@ -183,7 +183,7 @@ export function SignIn({ role }: ISignUpProps) {
           </h2>
 
           {showForgotPassword ? (
-            <ForgetPassword goBack={() => setShowForgotPassword(false)} />
+            <ForgetPassword userRole={role} goBack={() => setShowForgotPassword(false)} />
           ) : (
             <>
               <div className="w-full 2xl:w-[30vw] mt-6">

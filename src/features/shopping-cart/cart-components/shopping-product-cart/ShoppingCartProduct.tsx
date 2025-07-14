@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { MdOutlineCancel } from "react-icons/md";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
@@ -8,6 +7,7 @@ import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { Button, Table } from "@/components";
 import { TCart, useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 // Props for the MyShoppingCartProduct component
 interface CartProductsProps {
@@ -26,50 +26,30 @@ export function ShoppingCartProduct({
   const router = useRouter();
   const { items, removeItem, updateItemQuantity } = useCartStore();
 
-  const [, setQuantities] = useState<{
-    [key: string]: { productQuantity: number };
-  }>(
-    Array.isArray(items)
-      ? items.reduce((acc, item) => {
-          acc[item.id] = { productQuantity: 1 };
-          return acc;
-        }, {} as { [key: string]: { productQuantity: number } })
-      : {}
-  );
-
   const handleIncrement = (itemId: string) => {
-    setQuantities((prevState) => {
-      const currentQuantity = prevState[itemId]?.productQuantity || 0;
-      const newQuantity = currentQuantity + 1;
-
-      updateItemQuantity(itemId, newQuantity);
-      setproductId(itemId);
-      return {
-        ...prevState,
-        [itemId]: { productQuantity: newQuantity },
-      };
-    });
+    const checkQuantity = items.find((item) => item.id === itemId);
+    const currentQuantity = checkQuantity?.productQuantity || 0;
+    if (checkQuantity) {
+      if (currentQuantity < 10) {
+        const newQuantity = currentQuantity + 1;
+        updateItemQuantity(itemId, newQuantity);
+      } else {
+        toast.warning("Max add 10 product!");
+      }
+    }
   };
 
-  const handleDecrement = (itemId: string) => {
-    setQuantities((prevState) => {
-      const currentQuantity = prevState[itemId]?.productQuantity || 0;
-      const newQuantity = Math.max(currentQuantity - 1, 0);
-
-      if (newQuantity === 0) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { [itemId]: _, ...rest } = prevState;
-        removeItem(itemId);
-        updateItemQuantity(itemId, 0);
-        return rest;
+  const handleDecrement = (productId: string) => {
+    const cartItem = items.find((item) => item.id === productId);
+    const currentQuantity = cartItem?.productQuantity || 0;
+    if (productId) {
+      if (currentQuantity > 1) {
+        const newQuantity = currentQuantity - 1;
+        updateItemQuantity(productId, newQuantity);
+      } else if (currentQuantity === 1) {
+        removeItem(productId);
       }
-      setproductId(itemId);
-      updateItemQuantity(itemId, newQuantity);
-      return {
-        ...prevState,
-        [itemId]: { productQuantity: newQuantity },
-      };
-    });
+    }
   };
 
   const removeProduct = (id: string) => {
@@ -136,7 +116,7 @@ export function ShoppingCartProduct({
                       <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                     </div>
                     <div className="text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
-                      {item?.productQuantity}
+                      {item?.productQuantity || 1}
                     </div>
                     <div
                       className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
