@@ -120,7 +120,9 @@ export function NewArrivals() {
             className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
             <button
-              onClick={() => toggleWishlist(product.id, product.isFavorite)}
+              onClick={() =>
+                toggleWishlist(product.id, product?.isFavorite)
+              }
               disabled={isPending}
               className="absolute top-2 right-2 z-50 p-2 bg-white shadow-md rounded-full "
             >

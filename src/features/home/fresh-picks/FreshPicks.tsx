@@ -48,7 +48,7 @@ export function FreshPicks() {
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {

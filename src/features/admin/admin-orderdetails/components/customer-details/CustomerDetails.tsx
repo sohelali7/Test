@@ -53,9 +53,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}
-            <span className="font-semibold">
-              {vendor?.name || "N/A"}
-            </span>
+            <span className="font-semibold">{vendor?.name || "N/A"}</span>
           </h2>
 
           {/*  Email */}
@@ -83,11 +81,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
           <h2 className="text-center font-light text-[1rem] 2xl:text-[1.1vw]">
             Order Date:{" "}
             <span className="font-semibold">
-              Placed on:{" "}
-              {formatDateTime(
-                vendor?.created_at,
-                "date"
-              ) || "N/A"}
+              Placed on: {formatDateTime(vendor?.created_at, "date") || "N/A"}
             </span>
           </h2>
 

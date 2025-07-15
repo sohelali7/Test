@@ -53,7 +53,6 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
 
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
-      
       <div className="flex flex-col xl:flex-row justify-between mb-[0.6rem]">
         <div>
           <VendorHeadingTitle
@@ -98,7 +97,7 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
         <ProductDetails customerdata={data} />
 
         {/* Payment details section */}
-          <PaymentDetails customerdata={data}/>
+        <PaymentDetails customerdata={data} />
       </div>
     </div>
   );

@@ -1,8 +1,10 @@
 "use client";
 
 import { Button } from "@/components";
+import { useAuthStore } from "@/services";
 // import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 // import { useEffect } from "react";
 
 // Interface defining the props for the CartSummary component.
@@ -30,18 +32,22 @@ export function ProductTotalPayment({
   subtotal,
   discount,
   total,
-  // productId,
-}: CartSummaryProps): JSX.Element {
+}:
+CartSummaryProps): JSX.Element {
   const router = useRouter();
-  // const { updateItemTotal } = useCartStore();
+  const { activeSession } = useAuthStore();
+
+
   const handleNavigation = () => {
+    if (!activeSession) {
+      console.log("activeSession",activeSession);
+
+      toast.warning("Please log in to add items to your cart.");
+      return router.push("/sign-in/customer");
+    }
     router.push("/checkout-cart");
   };
-  // useEffect(() => {
-  //   if (productId) {
-  //     updateItemTotal(productId, total);
-  //   }
-  // }, [productId, total, updateItemTotal]);
+
 
   return (
     <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">
@@ -95,7 +101,7 @@ export function ProductTotalPayment({
       <Button
         customeclass=""
         variant="teal"
-        title="Check out"
+        title="Check outtt"
         widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"
         onClick={handleNavigation}
       />

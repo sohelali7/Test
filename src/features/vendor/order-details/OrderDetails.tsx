@@ -44,3 +44,4 @@ export function OrderDetails({ data, RefetchOrderDetails }: OrderDetailsProps) {
     </div>
   );
 }
+ 

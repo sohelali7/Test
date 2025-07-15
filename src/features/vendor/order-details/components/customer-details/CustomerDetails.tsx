@@ -182,7 +182,7 @@ export const CustomerDetails = ({
               Cancel Order
             </span>
           </button>
-        </div>
+        </div> 
       </div>
 
       {/* Modal for Status Update */}

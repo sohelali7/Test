@@ -65,6 +65,7 @@ export function ProductFilterSidebar({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultCategory]);
+  
   // Builds query string and triggers filter API
   const handleSearch = (filters: Record<string, string>) => {
     const extendedFilters = {

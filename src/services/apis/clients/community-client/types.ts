@@ -100,28 +100,28 @@ export interface ICreateProductPayload {
 export type TNewArrival = {
   id: string;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
   name: string;
-  description: string;
+  description?: string;
   price: number;
-  originalPrice: number;
+  originalPrice?: number;
   productQuantity: number;
   quantity: number;
   discount: number;
   gallery: string[];
-  isApproved: boolean;
+  isApproved?: boolean;
   status: string;
-  isFeatured: boolean;
+  isFeatured?: boolean;
   total: number;
-  stockQuantity?: number;
+  stockQuantity: number;
   rating: number;
-  popularTags: string[] | null;
+   popularTags?: string[] | null;
   offer: string | null;
-  vendorId: Vendor;
+  vendorId?: IVendor | string;
   isFavorite: boolean;
 };
 
-export interface Vendor {
+export interface IVendor {
   id: string;
   name: string;
   email: string;
@@ -193,7 +193,7 @@ export type TElectronic = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[];
+   popularTags?: string[] | null;
   isFavorite: boolean;
   brandName: string;
   type: string | null;
@@ -398,17 +398,27 @@ export interface IPackagesResponse {
 
 export type IProductList = {
   id: string;
+  popularTags?: string[] | null;
   rating: number;
-  originalPrice: number;
-  slug: ReactNode;
+  originalPrice?: number;
   created_at: string;
-  description: string;
+  updated_at?: string;
+  description?: string;
   discount: number;
   gallery: string[];
-  price: number;
+  isApproved?: boolean;
+  isFeatured?: boolean;
   name: string;
+  price: number;
+  quantity: number;
+  status: string;
   isFavorite: boolean;
-  productQuantity:number
+  productQuantity: number;
+  stockQuantity: number;
+  offer: string;
+  finalPrice: number;
+  vendorId: string;
+  total: number;
 };
 
 export interface IPackagesResponse {
@@ -508,28 +518,31 @@ export interface IProductDetailsResponse {
 }
 
 export type IProductFilter = {
-  popularTags: never[];
+  id: string;
+  popularTags?: string[] | null;
   rating: number;
-  originalPrice: number;
+  originalPrice?: number;
   created_at: string;
-  description: string;
+  updated_at?: string;
+  description?: string;
   discount: number;
   gallery: string[];
-  id: string;
-  isApproved: boolean;
-  isFeatured: boolean;
+  isApproved?: boolean;
+  isFeatured?: boolean;
   name: string;
   price: number;
   quantity: number;
   status: string;
-  updated_at: string;
   isFavorite: boolean;
-  productQuantity?:number
-  
+  productQuantity: number;
+  stockQuantity: number;
+  offer: string;
+  finalPrice?: number;
+  vendorId?: string;
+  total: number;
 };
 
 export interface IProductFilterResponse {
-  status: boolean;
   message: string;
   success: true;
   data: IProductFilter;
@@ -562,7 +575,7 @@ export type TClothingProduct = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[];
+  popularTags?: string[] | null;
   offer: string;
   stockQuantity?: number;
   vendorId: string;
@@ -650,7 +663,7 @@ export type IProductManagementListResponseData = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[];
+  popularTags?: string[] | null;
   offer: string;
   stockQuantity?: number;
 };
@@ -1022,7 +1035,7 @@ export interface IProduct {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string;
+    popularTags?: string[] | null;
   isFavorite: boolean;
 }
 /**
@@ -2135,7 +2148,7 @@ interface IRefundListResponseData {
     status: string;
     isFeatured: boolean;
     rating: number;
-    popularTags: string;
+      popularTags?: string[] | null;
     isFavorite: boolean;
     brandName: string;
     type: string;
@@ -2876,17 +2889,48 @@ export interface IUpdateVendorResponse {
 
 export interface IWishListGetResponseData {
   id: string;
+  created_at?: string;
+  updated_at?: string;
   product: {
-    id: string;
-    name: string;
-    rating: number;
-    isFavorite: boolean;
-    price: number;
-    finalPrice: number;
-    image: string;
-    status: string;
-    gallery: string[];
+    id?: string;
     created_at: string;
+    updated_at: string;
+    productId: string;
+    name: string;
+    description?: string;
+    sku: string;
+    price: number;
+    discount: number;
+    tax?: number;
+    finalPrice: number;
+    weightDimension?: string;
+    stockQuantity: number;
+    quantity: number;
+    lowStockAlert?: number;
+    manageStock?: boolean;
+    barcode?: string;
+    weight?: number;
+    length?: number;
+    material?: string;
+    color?: string;
+    width?: number;
+    height?: number;
+    packagingType?: string;
+    shippingCharges?: number;
+    deliveryAvailable?: boolean;
+    gallery: string[];
+    isApproved?: boolean;
+    status?: string;
+    isFeatured?: boolean;
+    rating: number;
+    popularTags?: string[] | null;
+    isFavorite: boolean;
+    brandName?: string;
+    type?: string;
+    variantPrices?: number | string; // You can replace `any` with the correct structure
+    size?: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    limitedEditionConfig?: any; // Same here
   };
 }
 
@@ -3079,7 +3123,7 @@ export interface Product {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[] | null;
+  popularTags?: string[] | null;
   isFavorite: boolean;
   brandName: string | null;
   type: string | null;
@@ -3407,7 +3451,7 @@ export interface IUpdateProductSearchPayload {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string | null;
+  popularTags?: string[] | null;
   isFavorite: boolean;
   brandName: string | null;
   type: string | null;

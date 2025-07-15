@@ -10,10 +10,10 @@ const ForgetPassword = dynamic(
 
 export default function ForgetPasswordPage() {
   const router = useRouter();
-  
+
   const handleGoBack = () => {
     router.back();
   };
 
-  return <ForgetPassword goBack={handleGoBack} />;
+  return <ForgetPassword goBack={handleGoBack} userRole="customer" />;
 }

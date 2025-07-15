@@ -278,7 +278,7 @@ export function DashboardCount() {
                   onClick={() => handleStatusUpdate("Rejected")}
                   className="bg-lightRed text-white py-2 px-4 rounded inline-flex items-center gap-2"
                 >
-                  <span className="bg-red-500 p-[0.3rem] rounded-md">
+                  <span className="bg-lightRed p-[0.3rem] rounded-md">
                     <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Reject</span>
@@ -290,7 +290,7 @@ export function DashboardCount() {
                   onClick={() => handleStatusUpdate("Accepted")}
                   className="bg-limeGreen text-white py-2  px-4  rounded inline-flex items-center gap-2"
                 >
-                  <span className="bg-green-500 p-[0.3rem] rounded-md">
+                  <span className="bg-limeGreen p-[0.3rem] rounded-md">
                     <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>
