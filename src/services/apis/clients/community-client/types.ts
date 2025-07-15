@@ -2917,12 +2917,12 @@ export interface IWishListGetResponseData {
     packagingType?: string;
     shippingCharges?: number;
     deliveryAvailable?: boolean;
-    gallery?: string[];
+    gallery: string[];
     isApproved?: boolean;
     status?: string;
     isFeatured?: boolean;
     rating: number;
-     popularTags?: string[] | null;
+    popularTags?: string[] | null;
     isFavorite: boolean;
     brandName?: string;
     type?: string;
