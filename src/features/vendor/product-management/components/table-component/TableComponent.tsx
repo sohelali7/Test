@@ -105,6 +105,7 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+          console.log("data---->>>",item.status);
         if (shouldRenderFallback) {
           return (
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
@@ -149,9 +150,9 @@ export function TableComponent({
             return (
               <span
                 className={
-                  item?.status === "Delivered"
+                  item?.status === "Active"
                     ? "text-green-500"
-                    : item?.status === "Cancelled"
+                    : item?.status === "Inactive"
                     ? "text-red-500"
                     : "text-yellow-500"
                 }

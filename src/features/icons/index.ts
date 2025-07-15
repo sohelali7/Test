@@ -132,3 +132,4 @@ export * from "./TotalIcon";
 export * from "./EmailIcon";
 export * from "./CategoryIcon"
 export * from "./SubCategory"
+export * from "./HeaderUserIcon"

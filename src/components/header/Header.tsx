@@ -5,10 +5,9 @@ import { useRouter } from "next/navigation";
 import AshraeLogo from "../../../public/images/home/asrae-logo.png";
 import {
   DeliverTOIcon,
-  HeartIcon,
+  HeaderUserIcon,
   SearchIcon,
   UnionIcon,
-  UserIcon,
 } from "@/features/icons";
 import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
@@ -21,6 +20,7 @@ import {
 } from "@/services";
 
 import { toast } from "react-toastify";
+import { HeaderHeartIcon } from "@/features/icons/HeaderHeartIcon";
 
 export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -119,7 +119,7 @@ export function Header() {
     useAllProductSearchListingQuery(searchInput);
 
   const handleSearch = () => {
-    router.push(`/product?category=${selectedCategory}`)
+    router.push(`/product?category=${selectedCategory}`);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -286,7 +286,7 @@ export function Header() {
           className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-lg"
           onClick={handleUserIconClick}
         >
-          <UserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
+          <HeaderUserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
         </div>
 
         {showOptions && (
@@ -318,7 +318,7 @@ export function Header() {
         )}
         <Button
           variant="white-outline"
-          leftIcon={<HeartIcon />}
+          leftIcon={<HeaderHeartIcon />}
           isIconOnly
           widthClass="w-10 2xl:w-[3vw]"
           heightClass="h-10 2xl:h-[3vw]"

@@ -35,7 +35,9 @@ export function PaymentDetails({ data }: IBookingDetailsProps) {
               <div>
                 <h3 className="text-sm 2xl:text-[0.7vw]">Seller Name</h3>
                 <p className="font-semibold 2xl:text-[0.8vw]">
-                  {data?.orderItems[0]?.vendorId?.name}
+                  {data?.orderItems?.length > 0
+                    ? data.orderItems[0]?.vendorId?.name
+                    : "N/A"}
                 </p>
               </div>
             </div>

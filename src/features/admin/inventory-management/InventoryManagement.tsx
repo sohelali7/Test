@@ -126,7 +126,7 @@ export function AdminInventoryManagement() {
           ]}
         />{" "}
         <div className="flex flex-wrap gap-2">
-          <div className="relative w-48">
+          <div className="relative w-48 2xl:w-[18vw] ">
             <select
               className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 
             2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-black"
@@ -141,7 +141,7 @@ export function AdminInventoryManagement() {
             <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
           </div>
           <Button
-            customeclass=""
+            customeclass="2xl:py-1"
             variant="purple"
             title="Add Inventory"
             onClick={handleNavigate}

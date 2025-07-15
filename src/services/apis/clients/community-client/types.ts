@@ -1780,6 +1780,7 @@ export interface TAdminGetBookingDetailsResponseData {
 }
 
 export type TVendorgetOrderHistroyDetailResponseData = {
+
   subtotal: number;
   id: string;
   created_at: string;

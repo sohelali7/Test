@@ -7,7 +7,7 @@ import {
   VendorHeadingTitle,
   PaginationControls,
 } from "@/components";
-import { IoEyeOutline } from "react-icons/io5";
+// import { IoEyeOutline } from "react-icons/io5";
 import { FiEdit } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import { useAdminGetAllServicesQuery, useGetVendorListQuery } from "@/services";
@@ -257,10 +257,10 @@ export const AdminServices = () => {
               case "Action":
                 return (
                   <div className="flex justify-around items-center">
-                    <IoEyeOutline
+                    {/* <IoEyeOutline
                       className="cursor-pointer text-gray-500 
                      w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-                    />
+                    /> */}
                     <FiEdit
                       onClick={() => handleEditFormNavigate(item.id)}
                       className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
