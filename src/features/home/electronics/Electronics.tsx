@@ -51,7 +51,9 @@ export function Electronics() {
           </div>
           <div className="p-4 flex flex-col ">
             <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold pr-4">
-              {data[0].name}
+              {data[0].name?.length > 18
+                ? `${data[0].name.substring(0, 18)}...`
+                : data[0].name}
             </h2>
             <a
               className="text-customLightPurple hover:underline underline 
@@ -94,7 +96,7 @@ export function Electronics() {
                   </span>
                 </h2>
                 <a
-                  className="text-customLightPurple hover:underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
+                  className="text-customLightPurple over:underline underline text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
                   onClick={() => handleProduct(product.id)}
                 >
                   Shop Now

@@ -59,10 +59,10 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
           }}
         />
         {/* Total Row */}
-        <div className="flex justify-end bg-gray-50 py-2 pr-14 2xl:pr-[4vw] font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
+        <div className="flex justify-end bg-gray-50 py-2 pr-[5rem] 2xl:pr-[5vw] font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
           <span className="ml-4 text-gray-900">
-            AED{totalSubtotal?.toFixed(2)}
+            AED {totalSubtotal?.toFixed(2)}
           </span>
         </div>
       </div>
