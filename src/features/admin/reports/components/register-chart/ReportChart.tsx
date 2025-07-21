@@ -148,6 +148,25 @@ export function ReportChart(): JSX.Element {
                   labels: {
                     usePointStyle: true,
                     pointStyle: "circle",
+                    font: {
+                      size: 18,
+                    },
+                  },
+                },
+              },
+              scales: {
+                x: {
+                  ticks: {
+                    font: {
+                      size: 18,
+                    },
+                  },
+                },
+                y: {
+                  ticks: {
+                    font: {
+                      size: 18,
+                    },
                   },
                 },
               },
@@ -187,6 +206,9 @@ export function ReportChart(): JSX.Element {
                     labels: {
                       usePointStyle: true,
                       pointStyle: "circle",
+                      font: {
+                        size: 18,
+                      },
                     },
                   },
                 },

@@ -69,7 +69,7 @@ export function TableComponent({
         "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
         Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
         Status: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[10vw]",
       }}
       headers={[
         "Product ID",
@@ -134,16 +134,16 @@ export function TableComponent({
             );
           case "Action":
             return (
-              <div className="flex justify-center items-center gap-2">
+              <div className="flex justify-center items-center gap-4">
                 <button onClick={() => handleUpdateForm(item?.id)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
 
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

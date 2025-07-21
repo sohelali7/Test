@@ -1,6 +1,5 @@
 "use client";
 
-
 import { AdminOrderDetails } from "@/features/admin";
 import {
   TVendorgetOrderHistroyDetailResponseData,
@@ -19,7 +18,8 @@ export default function VendorOrderDetailsPage() {
 
   // Directly assign since it's already a string
   const id = orderId as string;
-  const { isError, isLoading, data } = useVendorOrderDetailsQuery(id);
+  const { isError, isLoading, data, RefetchOrderDetails } =
+    useVendorOrderDetailsQuery(id);
 
   // Ensure data is always an array
   const hasNoData = !data;
@@ -32,6 +32,7 @@ export default function VendorOrderDetailsPage() {
   return (
     <AdminOrderDetails
       data={data as TVendorgetOrderHistroyDetailResponseData}
+      RefetchOrderDetails={RefetchOrderDetails}
     />
   );
 }

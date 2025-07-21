@@ -19,7 +19,7 @@ interface TableProps {
   onEditCategory: (item: TCategory) => void;
 }
 
-export function CategoryTable({
+export function   CategoryTable({
   paginatedProducts,
   categoryRefetch,
   onEditCategory,
@@ -57,33 +57,37 @@ export function CategoryTable({
       columnKeyMap={columnKeyMap}
       variant="short"
       headerStyles={{
-        Id: "min-w-[10rem] 2xl:min-w-[8vw]",
+        // Id: "min-w-[10rem] 2xl:min-w-[8vw]",
         "Category Name": "min-w-[15rem] 2xl:min-w-[10vw]",
 
         Action: "min-w-[8rem] 2xl:min-w-[5vw]",
       }}
-      headers={["Id", "Category Name", "Action"]}
-      sortable={["Id", "Category Name", "Action"]}
+      headers={[
+        // "Id",
+         "Category Name", "Action"]}
+      sortable={[
+        // "Id",
+         "Category Name", "Action"]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         // const isEditing = editVendorId === item.id;
 
         switch (header) {
-          case "Id":
-            return item.id;
+          // case "Id":
+          //   return item.id;
           case "Category Name":
             return item?.name;
           case "Action":
             return (
               <div className="flex justify-center items-center gap-2">
                 <button onClick={() => handleUpdateForm(item)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem]  2xl:w-[1.8vw] 2xl:h-[1.8vw]" />
+                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

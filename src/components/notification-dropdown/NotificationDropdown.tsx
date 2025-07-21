@@ -53,13 +53,14 @@ export function NotificationDropdown() {
     <div className="relative">
       <button
         onClick={handleBellClick}
-        className="relative p-2 text-white  rounded-lg"
+        className="relative p-2 2xl:p-6 text-white  rounded-lg"
         disabled={isPending}
       >
-        <IconRegistry.Notification customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+        <IconRegistry.Notification customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         {unreadCount > 0 && (
           <span
-            className="absolute -top-1 -right-1 bg-red-500 text-white text-xs 
+            className="absolute -top-1 -right-1 2xl:-top-1 2xl:-right-1 bg-red-500
+            2xl:p-6 text-white text-xs 2xl:text-[1vw] 
             rounded-full w-5 h-5 flex items-center justify-center"
           >
             {unreadCount}

@@ -25,7 +25,6 @@ export function TableComponent({
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
     "Order ID": "orderNumber",
-
     "Order Date": "created_at",
     "Delivery Status": "orderStatus",
     Total: "totalAmount",
@@ -42,7 +41,7 @@ export function TableComponent({
     Customer: (a, b) =>
       (a.customerId?.name || "").localeCompare(b.customerId?.name || ""),
 
-    Products: (a, b) =>
+    Product: (a, b) =>
       (a.orderItems?.[0]?.productId?.name || "").localeCompare(
         b.orderItems?.[0]?.productId?.name || ""
       ),
@@ -60,7 +59,7 @@ export function TableComponent({
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        Products: "min-w-[15rem] 2xl:min-w-[15vw]",
+        Product: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -71,7 +70,7 @@ export function TableComponent({
       headers={[
         "Order ID",
         "Customer",
-        "Products",
+        "Product",
         "Quantity",
         "Order Date",
         "Delivery Status",
@@ -82,7 +81,7 @@ export function TableComponent({
       sortable={[
         "Order ID",
         "Customer",
-        "Products",
+        "Product",
         "Quantity",
         "Order Date",
         "Delivery Status",
@@ -97,6 +96,10 @@ export function TableComponent({
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
         }
+        console.log(
+          "item.orderItems[0]?.productId?.name ",
+          item.orderItems[0]?.productId?.name
+        );
         switch (header) {
           case "Order ID":
             return item.orderNumber;

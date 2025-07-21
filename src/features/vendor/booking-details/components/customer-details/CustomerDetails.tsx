@@ -15,7 +15,7 @@ interface IBookingDetailsProps {
   VendorMyBookingByIdRefetch: () => void;
 }
 
-export const CustomerDetails = ({
+export const CustomerDetails = ({ 
   data,
   VendorMyBookingByIdRefetch,
 }: IBookingDetailsProps) => {

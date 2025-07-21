@@ -1,10 +1,9 @@
 "use client";
 import { useState } from "react";
-import { CustomerTable, VendorTable } from "./components";
+import { CustomerTable, Filters, VendorTable } from "./components";
 import {
   Button,
   PaginationControls,
-  TableFilterButton,
   VendorHeadingTitle,
 } from "@/components";
 import { useRouter } from "next/navigation";
@@ -13,6 +12,7 @@ import { useAdminCustomerListQuery, useAdminVendorListQuery, useGetVendorListQue
 
 import { formatDate } from "@/services/apis/helpers";
 import { ChevronDownIcon } from "lucide-react";
+
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -206,7 +206,7 @@ export const ManageUsers = () => {
       </div>
 
       <div className="bg-white rounded-lg shadow-md p-5">
-        <TableFilterButton
+        <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}

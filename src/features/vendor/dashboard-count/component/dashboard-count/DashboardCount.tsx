@@ -6,6 +6,7 @@ import { ReactNode } from "react";
 import { IconRegistry } from "@/constants";
 import { WhiteCrossIcon, WhiteSuccessIcon } from "@/features/icons";
 import {
+  useAuthStore,
   useDashboardCountQuery,
   useUpdateBookingStatusMutation,
   useVendorMyBookingQuery,
@@ -24,7 +25,8 @@ interface IStat {
 export function DashboardCount() {
   // Fetch dashboard count
   const { data } = useDashboardCountQuery();
-
+  const { activeSession } = useAuthStore();
+  const user = activeSession?.user;
   const {
     isError,
     isLoading,
@@ -116,7 +118,7 @@ export function DashboardCount() {
       {/* heading title  */}
       <div>
         <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold">
-          Welcome Back Jay
+          Welcome Back {user?.name}
         </h1>
         <p className="text-[1.1rem]  md:text-[1.5rem] 2xl:text-[1.5vw] font-medium text-textgraycolor">
           welcome to vendor dashboard
@@ -163,7 +165,7 @@ export function DashboardCount() {
                 Booking Date:
               </p>
               <p className="font-semibold text-[1rem] 2xl:text-[1vw]">
-                {formatNameDate(productData[0]?.orderDate)} |
+                {formatNameDate(productData[0]?.orderDate)} | {""}
                 {formatTime(productData[0]?.arrivalTime)}
               </p>
             </div>
@@ -171,7 +173,7 @@ export function DashboardCount() {
           <div className="grid xl:grid-cols-3 gap-4 mt-[1rem]">
             {/* Booking Info */}
             <div className="bg-cardGray rounded-md p-4">
-              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left w-[14rem] 2xl:w-[16vw]">
+              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left w-[8rem] lg:w-[12rem] xl:w-[12.5rem] 2xl:w-[16vw]">
                 <div className="flex items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
                   <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
                     Order Id:

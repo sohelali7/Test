@@ -127,9 +127,9 @@ export function NewArrivals() {
               className="absolute top-2 right-2 z-50 p-2 bg-white shadow-md rounded-full "
             >
               {product.isFavorite ? (
-                <AiFillHeart className="text-red-500 text-xl" />
+                <AiFillHeart className="text-red-500 text-xl 2xl:text-[1.5vw]" />
               ) : (
-                <AiOutlineHeart className="text-gray-500 text-xl" />
+                <AiOutlineHeart className="text-gray-500 text-xl 2xl:text-[1.5vw]" />
               )}
             </button>
 
