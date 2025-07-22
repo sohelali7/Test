@@ -115,7 +115,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
         isOpen={isModalOpen}
         onClose={handleCancel}
         title="Assign Order"
-        height="h-[20rem]"
+        height="h-[10rem]"
       >
         <DropdownModalContent
           orderId={orderId}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
@@ -13,7 +14,6 @@ import {
 } from "@/services";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { useState } from "react";
 
 /**
  * FreshPicks Component
@@ -25,10 +25,9 @@ export function FreshPicks() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
-  // Fetch fresh picks data using a query hook
   const { productData } = useFreshPicksQuery();
-
   const { sale, image } = SingleFreshPics;
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -39,6 +38,22 @@ export function FreshPicks() {
         }, {} as { [key: string]: { productQuantity: number } })
       : {}
   );
+
+  const [displayCount, setDisplayCount] = useState(9);
+
+  useEffect(() => {
+    const updateCount = () => {
+      if (window.innerWidth < 768) {
+        setDisplayCount(5); // Mobile: 5 products
+      } else {
+        setDisplayCount(9); // Others: 9 products
+      }
+    };
+
+    updateCount(); // Initial load
+    window.addEventListener("resize", updateCount); // Resize listener
+    return () => window.removeEventListener("resize", updateCount);
+  }, []);
 
   const handleMoreProduct = () => {
     const id = "Clothing";
@@ -51,8 +66,7 @@ export function FreshPicks() {
       router.push("/sign-in/customer");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
-      if (hashProductInCart) {
-      } else {
+      if (!hashProductInCart) {
         handleIncrement(item.id);
         addItem({
           ...item,
@@ -84,20 +98,18 @@ export function FreshPicks() {
         title="Fresh Picks -"
         subtitle="Freshness Delivered Daily!"
         products={true}
-        onClick={handleMoreProduct}
+        // onClick={handleMoreProduct}
       />
+
       <div className="py-6">
         {/* Grid for Featured and Additional Products */}
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 mb-6">
           {/* Featured Product */}
           <div className="bg-purple-50 relative border text-center flex flex-col items-center w-full xl:w-[280px] 2xl:w-[20vw] 2xl:h-[24vw] xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] ">
             <div className="absolute top-2 inset-0 flex flex-col items-center gap-[2rem] 2xl:gap-[2vw] justify-start">
-              <p className="font-semibold text-[1rem] 2xl:text-[1.2vw]  ">
+              <p className="font-semibold text-[1rem] 2xl:text-[1.2vw]">
                 {sale}
               </p>
-              {/* <h1 className="text-teal-500 font-bold my-2 text-[32px]">
-                {discount}
-              </h1> */}
               <Button
                 customeclass=""
                 variant="teal"
@@ -116,7 +128,6 @@ export function FreshPicks() {
               />
             </div>
 
-            {/* Featured product image */}
             <Image
               src={image}
               alt="Summer Sale"
@@ -125,20 +136,20 @@ export function FreshPicks() {
           </div>
 
           {/* Additional Products Grid */}
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 ">
-            {productData?.slice(0, 9)?.map((product) => (
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
+            {productData?.slice(0, displayCount)?.map((product) => (
               <div
                 key={product.id}
                 className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
               >
                 {/* Product Image */}
-                <div className="w-20 h-14 2xl:w-[5vw] 2xl:h-[5vw] px-2 ">
+                <div className="w-20 h-14 2xl:w-[5vw] 2xl:h-[5vw] px-2">
                   <Image
                     src={product.gallery[0]}
                     alt={product.name}
                     width={300}
                     height={200}
-                    className=" w-full h-full object-cover rounded-lg"
+                    className="w-full h-full object-cover rounded-lg"
                   />
                 </div>
 

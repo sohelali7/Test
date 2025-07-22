@@ -54,7 +54,7 @@ export function Filters({
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-      <div className="flex flex-col md:flex-row justify-between items-center w-full md:w-[24rem] 2xl:w-[17vw] gap-2 ">
+      <div className="flex flex-col md:flex-row justify-between items-center w-full md:w-[24rem] 2xl:w-[26vw] gap-2 ">
         <div>
           {roleData === "admin" && (
             <Button

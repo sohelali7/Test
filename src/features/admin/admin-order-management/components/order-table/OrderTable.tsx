@@ -88,7 +88,7 @@ export function OrderTable({
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
         Total: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[10vw]",
       }}
       headers={[
         "Order ID",
@@ -166,7 +166,7 @@ export function OrderTable({
             );
           case "Action":
             return (
-              <div className="flex justify-center items-center gap-2">
+              <div className="flex justify-center items-center gap-3 2xl:gap-[1.5vw]">
                 <div
                   className=" flex justify-center cursor-pointer text-gray-500"
                   onClick={() => handleNavigate(item.id)}
@@ -178,7 +178,7 @@ export function OrderTable({
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

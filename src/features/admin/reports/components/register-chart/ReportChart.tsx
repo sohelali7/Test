@@ -161,6 +161,25 @@ const handlePieSelect = (selected: string) => {
                   labels: {
                     usePointStyle: true,
                     pointStyle: "circle",
+                    font: {
+                      size: 18,
+                    },
+                  },
+                },
+              },
+              scales: {
+                x: {
+                  ticks: {
+                    font: {
+                      size: 18,
+                    },
+                  },
+                },
+                y: {
+                  ticks: {
+                    font: {
+                      size: 18,
+                    },
                   },
                 },
               },
@@ -200,6 +219,9 @@ const handlePieSelect = (selected: string) => {
                     labels: {
                       usePointStyle: true,
                       pointStyle: "circle",
+                      font: {
+                        size: 18,
+                      },
                     },
                   },
                 },

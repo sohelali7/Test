@@ -19,8 +19,8 @@ interface PageHeaderProps {
   breadcrumbs?: BreadcrumbItem[]; // Breadcrumb navigation items
   showButton?: boolean; // Determines whether the button should be displayed
   buttonTitle?: string; // Custom title for the button
-  onClick?:()=>void; // Function to handle button click
-  disabled?:boolean
+  onClick?: () => void; // Function to handle button click
+  disabled?: boolean;
 }
 
 /**
@@ -38,7 +38,7 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
   showButton,
   buttonTitle,
   onClick,
-  disabled=false
+  disabled = false,
 }) => {
   return (
     <div className=" flex justify-between items-center">
@@ -56,12 +56,12 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="text-[0.7rem] md:text-[1rem] 2xl:text-[1.2vw] text-customLightPurple hover:underline"
+                    className="text-[.8rem] md:text-[1rem] 2xl:text-[1.2vw] text-customLightPurple hover:underline"
                   >
                     {item.label}
                   </Link>
                 ) : (
-                  <p className="text-[0.7rem] md:text-[1rem] 2xl:text-[1.2vw] text-textGray">
+                  <p className="text-[0.8rem] md:text-[1rem] 2xl:text-[1.2vw] text-textGray">
                     {item.label}
                   </p>
                 )}
@@ -76,10 +76,15 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
       <div>
         {/* Button (only shown if showButton is true) */}
         {showButton && (
-          <Button disabled={disabled} customeclass="" variant="purple" title={buttonTitle} onClick={onClick} />
+          <Button
+            disabled={disabled}
+            customeclass=""
+            variant="purple"
+            title={buttonTitle}
+            onClick={onClick}
+          />
         )}
-        
-    </div>
+      </div>
     </div>
   );
 };

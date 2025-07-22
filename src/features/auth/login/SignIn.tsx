@@ -18,8 +18,7 @@ import { FormData } from "@/constants/login";
 import { Button, InputField } from "@/components";
 import { ForgetPassword } from "../forget-password";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { CiLock } from "react-icons/ci";
-import { EmailIcon } from "@/features/icons";
+import { EmailIcon, LoginLockIcon } from "@/features/icons";
 import Link from "next/link";
 
 type Errors = Partial<Record<keyof FormData, string>>;
@@ -125,8 +124,11 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   return (
-    <div className="flex h-[97vh] w-full">
-      <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
+    <div className="flex md:h-[99vh] xl:h-[97vh] w-full">
+      <div
+        className="hidden relative md:flex flex-col justify-center items-start w-1/2
+       bg-signupbg text-white p-8"
+      >
         <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
             <Image
@@ -154,7 +156,7 @@ export function SignIn({ role }: ISignUpProps) {
         </div>
       </div>
 
-      <div className=" relative w-full md:w-1/2 ">
+      <div className="relative w-full md:w-1/2">
         <div className="flex justify-end right-4 top-[2rem] absolute ">
           <Button
             customeclass=""
@@ -165,7 +167,8 @@ export function SignIn({ role }: ISignUpProps) {
           />
         </div>
         <div
-          className="flex flex-col justify-center items-center w-full pt-[5rem] 2xl:pt-[5vw]  
+          className="flex flex-col justify-center items-center w-full 
+          pt-[7rem] xl:pt-[6rem] md:pt-[12rem] 2xl:pt-[5vw]  
         p-4 xl:px-[8rem]"
         >
           <div className="w-[12rem] 2xl:w-[18vw]">
@@ -183,7 +186,10 @@ export function SignIn({ role }: ISignUpProps) {
           </h2>
 
           {showForgotPassword ? (
-            <ForgetPassword userRole={role} goBack={() => setShowForgotPassword(false)} />
+            <ForgetPassword
+              userRole={role}
+              goBack={() => setShowForgotPassword(false)}
+            />
           ) : (
             <>
               <div className="w-full 2xl:w-[30vw] mt-6">
@@ -200,10 +206,10 @@ export function SignIn({ role }: ISignUpProps) {
                       handleInputChange("email", e.target.value)
                     }
                     error={errors.email}
-                    customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] 
+                    customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw] 
                   border-2 border-gray-300 rounded-xl 2xl:text-[1.3vw] "
                     lefticon={
-                      <EmailIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                      <EmailIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                     }
                   />
                 </div>
@@ -219,23 +225,20 @@ export function SignIn({ role }: ISignUpProps) {
                     }
                     onKeyDown={handleKeyDown}
                     error={errors.password}
-                    customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw]
-                   border-2 border-gray-300 pr-12 rounded-xl 2xl:text-[1.3vw] "
+                    customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[3vw]
+                    border-2 border-gray-300 pr-12 rounded-xl 2xl:text-[1.3vw]"
                     lefticon={
-                      <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                      <LoginLockIcon customSize="w-[2rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw] text-[#101010]" />
                     }
+                    righticon={
+                      showPassword ? (
+                        <AiOutlineEye className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                      ) : (
+                        <AiOutlineEyeInvisible className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                      )
+                    }
+                    onButtonChange={() => setShowPassword((prev) => !prev)}
                   />
-
-                  <div
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    {showPassword ? (
-                      <AiOutlineEye className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
-                    ) : (
-                      <AiOutlineEyeInvisible className="w-[1.5rem] h-[1.5rem]  2xl:w-[2vw] 2xl:h-[2vw]" />
-                    )}
-                  </div>
                 </div>
 
                 {loginApiError?.error && (
@@ -244,25 +247,20 @@ export function SignIn({ role }: ISignUpProps) {
                   </div>
                 )}
                 <div className="flex flex-col justify-center items-start">
-                  <div
-                    className=" flex flex-row text-start  text-[1rem] 2xl:text-[1.1vw] font-medium
-                   text-signuptext mb-4 cursor-pointer"
-                  >
-                    <span>New here? </span>
-                    {""}
-                    <p className="underline ">
-                      <Link
-                        href={
-                          role === "customer"
-                            ? "/sign-up/customer"
-                            : "/sign-up/vendor"
-                        }
-                        className="font-bold pl-1 italic"
-                      >
-                        Create your account now!
-                      </Link>
-                    </p>
+                  <div className="text-start text-[1rem] 2xl:text-[1.1vw] text-signuptext font-semibold mb-4">
+                    <span className="whitespace-nowrap">New here?</span>
+                    <Link
+                      href={
+                        role === "customer"
+                          ? "/sign-up/customer"
+                          : "/sign-up/vendor"
+                      }
+                      className="underline font-semibold pl-1 tracking-wider break-words"
+                    >
+                      Create your account now!
+                    </Link>
                   </div>
+
                   <div
                     onClick={() => setShowForgotPassword(true)}
                     className="text-start text-[1rem] 2xl:text-[1.1vw] font-medium text-customLightPurple mb-4 cursor-pointer"
@@ -270,6 +268,7 @@ export function SignIn({ role }: ISignUpProps) {
                     Forgot Password?
                   </div>
                 </div>
+
                 <Button
                   customeclass=""
                   title="Login"

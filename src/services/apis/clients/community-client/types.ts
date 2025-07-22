@@ -2660,6 +2660,7 @@ export type ServicesList = {
   subCategory: boolean;
   imageUrl: string;
   status: string;
+  vendorId?:string
   subservices: Subservice[];
 };
 export interface Subservice {

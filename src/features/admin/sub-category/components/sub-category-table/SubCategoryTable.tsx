@@ -57,18 +57,28 @@ export function SubCategoryTable({
       columnKeyMap={columnKeyMap}
       variant="short"
       headerStyles={{
-        Id: "min-w-[10rem] 2xl:min-w-[8vw]",
+        // Id: "min-w-[10rem] 2xl:min-w-[8vw]",
         "Sub Category": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Parent Category": "min-w-[15rem] 2xl:min-w-[15vw]",
         Action: "min-w-[5rem] 2xl:min-w-[8vw]",
       }}
-      headers={["Id", "Sub Category", "Parent Category", "Action"]}
-      sortable={["Id", "Sub Category", "Parent Category", "Action"]}
+      headers={[
+        // "Id",
+        "Sub Category",
+        "Parent Category",
+        "Action",
+      ]}
+      sortable={[
+        // "Id",
+        "Sub Category",
+        "Parent Category",
+        "Action",
+      ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         switch (header) {
-          case "Id":
-            return item.id;
+          // case "Id":
+          //   return item.id;
 
           case "Sub Category":
             return item?.name;
@@ -80,13 +90,13 @@ export function SubCategoryTable({
             return (
               <div className="flex justify-center items-center gap-2">
                 <button onClick={() => handleUpdateForm(item)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6  2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-6 h-6  2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] 2xl:w-[1.7vw] h-[1.5rem] 2xl:h-[1.7vw]" />
+                  <MdDeleteOutline className="text-gray-500 w-[1.5rem] 2xl:w-[2vw] h-[1.5rem] 2xl:h-[2vw]" />
                 </button>
               </div>
             );
