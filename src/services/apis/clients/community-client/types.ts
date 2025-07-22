@@ -1423,7 +1423,7 @@ export interface IAddVendorAccountResponse {
 
 export interface IUpdateAccountResponsePayload {
   name: string;
-
+  photo:string
   email: string;
   address: string;
 }
@@ -1949,6 +1949,7 @@ export interface IAddService {
 export type TOrderReportBookingCountResponseData = {
   orders: number;
   bookings: number;
+  month: string;
 };
 /**
  * This API response of all the get Customer Save Card Response on the platform

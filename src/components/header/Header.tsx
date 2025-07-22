@@ -39,7 +39,7 @@ export function Header() {
   const { activeSession, removeSession } = useAuthStore();
 
   const countries = [
-    { label: "Dubai1", value: "Dubai" },
+    { label: "Dubai", value: "Dubai" },
     { label: "United States", value: "US" },
     { label: "Canada", value: "CA" },
     { label: "France", value: "FR" },

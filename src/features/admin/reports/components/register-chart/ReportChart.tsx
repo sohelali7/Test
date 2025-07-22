@@ -32,16 +32,53 @@ ChartJS.register(
 );
 
 export function ReportChart(): JSX.Element {
-  const [selectedDurationLabel, setSelectedDurationLabel] =
-    useState("1 months");
+  // Line chart states
+  const [selectedDurationLabel, setSelectedDurationLabel] = useState("1 month");
   const [numeric, setNumeric] = useState(1);
 
-  const [selectedPieData, setSelectedPieData] = useState("");
+  // Pie chart states
+  const [selectedPieDurationLabel, setSelectedPieDurationLabel] =
+    useState("1 month");
+  // const [pieNumeric, setPieNumeric] = useState(1);
 
-  const { data } = useAdminOrderReportBookingCountQuery();
+  // Common duration options
+  const durationOptions = ["1 month", "3 months", "6 months", "Year"];
+  const durationValueMap: Record<string, number> = {
+    "1 month": 1,
+    "3 months": 3,
+    "6 months": 6,
+    Year: 12,
+  };
+
+  // API calls
   const { data: RevenueData, totalRevenueCountRefetch } =
     useAdminTotalRevenueCountQuery(String(numeric));
 
+ const {
+   data: pieChartData,
+   AdminOrderReportBookingCountRefetch: pieChartRefetch,
+ } = useAdminOrderReportBookingCountQuery();
+
+
+  // Handlers
+  const handleDurationSelect = (selected: string) => {
+    setSelectedDurationLabel(selected);
+    const value = durationValueMap[selected];
+    setNumeric(value);
+    setTimeout(() => {
+      totalRevenueCountRefetch();
+    }, 200);
+  };
+
+const handlePieSelect = (selected: string) => {
+  setSelectedPieDurationLabel(selected);
+  setTimeout(() => {
+    pieChartRefetch(); 
+  }, 200);
+};
+
+
+  // Chart data
   const lineData = {
     labels: RevenueData?.map((item) => item.month),
     datasets: [
@@ -71,36 +108,13 @@ export function ReportChart(): JSX.Element {
     datasets: [
       {
         label: "Orders vs Bookings",
-        data: data ? [data.orders, data.bookings] : [0, 0],
+        data: pieChartData
+          ? [pieChartData.orders, pieChartData.bookings]
+          : [0, 0],
         backgroundColor: ["#3E00C2", "#08D110"],
         borderWidth: 1,
       },
     ],
-  };
-
-  // ✅ Duration dropdown logic
-  const durationOptions = ["1 month", "3 months", "6 months", "Year"];
-  const durationValueMap: Record<string, number> = {
-    "1 month": 1,
-    "3 months": 3,
-    "6 months": 6,
-    Year: 12,
-  };
-
-  const handleDurationSelect = (selected: string) => {
-    setSelectedDurationLabel(selected);
-    const numeric = durationValueMap[selected];
-    // console.log("Numeric Duration Value:", numeric);
-    setNumeric(numeric);
-
-    setTimeout(() => {
-      totalRevenueCountRefetch();
-    }, 200);
-  };
-
-  const handlePieSelect = (value: string) => {
-    setSelectedPieData(value);
-    console.log("Selected Pie Option:", value);
   };
 
   const total = RevenueData
@@ -111,9 +125,8 @@ export function ReportChart(): JSX.Element {
     : 0;
 
   return (
-    <div className="flex flex-col xl:flex-row gap-4 ">
+    <div className="flex flex-col xl:flex-row gap-4">
       {/* Line Chart Container */}
-
       <div className="h-[22rem] 2xl:w-[50vw] 2xl:h-[25vw] p-4 bg-white shadow-lg rounded-lg">
         <div className="flex justify-between items-center mb-2">
           <div>
@@ -164,10 +177,10 @@ export function ReportChart(): JSX.Element {
           </h2>
           <div className="w-[8rem] 2xl:w-[8vw]">
             <Dropdown
-              options={["6 months", "12 months", "Yearly"]}
-              placeholder="This month"
+              options={durationOptions}
+              placeholder={selectedPieDurationLabel}
               onSelect={handlePieSelect}
-              selected={selectedPieData}
+              selected={selectedPieDurationLabel}
               className="w-[200px]"
             />
           </div>

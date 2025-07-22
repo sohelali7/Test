@@ -182,12 +182,17 @@ export const ManageUsers = () => {
               // </div>
               <select
                 className="appearance-none w-full border border-gray-300 
-              rounded px-2 2xl:px-[1vw] 2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw]
-               text-black"
+    rounded px-2 2xl:px-[1vw] 2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-black"
               >
-                <option value="">Select Vendor</option>
+                <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
+                  Select Vendor
+                </option>
                 {vendorList?.map((vendor) => (
-                  <option key={vendor.id} value={vendor.id}>
+                  <option
+                    key={vendor.id}
+                    value={vendor.id}
+                    className="text-[1rem] 2xl:text-[0.8vw]"
+                  >
                     {vendor?.name}
                   </option>
                 ))}

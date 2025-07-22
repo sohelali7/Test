@@ -79,7 +79,8 @@ export function AccountDetails() {
       setEmail(data.email || "");
       setAddress(data.address || "");
       setMobile(data.phoneNumber || "");
-      setProfileImage(data?.profileImage || ImageRegistry.profile);
+    setProfileImage(data?.photo || ImageRegistry.profile);
+   
     }
   }, [data]);
 
@@ -91,14 +92,23 @@ export function AccountDetails() {
       return;
     }
 
-    const body = { name, email, address, profileImage, mobile };
+  const body = {
+    name,
+    email,
+    address,
+    mobile,
+    photo:
+      selectedImage ||
+      (typeof profileImage === "string" ? profileImage : profileImage.src),
+  };
+
     onUpdateAccount(body);
   };
 
   if (isLoading) return <p>Loading account details...</p>;
   if (isError) return <p>Error fetching account details.</p>;
 
-
+console.log("ppppp---->>>",data)
   
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
@@ -116,14 +126,20 @@ export function AccountDetails() {
         </h2>
 
         <div className="flex flex-col items-center mb-4 relative">
-          <div className="w-[6rem] h-[6rem] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
+          <div className="w-[6rem] h-[6rem] 2xl:w-[6vw] 2xl:h-[6vw] border-dashed border border-gray-400 p-[0.5rem] bg-gray-100 rounded-full flex items-center justify-center relative">
             <Image
-              src={selectedImage}
+              src={
+                selectedImage ||
+                (typeof profileImage === "string"
+                  ? profileImage
+                  : profileImage.src)
+              }
               alt="Profile"
               width={100}
               height={100}
               className="w-full h-full object-contain rounded-full"
             />
+
             <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer">
               <FaCamera className="text-purple-500 w-5 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
               <input
@@ -137,7 +153,9 @@ export function AccountDetails() {
         </div>
 
         <div>
-          <label className="block text-gray-600">Full Name</label>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            Full Name
+          </label>
           <InputField
             type="text"
             value={name}
@@ -151,7 +169,9 @@ export function AccountDetails() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-gray-600">Email</label>
+            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+              Email
+            </label>
             <InputField
               type="email"
               value={email}
@@ -163,7 +183,9 @@ export function AccountDetails() {
             />
           </div>
           <div>
-            <label className="block text-gray-600">Mobile</label>
+            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+              Mobile
+            </label>
             <InputField
               type="mobile"
               value={mobile}
@@ -179,7 +201,9 @@ export function AccountDetails() {
         </div>
 
         <div>
-          <label className="block text-gray-600">Address</label>
+          <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            Address
+          </label>
           <textarea
             name="Address"
             value={address}

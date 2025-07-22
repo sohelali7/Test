@@ -36,7 +36,7 @@ export function Filters({
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-      <div className="flex justify-between items-center w-[15rem] 2xl:w-[17vw] ">
+      <div className="flex justify-between items-center w-[15.4rem] 2xl:w-[16vw]">
         <div className="relative">
           <select
             value={filters.status}

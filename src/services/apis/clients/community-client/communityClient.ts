@@ -2331,7 +2331,7 @@ change password for user
     id: string,
     payload: IUpdateRegistrationStatusPayload
   ) => {
-    const response = await this.patch<
+    const response = await this.put<
       IUpdateRegistrationStatusResponseData,
       IUpdateRegistrationStatusPayload
     >(

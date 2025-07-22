@@ -69,7 +69,7 @@ export function Filters({
             />
           )}
         </div>
-        <div className="flex flex-row justify-between items-center gap-2">
+        <div className="flex flex-row justify-between items-center gap-4">
           <div className="relative">
             <select
               value={filters.status}

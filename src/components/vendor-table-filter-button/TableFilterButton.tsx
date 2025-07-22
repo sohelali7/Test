@@ -100,21 +100,30 @@ export function TableFilterButton({
               </>
             ) : (
               <>
-                <option className="text-[1rem] 2xl:text-[0.8vw]" value="Active">
-                  Active
-                </option>
                 <option
                   className="text-[1rem] 2xl:text-[0.8vw]"
-                  value="Inactive"
+                  value="PENDING"
                 >
-                  Inactive
+                  Pending
                 </option>
-                {/* <option
+                <option
                   className="text-[1rem] 2xl:text-[0.8vw]"
                   value="Rejected"
                 >
                   Rejected
+                </option>
+                {/* <option
+                  className="text-[1rem] 2xl:text-[0.8vw]"
+                  value="ON_THE_WAY"
+                >
+                  On The Way
                 </option> */}
+                <option
+                  className="text-[1rem] 2xl:text-[0.8vw] xl:pl-8"
+                  value="Accepted"
+                >
+                  Accepted
+                </option>
               </>
             )}
           </select>
