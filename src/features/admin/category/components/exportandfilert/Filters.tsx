@@ -35,7 +35,7 @@ export function Filters({
   handleExport,
 }: FiltersProps) {
   return (
-    <div className="flex flex-col md:flex-row justify-between mb-4  gap-[10rem]">
+    <div className="flex flex-col md:flex-row justify-between mb-4 md:gap-[10rem]">
       {/* Search Input Field */}
       <InputField
         type="text"

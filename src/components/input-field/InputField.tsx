@@ -56,7 +56,7 @@ export const InputField: FC<InputFieldProps> = ({
         {lefticon && (
           <span
             onClick={onButtonChange}
-            className="absolute left-3 top-1/2 transform -translate-y-1/2 z-50 cursor-pointer "
+            className="absolute left-3 top-1/2 transform -translate-y-1/2 z-30 cursor-pointer "
           >
             {lefticon}
           </span>
@@ -80,13 +80,17 @@ export const InputField: FC<InputFieldProps> = ({
         {righticon && (
           <span
             onClick={onButtonChange}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 z-50 cursor-pointer"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 z-30 cursor-pointer"
           >
             {righticon}
           </span>
         )}
       </div>
-      {error && <p className="text-red-500 text-[1rem] 2xl:text-[1.1vw] mt-1">{error}</p>}
+      {error && (
+        <p className="text-red-500 text-[1rem] 2xl:text-[1.1vw] mt-1">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

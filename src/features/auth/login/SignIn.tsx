@@ -124,8 +124,11 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   return (
-    <div className="flex h-[97vh] w-full">
-      <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
+    <div className="flex md:h-[99vh] xl:h-[97vh] w-full">
+      <div
+        className="hidden relative md:flex flex-col justify-center items-start w-1/2
+       bg-signupbg text-white p-8"
+      >
         <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
             <Image
@@ -164,7 +167,8 @@ export function SignIn({ role }: ISignUpProps) {
           />
         </div>
         <div
-          className="flex flex-col justify-center items-center w-full pt-[7rem] xl:pt-[6rem] md:pt-[12rem] 2xl:pt-[5vw]  
+          className="flex flex-col justify-center items-center w-full 
+          pt-[7rem] xl:pt-[6rem] md:pt-[12rem] 2xl:pt-[5vw]  
         p-4 xl:px-[8rem]"
         >
           <div className="w-[12rem] 2xl:w-[18vw]">

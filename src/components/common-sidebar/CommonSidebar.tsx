@@ -47,7 +47,7 @@ export function CommonSidebar({
   };
   return (
     <aside
-      className="flex flex-col gap-[3vw] py-[3vw] w-full h-screen lg:w-[16rem] xl:w-full  lg:h-full
+      className="flex flex-col gap-[3vw] z-50 py-[3vw] w-full h-screen lg:w-[16rem] xl:w-full  lg:h-full
      bg-darkPurple "
     >
       {/* Logo section */}

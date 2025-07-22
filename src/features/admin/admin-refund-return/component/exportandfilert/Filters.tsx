@@ -52,7 +52,8 @@ export function Filters({
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-between items-center w-[15.5rem] md:w-[16rem] 2xl:w-[17vw] gap-4">
+      <div className="flex justify-between items-center w-[15.5rem] md:w-[16rem]
+       2xl:w-[17vw] gap-2">
         <div className="relative">
           <select
             value={filters.status}

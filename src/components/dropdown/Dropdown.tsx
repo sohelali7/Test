@@ -44,7 +44,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
           w-full 2xl:h-[3vw] py-3 2xl:py-[0.7vw] text-left 
           border rounded-lg bg-white flex justify-between items-center 
           text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2
-          ${leftIcon ? "pl-12" : "pl-1"}
+          ${leftIcon ? "pl-12" : "pl-4"}
         `}
         onClick={toggleDropdown}
       >
@@ -69,7 +69,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
         <ul
           className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md 
     z-[1000] h-auto 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
-    overflow-y-scroll scroll-smooth px-4 "
+    overflow-y-scroll scroll-smooth"
         >
           {options?.map((option, index) => (
             <li

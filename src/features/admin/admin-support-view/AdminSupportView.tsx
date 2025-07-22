@@ -15,11 +15,11 @@ interface adminSupportDetailsProps {
 export function AdminSupportView({ data }: adminSupportDetailsProps) {
   const orderNumber = "ORD123456";
 
-  // ✅ Step 1: Use literal union type
+  //  Step 1: Use literal union type
   const statusOptions = ["Pending", "Approved", "Rejected"] as const;
   type StatusType = (typeof statusOptions)[number];
 
-  // ✅ Step 2: Enforce correct typing on state
+  //  Step 2: Enforce correct typing on state
   const [status, setStatus] = useState<StatusType>(data.status as StatusType);
 
   const dummyData = {
@@ -53,7 +53,7 @@ export function AdminSupportView({ data }: adminSupportDetailsProps) {
               options={statusOptions as unknown as string[]}
               selected={status}
               placeholder="Select status"
-              onSelect={(newStatus) => {
+              onSelect={(newStatus) => { 
                 const updatedStatus = newStatus as StatusType
                 setStatus(updatedStatus);
                 onUpdateSupportStatus({
