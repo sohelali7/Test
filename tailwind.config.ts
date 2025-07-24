@@ -41,8 +41,14 @@ const config: Config = {
         limeGreen:"#0BB42A",
         iconGray:"#C2C6CE",
         lightOrange:"#FFA600",
-        bgFooter:'#003434'
-      },
+        bgFooter:'#003434',
+        navy:'#0B0C36',
+        mutedBlueGray:'#4F6071',
+        textGrays:'#4D4D4D',
+        blue:'#573CF4',
+        mediumgray:'#E2E2E2',
+        green:'#00B207'
+       },
     },
   },
   safelist: [

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-
 import { useSearchParams } from "next/navigation";
 import { useFetchServiceDetailsQuery, useServiceStore } from "@/services";
 import { HeadingTitle, ModalOverlay } from "@/components";
@@ -27,27 +26,27 @@ export function PropertyMaintenance() {
   };
 
   return (
-    <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
+    <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw] 2xl:px-[1vw] 2xl:py-[0.5vw]">
       <HeadingTitle
         title="Services -"
         subtitle=" Property Maintenance"
         products={false}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 2xl:gap-[1.5vw]">
         {shouldRenderFallback ? (
-          <p className="text-gray-500 text-center">No services available</p>
+          <p className="text-priceColor text-center">No services available</p>
         ) : (
           // Array.isArray(data) &&
           data?.subservices?.map((service) => {
             return (
               <div
                 key={service.id}
-                className={`relative cursor-pointer rounded-lg border-2 p-8 transition-all
-          bg-[#fbfbfb] flex justify-center items-center flex-col ${
+                className={`relative cursor-pointer rounded-lg border-2 p-8 2xl:p-[2vw] 2xl:rounded-[0.5vw] transition-all
+          bg-cardGray flex justify-center items-center flex-col ${
             selected === service?.name
-              ? "border-purple-500 shadow-lg"
-              : "border-gray-200"
+              ? "border-cardViolet shadow-lg"
+              : "border-cardGray"
           }`}
                 onClick={() => {
                   setSelected(service?.name);
@@ -59,9 +58,9 @@ export function PropertyMaintenance() {
                   alt={service.name}
                   width={300}
                   height={150}
-                  className="w-[9rem] h-[9rem] lg:w-[17rem] lg:h-[13rem] 2xl:w-[17vw] 2xl:h-[15vw] 2xl:m-[0.5vw] m-0 object-cover rounded-lg bg-slate-600"
+                  className="w-[9rem] h-[9rem] lg:w-[17rem] lg:h-[13rem] 2xl:w-[17vw] 2xl:h-[15vw] object-cover rounded-lg bg-priceColor"
                 />
-                <p className="text-center text-[1rem] 2xl:text-[1vw] mt-2 font-medium">
+                <p className="text-center text-[1rem] 2xl:text-[1.5vw] p-4 2xl:p-[1vw] font-medium">
                   {service?.name}
                 </p>
               </div>
@@ -75,7 +74,7 @@ export function PropertyMaintenance() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         width="w-full max-w-[60rem] "
-        height="h-[32rem] 2xl:h-[30vw]"
+        height="h-[32rem] 2xl:h-[31vw]"
       >
         <CleanServiceModel data={data?.subservices[0]?.packages || []} />
       </ModalOverlay>

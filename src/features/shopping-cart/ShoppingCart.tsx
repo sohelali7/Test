@@ -71,7 +71,7 @@ export function ShoppingCart() {
     total,
   });
   return (
-    <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
+    <div className="px-4 2xl:px-[1vw] md:px-10 xl:px-[6vw] py-2 lg:py-[2vw] 2xl:py-[0.5vw]">
       {/* Section heading with title and subtitle */}
       <div className="flex justify-center items-center">
         <HeadingTitle
@@ -82,7 +82,7 @@ export function ShoppingCart() {
       </div>
 
       {/* Main content area */}
-      <div className="flex flex-col lg:flex-row gap-4 mt-6">
+      <div className="flex flex-col lg:flex-row gap-4 mt-6 2xl:gap-[1vw] 2xl:mt-[1.5vw]">
         {/* Shopping Cart and Coupon Section */}
         <div className="flex-1">
           <ShoppingCartProduct
@@ -93,7 +93,10 @@ export function ShoppingCart() {
 
           {/* Only passing applyCoupon */}
           <ProductCouponCart applyCoupon={applyCoupon} />
+        
+        
         </div>
+        
 
         {/* Payment Summary Section */}
         <ProductTotalPayment

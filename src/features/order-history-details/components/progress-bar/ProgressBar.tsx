@@ -13,7 +13,7 @@ const steps = [
 export function ProgressBar() {
   const [currentStep] = useState(2);
   return (
-    <div className="w-full flex flex-col items-center  md:p-4 py-4 ">
+    <div className="w-full flex flex-col items-center  md:p-4 ">
       <div className="w-full flex items-center justify-between">
         {steps.map((step, index) => (
           <div
@@ -23,8 +23,8 @@ export function ProgressBar() {
             {/* Progress Bar */}
             {index > 0 && (
               <div
-                className={`absolute top-[40%] md:top-[25%] 2xl:top-[30%] left-0 -translate-x-1/2 h-[4px] w-[45%] md:w-[72%] xl:w-[82%] 2xl:w-[85%] ${
-                  step.id <= currentStep ? "bg-green-500" : "bg-gray-300"
+                className={`absolute top-[40%] md:top-[25%] 2xl:top-[30%] left-0 -translate-x-1/2 h-[4px] w-[62%] md:w-[72%] xl:w-[82%] 2xl:w-[85%] ${
+                  step.id <= currentStep ? "bg-limeGreen" : "bg-cream"
                 } transition-all`}
               />
             )}
@@ -32,8 +32,8 @@ export function ProgressBar() {
             <div
               className={`w-8 h-8 md:w-10 md:h-10 2xl:w-[2.5vw] 2xl:h-[2.5vw] flex items-center justify-center rounded-full ${
                 step.id <= currentStep
-                  ? "bg-green-500 text-white"
-                  : "border-2 border-gray-400 text-gray-400"
+                  ? "bg-limeGreen text-white"
+                  : "border-2 border-dotted border-cream "
               } transition-all`}
             >
               {step.id < currentStep ? (
@@ -46,8 +46,8 @@ export function ProgressBar() {
             <p
               className={`mt-2 text-[1.1rem] 2xl:text-[1.3vw] hidden md:block ${
                 step.id <= currentStep
-                  ? "text-green-600 md:font-semibold"
-                  : "text-gray-400"
+                  ? "text-limeGreen md:font-semibold"
+                  : "text-black text-sm "
               } transition-all`}
             >
               {step.label}

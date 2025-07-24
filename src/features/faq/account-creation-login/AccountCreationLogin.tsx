@@ -22,7 +22,7 @@ export function AccountCreationLogin() {
               className=" border  mt-5 2xl:mt-[1.7vw] rounded-md"
             >
               <button
-                className="w-full text-left p-4 font-semibold text-[1rem] 2xl:text-[1.3vw]
+                className="w-full text-left p-4 2xl:p-[1vw] font-semibold text-[1rem] 2xl:text-[1.3vw]
                  flex justify-between items-center"
                 onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
               >
@@ -30,7 +30,7 @@ export function AccountCreationLogin() {
                 <span>{openFAQ === index ? "−" : "+"}</span>
               </button>
               {openFAQ === index && (
-                <p className="p-4 text-[1rem] 2xl:text-[1.1vw]  text-gray-600">
+                <p className="p-4 2xl:p-[1vw] text-[1rem] 2xl:text-[1.1vw]  text-priceColor">
                   {faq.answer}
                 </p>
               )}

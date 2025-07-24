@@ -106,26 +106,25 @@ export function BookTiming() {
   const timeSlots = generateTimeSlots();
 
   return (
-    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-5xl">
-      <h1 className="text-center text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-[48vw]">
+      <h1 className="text-center text-2xl 2xl:text-[1.5vw] sm:text-3xl md:text-4xl font-bold 2xl:mb-[1vw] mb-4">
         Book Timing
       </h1>
 
       {/* Month Navigation */}
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center 2xl:mb-[1vw] mb-4">
         <button
           onClick={handlePreviousMonth}
           disabled={isCurrentMonth()}
-          className={`${
-            isCurrentMonth()
-              ? "cursor-not-allowed opacity-50"
-              : "hover:text-black"
-          }`}
+          className={`${isCurrentMonth()
+            ? "cursor-not-allowed opacity-50"
+            : "hover:text-black"
+            }`}
         >
-          <FaArrowLeft size={20} className="text-gray-700" />
+          <FaArrowLeft size={20} className="text-mutedBlueGray]" />
         </button>
 
-        <div className="flex gap-6 font-medium text-gray-600">
+        <div className="flex gap-6 2xl:gap-[1.5vw] font-semibold 2xl:text-[1vw] text-mutedBlueGray">
           <span>{getPreviousMonth()}</span>
           <span className="text-black font-semibold">
             {getMonthYear(baseDate)}
@@ -134,58 +133,58 @@ export function BookTiming() {
         </div>
 
         <button onClick={handleNextMonth}>
-          <FaArrowRight size={20} className="text-gray-700 hover:text-black" />
+          <FaArrowRight size={20} className="text-mutedBlueGray hover:text-black" />
         </button>
       </div>
 
       {/* Date Selection */}
-      <div className="flex items-center gap-2 sm:gap-3 mb-4 overflow-x-auto scrollbar-hide whitespace-nowrap">
+      <div className="flex items-center gap-2 2xl:gap-[0.5vw] sm:gap-3 mb-4 2xl:mb-[1vw] overflow-x-auto scrollbar-hide whitespace-nowrap">
         {dates.map((date) => (
           <div
             key={date.full}
             onClick={() => setSelectedDate(date.full)}
-            className={`flex-shrink-0 w-20 h-10 px-[2rem] py-2 flex items-center sm:w-12 sm:h-12 rounded border text-sm sm:text-base justify-center cursor-pointer ${
-              selectedDate === date.full
-                ? "bg-purple-100 border-purple-500 text-purple-600"
-                : "bg-white border-gray-300 text-gray-800"
-            }`}
+            className={`flex-shrink-0 w-20 h-10 2xl:h-[3vw] 2xl:w-[5vw] px-[2rem] py-2 flex items-center sm:w-16 sm:h-12 rounded border 2xl:rounded-[0.25vw]  2xl:text-[1vw] text-sm sm:text-base justify-center cursor-pointer ${selectedDate === date.full
+              ? "bg-purple-100 border-cardViolet text-cardViolet"
+              : "bg-white border-gray-300 text-mutedBlueGray"
+              }`}
           >
             {date.day}
           </div>
         ))}
       </div>
 
-      {/* Flexible Timing Offer */}
-      <div className="bg-white border-2 border-teal-300 rounded p-4 mb-4">
-        <div className="flex justify-between items-center font-semibold text-gray-800">
-          <span className="text-black font-bold">Flexible</span>
+      <div className=" flex justify-between items-center flex-col">
+        {/* Flexible Timing Offer */}
+        <div className="bg-white border-2  w-[20rem] 2xl:w-[20vw] border-skyBlue rounded p-3 mb-4 2xl:p-[1vw] 2xl:mb-[1vw]">
+          <div className="flex justify-between items-center font-semibold text-mutedBlueGray">
+            <span className="text-black text-base 2xl:text-[1vw] font-bold">Flexible</span>
+          </div>
+          <p className="text-sm 2xl:text-[0.875vw] font-normal text-priceColor pt-1 2xl:pt-[0.25vw]">
+            Cleaner will arrive {selectedTime}
+          </p>
         </div>
-        <p className="text-sm text-gray-600 mt-1">
-          Cleaner will arrive {selectedTime}
-        </p>
-      </div>
 
-      {/* Time Slots */}
-      <div className="grid grid-cols-1 gap-2 mb-6 overflow-y-auto max-h-[44vh] scrollbar-hide">
-        {timeSlots.map((slot) => (
-          <button
-            key={slot}
-            onClick={() => setSelectedTime(slot)}
-            className={`py-2 text-sm 2xl:text-[1vw] sm:text-base rounded-xl border w-full ${
-              selectedTime === slot
-                ? "border-purple-500 bg-purple-100 text-purple-600"
-                : "border-gray-300 text-gray-700"
-            }`}
-          >
-            {slot}
-          </button>
-        ))}
+        {/* Time Slots */}
+        <div className="grid grid-cols-1 w-[20rem] 2xl:w-[20vw] justify-between items-center gap-2 2xl:gap-[0.5vw] 2xl:mb-[3vw] mb-6 overflow-y-auto max-h-[44vh] scrollbar-hide">
+          {timeSlots.map((slot) => (
+            <button
+              key={slot}
+              onClick={() => setSelectedTime(slot)}
+              className={`py-2 2xl:py-[0.5vw] text-sm  2xl:text-[1vw] sm:text-base rounded-xl 2xl:rounded-[0.75vw] 2xl:border border w-full ${selectedTime === slot
+                ? "border-cardViolet bg-lightPurple text-cardViolet"
+                : "border-darkGray text-customButton"
+                }`}
+            >
+              {slot}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* CTA */}
       <div className="flex justify-center">
         <button
-          className="bg-teal-500 text-white px-6 py-2 rounded w-full max-w-[200px] font-semibold hover:bg-teal-600"
+          className="bg-skyBlue text-white 2xl:px-[1.25vw] 2xl:py-[0.5vw] px-6 py-2 rounded 2xl:rounded-[0.25vw] w-full max-w-[12rem] 2xl:max-w-[13vw] font-bold text-xl 2xl:text-[1.25vw] hover:bg-skyBlue"
           onClick={() => {
             addItem({
               orderDate: selectedDate,

@@ -54,10 +54,10 @@ export function OrderPayment() {
   }, [onCreateBilling]);
 
   return (
-    <div className="flex justify-center items-center bg-gray-100 p-4">
-      <div className="bg-white p-6 text-center w-full">
+    <div className="flex justify-center items-center bg-gray-100 p-4 2xl:p-[1vw]">
+      <div className="bg-white p-6 2xl:p-[1.5vw] text-center w-full">
         <div className="flex justify-center items-center mb-4">
-          <PaymentIcon customSize="text-2xl mb-1 w-[5rem] h-[5rem] 2xl:w-[6vw] 2xl:h-[5vw]" />
+          <PaymentIcon customSize="text-2xl  w-[5rem] h-[5rem] 2xl:w-[6vw] 2xl:h-[5vw]" />
         </div>
         <h2 className="text-[1.3rem] 2xl:text-[1.4vw] 2xl:leading-[2vw] font-bold text-gray-800 2xl:text-nowrap ">
           {isProcessing ? "Processing Your Order..." : "Thank You For Your Order!"}
@@ -66,7 +66,7 @@ export function OrderPayment() {
         <div className="mt-2">
           {isProcessing ? (
             <div className="flex flex-col items-center">
-              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600 mb-2"></div>
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-limeGreen mb-2"></div>
               <p className="text-gray-600 text-[1rem] 2xl:text-[1vw] 2xl:leading-[2vw]">
                 Creating your order...
               </p>
@@ -75,7 +75,7 @@ export function OrderPayment() {
             <>
               <p className="text-gray-600 md:text-nowrap text-[1rem] 2xl:text-[1vw] 2xl:leading-[2vw]">
                 Your order
-                <span className="text-[#af5ad1] font-medium">#1234</span>
+                <span className="text-customLightPurple font-medium">#1234</span>
                 has been placed successfully!
               </p>
               <p className="text-gray-500 text-[1rem] 2xl:text-[1vw] 2xl:leading-[2vw] 2xl:text-nowrap ">

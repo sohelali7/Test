@@ -36,22 +36,22 @@ export function ServiceCategory() {
   };
 
   return (
-    <div className="bg-gray-100 px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
+    <div className="bg-gray-100 px-4 2xl:p-[1vw] sm:px-[1.5vw] md:px-[2.5vw] lg:px-[3vw] xl:px-[6vw] py-4 2xl:py-[1vw] lg:py-[2vw]">
       <div>
         <HeadingTitle title="Services -" subtitle="Category" products={false} />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8 2xl:gap-[1.5vw]">
           {data.map((tab) => (
             <div
               key={tab.id}
               onClick={() => setActiveTab(tab.serviceName)}
-              className={`flex flex-col items-center p-[1.3rem] md:p-[2.5rem] rounded-2xl transition-all space-y-2 shadow-md cursor-pointer ${
+              className={`flex flex-col items-center   2xl:rounded-[1vw] rounded-2xl transition-all space-y-2 shadow-md cursor-pointer ${
                 activeTab === tab.serviceName
-                  ? "border border-purple-500 bg-purple-50 text-purple-700"
+                  ? "border 2xl:border border-customLightPurple bg-cardGray text-customLightPurple"
                   : "bg-[#FBF9FC] text-black"
               }`}
             >
-              <div className="bg-white p-[1rem] shadow-lg rounded-md">
+              <div className="bg-white p-[1rem] 2xl:p-[1vw] shadow-lg 2xl:rounded-[0.375vw] rounded-md">
                 <Image
                   src={`/icons/${tab.imageUrl}`}
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
@@ -62,7 +62,7 @@ export function ServiceCategory() {
                 />
               </div>
 
-              <span className="text-[1rem] 2xl:text-[1.3vw] text-center">
+              <span className="text-[4rem] 2xl:text-[2vw] text-center">
                 {tab.serviceName}
               </span>
             </div>
