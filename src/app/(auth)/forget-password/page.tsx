@@ -15,5 +15,5 @@ export default function ForgetPasswordPage() {
     router.back();
   };
 
-  return <ForgetPassword goBack={handleGoBack} />;
+  return <ForgetPassword goBack={handleGoBack} userRole="" />;
 }

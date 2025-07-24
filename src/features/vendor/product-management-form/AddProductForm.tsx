@@ -23,7 +23,6 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 const initialFormValues: ProductFormData = {
@@ -76,7 +75,6 @@ export function AddProductForm({
   id?: string;
   editData?: ProductFormData;
 }) {
-  const route = useRouter();
   const [formData, setFormData] = useState<ProductFormData>(
     editData ? editData : initialFormValues
   );
