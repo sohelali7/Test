@@ -5,8 +5,15 @@ import { SingleFreshPics } from "@/constants/fresh-pics-data";
 import { ShoppingIcon } from "@/features/";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { ArrowRightIcon } from "@/features/icons";
-import { useFreshPicksQuery } from "@/services";
+import {
+  TNewArrival,
+  useAuthStore,
+  useCartStore,
+  useFreshPicksQuery,
+} from "@/services";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { useState } from "react";
 
 /**
  * FreshPicks Component
@@ -16,23 +23,59 @@ import { useRouter } from "next/navigation";
  */
 export function FreshPicks() {
   const router = useRouter();
+  const { activeSession } = useAuthStore();
+  const { addItem, items, updateItemQuantity } = useCartStore();
   // Fetch fresh picks data using a query hook
-  const { isError, isLoading, data } = useFreshPicksQuery();
-  console.log("Fetch fresh picks data", data);
-  const hasNoData = !data || data.length === 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("useFreshPicksQuery", data);
-  // Destructure properties from the highlighted SingleFreshPics
+  const { productData } = useFreshPicksQuery();
+
   const { sale, image } = SingleFreshPics;
+  const [, setQuantities] = useState<{
+    [key: string]: { productQuantity: number };
+  }>(
+    Array.isArray(items)
+      ? items.reduce((acc, item) => {
+          acc[item.id] = { productQuantity: 1 };
+          return acc;
+        }, {} as { [key: string]: { productQuantity: number } })
+      : {}
+  );
 
   const handleMoreProduct = () => {
-    router.push(`/product`);
-    // router.push(`/product${data}`);
+    const id = "Clothing";
+    router.push(`/product?category=${id}`);
   };
 
-  if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading data...</p>;
-  }
+  const handleAddToCart = (item: TNewArrival) => {
+    if (!activeSession) {
+      toast.warning("Please log in to add items to your cart.");
+      router.push("/sign-in");
+    } else {
+      const hashProductInCart = items.find((i) => i.id === item.id);
+      if (hashProductInCart) {
+      } else {
+        handleIncrement(item.id);
+        addItem({
+          ...item,
+          vendorId:
+            typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
+        });
+        toast.success("add to cart successfully.");
+      }
+    }
+  };
+
+  const handleIncrement = (itemId: string) => {
+    setQuantities((prevState) => {
+      const currentQuantity = prevState[itemId]?.productQuantity || 0;
+      const newQuantity = currentQuantity + 1;
+
+      updateItemQuantity(itemId, newQuantity);
+      return {
+        ...prevState,
+        [itemId]: { productQuantity: newQuantity },
+      };
+    });
+  };
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
@@ -59,6 +102,7 @@ export function FreshPicks() {
                 customeclass=""
                 variant="teal"
                 title="Shop Now"
+                onClick={handleMoreProduct}
                 rightIcon={
                   <ArrowRightIcon
                     customMargin={2}
@@ -82,43 +126,49 @@ export function FreshPicks() {
 
           {/* Additional Products Grid */}
           <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 ">
-            {Array.isArray(data) &&
-              data.map((product) => (
-                <div
-                  key={product.id}
-                  className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
-                >
-                  {/* Product Image */}
-                  <div>
-                    <Image
-                      src={product.gallery[0]}
-                      alt={product.name}
-                      className="w-20 h-15 2xl:w-[5vw] 2xl:h-[5vw] object-cover rounded-lg"
-                    />
-                  </div>
+            {productData?.slice(0, 9)?.map((product) => (
+              <div
+                key={product.id}
+                className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
+              >
+                {/* Product Image */}
+                <div className="w-20 h-14 2xl:w-[5vw] 2xl:h-[5vw] px-2 ">
+                  <Image
+                    src={product.gallery[0]}
+                    alt={product.name}
+                    width={300}
+                    height={200}
+                    className=" w-full h-full object-cover rounded-lg"
+                  />
+                </div>
 
-                  {/* Product Details */}
-                  <div>
-                    <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
-                      {product.name}
-                    </h3>
-                    <Rating rating={Math.round(product.rating)} />
-                    <div className="flex items-center gap-4">
-                      <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
-                        {product.price}
-                      </p>
-                      <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
-                        {product.originalPrice}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Shopping Icon */}
-                  <div className="rounded-full bg-lightGray p-2">
-                    <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                {/* Product Details */}
+                <div>
+                  <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                    {product.name.length > 15
+                      ? `${product.name.slice(0, 15)}...`
+                      : product.name}
+                  </h3>
+                  <Rating rating={Math.round(product.rating)} />
+                  <div className="flex items-center gap-4">
+                    <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
+                      {product.price}
+                    </p>
+                    <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
+                      {product.originalPrice}
+                    </p>
                   </div>
                 </div>
-              ))}
+
+                {/* Shopping Icon */}
+                <div
+                  className="rounded-full bg-lightGray p-2 cursor-pointer"
+                  onClick={() => handleAddToCart(product)}
+                >
+                  <ShoppingIcon customSize="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

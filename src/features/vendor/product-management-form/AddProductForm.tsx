@@ -135,11 +135,15 @@ export function AddProductForm({
   };
 
   const handleSelectSubCategory = (value: string) => {
-    const selected = fetchedSingleSubCategoryData?.find(
-      (item) => item.name === value
-    );
-    if (selected) {
-      setFormData((prev) => ({ ...prev, subcategoryId: selected.id }));
+    console.log("fetchedSingleSubCategoryData", fetchedSingleSubCategoryData);
+    if (fetchedSingleSubCategoryData) {
+      const selected = fetchedSingleSubCategoryData[0].subcategories.find(
+        (item) => item.name === value
+      );
+      if (selected) {
+        console.log("fetchedSingleSubCategoryData", selected.id);
+        setFormData((prev) => ({ ...prev, subcategoryId: selected.id }));
+      }
     }
   };
 
@@ -159,8 +163,17 @@ export function AddProductForm({
     });
 
   const handleSave = () => {
-    const isNewProduct = !editData; // Define isNewProduct to avoid TS error
+    const isNewProduct = !editData;
     let isValid = true;
+    const errorLog: Record<string, string> = {};
+
+    if (selectBarImage.length === 0) {
+      setError("barcode", {
+        type: "manual",
+        message: "Barcode is required",
+      });
+      return;
+    }
 
     const validateRequiredField = (
       field: keyof ProductFormData,
@@ -171,114 +184,110 @@ export function AddProductForm({
         (!formData[field] || formData[field]?.toString().trim() === "")
       ) {
         setError(field, { type: "manual", message });
+        errorLog[field] = message;
         isValid = false;
       } else {
         clearErrors(field);
       }
     };
 
-    // Required fields
-    validateRequiredField("name", "Product name is required");
-    validateRequiredField("description", "Product description is required");
-    validateRequiredField("sku", "SKU is required");
-    validateRequiredField("price", "Valid price is required");
-    validateRequiredField("manageStock", "Manage stock field is required");
-    validateRequiredField("barcode", "Barcode is required");
-    validateRequiredField("packagingType", "Packaging type is required");
-    validateRequiredField(
-      "deliveryAvailable",
-      "Delivery availability is required"
-    );
-    validateRequiredField("status", "Status is required");
-    validateRequiredField("categoryId", "Please select a valid category");
-    validateRequiredField("subcategoryId", "Please select a valid subcategory");
-    validateRequiredField("finalPrice", "Final price is required");
-    validateRequiredField("weightDimension", "Weight dimension is required");
-    validateRequiredField("material", "Material is required");
-    validateRequiredField("color", "Color is required");
-    validateRequiredField("brandName", "Brand name is required");
-    validateRequiredField("size", "Size is required");
-    validateRequiredField("weight", "Weight is required");
+    if (isNewProduct) {
+      // Required fields validation (only for new product)
+      validateRequiredField("name", "Product name is required");
+      validateRequiredField("description", "Product description is required");
+      validateRequiredField("sku", "SKU is required");
+      validateRequiredField("price", "Valid price is required");
+      validateRequiredField("manageStock", "Manage stock field is required");
 
-    // Number validations
-    if (Number(formData.price) <= 0) {
-      setError("price", {
-        type: "manual",
-        message: "Price must be greater than 0",
-      });
-      isValid = false;
-    }
-    if (Number(formData.discount) < 0) {
-      setError("discount", {
-        type: "manual",
-        message: "Discount cannot be negative",
-      });
-      isValid = false;
-    }
-    if (Number(formData.tax) < 0) {
-      setError("tax", { type: "manual", message: "Tax cannot be negative" });
-      isValid = false;
-    }
-    if (Number(formData.stockQuantity) < 0) {
-      setError("stockQuantity", {
-        type: "manual",
-        message: "Stock quantity cannot be negative",
-      });
-      isValid = false;
-    }
-    if (Number(formData.lowStockAlert) < 0) {
-      setError("lowStockAlert", {
-        type: "manual",
-        message: "Low stock alert cannot be negative",
-      });
-      isValid = false;
-    }
-    if (Number(formData.shippingCharges) < 0) {
-      setError("shippingCharges", {
-        type: "manual",
-        message: "Shipping charges cannot be negative",
-      });
-      isValid = false;
-    }
-    if (Number(formData.quantity) < 0) {
-      setError("quantity", {
-        type: "manual",
-        message: "Quantity cannot be negative",
-      });
-      isValid = false;
-    }
-    if (Number(formData.variantPrices) < 0) {
-      setError("variantPrices", {
-        type: "manual",
-        message: "Variant prices cannot be negative",
-      });
-      isValid = false;
-    }
+      validateRequiredField("packagingType", "Packaging type is required");
+      validateRequiredField(
+        "deliveryAvailable",
+        "Delivery availability is required"
+      );
+      validateRequiredField("status", "Status is required");
+      validateRequiredField("categoryId", "Please select a valid category");
+      validateRequiredField(
+        "subcategoryId",
+        "Please select a valid subcategory"
+      );
+      validateRequiredField("finalPrice", "Final price is required");
+      validateRequiredField("weightDimension", "Weight dimension is required");
+      validateRequiredField("material", "Material is required");
+      validateRequiredField("color", "Color is required");
+      validateRequiredField("brandName", "Brand name is required");
+      validateRequiredField("size", "Size is required");
+      validateRequiredField("weight", "Weight is required");
 
-    // Popular Tags validation
-    if (
-      !formData.popularTags ||
-      !Array.isArray(formData.popularTags) ||
-      formData.popularTags.length === 0 ||
-      formData.popularTags.some((tag) => tag.trim() === "")
-    ) {
-      setError("popularTags", {
-        type: "manual",
-        message: "At least one valid popular tag is required",
+      //  Number fields validation (only for new product)
+      const numberFields: {
+        field: keyof ProductFormData;
+        message: string;
+        allowZero?: boolean;
+      }[] = [
+        { field: "price", message: "Price must be greater than 0" },
+        {
+          field: "discount",
+          message: "Discount cannot be negative",
+          allowZero: true,
+        },
+        { field: "tax", message: "Tax cannot be negative", allowZero: true },
+        {
+          field: "stockQuantity",
+          message: "Stock quantity cannot be negative",
+          allowZero: true,
+        },
+        {
+          field: "lowStockAlert",
+          message: "Low stock alert cannot be negative",
+          allowZero: true,
+        },
+        {
+          field: "shippingCharges",
+          message: "Shipping charges cannot be negative",
+          allowZero: true,
+        },
+        {
+          field: "variantPrices",
+          message: "Variant prices must be greater than 0",
+        },
+      ];
+
+      numberFields.forEach(({ field, message, allowZero }) => {
+        const value = Number(formData[field]);
+        if (isNaN(value) || value < 0 || (!allowZero && value === 0)) {
+          setError(field, { type: "manual", message });
+          errorLog[field] = message;
+          isValid = false;
+        } else {
+          clearErrors(field);
+        }
       });
-      isValid = false;
-    } else {
-      clearErrors("popularTags");
+
+      // Popular Tags validation
+      if (!formData.popularTags || formData.popularTags.length === 0) {
+        setError("popularTags", {
+          type: "manual",
+          message: "At least one tag is required",
+        });
+        errorLog["popularTags"] = "At least one tag is required";
+        isValid = false;
+      } else {
+        clearErrors("popularTags");
+      }
+
+      //  Gallery images validation
+      if (selectImage.length === 0) {
+        toast.error("At least one product image is required");
+        errorLog["gallery"] = "At least one product image is required";
+        isValid = false;
+      }
     }
 
-    // Gallery images validation
-    if (selectImage.length === 0) {
-      toast.error("At least one product image is required");
-      isValid = false;
-    }
+    console.log("Validation Errors:", errorLog);
 
     if (!isValid) return;
 
+    //  Prepare payload
     const payload: ProductFormData = {
       ...formData,
       price: Number(formData.price),
@@ -298,11 +307,11 @@ export function AddProductForm({
 
     if (editData) {
       onUpdateProducts({ id: id || "", payload });
-      route.push("/vendor/products");
     } else {
+      console.log(payload);
       onCreateProduct(payload);
-      route.push("/vendor/products");
     }
+    // route.push("/vendor/products");
   };
 
   /**

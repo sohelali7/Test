@@ -43,3 +43,4 @@ export * from "./vendor";
 
 /////// Admin////////////
 export * from "./admin"
+export * from "./shipping-policy"

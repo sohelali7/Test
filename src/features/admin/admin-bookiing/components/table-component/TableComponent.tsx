@@ -26,8 +26,20 @@ export function TableComponent({
     route.push(`/admin/booking/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof myBookingListProducts)[0]> =
+    {
+      "Order Id": "orderId",
+      Customer: "customerName",
+      Service: "serviceName",
+      "Order Date": "orderDate",
+      Status: "status",
+      Total: "totalAmount",
+    };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       // Customize min-width for each column for responsiveness
       headerStyles={{
         "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
@@ -36,11 +48,20 @@ export function TableComponent({
         "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
         Status: "min-w-[8rem] 2xl:min-w-[8vw]",
         Total: "min-w-[8rem] 2xl:min-w-[8vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[5rem] 2xl:min-w-[5vw]",
       }}
       // Table headers
       headers={[
         "Order ID",
+        "Customer",
+        "Service",
+        "Order Date",
+        "Status",
+        "Total",
+        "Action",
+      ]}
+      sortable={[
+        "Order Id",
         "Customer",
         "Service",
         "Order Date",
@@ -55,7 +76,7 @@ export function TableComponent({
         // Show loading or fallback message
         if (shouldRenderFallback) {
           return (
-            <p className="text-center py-10">Loading or no data available...</p>
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
         }
         switch (header) {
@@ -70,25 +91,32 @@ export function TableComponent({
           case "Status":
             return (
               <span
-                className={`font-semibold ${
-                  item?.status === "Accepted"
+                className={`font-medium ${
+                  item.orderBookStatus === "PENDING"
+                    ? "text-lightOrange"
+                    : item.orderBookStatus === "PROCESSING"
+                    ? "text-limeGreen"
+                    : item.orderBookStatus === "ON_THE_WAY"
+                    ? "text-blue-500"
+                    : item.orderBookStatus === "COMPLETED"
                     ? "text-green-500"
-                    : item?.status === "Rejected"
-                    ? "text-red-500"
-                    : "text-yellow-500"
+                    : "text-gray-500"
                 }`}
               >
-                {item?.status}
+                {item?.orderBookStatus}
               </span>
             );
           case "Total":
             return item?.totalAmount;
           case "Action":
             return (
-              <IoEyeOutline
-                className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-                onClick={() => handleNavigate(item.id)} // Go to details page
-              />
+              <div className="flex justify-center items-center">
+                <IoEyeOutline
+                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem]
+                 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                  onClick={() => handleNavigate(item.id)} // Go to details page
+                />
+              </div>
             );
 
           default:

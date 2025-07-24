@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Filters, Pagination, TableComponent } from "./components";
-import { VendorHeadingTitle } from "@/components";
+import { Filters, TableComponent } from "./components";
+import { PaginationControls, VendorHeadingTitle } from "@/components";
 import { useVendorMyBookingQuery } from "@/services";
 import { ToastContainer } from "react-toastify";
 import * as XLSX from "xlsx";
@@ -9,7 +9,7 @@ import * as XLSX from "xlsx";
 /**
  * MyBooking Component
  *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
+ * This component manages the inventory data, including filtering, PaginationControls, and exporting data.
  *
  * Features:
  * - Filters products based on search input.
@@ -25,7 +25,7 @@ export function AdminBookings() {
   const hasNoData = !data;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // State for filters and pagination
+  // State for filters and PaginationControls
   const [filters, setFilters] = useState({
     orderId: "",
     customerName: "",
@@ -61,7 +61,8 @@ export function AdminBookings() {
 
       // Status filter logic
       const matchesStatus = filters.status
-        ? product.status?.toLowerCase() === filters.status.toLowerCase()
+        ? product.orderBookStatus?.toLowerCase() ===
+          filters.status.toLowerCase()
         : true;
 
       return matchesSearch && matchesStatus;
@@ -100,10 +101,20 @@ export function AdminBookings() {
    * Exports the filtered products list as a JSON file
    */
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const transformedData = filteredProducts.map((item, index) => ({
+      "Sr. No": index + 1,
+      "Order ID": item?.orderId || "",
+      Customer: item?.customerName || "",
+      Service: item?.serviceName || "",
+      "Order Date": item?.orderDate || "",
+      Status: item?.orderBookStatus || "",
+      "Total Amount (AED)": item?.totalAmount || "0",
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Booking Management");
+    XLSX.writeFile(workbook, "Booking Management.xlsx");
   };
 
   return (
@@ -128,8 +139,8 @@ export function AdminBookings() {
           MyBookingRefetch={RefetchMyBooking}
           shouldRenderFallback={shouldRenderFallback}
         />
-        {/* Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* PaginationControls Component */}
+        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
       </div>
       <ToastContainer />
     </div>

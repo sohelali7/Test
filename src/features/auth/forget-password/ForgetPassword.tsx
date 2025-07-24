@@ -17,8 +17,9 @@ import "react-toastify/dist/ReactToastify.css";
  */
 interface ForgetPasswordPageProps {
   goBack: () => void;
+  userRole: string
 }
-export function ForgetPassword({ goBack }: ForgetPasswordPageProps) {
+export function ForgetPassword({ goBack ,userRole }: ForgetPasswordPageProps) {
   const [step, setStep] = useState<1 | 2 | 3>(1); // Now 3 steps
 
   //handle page for navigate
@@ -30,7 +31,7 @@ export function ForgetPassword({ goBack }: ForgetPasswordPageProps) {
       <div className="w-full 2xl:w-[50rem] mt-6">
         {step === 1 && <StepOne onNext={handleNextStep} goBack={goBack} />}
         {step === 2 && <StepSecond onNext={handleNextStep}  onPrev={handlePrevStep} />}
-        {step === 3 && <StepThird onPrev={handlePrevStep} />}
+        {step === 3 && <StepThird onPrev={handlePrevStep} userRole={userRole} />}
       </div>
       <ToastContainer />
     </>

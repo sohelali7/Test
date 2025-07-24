@@ -116,7 +116,7 @@ export function Supports() {
         title="Supports"
         breadcrumbs={[{ label: "Dashboard", href: "#" }, { label: "Supports" }]}
       />
-      <div className="shadow-lg rounded-lg bg-white p-[1rem]">
+      <div className="shadow-lg rounded-lg bg-white p-[1rem] 2xl:p-[2vw]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
           General Information
         </h2>
@@ -124,15 +124,13 @@ export function Supports() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Full Name Input Field */}
           <div>
-            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-              Full Name
-            </label>
             <InputField
+              label="Full Name"
               type="text"
               name="fullName"
               value={formData.fullName}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Enter your full name"
               required
             />
@@ -141,23 +139,18 @@ export function Supports() {
           {/* Email and Mobile Input Fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Email
-              </label>
               <InputField
+                label="Email"
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
                 placeholder="Enter your email"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-                Mobile
-              </label>
               {/* <Dropdown
                 options={["Option 1", "Option 2"]}
                 onSelect={(selected) =>
@@ -166,11 +159,12 @@ export function Supports() {
                 placeholder="Select category"
               /> */}
               <InputField
+                label="Mobile"
                 type="mobile"
                 name="mobile"
                 value={formData.mobile}
                 onChange={handleChange}
-                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+                className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
                 placeholder="Enter your mobile No."
                 required
               />
@@ -179,15 +173,14 @@ export function Supports() {
 
           {/* Subject Input Field */}
           <div>
-            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
-              Subject
-            </label>
+            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]"></label>
             <InputField
+              label="Subject"
               type="text"
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Enter subject"
               required
             />
@@ -195,14 +188,14 @@ export function Supports() {
 
           {/* Message Textarea Field */}
           <div>
-            <label className="block text-gray-600 text-[1rem] 2xl:text-[1vw]">
+            <label className="block text-gray-700 text-[1rem] 2xl:text-[1.2vw]">
               Message
             </label>
             <textarea
               name="message"
               value={formData.message}
               onChange={handleChange}
-              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
+              className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
               placeholder="Write your message"
               required
             />

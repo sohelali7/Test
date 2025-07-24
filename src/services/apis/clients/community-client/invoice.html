@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice</title>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+      }
+
+      .invoice-container {
+        width: 800px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 40px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .logo {
+        width: 120px;
+      }
+
+      .invoice-title {
+        text-align: right;
+      }
+
+      .invoice-title h1 {
+        font-size: 40px;
+        margin: 0;
+      }
+
+      .invoice-title p {
+        margin: 5px 0;
+      }
+      .invoice-title .span-date {
+        font-weight: bold;
+      }
+
+      .billed-to {
+        margin: 30px 0;
+      }
+
+      .billed-to p {
+        margin: 4px 0;
+      }
+      .billed-container .invoice {
+        padding-top: 9%;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        border: none; /* यह टेबल के outer border को हटाएगा */
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border: none; /* सभी cell borders हटाए */
+      }
+
+      th {
+        background-color: #a27fcb;
+        color: #fff;
+      }
+
+      /* Zebra striping for even rows */
+      tbody tr:nth-child(even) {
+        background-color: #fff;
+      }
+
+      tbody tr:nth-child(odd) {
+        background-color: #e3e3e3;
+      }
+
+      .payment-info,
+      .summary,
+      .footer {
+        margin-top: 30px;
+      }
+
+      .summary {
+        text-align: right;
+      }
+
+      .footer {
+        font-size: 14px;
+      }
+      .footer .footer-thank-title {
+        font-size: 20px;
+        font-weight: bold;
+        padding-top: 10px;
+        padding-bottom: 20px;
+      }
+      .footer .footer-Terms {
+        font-size: 16px;
+        font-weight: 400;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .footer p {
+        font-size: 16px;
+        margin: 4px 0;
+        word-spacing: 5px;
+      }
+
+      .contact-icon {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #000;
+        padding: 20px;
+        margin-top: 30px;
+      }
+
+      .contact-icon div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .contact-icon i {
+        background: #a27fcb;
+        color: #fff;
+        padding: 10px;
+        border-radius: 50%;
+        font-size: 16px;
+      }
+
+      .contact-footer {
+        display: flex;
+        flex-direction: column;
+        padding: 20px 0;
+        width: calc(
+          100% + 80px
+        );
+        margin-left: -40px;
+        margin-right: -40px;
+        margin-bottom: -60px;
+      }
+
+      .box {
+        width: 100%;
+      }
+
+      .red {
+        background-color: #d7b5e8;
+        height: 45px;
+      }
+
+      .blue {
+        background-color: #c08adb;
+        height: 38px;
+      }
+
+      .green {
+        background-color: #a050c9;
+        height: 30px;
+      }
+      .billed-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .payment-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15%;
+      }
+      .payment-container p {
+        padding-top: 2px;
+        padding-bottom: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-container">
+      <div class="header">
+        <img
+          src="https://i.imgur.com/VXxJbiP.png"
+          class="logo"
+          alt="Asrae Logo"
+        />
+        <div class="invoice-title">
+          <h1>INVOICE</h1>
+          <p><span class="span-date">Date:</span> 28 June 2025</p>
+        </div>
+      </div>
+
+      <div class="billed-container">
+        <div class="billed-to">
+          <strong>Billed To:</strong>
+          <p>Ahmed Al Falahi</p>
+          <p>Dubai Marina, Dubai, UAE</p>
+          <p>+971 50 123 4567</p>
+          <p>Ahmed.F@example.com</p>
+        </div>
+        <div class="invoice">
+          <p><strong>INVOICE NO</strong><br />#INV-1023</p>
+        </div>
+      </div>
+      <hr />
+      <table>
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Headphones</td>
+            <td>AED 20</td>
+            <td>1</td>
+            <td>AED 20</td>
+          </tr>
+          <tr>
+            <td>Mobile</td>
+            <td>AED 280</td>
+            <td>1</td>
+            <td>AED 280</td>
+          </tr>
+          <tr>
+            <td>Charger</td>
+            <td>AED 50</td>
+            <td>1</td>
+            <td>AED 50</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="payment-container">
+        <div class="payment-info">
+          <p><strong>Payment Information</strong></p>
+          <p>Card No: 6571-1983-9325-0242</p>
+          <p>Name: Marty Daugherty</p>
+          <p>Payment Method: Card - Visa</p>
+        </div>
+
+        <div class="summary">
+          <p>Subtotal: AED 88</p>
+          <p>Tax: AED 02</p>
+          <h3>Total: AED 90</h3>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p class="footer-thank-title">Thank You For Shopping With Asrae</p>
+        <hr />
+        <p class="footer-Terms"><strong>Terms And Conditions</strong></p>
+        <p>
+          Molestiae Odio Consequuntur Molitia Sequi Occaecati Et. Numquam Facere
+          Est Eaqui Impedit. Tenetur Numquam Itaque Quasi Facere Voluptatum
+          Dolores Dolores. Voluptas Fugit Sunt Voluptates Ducimus Consequatur
+          Perspiciatis.
+        </p>
+      </div>
+
+      <div class="contact-icon">
+        <div>
+          <i class="fa-regular fa-envelope"></i>
+          Eugenia.DAmore@yahoo.com
+        </div>
+        <div>
+          <i class="fa-solid fa-phone"></i>
+          +971 50 123 4567
+        </div>
+        <div>
+          <i class="fa-solid fa-location-dot"></i>
+          198 Abernathy Fords
+        </div>
+      </div>
+
+      <div class="contact-footer">
+        <div class="box red"></div>
+        <div class="box blue"></div>
+        <div class="box green"></div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -21,7 +21,7 @@ export function Services() {
   const hasNoData = !data || data.length === 0;
 
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("service ", data);
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }
@@ -29,7 +29,7 @@ export function Services() {
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      route.push("/sign-in");
+      route.push("/sign-in/customer");
     } else {
       if (subCategory) {
         addItem({ addServiceId: id });
@@ -80,7 +80,7 @@ export function Services() {
                     width={100}
                     height={100}
                     className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
-                   />
+                  />
                 </div>
                 <div>
                   <p className="text-1rem 2xl:text-[1vw]">{tab.serviceName}</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { TableFilterButton, VendorTablePagination } from "@/components";
+import { TableFilterButton, PaginationControls } from "@/components";
 import {
   TMyBookingListResponseData,
   TVendorOrderListResponseData,
@@ -10,6 +10,7 @@ import {
 } from "@/services";
 import { BookingTable, OrderTable } from "./component";
 import * as XLSX from "xlsx";
+import { formatDate } from "@/services/apis/helpers";
 
 export function OrderManagement() {
   // API calls for Order and Booking
@@ -51,33 +52,44 @@ export function OrderManagement() {
     const dataToFilter = selectedOption === "order" ? orderData : bookingData;
 
     return dataToFilter.filter((product) => {
-      if (!filters.search) return true;
-
       const searchTerm = filters.search.toLowerCase();
+      const statusFilter = filters.status.toLowerCase();
 
       if (selectedOption === "order") {
         const order = product as TVendorOrderListResponseData;
-        return (
+
+        const matchesSearch =
+          !searchTerm ||
           order.orderNumber?.toLowerCase().includes(searchTerm) ||
-          order.customerId.name?.toLowerCase().includes(searchTerm)
-        );
+          order.customerId.name?.toLowerCase().includes(searchTerm);
+
+        const matchesStatus =
+          !statusFilter ||
+          order.orderStatus?.toLowerCase().includes(statusFilter);
+
+        return matchesSearch && matchesStatus;
       }
 
       if (selectedOption === "booking") {
         const booking = product as TMyBookingListResponseData;
-        return (
+
+        const matchesSearch =
+          !searchTerm ||
           booking.id?.toLowerCase().includes(searchTerm) ||
           booking.serviceName?.toLowerCase().includes(searchTerm) ||
-          booking.customerName?.toLowerCase().includes(searchTerm) ||
-          booking.status?.toLowerCase().includes(searchTerm)
-        );
+          booking.customerName?.toLowerCase().includes(searchTerm);
+
+        const matchesStatus =
+          !statusFilter || booking.status?.toLowerCase().includes(statusFilter);
+
+        return matchesSearch && matchesStatus;
       }
 
       return true;
     });
   }, [selectedOption, filters, orderData, bookingData]);
 
-  // Pagination Logic
+  // PaginationControls Logic
   const paginatedProducts = useMemo(
     () => filteredData.slice((page - 1) * pageSize, page * pageSize),
     [filteredData, page]
@@ -96,10 +108,42 @@ export function OrderManagement() {
   //  Exporting filtered data as JSON file
   // Export to Excel
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredData);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
-    XLSX.writeFile(workbook, "users.xlsx");
+    if (selectedOption === "order") {
+      const transformedData = (
+        filteredData as TVendorOrderListResponseData[]
+      ).map((item, index) => ({
+        "Sr. No": index + 1,
+        "Order ID": item?.orderNumber || "",
+        Customer: item?.customerId?.name || "",
+        Product: item?.orderItems?.[0]?.productId?.name || "",
+        Quantity: item?.orderItems?.[0]?.quantity || "",
+        "Order Date": formatDate(item?.created_at) || "",
+        "Delivery Status": item?.orderStatus || "",
+        "Total Amount (AED)": item?.totalAmount || "0",
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(transformedData);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Order Management");
+      XLSX.writeFile(workbook, "Order Management.xlsx");
+    } else if (selectedOption === "booking") {
+      const transformedData = (
+        filteredData as TMyBookingListResponseData[]
+      ).map((item, index) => ({
+        "Sr. No": index + 1,
+        "Order Id": item?.orderId || "",
+        Customer: item?.customerName || "",
+        Service: item?.serviceName || "",
+        "Order Date": formatDate(item?.orderDate) || "",
+        Status: item?.status || "",
+        "Total Amount (AED)": item?.totalAmount || "0",
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(transformedData);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Booking Management");
+      XLSX.writeFile(workbook, "Bookings.xlsx");
+    }
   };
 
   const orderHasNoData = !orderData;
@@ -112,7 +156,14 @@ export function OrderManagement() {
     isBookingLoading || isBookingError || bookingHasNoData;
   console.log(shouldRenderBookingFallback);
 
-  function filterStatus(status: string): void {
+  function filterOrderStatus(status: string): void {
+    setFilters((prev) => ({
+      ...prev,
+      status,
+    }));
+  }
+
+  function filterBookingStatus(status: string): void {
     setFilters((prev) => ({
       ...prev,
       status,
@@ -120,7 +171,7 @@ export function OrderManagement() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-5 mt-5">
+    <div className="bg-white rounded-lg shadow-md p-4 md:p-5 mt-5">
       <h3 className="font-semibold text-[1.2rem] 2xl:text-[1.2vw] mb-[1rem] 2xl:mb-[1vw]">
         Order Management
       </h3>
@@ -134,7 +185,9 @@ export function OrderManagement() {
         switchOptions={["order", "booking"]}
         selectedSwitch={selectedOption}
         onSwitchChange={(val) => setSelectedOption(val.toLowerCase())}
-        filterStatus={filterStatus}
+        filterStatus={
+          selectedOption === "order" ? filterOrderStatus : filterBookingStatus
+        }
       />
 
       {/*  Show table based on selection */}
@@ -154,8 +207,8 @@ export function OrderManagement() {
         />
       )}
 
-      {/*  Pagination Component */}
-      <VendorTablePagination
+      {/*  PaginationControls Component */}
+      <PaginationControls
         page={page}
         setPage={setPage}
         totalPages={totalPages}

@@ -1,15 +1,15 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Filters, Pagination, TableComponent } from "./components";
+import { Filters, TableComponent } from "./components";
 import { VendorHeadingTitle } from "@/components";
 import { useVendorGetOrderQuery } from "@/services";
 import * as XLSX from "xlsx";
-
+import { PaginationControls } from "@/components/pagination/Pagination";
 
 /**
  * OrderManagement Component
  *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
+ * This component manages the inventory data, including filtering, PaginationControls, and exporting data.
  *
  * Features:
  * - Filters products based on search input.
@@ -71,7 +71,7 @@ export function OrderManagement() {
     return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
 
-  // Calculate total pages for pagination
+  // Calculate total pages for PaginationControls
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   // Function: Handles filter input changes
@@ -83,27 +83,28 @@ export function OrderManagement() {
   };
 
   // Function: Exports filtered data as Excel
- const handleExport = () => {
-  const transformedData = filteredProducts.map((item, index) => ({
-    "Sr. No": index + 1,
-    "Order ID": item.orderNumber || "",
-    "Customer": item?.customerId?.name || "",
-    "Product": item?.orderItems[0]?.productId?.name || "",
-    "Quantity": item?.orderItems[0]?.quantity || "",
-    "Order Date": item?.created_at
-      ? new Date(item.created_at).toLocaleDateString("en-GB").replaceAll("/", "-")
-      : "",
-    "Delivery Status": item?.orderStatus || "",
-    "Total Amount (AED)": item?.totalAmount || "0",
-    "Payment Status": item?.paymentStatus || "",
-  }));
+  const handleExport = () => {
+    const transformedData = filteredProducts.map((item, index) => ({
+      "Sr. No": index + 1,
+      "Order ID": item.orderNumber || "",
+      Customer: item?.customerId?.name || "",
+      Product: item?.orderItems[0]?.productId?.name || "",
+      Quantity: item?.orderItems[0]?.quantity || "",
+      "Order Date": item?.created_at
+        ? new Date(item.created_at)
+            .toLocaleDateString("en-GB")
+            .replaceAll("/", "-")
+        : "",
+      "Delivery Status": item?.orderStatus || "",
+      "Total Amount (AED)": item?.totalAmount || "0",
+      "Payment Status": item?.paymentStatus || "",
+    }));
 
-  const worksheet = XLSX.utils.json_to_sheet(transformedData);
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Recent Orders");
-  XLSX.writeFile(workbook, "RecentOrders.xlsx");
-};
-
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Recent Orders");
+    XLSX.writeFile(workbook, "RecentOrders.xlsx");
+  };
 
   function filterStatus(status: string): void {
     setFilters((prev) => ({
@@ -133,7 +134,11 @@ export function OrderManagement() {
           //  VendorRefetchGetOrder={VendorRefetchGetOrder}
           shouldRenderFallback={shouldRenderFallback}
         />
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );

@@ -13,6 +13,7 @@ import { ProductImages } from "../product-image";
 import { InputField } from "@/components";
 import { ICreateServicesPayload } from "@/services";
 import { useEffect } from "react";
+import { FaChevronDown } from "react-icons/fa";
 
 type Props = {
   register: UseFormRegister<ICreateServicesPayload>;
@@ -35,7 +36,6 @@ export function AddPackages({
   browserPackagesImage,
   subIndex,
 }: Props) {
-  // ✅ Hydrate nested fields (important for edit)
   useWatch({
     control,
     name: `subservices.${subIndex}.packages`,
@@ -63,10 +63,12 @@ export function AddPackages({
   return (
     <div>
       {fields.map((pkg, index) => (
-        <div key={pkg.id} className="bg-white shadow-md rounded-lg p-4 mb-4">
+        <div key={pkg.id} className="bg-white rounded-lg p-4  mb-4">
           {/* Header */}
           <div className="flex justify-between items-center pb-2 mb-4">
-            <h2 className="text-lg font-semibold">Add Package</h2>
+            <h2 className="text-lg 2xl:text-[1.3vw] font-semibold">
+              Add Package
+            </h2>
             <div className="flex space-x-2">
               {fields.length > 1 && (
                 <button
@@ -74,7 +76,7 @@ export function AddPackages({
                   onClick={() => remove(index)}
                   className="bg-purple-200 text-white p-2 rounded-md hover:bg-purple-600"
                 >
-                  <FiMinus />
+                  <FiMinus className="2xl:w-[1.8vw] 2xl:h-[1.8vw]" />
                 </button>
               )}
               <button
@@ -93,7 +95,7 @@ export function AddPackages({
                 }
                 className="bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600"
               >
-                <FiPlus />
+                <FiPlus className="2xl:w-[1.8vw] 2xl:h-[1.8vw]" />
               </button>
             </div>
           </div>
@@ -121,7 +123,7 @@ export function AddPackages({
                 `subservices.${subIndex}.packages.${index}.name` as const,
                 { required: "Service name is required" }
               )}
-              className="w-full border rounded-lg px-3 py-2"
+              className="w-full 2xl:h-[3vw] 2xl:text-[1.1vw] border rounded-lg px-3 py-2"
               placeholder="Service Name"
             />
             {errors?.subservices?.[subIndex]?.packages?.[index]?.name && (
@@ -150,7 +152,7 @@ export function AddPackages({
                     },
                   }
                 )}
-                className="w-full border rounded-lg px-3 py-2"
+                className="w-full 2xl:h-[3vw] 2xl:text-[1.1vw] border rounded-lg px-3 py-2"
                 placeholder="$0"
               />
               {errors?.subservices?.[subIndex]?.packages?.[index]?.price && (
@@ -163,20 +165,30 @@ export function AddPackages({
               )}
             </div>
 
-            <div>
-              <label className="block text-gray-600 mb-1">Duration</label>
+            <div className="relative w-full">
+              <label className="block 2xl:text-[1.2vw] text-gray-600 mb-1 2xl:mb-[0.5vw]">
+                Duration
+              </label>
+
               <select
                 {...register(
                   `subservices.${subIndex}.packages.${index}.duration` as const,
                   { required: "Duration is required" }
                 )}
-                className="w-full border rounded-lg px-3 py-2"
+                className="w-full 2xl:h-[3vw] h-[2.6rem] 2xl:text-[1.1vw] border rounded-md 
+                px-3 py-2 appearance-none"
               >
                 <option value="">Select</option>
                 <option value="30min">30 Minutes</option>
                 <option value="1hr">1 Hour</option>
                 <option value="2hr">2 Hours</option>
               </select>
+
+              {/* Down Icon */}
+              <div className="pointer-events-none absolute top-[2.6rem] xl:top-[3vw] 2xl:top-[3vw] right-3 flex items-center">
+                <FaChevronDown className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw] text-gray-500" />
+              </div>
+
               {errors?.subservices?.[subIndex]?.packages?.[index]?.duration && (
                 <p className="text-red-500 text-sm">
                   {
@@ -190,13 +202,15 @@ export function AddPackages({
 
           {/* Description */}
           <div className="mb-4">
-            <label className="block text-gray-600 mb-1">Description</label>
+            <label className="block 2xl:text-[1.1vw] text-gray-700 mb-1">
+              Description
+            </label>
             <textarea
               {...register(
                 `subservices.${subIndex}.packages.${index}.description` as const,
                 { required: "Description is required" }
               )}
-              className="w-full border rounded-lg px-3 py-2"
+              className="w-full 2xl:h-[3vw] 2xl:text-[1.1vw] border rounded-lg px-3 py-2"
               placeholder="Details"
             />
             {errors?.subservices?.[subIndex]?.packages?.[index]

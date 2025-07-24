@@ -1,7 +1,7 @@
 "use client"; // Enables client-side rendering in Next.js
 
 import { useMemo, useState } from "react"; // Importing hooks for state management and memoization
-import { Table, TableFilterButton, VendorTablePagination } from "@/components"; // Importing custom table components
+import { Table, TableFilterButton, PaginationControls } from "@/components"; // Importing custom table components
 import { IoEyeOutline } from "react-icons/io5"; // Importing the "view" icon
 import { FiEdit } from "react-icons/fi"; // Importing the "edit" icon
 import { useVendorGetRecentOrderQuery } from "@/services"; // Importing API hook for fetching recent orders
@@ -28,7 +28,7 @@ export const RecentOrdersList = () => {
     search: "",
   });
 
-  // State for pagination
+  // State for PaginationControls
   const [page, setPage] = useState(1);
   const pageSize = 5; // Number of items per page
   // Toggle switch state
@@ -57,7 +57,7 @@ export const RecentOrdersList = () => {
     [filteredProducts, page]
   );
 
-  // Calculate total pages for pagination
+  // Calculate total pages for PaginationControls
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   // Function: Handles filter input changes
@@ -113,7 +113,7 @@ export const RecentOrdersList = () => {
         headerStyles={{
           "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-          "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
+          "Product": "min-w-[15rem] 2xl:min-w-[15vw]",
           Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
           "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
           "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -124,7 +124,7 @@ export const RecentOrdersList = () => {
         headers={[
           "Order ID",
           "Customer",
-          "Product(S)",
+          "Product",
           "Quantity",
           "Order Date",
           "Delivery Status",
@@ -140,7 +140,7 @@ export const RecentOrdersList = () => {
               return item.id;
             case "Customer":
               return item?.name;
-            case "Product(S)":
+            case "Product":
               return item.products;
             case "Quantity":
               return item.Quantity;
@@ -189,8 +189,8 @@ export const RecentOrdersList = () => {
         }}
       />
 
-      {/* Pagination Component */}
-      <VendorTablePagination
+      {/* PaginationControls Component */}
+      <PaginationControls
         page={page}
         setPage={setPage}
         totalPages={totalPages}

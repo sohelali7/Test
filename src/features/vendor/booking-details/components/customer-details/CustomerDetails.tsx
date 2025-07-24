@@ -94,6 +94,8 @@ export const CustomerDetails = ({
               className={`font-medium mx-2 ${
                 currentStatus === "PENDING"
                   ? "text-lightOrange"
+                  : currentStatus === "PROCESSING"
+                  ? "text-blue-700"
                   : currentStatus === "ON_THE_WAY"
                   ? "text-[#9E59C9]"
                   : currentStatus === "COMPLETED"
@@ -191,7 +193,7 @@ export const CustomerDetails = ({
                 | "PENDING"
                 | "PROCESSING"
                 | "ON_THE_WAY"
-                | "COMPLETED"
+                | "COMPLETED" 
             }
             onCancel={handleCancel}
             onSuccess={VendorMyBookingByIdRefetch}

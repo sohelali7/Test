@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { CoinsIcons, OngoingIcon, OrdersIcon, TotalIcons } from "@/features";
+import { CoinsIcons, OrdersIcon, TotalIcons } from "@/features";
 import { DashboardCountCard } from "@/components";
 import { ReactNode } from "react";
 import { IconRegistry } from "@/constants";
@@ -12,6 +12,7 @@ import {
 } from "@/services";
 import { formatNameDate, formatTime } from "@/services/apis/helpers";
 import { toast } from "react-toastify";
+import { SalesIcons } from "@/features/icons/SalesIcon";
 
 //interface for dashboard count data
 interface IStat {
@@ -62,7 +63,7 @@ export function DashboardCount() {
   const stats: IStat[] = [
     {
       label: "Total Earning",
-      value: `AED${data?.totalEarnings ?? 0}`,
+      value: `${data?.totalEarnings ?? 0}`,
       color: "cardGreen",
       icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
@@ -82,7 +83,7 @@ export function DashboardCount() {
       label: "Total Sales",
       value: data?.totalSales ?? 0,
       color: "cardGreen",
-      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <SalesIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
   ];
 
@@ -92,7 +93,7 @@ export function DashboardCount() {
       label: "Ongoing Services",
       value: data?.ongoingServices ?? 0,
       color: "cardViolet",
-      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <SalesIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Total Services",
@@ -111,14 +112,14 @@ export function DashboardCount() {
     return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
   }
   return (
-    <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
+    <div>
       {/* heading title  */}
       <div>
         <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold">
           Welcome Back Jay
         </h1>
         <p className="text-[1.1rem]  md:text-[1.5rem] 2xl:text-[1.5vw] font-medium text-textgraycolor">
-          welcome to vendor dashboard{" "}
+          welcome to vendor dashboard
         </p>
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-4 2xl:gap-[1vw] mt-2 2xl:mt-[1.5vw]">
@@ -138,7 +139,6 @@ export function DashboardCount() {
       <div className="flex lg:flex-row flex-col mt-4 2xl:mt-[1.2vw] gap-[1rem] w-[100%]">
         {/* Ongoing and Total Services */}
         <div className="xl:w-[24%] lg:w-[36%]">
-          {" "}
           <div className="grid lg:grid-cols-1 md:grid-cols-2  gap-4 ">
             {serviceStats.map((stat, i) => (
               <DashboardCountCard
@@ -171,7 +171,7 @@ export function DashboardCount() {
           <div className="grid xl:grid-cols-3 gap-4 mt-[1rem]">
             {/* Booking Info */}
             <div className="bg-cardGray rounded-md p-4">
-              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left">
+              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left w-[14rem] 2xl:w-[16vw]">
                 <div className="flex items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
                   <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
                     Order Id:
@@ -181,11 +181,11 @@ export function DashboardCount() {
                   </p>
                 </div>
 
-                <div className="flex  items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
+                <div className="flex  items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw] text-nowrap">
                   <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
                     Customer Name:
                   </span>
-                  <p className="font-semibold text-[0.9rem] 2xl:text-[0.9vw]">
+                  <p className="font-semibold text-[0.9rem] 2xl:text-[0.9vw] ">
                     {productData[0]?.customerName}
                   </p>
                 </div>
@@ -278,7 +278,7 @@ export function DashboardCount() {
                   onClick={() => handleStatusUpdate("Rejected")}
                   className="bg-lightRed text-white py-2 px-4 rounded inline-flex items-center gap-2"
                 >
-                  <span className="backdrop-blur-sm p-[0.3rem] rounded-md">
+                  <span className="bg-red-500 p-[0.3rem] rounded-md">
                     <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Reject</span>
@@ -290,7 +290,7 @@ export function DashboardCount() {
                   onClick={() => handleStatusUpdate("Accepted")}
                   className="bg-limeGreen text-white py-2  px-4  rounded inline-flex items-center gap-2"
                 >
-                  <span className="backdrop-blur-sm p-[0.3rem] rounded-md">
+                  <span className="bg-green-500 p-[0.3rem] rounded-md">
                     <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
                   <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>

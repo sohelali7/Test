@@ -15,6 +15,9 @@ export function Electronics() {
     router.push(`/product?category=${id}`);
   };
 
+  const handleProduct = (id: string) => {
+    router.push(`/product/${id}`);
+  };
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }
@@ -54,8 +57,9 @@ export function Electronics() {
               className="text-customLightPurple hover:underline underline 
               underline-offset-4
              text-[1rem] 2xl:text-[1.2vw]"
+              onClick={() => handleProduct(data[0]?.id)}
             >
-              Collection →
+              Shop Now
             </a>
           </div>
         </div>
@@ -69,8 +73,10 @@ export function Electronics() {
               hover:shadow-md transition-shadow duration-300 
               flex flex-col md:flex-row-reverse md:items-end md:justify-center gap-8 py-2"
             >
-              <div className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 
-              2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0">
+              <div
+                className="w-[15rem] h-[10rem] lg:w-[20rem] lg:h-[15rem] 
+              2xl:w-[20vw] 2xl:h-[15vw] my-4 mx-auto md:mx-0"
+              >
                 <Image
                   src={product?.gallery[0]}
                   alt={product.name}
@@ -87,9 +93,11 @@ export function Electronics() {
                       : product.name}
                   </span>
                 </h2>
-                <a className="text-customLightPurple hover:underline underline
-                 underline-offset-4 text-[1rem] 2xl:text-[1.2vw]">
-                  Collection →
+                <a
+                  className="text-customLightPurple hover:underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
+                  onClick={() => handleProduct(product.id)}
+                >
+                  Shop Now
                 </a>
               </div>
             </div>

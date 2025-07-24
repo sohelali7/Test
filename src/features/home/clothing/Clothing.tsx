@@ -4,11 +4,20 @@ import { useState } from "react";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { SingleElectronic } from "@/constants";
-import { TClothingProduct, useAuthStore, useClothingQuery } from "@/services";
+import {
+  ICreateWishListPayload,
+  ICreateWishListResponse,
+  TClothingProduct,
+  useAddRemoveFavoriteMutation,
+  useAuthStore,
+  useClothingQuery,
+} from "@/services";
 import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { UnionIcon } from "@/features/icons";
+import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
+import { IApiError } from "@/utils";
 
 /**
  * Clothing Component
@@ -28,6 +37,28 @@ export function Clothing() {
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
 
+  const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
+    toast.success(data?.message);
+  };
+
+  const handleFavouriteErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { isPending, onCreateWishList } = useAddRemoveFavoriteMutation({
+    onSuccessCallback: handleFavouriteSuccessCallback,
+    onErrorCallback: handleFavouriteErrorCallback,
+  });
+
+  const toggleWishlist = (id: string, isFavorite: boolean) => {
+    const body: ICreateWishListPayload = {
+      productId: id,
+      action: isFavorite ? "remove" : "add",
+    };
+    onCreateWishList(body);
+    RefetchClothing();
+  };
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -42,11 +73,12 @@ export function Clothing() {
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
 
-  const { isError, isLoading, data } = useClothingQuery();
+  const { isError, isLoading, data, RefetchClothing } = useClothingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  // console.log(shouldRenderFallback);
-
+  if (hasNoData) {
+    return;
+  }
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }
@@ -54,7 +86,7 @@ export function Clothing() {
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/customer");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -133,6 +165,34 @@ export function Clothing() {
                 key={product.id}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
               >
+                <button
+                  disabled={isPending}
+                  onClick={() => toggleWishlist(product.id, product.isFavorite)}
+                  className="absolute top-2 right-2 z-50 p-2 rounded-full bg-white shadow-md"
+                >
+                  {product.isFavorite ? (
+                    <AiFillHeart className="text-red-500 text-xl" />
+                  ) : (
+                    <AiOutlineHeart className="text-gray-500 text-xl" />
+                  )}
+                </button>
+                {product.discount != null && (
+                  <div className="flex flex-col justify-between gap-4 pb-[1.5rem] absolute z-50 left-[1.5rem]">
+                    <h5
+                      className="flex justify-center text-[1rem] bg-white 2xl:text-[1.1vw] 
+                     px-[0.7rem] 2xl:px-[0.7vw] space-y-2 rounded-md font-SemiBold"
+                    >
+                      New
+                    </h5>
+                    <span
+                      className="flex justify-center bg-bgDiscount text-white
+                      px-[0.7rem] 2xl:px-[0.7vw] text-[1rem] 2xl:text-[1.1vw] rounded-md"
+                    >
+                      {product?.discount}%
+                    </span>
+                  </div>
+                )}
+
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
                     src={product?.gallery[0]}

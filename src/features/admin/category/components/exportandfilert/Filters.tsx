@@ -52,11 +52,12 @@ export function Filters({
       {/* Action Buttons: Filter and Export */}
       <div className="flex justify-end  items-center w-[15rem] 2xl:w-[17vw]">
         <Button
-          customeclass=""
+          customeclass="py-[0.5rem]"
+          heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
-          rightIcon={<GoDownload />}
+          rightIcon={<GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />}
         />
       </div>
     </div>

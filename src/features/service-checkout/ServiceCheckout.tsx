@@ -20,7 +20,6 @@ export function ServiceCheckout() {
   const [billing, setBilling] = useState<IServiceItem>({});
   const { items: data } = useServiceStore();
   const serviceId = data?.addServiceId;
-
   // Call hook only if serviceId is available
   const {
     data: services,

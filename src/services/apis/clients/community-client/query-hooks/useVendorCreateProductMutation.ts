@@ -1,4 +1,4 @@
-import {  TCreateProductResponseData, useMutation } from "@/services";
+import { TCreateProductResponseData, useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
@@ -23,6 +23,7 @@ export const useVendorCreateProductMutation = ({
     retry: false, // For login Request, do not retry failed requests.
     mutationFn: COMMUNITY_CLIENT.postCreateProduct,
     onSuccess: (response) => {
+      console.log(response);
       onSuccessCallback(response);
     },
     onError: (err: IApiError) => {

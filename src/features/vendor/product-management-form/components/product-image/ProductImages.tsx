@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 import { useUploadImagesToS3Mutation } from "@/services/apis/clients/community-client/query-hooks/useUploadImagesToS3Mutation";
@@ -35,6 +35,14 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
   const [selectedImage, setSelectedImage] = useState(
     formData?.gallery?.[0] || ""
   );
+
+  useEffect(() => {
+    if (selectImage && selectImage.length > 0) {
+      setProductImage(selectImage[0]);
+      setSelectedImage(selectImage[0]);
+      setCurrentIndex(0);
+    }
+  }, [selectImage]);
 
   const { onUploadImages } = useUploadImagesToS3Mutation({
     onSuccessCallback: (uploadedUrls) => {
@@ -92,7 +100,7 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
   };
 
   return (
-    <div className="shadow-lg rounded-lg bg-white p-4">
+    <div className="shadow-lg rounded-lg bg-white p-4 2xl:p-[2vw]">
       <div className="border border-dashed text-priceColor bg-gray-50 border-gray-400 p-6 rounded-lg text-center">
         {/* Display uploaded image or placeholder text */}
 
@@ -162,7 +170,9 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
             </div>
           </div>
         ) : (
-          <p>Drag & drop an image or click to upload</p>
+          <p className="2xl:text-[1.2vw]">
+            Drag & drop an image or click to upload
+          </p>
         )}
 
         {/* Hidden Input for Image Upload */}
@@ -177,7 +187,7 @@ export const ProductImages: React.FC<IProductImageUploaderProps> = ({
 
           {/* Button to Trigger File Input */}
           <div
-            className="bg-purple-200 px-4 py-2 rounded-lg text-purple-500 text-[1rem] 2xl:text-[1vw] cursor-pointer"
+            className="bg-purple-200 px-4 py-2 2xl:px-[1.5vw] text-lg 2xl:text-[1.2vw] 2xl:py-[1vw] rounded-lg text-purple-500 text-[1rem] cursor-pointer"
             onClick={() => fileInputRef.current?.click()} // file input click
           >
             <span>Add Image</span>

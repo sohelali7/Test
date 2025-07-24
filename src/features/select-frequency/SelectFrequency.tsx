@@ -3,24 +3,24 @@
 import { Button, InputField } from "@/components";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useServiceStore } from "@/services"; // ✅ Zustand store
+import { useServiceStore } from "@/services"; //  Zustand store
 
-// ✅ Define allowed frequency types
+// Define allowed frequency types
 type FrequencyType = "One-time" | "Weekly" | "Bi-weekly" | "Monthly";
 
-// ✅ Updated constants (fix label names)
+//  Updated constants (fix label names)
 const frequencies: { label: FrequencyType; discount: string }[] = [
   { label: "One-time", discount: "" },
-  { label: "Weekly", discount: "10% off" },
-  { label: "Bi-weekly", discount: "8% off" },
-  { label: "Monthly", discount: "5% off" },
+  { label: "Weekly", discount: "" },
+  { label: "Bi-weekly", discount: "" },
+  { label: "Monthly", discount: "" },
 ];
 
 export function SelectFrequency() {
   const router = useRouter();
   const { addItem } = useServiceStore();
 
-  // ✅ Use correct type
+  //  Use correct type
   const [selected, setSelected] = useState<FrequencyType>("One-time");
   const [location, setLocation] = useState("");
   // const [zipcode, setZipcode] = useState("");
@@ -61,7 +61,7 @@ export function SelectFrequency() {
               </button>
             ))}
           </div>
-          <div className="text-[1rem] 2xl:[1.5vw] text-gray-500 flex gap-[4rem] pl-[3rem] justify-between  ">
+          {/* <div className="text-[1rem] 2xl:[1.5vw] text-gray-500 flex gap-[4rem] pl-[3rem] justify-between  ">
             {frequencies.map((freq) => (
               <p
                 key={freq.label}
@@ -70,7 +70,7 @@ export function SelectFrequency() {
                 {freq.discount}
               </p>
             ))}
-          </div>
+          </div> */}
         </div>
 
         <div className="my-4 space-y-3 w-full md:w-[33rem] 2xl:w-[33vw] ">
@@ -83,7 +83,7 @@ export function SelectFrequency() {
                 placeholder="Enter a Location"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+                className="w-full p-2 border rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
               />
             </div>
             {/* <div className="w-full md:w-1/4 xl:w-1/4 2xl:w-[10vw]">
@@ -94,7 +94,7 @@ export function SelectFrequency() {
                 placeholder="Zipcode"
                 value={zipcode}
                 onChange={(e) => setZipcode(e.target.value)}
-                className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+                className="w-full p-2 border rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1vw]"
               />
             </div> */}
           </div>
@@ -104,13 +104,13 @@ export function SelectFrequency() {
               placeholder="Enter notes..."
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1.2vw]"
+              className="w-full p-2 border rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 text-[1rem] 2xl:text-[1.2vw]"
             />
           </div>
         </div>
 
         <Button
-          title=" Next"
+          title="Next"
           customeclass=""
           variant="teal"
           widthClass="w-[20vw]"

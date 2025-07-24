@@ -16,6 +16,7 @@ import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 //Step Two Props
 interface StepThreeProps {
   onPrev: () => void;
+  userRole: string;
 }
 
 //Type Reset Password Value
@@ -27,12 +28,11 @@ type TResetPasswordValue = {
 /**
  * StepThird Component
  */
-export function StepThird({ onPrev }: StepThreeProps) {
+export function StepThird({ onPrev, userRole }: StepThreeProps) {
   const router = useRouter();
   const { activeEmail, removeEmail } = useEmailStore();
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
 
   //use form
   const {
@@ -46,7 +46,11 @@ export function StepThird({ onPrev }: StepThreeProps) {
   const handleSuccessCallback = (data: ICommonApiResponse) => {
     toast.success(data?.message || "Password reset successfully");
     setTimeout(() => {
-      router.push("/sign-in");
+      if (userRole === "customer") {
+        router.push("/sign-in/customer");
+      } else {
+        router.push("/sign-in/vendor");
+      }
     }, 1000);
     removeEmail();
   };
@@ -64,7 +68,7 @@ export function StepThird({ onPrev }: StepThreeProps) {
   };
 
   // Use mutation hook for login API
-  const { onResetPassword } = useResetPasswordMutation({
+  const { onResetPassword, isPending: isLoading } = useResetPasswordMutation({
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
@@ -149,16 +153,17 @@ export function StepThird({ onPrev }: StepThreeProps) {
         <div className="flex gap-4 2xl:gap-[1vw] ">
           <Button
             customeclass=""
-            onClick={onPrev} // Back Step
+            onClick={onPrev}
             type="button"
             className="text-primary text-md 2xl:text-[1.125vw] py-2 2xl:py-[0.5vw] px-4 2xl:px-[1vw] border border-primary rounded-md"
             title="Cancel"
-            variant="white"
+            variant="purpleOutline"
           />
           <Button
             variant="purple"
             customeclass=""
             type="submit"
+            disabled={isLoading}
             title="Reset Password"
           />
         </div>

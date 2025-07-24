@@ -1,10 +1,10 @@
 // import { paragraphs } from "@/constants/description";
-import { list } from "@/constants/description";
-import { RightCircleIcon } from "@/features/icons";
+// import { list } from "@/constants/description";
+// import { RightCircleIcon } from "@/features/icons";
 import { IProductDetails } from "@/services";
 
 // Final paragraph after the list
-const finalParagraph = `Cras et diam maximus, accumsan sapien et, sollicitudin velit. Nulla blandit eros non turpis lobortis iaculis at ut massa.`;
+// const finalParagraph = `Cras et diam maximus, accumsan sapien et, sollicitudin velit. Nulla blandit eros non turpis lobortis iaculis at ut massa.`;
 
 
 interface IProductCardProps {
@@ -27,7 +27,7 @@ export function Description({ product }: IProductCardProps) {
         {/* ))} */}
 
         {/* Unordered list */}
-        <ul className="list-none mb-4 text-priceColor leading-relaxed">
+        {/* <ul className="list-none mb-4 text-priceColor leading-relaxed">
           {list.map((point, index) => (
             <li
               key={index}
@@ -37,12 +37,12 @@ export function Description({ product }: IProductCardProps) {
               {point}
             </li>
           ))}
-        </ul>
+        </ul> */}
 
         {/* Final paragraph */}
-        <p className="text-[1rem] 2xl:text-[1.2vw] text-priceColor leading-relaxed">
+        {/* <p className="text-[1rem] 2xl:text-[1.2vw] text-priceColor leading-relaxed">
           {finalParagraph}
-        </p>
+        </p> */}
       </div>
     </main>
   );

@@ -38,7 +38,7 @@ export const sidebarLinks = [
     path: "/customer/address",
     name: "Address",
     blueIcon: <AddressIcon stroke="skyBlue" />,
-    hoverIcon: <AddressIcon stroke="#000" />,
+    hoverIcon: <AddressIcon stroke="#000"  />,
   },
   {
     path: "/customer/saved-card",

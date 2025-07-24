@@ -48,9 +48,21 @@ export function TableComponent({
   const handleNavigate = (id: string) => {
     route.push(`/vendor/booking/${id}`);
   };
+
+  const columnKeyMap: Record<string, keyof (typeof myBookingListProducts)[0]> =
+    {
+      "Order Id": "orderId",
+      Customer: "customerName",
+      Service: "serviceName",
+      "Order Date": "orderDate",
+      Status: "status",
+      Total: "totalAmount",
+    };
   return (
     <>
       <Table
+        columnKeyMap={columnKeyMap}
+        variant="short"
         headerStyles={{
           "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -62,6 +74,15 @@ export function TableComponent({
         }}
         headers={[
           "Order ID",
+          "Customer",
+          "Service",
+          "Order Date",
+          "Status",
+          "Total",
+          "Action",
+        ]}
+        sortable={[
+          "Order Id",
           "Customer",
           "Service",
           "Order Date",

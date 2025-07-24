@@ -45,12 +45,45 @@ export function OrderTable({
     router.push(`/admin/orders/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Order ID": "orderNumber",
+
+    "Order Date": "created_at",
+    "Delivery Status": "orderStatus",
+    Total: "totalAmount",
+    "Payment Status": "paymentStatus",
+  };
+
+  const customSortHandlers: Record<
+    string,
+    (
+      a: (typeof paginatedProducts)[number],
+      b: (typeof paginatedProducts)[number]
+    ) => number
+  > = {
+    Customer: (a, b) =>
+      (a.customerId?.name || "").localeCompare(b.customerId?.name || ""),
+
+    Product: (a, b) =>
+      (a.orderItems?.[0]?.productId?.name || "").localeCompare(
+        b.orderItems?.[0]?.productId?.name || ""
+      ),
+
+    Quantity: (a, b) =>
+      Number(a.orderItems?.[0]?.quantity || 0) -
+      Number(b.orderItems?.[0]?.quantity || 0),
+  };
+
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      customSortHandlers={customSortHandlers}
+      variant="short"
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        "Product(S)": "min-w-[15rem] 2xl:min-w-[15vw]",
+        Products: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -61,7 +94,18 @@ export function OrderTable({
       headers={[
         "Order ID",
         "Customer",
-        "Product(S)",
+        "Products",
+        "Quantity",
+        "Order Date",
+        "Delivery Status",
+        "Total",
+        "Payment Status",
+        "Action",
+      ]}
+      sortable={[
+        "Order ID",
+        "Customer",
+        "Products",
         "Quantity",
         "Order Date",
         "Delivery Status",
@@ -81,7 +125,7 @@ export function OrderTable({
             return item.orderNumber;
           case "Customer":
             return item?.customerId?.name;
-          case "Product(S)":
+          case "Products":
             return item?.orderItems[0]?.productId?.name;
           case "Quantity":
             return item.orderItems[0]?.quantity;
@@ -91,20 +135,24 @@ export function OrderTable({
             return (
               <span
                 className={
-                  item.deliveryMethod === "Delivered"
+                  item.orderStatus === "PENDING"
+                    ? "text-lightOrange"
+                    : item.orderStatus === "PROCESSING"
+                    ? "text-limeGreen"
+                    : item.orderStatus === "ON_THE_WAY"
+                    ? "text-blue-500"
+                    : item.orderStatus === "COMPLETED"
                     ? "text-green-500"
-                    : item.deliveryMethod === "Cancelled"
-                    ? "text-red-500"
-                    : item.deliveryMethod === "Pending"
-                    ? "text-yellow-500"
-                    : "text-blue-500" // New status color
+                    : "text-gray-500"
                 }
               >
-                {item.deliveryMethod}
+                {item.orderStatus}
               </span>
             );
           case "Total":
-            return `AED${item.totalAmount}`;
+            return item.totalAmount != null
+              ? `AED ${item.totalAmount}`
+              : "Null";
           case "Payment Status":
             return (
               <span
@@ -119,7 +167,7 @@ export function OrderTable({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">
+              <div className="flex justify-center items-center gap-2">
                 <div
                   className=" flex justify-center cursor-pointer text-gray-500"
                   onClick={() => handleNavigate(item.id)}

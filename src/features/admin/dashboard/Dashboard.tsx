@@ -1,16 +1,16 @@
 "use client";
 // Importing dashboard count and recent orders list components from the same folder
 import { DashboardCountCard } from "@/components";
-import {  OrderManagement, Registrations } from "./component";
+import { OrderManagement, Registrations } from "./component";
 import { NewRegistrationsCard } from "./component/graphcard";
 import {
   CoinsIcons,
-  OngoingIcon,
   OrdersIcon,
+  TotalIcon,
   TotalIcons,
 } from "@/features/icons";
 import { ReactNode } from "react";
-import { AdminDashboardCountQuery, useAuthStore, } from "@/services";
+import { useAdminDashboardCountQuery, useAuthStore } from "@/services";
 interface IStat {
   label: string;
   value: number | string;
@@ -19,22 +19,24 @@ interface IStat {
 }
 
 export function AdminDashBoard() {
-  const { data: dashboardData } = AdminDashboardCountQuery();
+  const { data: dashboardData } = useAdminDashboardCountQuery();
   const { activeSession } = useAuthStore();
   const user = activeSession?.user;
-  // AdminDashBoard Component 
+
+  
+  // AdminDashBoard Component
   const stats: IStat[] = [
     {
       label: "Total Users",
       value: `${dashboardData?.totalUsers ?? 0}`,
       color: "cardGreen",
-      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <TotalIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Total Revenue",
       value: dashboardData?.totalRevenue ?? 0,
       color: "cardGreen",
-      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <CoinsIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
     {
       label: "Total Order",
@@ -46,11 +48,11 @@ export function AdminDashBoard() {
       label: "Total Sellers",
       value: dashboardData?.activeSellers ?? 0,
       color: "cardGreen",
-      icon: <OngoingIcon customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
+      icon: <TotalIcons customSize="w-[1.3rem] 2xl:w-[1.5vw]" />,
     },
   ];
   return (
-    <div className=" bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
+    <div className=" bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full">
       {/* heading title  */}
       <div>
         <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold">
@@ -75,7 +77,7 @@ export function AdminDashBoard() {
         ))}
       </div>
 
-      <div className="flex lg:flex-row flex-col mt-4 2xl:mt-[1.2vw] gap-[1rem]">
+      <div className="flex xl:flex-row flex-col mt-4 2xl:mt-[1.2vw] gap-[1rem]">
         <div>
           <NewRegistrationsCard />
         </div>
@@ -87,7 +89,7 @@ export function AdminDashBoard() {
       </div>
 
       {/* RecentOrdersList displays a list of the most recent orders */}
-      <OrderManagement/>
+      <OrderManagement />
     </div>
   );
 }

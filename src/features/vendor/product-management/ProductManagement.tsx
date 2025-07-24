@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
-import { Pagination, VendorHeadingTitle } from "@/components";
-import { useProductManagementListQuery } from "@/services";
+import { PaginationControls, VendorHeadingTitle } from "@/components";
+import { useAuthStore, useProductManagementListQuery } from "@/services";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { formatDate } from "@/services/apis/helpers";
@@ -10,7 +10,7 @@ import { formatDate } from "@/services/apis/helpers";
 /**
  * ProductManagement Component
  *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
+ * This component manages the inventory data, including filtering, PaginationControls, and exporting data.
  *
  * Features:
  * - Filters products based on search input.
@@ -66,7 +66,7 @@ export function ProductManagement() {
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
     [filteredProducts, page]
   );
-  // Calculate the total number of pages for pagination
+  // Calculate the total number of pages for PaginationControls
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   /**
@@ -116,13 +116,16 @@ export function ProductManagement() {
     const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Products Management");
-    XLSX.writeFile(workbook, "ProductsManagement.xlsx");
+    XLSX.writeFile(workbook, "Products Management.xlsx");
   };
-
+  
+const {activeSession} = useAuthStore();
   const handleNavigate = () => {
-    route.push("/vendor/add-product");
+    const role = (activeSession?.user?.role as "admin" | "vendor") || "vendor"; // fallback safe
+    const basePath = role === "admin" ? "admin" : "vendor";
+    route.push(`/${basePath}/add-product`);
   };
-
+  
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }
@@ -155,8 +158,12 @@ export function ProductManagement() {
           shouldRenderFallback={shouldRenderFallback}
           ProductManagementListRefetch={ProductManagementListRefetch}
         />
-        {/* Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* PaginationControls Component */}
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );

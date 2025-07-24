@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Filters, Pagination, TableComponent } from "./components";
-import { VendorHeadingTitle } from "@/components";
+import { Filters, TableComponent } from "./components";
+import { PaginationControls, VendorHeadingTitle } from "@/components";
 import { useVendorMyBookingQuery } from "@/services";
 import { ToastContainer } from "react-toastify";
 import * as XLSX from "xlsx";
@@ -9,7 +9,7 @@ import * as XLSX from "xlsx";
 /**
  * MyBooking Component
  *
- * This component manages the inventory data, including filtering, pagination, and exporting data.
+ * This component manages the inventory data, including filtering, PaginationControls, and exporting data.
  *
  * Features:
  * - Filters products based on search input.
@@ -27,7 +27,7 @@ export function MyBooking() {
   const hasNoData = !productData;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // State for filters and pagination
+  // State for filters and PaginationControls
   const [filters, setFilters] = useState({
     orderId: "",
     customerName: "",
@@ -135,8 +135,8 @@ export function MyBooking() {
           MyBookingRefetch={RefetchMyBooking}
           shouldRenderFallback={shouldRenderFallback}
         />
-        {/* Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* PaginationControls Component */}
+        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
       </div>
       <ToastContainer />
     </div>

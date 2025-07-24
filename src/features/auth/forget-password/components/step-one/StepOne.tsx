@@ -8,7 +8,7 @@ import {
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
-import { IoMailOutline } from "react-icons/io5";
+import { EmailIcon } from "@/features/icons";
 
 //interface for props
 interface StepOneProps {
@@ -80,18 +80,21 @@ export function StepOne({ onNext, goBack }: StepOneProps) {
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-4 2xl:gap-[1vw] items-center"
       >
-        <div className="flex flex-col gap-2 2xl:gap-[0.5vw] w-full">
+        <div className="flex flex-col gap-2 2xl:gap-[0.5vw] w-full lg:w-[25em] 2xl:w-[30vw] ">
           <InputField
             placeholder="Enter Email"
             type="email"
             {...register("email", { required: "Email is required" })}
-            customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] border-2 border-gray-300 "
+            customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] 
+                              border-2 border-gray-300 rounded-xl 2xl:text-[1.3vw] "
             lefticon={
-              <IoMailOutline className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+              <EmailIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
             }
           />
           {errors.email && (
-            <span className="text-red-500 text-sm">{errors.email.message}</span>
+            <span className="text-red-500 text-[1rem] 2xl:text-[1.2vw]">
+              {errors.email.message}
+            </span>
           )}
         </div>
 
@@ -102,7 +105,7 @@ export function StepOne({ onNext, goBack }: StepOneProps) {
             type="button"
             className="text-primary text-md 2xl:text-[1.125vw] py-2 2xl:py-[0.5vw] px-4 2xl:px-[1vw] border border-primary rounded-md"
             title="Cancel"
-            variant="white"
+            variant="purpleOutline"
           />
           <Button
             variant="purple"

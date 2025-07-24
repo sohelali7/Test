@@ -4,6 +4,7 @@ import { CiSearch } from "react-icons/ci";
 // import { IoFilterSharp } from "react-icons/io5";
 import { GoDownload } from "react-icons/go";
 import { Button, InputField } from "@/components";
+import { MdOutlineFilterList } from "react-icons/md";
 
 /**
  * Filters Component
@@ -52,22 +53,41 @@ export function Filters({
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-between items-center w-[16.1rem] md:w-[17rem] 2xl:w-[17vw] gap-2">
-        <select
-          value={filters.status}
-          onChange={(e) => filterStatus(e.target.value)}
-          className="border p-4 rounded-lg "
-        >
-          <option value="">All Status</option>
-          <option value="IN_STOCK">In stock</option>
-          <option value="OUT_OF_STOCK">Out of Stock</option>
-        </select>
+      <div className="flex justify-between items-center w-[16rem] 2xl:w-[17vw] gap-">
+        <div className="relative">
+          <select
+            value={filters.status}
+            onChange={(e) => filterStatus(e.target.value)}
+            className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
+             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]">
+            <option value="">Filter</option>
+
+            {/* Conditionally different options */}
+
+            <option className="text-[1rem] 2xl:text-[0.8vw]" value="IN_STOCK">
+              IN Stock
+            </option>
+            <option
+              className="text-[1rem] 2xl:text-[0.8vw]"
+              value="OUT_OF_STOCK"
+            >
+              Out of Stock
+            </option>
+          </select>
+
+          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+            <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+          </div>
+        </div>
         <Button
-          customeclass=""
+         customeclass="py-[0.5rem]"
+          heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
-          rightIcon={<GoDownload />}
+          rightIcon={
+            <GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+          }
         />
       </div>
     </div>

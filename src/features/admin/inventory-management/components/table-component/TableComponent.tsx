@@ -45,8 +45,21 @@ export function TableComponent({
     route.push(`/admin/add-inventory/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Product ID": "id",
+    "Product Name": "productName",
+    Category: "category",
+    Quantity: "stockQuantity",
+    "Unit Price": "unitPrice",
+    "Total Value": "totalValue",
+    Supplier: "supplier",
+    Status: "status",
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -69,11 +82,22 @@ export function TableComponent({
         "Status",
         "Action",
       ]}
+      sortable={[
+        "Product ID",
+        "Product Name",
+        "Category",
+        "Quantity",
+        "Unit Price",
+        "Total Value",
+        "Supplier",
+        "Status",
+        "Action",
+      ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
           return (
-            <p className="text-center py-10">Loading or no data available...</p>
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
         }
         switch (header) {
@@ -110,7 +134,7 @@ export function TableComponent({
             );
           case "Action":
             return (
-              <div className="flex justify-around items-center">
+              <div className="flex justify-center items-center gap-2">
                 <button onClick={() => handleUpdateForm(item?.id)}>
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button>

@@ -1,11 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Table, TableFilterButton, VendorTablePagination } from "@/components";
+import { Table } from "@/components";
 import { IoEyeOutline } from "react-icons/io5";
 import { useVendorGetRecentOrderQuery } from "@/services";
 import { formatDateTime } from "@/utils";
 import * as XLSX from "xlsx";
+import { useRouter } from "next/navigation";
+import { PaginationControls } from "@/components/table-pagination";
+import { Filters } from "../exportandfilert";
 
 export const RecentOrdersList = () => {
   // Fetching recent orders from the API
@@ -25,8 +28,9 @@ export const RecentOrdersList = () => {
     search: "",
   });
 
-  // State for pagination
+  // State for PaginationControls
   const [page, setPage] = useState(1);
+  const router = useRouter();
   const pageSize = 5; // Number of items per page
   // Filtering data based on search input
   const filteredProducts = useMemo(() => {
@@ -37,6 +41,7 @@ export const RecentOrdersList = () => {
       const matchesSearch = searchTerm
         ? product?.customerId?.name?.toLowerCase().includes(searchTerm) ||
           product?.category?.toLowerCase().includes(searchTerm) ||
+          product?.orderNumber?.toLowerCase().includes(searchTerm) ||
           product?.orderItems[0]?.productId?.name
             ?.toLowerCase()
             .includes(searchTerm) ||
@@ -60,7 +65,7 @@ export const RecentOrdersList = () => {
     return filteredProducts.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
 
-  // Calculate total pages for pagination
+  // Calculate total pages for PaginationControls
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
 
   // Function: Handles filter input changes
@@ -73,10 +78,21 @@ export const RecentOrdersList = () => {
 
   // Function: Exports filtered data as Excel
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(filteredProducts);
+    const exportData = filteredProducts.map((item) => ({
+      "Order ID": item.orderNumber,
+      Customer: item?.customerId?.name || "",
+      Product: item.orderItems[0]?.productId?.name || "",
+      Quantity: item.orderItems[0]?.quantity || "",
+      "Order Date": formatDateTime(item.created_at, "date"),
+      "Delivery Status": item.orderStatus,
+      Total: item.totalAmount != null ? `AED ${item.totalAmount}` : "Null",
+      "Payment Status": item.paymentStatus,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(exportData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "RecentOrders");
-    XLSX.writeFile(workbook, "RecentOrders.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Recent Orders");
+    XLSX.writeFile(workbook, "Recent Orders.xlsx");
   };
 
   function filterStatus(status: string): void {
@@ -85,11 +101,24 @@ export const RecentOrdersList = () => {
       status,
     }));
   }
-
+  const handleNavigate = (id: string) => {
+    router.push(`/vendor/orders/${id}`);
+  };
   // If there is no data, show loading or empty message
   if (shouldRenderFallback) {
     return <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />;
   }
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    // "Request Id ": "id",
+    "Order ID": "orderNumber",
+    Customer: "customerId",
+    Product: "orderItems",
+    // Quantity: "orderItems[0]?.quantity",
+    "Order Date": "created_at",
+    "Delivery Status": "orderStatus",
+    Total: "totalAmount",
+    "Payment Status": "paymentStatus",
+  };
   return (
     <div className="bg-white rounded-lg shadow-md p-5 mt-5">
       {/* Section Title */}
@@ -98,7 +127,7 @@ export const RecentOrdersList = () => {
       </h3>
 
       {/* Table Filters (Search, Export, etc.) */}
-      <TableFilterButton
+      <Filters
         filters={filters}
         handleFilterChange={handleFilterChange}
         handleExport={handleExport}
@@ -107,6 +136,8 @@ export const RecentOrdersList = () => {
 
       {/* Table Component */}
       <Table
+        columnKeyMap={columnKeyMap}
+        variant="short"
         headerStyles={{
           "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -119,6 +150,17 @@ export const RecentOrdersList = () => {
           Action: "min-w-[8rem] 2xl:min-w-[8vw]",
         }}
         headers={[
+          "Order ID",
+          "Customer",
+          "Product",
+          "Quantity",
+          "Order Date",
+          "Delivery Status",
+          "Total",
+          "Payment Status",
+          "Action",
+        ]}
+        sortable={[
           "Order ID",
           "Customer",
           "Product",
@@ -185,9 +227,12 @@ export const RecentOrdersList = () => {
               return (
                 <div className="flex justify-around items-center">
                   {/* View Order Button */}
-                  <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                  {/* Edit Order Button */}
-                  {/* <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" /> */}
+                  <div
+                    className=" flex justify-center cursor-pointer text-gray-500"
+                    onClick={() => handleNavigate(item.id)}
+                  >
+                    <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                  </div>
                 </div>
               );
             default:
@@ -196,8 +241,8 @@ export const RecentOrdersList = () => {
         }}
       />
 
-      {/* Pagination Component */}
-      <VendorTablePagination
+      {/* PaginationControls Component */}
+      <PaginationControls
         page={page}
         setPage={setPage}
         totalPages={totalPages}

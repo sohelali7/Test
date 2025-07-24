@@ -1,11 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
-import { Pagination, VendorHeadingTitle } from "@/components";
+import { VendorHeadingTitle } from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import * as XLSX from "xlsx";
+import { PaginationControls } from "@/components/pagination/Pagination";
 
 export function InventoryManagement() {
   const route = useRouter();
@@ -54,7 +55,7 @@ export function InventoryManagement() {
     });
   }, [serviceData, filters]);
 
-  // Pagination logic
+  // PaginationControls logic
   const paginatedProducts = useMemo(() => {
     return filteredProducts?.slice((page - 1) * pageSize, page * pageSize);
   }, [filteredProducts, page]);
@@ -139,8 +140,12 @@ export function InventoryManagement() {
           shouldRenderFallback={shouldRenderFallback}
         />
 
-        {/* Reusable Pagination Component */}
-        <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        {/* Reusable PaginationControls Component */}
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
       <ToastContainer />
     </div>

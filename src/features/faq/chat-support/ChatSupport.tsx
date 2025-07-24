@@ -1,5 +1,7 @@
 import { FiMessageSquare } from "react-icons/fi";
+
 import { Button } from "@/components";
+import { useHandleWhatsAppMutation } from "@/services";
 
 /**
  * ChatSupport Component
@@ -17,6 +19,8 @@ import { Button } from "@/components";
  * - Adjusts layout and spacing for better appearance on different screen sizes.
  */
 export function ChatSupport() {
+  const { handleWhatsAppClick } = useHandleWhatsAppMutation();
+
   return (
     <div className="w-full md:w-[26rem] h-[26rem] 2xl:w-[40vw] 2xl:h-[28vw] flex justify-center mt-[1.2rem] 2xl:p-[1vw]">
       <div className="w-full  bg-purple-100 p-4 2xl:px-[2vw] flex flex-col items-center">
@@ -31,7 +35,13 @@ export function ChatSupport() {
           End-to-end payments and financial management in a single solution.
         </p>
         <div className=" mt-[7rem] w-full ">
-          <Button customeclass="" variant="teal" title="Chat Support" widthClass="w-full" />
+          <Button
+            customeclass=""
+            variant="teal"
+            title="Chat Support"
+            widthClass="w-full"
+            onClick={handleWhatsAppClick}
+          />
         </div>
       </div>
     </div>

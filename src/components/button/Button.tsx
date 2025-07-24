@@ -13,10 +13,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     | "teal"
     | "teal-outline"
     | "white-outline"
+    | "white"
     | "purple" // Added purple variant
     | "CustomBtn"
     | "CouponBtn"
-    | "white"
+    | "purpleOutline"
     | "skyBlue"
     | "btnbackgroundpurple";
   // |"CustomBtn-outline";
@@ -63,22 +64,26 @@ export const Button: React.FC<ButtonProps> = ({
     "teal-outline": "text-teal-500 hover:bg-teal-500  ",
     "white-outline": " text-white hover:text-teal-500",
     purple: "bg-purple-500 text-white hover:bg-purple-600",
+
     btnbackgroundpurple: "bg-purple-200 text-purple-500 hover:bg-purple-300",
+
     skyBlue: "bg-skyBlue text-white hover:bg-skyBlue",
-    white: "bg-white text-customLightPurple ",
+    purpleOutline:
+      "bg-white text-customLightPurple border-2 border-customLightPurple rounded-xl ",
     CustomBtn:
-      "bg-white text-gray-700 ",
-      CouponBtn:
-      "bg-[#333333] text-white",
+      "bg-white border border-gray-300 text-gray-700 hover:border-gray-500 ",
+    CouponBtn: "bg-[#333333] border border-[#333333] text-white",
+    white: "bg-white text-customLightPurple ",
   };
 
   return (
     <button
-      className={`flex items-center justify-center rounded-md  ${customeclass} ${widthClass} ${heightClass} ${
+      className={`flex items-center justify-center rounded-md 
+       ${widthClass} ${heightClass} ${
         isIconOnly ? "p-2" : "2xl:px-[1vw] 2xl:py-[1vw] px-4 py-2"
       } space-x-2 ${variantClasses[variant]} ${
         disabled || isLoading ? "opacity-50 cursor-not-allowed" : ""
-      }`}
+      } ${customeclass}`}
       disabled={disabled || isLoading}
       {...props}
     >

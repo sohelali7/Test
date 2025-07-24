@@ -2,7 +2,7 @@ import { useMutation } from "@/services";
 import { ErrorEventsEnum, errorLogToRemoteUtil, IApiError } from "@/utils";
 
 import { COMMUNITY_CLIENT } from "../communityClient";
-import {ICreateWishListResponseData} from "../types";
+import { ICreateWishListResponse } from "../types";
 
 /**
  * This is to track the login mutation keys in react query cache.
@@ -10,12 +10,12 @@ import {ICreateWishListResponseData} from "../types";
 const MUT_CREATE_WISHLIST = "create-wishlist-mutation-key";
 
 interface ICreateWishListOptions {
-  onSuccessCallback: (data: ICreateWishListResponseData) => void;
+  onSuccessCallback: (data: ICreateWishListResponse) => void;
   onErrorCallback?: (err: IApiError) => void;
 }
 
 /**
- * This user WishList. 
+ * This user WishList.
  */
 export const useAddRemoveFavoriteMutation = ({
   onSuccessCallback,
