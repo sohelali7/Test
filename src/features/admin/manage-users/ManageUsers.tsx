@@ -161,8 +161,9 @@ export const ManageUsers = () => {
             { label: "Manage User" },
           ]}
         />
-        <div className="flex flex-wrap justify-center gap-2">
-          {selectedOption === "Customer" ? (
+        <div className="flex flex-wrap justify-center gap-2 2xl:gap-[1vw] max-w-full">
+          {selectedOption === "Customer" && (
+            
             <div className="relative w-[13rem] 2xl:w-[12vw]">
               {isLoading ? (
                 <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
@@ -175,6 +176,7 @@ export const ManageUsers = () => {
               ) : (
                 <Dropdown
                   options={vendorList?.map((vendor) => vendor.name) || []}
+                  
                   placeholder="Select Vendor"
                   selected={selectedVendor}
                   onSelect={(value) => setSelectedVendor(value)}
@@ -183,18 +185,20 @@ export const ManageUsers = () => {
                       <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
                     </div>
                   }
-                  className="w-[20rem] 2xl:w-[18vw]"
+                  className="w-[20rem] 2xl:w-[12vw]" 
                 />
               )}
             </div>
-          ) : null}
+          )}
 
-          <Button
-            customeclass="2xl:h-[3.6vw] h-[2.8rem]"
-            variant="purple"
-            title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
-            onClick={handleNavigate}
-          />
+          <div className="w-[13rem] 2xl:w-[12vw] flex justify-center">
+            <Button
+              customeclass="2xl:h-[3.6vw] h-[2.8rem] w-full"
+              variant="purple"
+              title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
+              onClick={handleNavigate}
+            />
+          </div>
         </div>
       </div>
 

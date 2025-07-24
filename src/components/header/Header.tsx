@@ -264,7 +264,7 @@ export function Header() {
               className="block p-2.5 w-full lg:w-[15rem] xl:w-[25rem] 2xl:w-[28vw] text-gray-900 bg-white 
               rounded-e-lg border border-gray-300
                dark:bg-gray-700 dark:border-none
-                dark:placeholder-gray-400 dark:text-white h-full"
+                dark:placeholder-gray-400 dark:text-white h-full focus:outline-none"
               placeholder="Search anything"
             />
             <button

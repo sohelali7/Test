@@ -32,13 +32,13 @@ export function Filters({
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] hover:border-gray-500"
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
       <div
-        className="flex justify-between items-center gap-2  w-full md:w-[15.5rem]
+        className="flex justify-between items-center gap-2 w-full md:w-[15.5rem]
        2xl:w-[18vw]"
       >
         <div className="relative w-full">
@@ -47,7 +47,7 @@ export function Filters({
             onChange={(e) => filterStatus(e.target.value)}
             className="w-full appearance-none border border-gray-300 p-3 pr-8 rounded 
                  text-sm px-5 md:py-[0.7rem] 
-                 2xl:px-[1.4vw] 2xl:py-[1vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]"
+                 2xl:px-[1.4vw] 2xl:py-[1vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] focus:outline-none focus:border-gray-300 hover:border-gray-500"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter

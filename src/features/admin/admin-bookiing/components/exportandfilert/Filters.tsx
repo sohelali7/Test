@@ -31,20 +31,23 @@ export function Filters({
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] hover:border-gray-500"
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-      <div className="flex justify-between items-center w-full gap-2 md:w-[17rem] 
-      2xl:w-[18vw]">
+      <div
+        className="flex justify-between items-center gap-2 w-full md:w-[15.5rem]
+       2xl:w-[18vw]"
+      >
         <div className="relative w-full">
           <select
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
-            className="w-full appearance-none border border-gray-300 p-3 pr-8 rounded 
-                 text-sm px-5 md:py-[0.5rem] 
-                 2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]"
+            className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 
+           2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
+           focus:outline-none focus:border-gray-500 hover:border-gray-500 
+           transition-all duration-200"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter
@@ -69,7 +72,7 @@ export function Filters({
         </div>
 
         <Button
-          customeclass="py-[0.5rem] px-2"
+          customeclass="py-[0.5rem]"
           heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"

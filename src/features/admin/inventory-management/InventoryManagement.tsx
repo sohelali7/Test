@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { useGetVendorListQuery } from "@/services";
 import { SelectVendorIcon } from "@/features/icons";
-import { ChevronDownIcon } from "lucide-react";
+// import { ChevronDownIcon } from "lucide-react";
 
 export function AdminInventoryManagement() {
   const route = useRouter();
@@ -130,9 +130,9 @@ export function AdminInventoryManagement() {
             { label: "Inventory Management" },
           ]}
         />{" "}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-2">
           <div className="relative w-48 2xl:w-[18vw] ">
-            <select
+            {/* <select
               className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 
             2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-black"
             >
@@ -143,18 +143,18 @@ export function AdminInventoryManagement() {
                 </option>
               ))}
             </select>
-            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
-          </div> 
-          {shouldRenderFallback ? (
-            <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
-              {isLoading
-                ? "Loading vendors..."
-                : isError
-                ? "Failed to load vendors"
-                : "No vendors available"}
-            </div>
-          ) : (
-            <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
+            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" /> */}
+
+            {shouldRenderFallback ? (
+              <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
+                {isLoading
+                  ? "Loading vendors..."
+                  : isError
+                  ? "Failed to load vendors"
+                  : "No vendors available"}
+              </div>
+            ) : (
+              // <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
               <Dropdown
                 options={vendorList?.map((vendor) => vendor.name) || []}
                 placeholder="Select Vendor"
@@ -167,15 +167,17 @@ export function AdminInventoryManagement() {
                 }
                 className="w-[20%] 2xl:w-[18vw]"
               />
-            </div>
-          )}
-
-          <Button
-            customeclass="2xl:py-3"
-            variant="purple"
-            title="Add Inventory"
-            onClick={handleNavigate}
-          />
+              // </div>
+            )}
+          </div>
+          <div className="flex justify-center md:justify-end w-full">
+            <Button
+              customeclass="2xl:py-3"
+              variant="purple"
+              title="Add Inventory"
+              onClick={handleNavigate}
+            />
+          </div>
         </div>
       </div>
       {/* inventory table */}

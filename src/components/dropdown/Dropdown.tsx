@@ -41,9 +41,9 @@ export const Dropdown: React.FC<IDropdownProps> = ({
       <button
         type="button"
         className={`
-          w-full 2xl:h-[3vw] py-3 2xl:py-[0.7vw] text-left 
+          w-full 2xl:h-[3.8vw] py-3 2xl:py-[0.7vw] text-left 
           border rounded-lg bg-white flex justify-between items-center 
-          text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2
+          text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2 text-nowrap
           ${leftIcon ? "pl-12" : "pl-4"}
         `}
         onClick={toggleDropdown}

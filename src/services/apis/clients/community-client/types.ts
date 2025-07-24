@@ -3355,6 +3355,7 @@ export type TSupportResponseData = {
   status: string;
   userType?: string;
   supportId?: string;
+  vendorId?:string
 };
 
 //interface for fetch dashboard count

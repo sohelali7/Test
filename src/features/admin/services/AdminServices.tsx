@@ -161,8 +161,8 @@ export const AdminServices = () => {
             { label: "Services" },
           ]}
         />
-        <div className="flex flex-wrap gap-2">
-          <div className="relative sm:w-[20rem] w-[17rem]">
+        {/* <div className="flex flex-wrap gap-2"> */}
+          <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
             {/* const vendorOptions = vendorList.map((vendor) => vendor.name); // string[] */}
 
             <Dropdown
@@ -186,7 +186,7 @@ export const AdminServices = () => {
             />
           </div>
         </div>
-      </div>
+      {/* </div> */}
 
       {/* service table */}
       <div className="bg-white rounded-lg shadow-md p-5 2xl:p-8 mt-5">
