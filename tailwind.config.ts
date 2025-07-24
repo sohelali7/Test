@@ -15,7 +15,7 @@ const config: Config = {
         customPurple: "#1D052C",
         customLightPurple: "#AF5AD0",
         lightPink: "#F6F0E5",
-        skyBlue: "#1DC5C4",
+        skyBlue: "#1DC5C4", 
         lightGray: "#F2F2F2",
         darkBlue: "#103883",
         lightBlue: "#E5F0F6",
@@ -41,7 +41,8 @@ const config: Config = {
         limeGreen:"#0BB42A",
         iconGray:"#C2C6CE",
         lightOrange:"#FFA600",
-        bgFooter:'#003434'
+        bgFooter:'#003434',
+        cloudMist: "#F9F9F9",
       },
     },
   },

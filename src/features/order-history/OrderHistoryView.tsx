@@ -4,8 +4,7 @@ import { useState } from "react";
 import { Table } from "@/components";
 import { Pagination } from "./components";
 import { useRouter } from "next/navigation";
-import { IOrderHistory } from "@/services";
-import { useOrderHistoryQuery } from "@/services/apis/clients/community-client/query-hooks/useOrderHistoryQuery";
+import { IOrderHistory , useOrderHistoryQuery} from "@/services";
 import { formatDateTime } from "@/utils";
 
 /**
@@ -45,9 +44,8 @@ export function OrderHistoryView() {
   };
 
   return (
-    <div>
-      <div>
-        <h2 className="text-[1.2rem] 2xl:text-[1.5vw] font-semibold text-purple-700 mb-4">
+    <div className="flex flex-col gap-6 2xl:gap-[1.5vw] rounded shadow-md p-4 2xl:p-[1vw]">
+        <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold text-customLightPurple ">
           Order History
         </h2>
 
@@ -90,7 +88,7 @@ export function OrderHistoryView() {
                     className={
                       item?.paymentStatus === "Completed"
                         ? "text-green-500"
-                        : item.paymentStatus === "Pending"
+                        : item.paymentStatus === "PENDING"
                         ? "text-yellow-500"
                         : item.paymentStatus === "In Progress"
                         ? "text-green-300"
@@ -105,7 +103,7 @@ export function OrderHistoryView() {
               case "Action":
                 return (
                   <p
-                    className="text-blue-500 hover:underline cursor-pointer"
+                    className="text-customLightPurple hover:underline cursor-pointer text-[1rem] 2xl:text-[1vw]"
                     onClick={() => handleNavigate(item?.id)}
                   >
                     View
@@ -116,15 +114,12 @@ export function OrderHistoryView() {
             }
           }}
         />
-      </div>
       {/* Pagination Component */}
-      <div className="mt-4">
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={(page: number) => setCurrentPage(page)}
         />
       </div>
-    </div>
   );
 }

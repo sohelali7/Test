@@ -312,7 +312,7 @@ export const fetchAddressListUrl = (): string => "/addresses";
 export const deleteAddressUrl = (id: string): string => `/addresses/${id}`;
 
 //add address api endpoint
-export const postCreateAddressUrl = () => "/addresses/add";
+export const postCreateAddressUrl = () => "/address/add";
 
 //update address api endpoint
 export const updateAddressUrl = (id: string): string => `/addresses/${id}`;

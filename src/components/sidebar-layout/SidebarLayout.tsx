@@ -31,13 +31,13 @@ export function SidebarLayout({
     <div className="relative w-full flex ">
       {/* Mobile Sidebar Toggle Button */}
       <button
-        className="md:hidden absolute bottom-[53rem] left-2 z-50 p-2 bg-gray-800 text-white rounded-md"
+        className="md:hidden absolute bottom-[53rem] left-2 z-50 p-2 2xl:p-[0.5vw] bg-gray-800 text-white rounded-md"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
         {isSidebarOpen ? (
           <RxCross1
             size={24}
-            className="text-xl flex lg:hidden cursor-pointer "
+            className="text-xl 2xl:text-[1.25vw] flex lg:hidden cursor-pointer "
           />
         ) : (
           <BiMenuAltRight
@@ -59,7 +59,7 @@ export function SidebarLayout({
         <Sidebar sidebarLinks={sidebarLinks} />
       </div>
       {/* Main Content */}
-      <div className="w-full lg:w-[75%] xl:w-[80%] p-4">{children}</div>
+      <div className="w-full lg:w-[75%] xl:w-[80%] p-4 2xl:p-[1vw]">{children}</div>
          
     </div>
   );
