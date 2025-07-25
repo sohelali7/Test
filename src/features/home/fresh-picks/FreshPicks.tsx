@@ -25,9 +25,9 @@ export function FreshPicks() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
- const { isError, isLoading, productData } = useFreshPicksQuery();
- const hasNoData = !productData || productData.length === 0;
- const shouldRenderFallback = isLoading || isError || hasNoData;
+  const { isError, isLoading, productData } = useFreshPicksQuery();
+  const hasNoData = !productData || productData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
   const { sale, image } = SingleFreshPics;
 
   const [, setQuantities] = useState<{
@@ -65,7 +65,7 @@ export function FreshPicks() {
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/customer");
+      router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (!hashProductInCart) {

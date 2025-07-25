@@ -60,17 +60,17 @@ export function NewArrivals() {
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-if (hasNoData) {
-  return;
-}
-if (shouldRenderFallback) {
-  return <div className="text-center py-4">Loading data...</div>;
-}
+  if (hasNoData) {
+    return;
+  }
+  if (shouldRenderFallback) {
+    return <div className="text-center py-4">Loading data...</div>;
+  }
 
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/customer");
+      router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -123,9 +123,7 @@ if (shouldRenderFallback) {
             className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
             <button
-              onClick={() =>
-                toggleWishlist(product.id, product?.isFavorite)
-              }
+              onClick={() => toggleWishlist(product.id, product?.isFavorite)}
               disabled={isPending}
               className="absolute top-2 right-2 z-50 p-2 bg-white shadow-md rounded-full "
             >

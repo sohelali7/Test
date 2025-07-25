@@ -2,7 +2,10 @@
 
 import { InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
-import { useUploadImagesToS3Mutation, useVendorGetAccountQuery } from "@/services";
+import {
+  useUploadImagesToS3Mutation,
+  useVendorGetAccountQuery,
+} from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
@@ -23,7 +26,7 @@ export function AccountDetails() {
   const { isError, isLoading, data } = useVendorGetAccountQuery();
   const { isPending, onUpdateAccount } = useUpdateVendorAccountMutation({
     onSuccessCallback: (data) => {
-      toast.success( data.message || "Account updated successfully!");
+      toast.success(data.message || "Account updated successfully!");
     },
     onErrorCallback: () => {
       toast.error("Failed to update account.");
@@ -40,37 +43,37 @@ export function AccountDetails() {
   );
   const [selectedImage, setSelectedImage] = useState<string>("");
 
-   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      if (e.target.files && e.target.files.length > 0) {
-        const file = e.target.files[0];
-  
-        if (!file.type.startsWith("image/")) {
-          alert("Please select a valid image file.");
-          return;
-        }
-  
-        if (file.size > 1 * 1024 * 1024) {
-          alert(
-            "File size exceeds the 1MB limit. Please select a smaller image."
-          );
-          return;
-        }
-  
-        const formData = new FormData();
-        formData.append("gallery", file);
-  
-        onUploadImages(formData);
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const file = e.target.files[0];
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        return;
       }
-    };
-  
-    const { onUploadImages } = useUploadImagesToS3Mutation({
-      onSuccessCallback: (uploadedUrls) => {
-        setSelectedImage(uploadedUrls[0]);
-      },
-      onErrorCallback: (err) => {
-        console.error("Error uploading images:", err.message);
-      },
-    });
+
+      if (file.size > 1 * 1024 * 1024) {
+        alert(
+          "File size exceeds the 1MB limit. Please select a smaller image."
+        );
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("gallery", file);
+
+      onUploadImages(formData);
+    }
+  };
+
+  const { onUploadImages } = useUploadImagesToS3Mutation({
+    onSuccessCallback: (uploadedUrls) => {
+      setSelectedImage(uploadedUrls[0]);
+    },
+    onErrorCallback: (err) => {
+      toast.error(err.message);
+    },
+  });
 
   // Populate form fields with fetched data
   useEffect(() => {
@@ -79,12 +82,9 @@ export function AccountDetails() {
       setEmail(data.email || "");
       setAddress(data.address || "");
       setMobile(data.phoneNumber || "");
-    setProfileImage(data?.photo || ImageRegistry.profile);
-   
+      setProfileImage(data?.photo || ImageRegistry.profile);
     }
   }, [data]);
-
- 
 
   const handleUpdateClick = () => {
     if (!name || !email || !address) {
@@ -92,15 +92,15 @@ export function AccountDetails() {
       return;
     }
 
-  const body = {
-    name,
-    email,
-    address,
-    mobile,
-    photo:
-      selectedImage ||
-      (typeof profileImage === "string" ? profileImage : profileImage.src),
-  };
+    const body = {
+      name,
+      email,
+      address,
+      mobile,
+      photo:
+        selectedImage ||
+        (typeof profileImage === "string" ? profileImage : profileImage.src),
+    };
 
     onUpdateAccount(body);
   };
@@ -108,8 +108,6 @@ export function AccountDetails() {
   if (isLoading) return <p>Loading account details...</p>;
   if (isError) return <p>Error fetching account details.</p>;
 
-console.log("ppppp---->>>",data)
-  
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa]">
       <VendorHeadingTitle

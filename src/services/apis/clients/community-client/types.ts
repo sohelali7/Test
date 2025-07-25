@@ -115,7 +115,7 @@ export type TNewArrival = {
   total: number;
   stockQuantity: number;
   rating: number;
-   popularTags?: string[] | null;
+  popularTags?: string[] | null;
   offer: string | null;
   vendorId?: IVendor | string;
   isFavorite: boolean;
@@ -193,7 +193,7 @@ export type TElectronic = {
   status: string;
   isFeatured: boolean;
   rating: number;
-   popularTags?: string[] | null;
+  popularTags?: string[] | null;
   isFavorite: boolean;
   brandName: string;
   type: string | null;
@@ -1035,7 +1035,7 @@ export interface IProduct {
   status: string;
   isFeatured: boolean;
   rating: number;
-    popularTags?: string[] | null;
+  popularTags?: string[] | null;
   isFavorite: boolean;
 }
 /**
@@ -1423,7 +1423,7 @@ export interface IAddVendorAccountResponse {
 
 export interface IUpdateAccountResponsePayload {
   name: string;
-  photo:string
+  photo: string;
   email: string;
   address: string;
 }
@@ -1793,7 +1793,6 @@ export interface TAdminGetBookingDetailsResponseData {
 }
 
 export type TVendorgetOrderHistroyDetailResponseData = {
-
   subtotal: number;
   id: string;
   created_at: string;
@@ -2149,7 +2148,7 @@ interface IRefundListResponseData {
     status: string;
     isFeatured: boolean;
     rating: number;
-      popularTags?: string[] | null;
+    popularTags?: string[] | null;
     isFavorite: boolean;
     brandName: string;
     type: string;
@@ -2660,7 +2659,7 @@ export type ServicesList = {
   subCategory: boolean;
   imageUrl: string;
   status: string;
-  vendorId?:string
+  vendorId?: string;
   subservices: Subservice[];
 };
 export interface Subservice {
@@ -3355,7 +3354,7 @@ export type TSupportResponseData = {
   status: string;
   userType?: string;
   supportId?: string;
-  vendorId?:string
+  vendorId?: string;
 };
 
 //interface for fetch dashboard count

@@ -2,24 +2,24 @@
 
 import { ChangeEvent, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { Button, InputField } from "@/components";
 import { ImageRegistry } from "@/constants";
-import { useRouter } from "next/navigation";
-
+import { FormData } from "@/constants/login";
+import { EmailIcon, LoginLockIcon } from "@/features/icons";
 import {
   ILoginUserResponseData,
   useAuthStore,
   useLoginMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { FormData } from "@/constants/login";
-import { Button, InputField } from "@/components";
+
 import { ForgetPassword } from "../forget-password";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { EmailIcon, LoginLockIcon } from "@/features/icons";
-import Link from "next/link";
 
 type Errors = Partial<Record<keyof FormData, string>>;
 export interface ISignUpProps {
@@ -69,25 +69,30 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
+    const userRole = data?.data?.user?.role;
+
+    // ✅ Correct role validation
+    if (role !== userRole && userRole !== "admin") {
+      toast.error("You are trying to login with the wrong Page!!.");
+      return;
+    }
+
     addNewSession({
       user: data.data.user,
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
 
-    const role = data?.data?.user?.role;
-
     toast.success("Logged in successfully", {
       position: "top-right",
       autoClose: 2000,
     });
 
-    // Direct Navigate for Fast Experience
-    if (role === "user") {
+    if (userRole === "user") {
       router.replace("/");
-    } else if (role === "vendor") {
+    } else if (userRole === "vendor") {
       router.replace("/vendor/dashboard");
-    } else if (role === "admin") {
+    } else if (userRole === "admin") {
       router.replace("/admin/dashboard");
     }
 
@@ -108,11 +113,12 @@ export function SignIn({ role }: ISignUpProps) {
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
+
   // const handleNavigateSignup = () => {
   //   router.push("./sign-up/vendor");
   // };
 
-  const nextRole = role === "customer" ? "vendor" : "customer";
+  const nextRole = role === "user" ? "vendor" : "user";
 
   const handleSwitchRole = () => {
     router.push(`/sign-in/${nextRole}`);
@@ -250,9 +256,7 @@ export function SignIn({ role }: ISignUpProps) {
                     <span className="whitespace-nowrap">New here?</span>
                     <Link
                       href={
-                        role === "customer"
-                          ? "/sign-up/customer"
-                          : "/sign-up/vendor"
+                        role === "user" ? "/sign-up/user" : "/sign-up/vendor"
                       }
                       className="underline font-semibold pl-1 tracking-wider break-words"
                     >

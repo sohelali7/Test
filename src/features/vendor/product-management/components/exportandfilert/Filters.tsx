@@ -54,11 +54,14 @@ export function Filters({
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
-      <div className="flex flex-col md:flex-row justify-between items-center w-full md:w-[24rem] 2xl:w-[26vw] gap-2 ">
+      <div
+        className="flex flex-col md:flex-row justify-between items-center w-full
+       md:w-[24rem] 2xl:w-[26vw] gap-2 py-2 "
+      >
         <div>
           {roleData === "admin" && (
             <Button
-              customeclass="py-[0.5rem]"
+              customeclass="py-[0.5rem] "
               heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
               title="Add Offers"
               variant="CustomBtn"
@@ -77,7 +80,7 @@ export function Filters({
               className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 
            2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
            focus:outline-none focus:border-gray-500 hover:border-gray-500 
-           transition-all duration-200"
+           transition-all duration-200 w-[7.5rem]"
             >
               <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
                 Filter

@@ -162,30 +162,30 @@ export const AdminServices = () => {
           ]}
         />
         {/* <div className="flex flex-wrap gap-2"> */}
-          <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
-            {/* const vendorOptions = vendorList.map((vendor) => vendor.name); // string[] */}
+        <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
+          {/* const vendorOptions = vendorList.map((vendor) => vendor.name); // string[] */}
 
-            <Dropdown
-              options={vendorOptions}
-              selected={
-                vendorList.find((v) => v.id === selectedVendor)?.name || ""
+          <Dropdown
+            options={vendorOptions}
+            selected={
+              vendorList.find((v) => v.id === selectedVendor)?.name || ""
+            }
+            placeholder="Select Vendor"
+            onSelect={(name) => {
+              const matchedVendor = vendorList.find((v) => v.name === name);
+              if (matchedVendor) {
+                setSelectedVendor(matchedVendor.id); // stores vendorId
               }
-              placeholder="Select Vendor"
-              onSelect={(name) => {
-                const matchedVendor = vendorList.find((v) => v.name === name);
-                if (matchedVendor) {
-                  setSelectedVendor(matchedVendor.id); // stores vendorId
-                }
-              }}
-              leftIcon={
-                <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
-                  <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
-                </div>
-              }
-              className="w-[20%] 2xl:w-[18vw]"
-            />
-          </div>
+            }}
+            leftIcon={
+              <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+                <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
+              </div>
+            }
+            className="w-[20%] 2xl:w-[18vw]"
+          />
         </div>
+      </div>
       {/* </div> */}
 
       {/* service table */}

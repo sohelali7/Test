@@ -96,7 +96,7 @@ export const AdminCategory = () => {
             { label: "Category" },
           ]}
         />
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pl-[10rem] md:pl-0 ">
           <Button
             customeclass=""
             variant="purple"

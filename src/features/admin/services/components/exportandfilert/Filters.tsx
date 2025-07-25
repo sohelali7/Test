@@ -38,7 +38,7 @@ export function Filters({
         }
       />
       <div
-        className="flex justify-between items-center gap-2 w-full md:w-[15.5rem]
+        className="flex justify-between items-center gap-2 py-2 w-full md:w-[15.5rem]
        2xl:w-[18vw]"
       >
         <div className="relative w-full">

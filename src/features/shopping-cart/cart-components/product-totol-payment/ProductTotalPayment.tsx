@@ -43,7 +43,7 @@ CartSummaryProps): JSX.Element {
       console.log("activeSession",activeSession);
 
       toast.warning("Please log in to add items to your cart.");
-      return router.push("/sign-in/customer");
+      return router.push("/sign-in/user")
     }
     router.push("/checkout-cart");
   };
@@ -101,7 +101,7 @@ CartSummaryProps): JSX.Element {
       <Button
         customeclass=""
         variant="teal"
-        title="Check outtt"
+        title="Check out"
         widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"
         onClick={handleNavigation}
       />

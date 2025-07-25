@@ -71,7 +71,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const toggleFavorite = async () => {
     if (!activeSession?.user) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/customer");
+      router.push("/sign-in/user")
       return;
     }
 
@@ -109,7 +109,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const handleAddToCart = () => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/customer");
+      router.push("/sign-in/user")
     } else if (!hasProductInCart) {
       const cartItem: TCart = {
         id: product?.id as string,

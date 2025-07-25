@@ -73,7 +73,7 @@ export function CustomerSignUp(): JSX.Element {
       toast.success("Registration complete. Redirecting to login...");
       setTimeout(() => {
         startTransition(() => {
-          router.push("/sign-in/customer");
+          router.push("/sign-in/user")
         });
       }, 300);
     }

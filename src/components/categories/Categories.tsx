@@ -2,8 +2,11 @@
 import { useState } from "react";
 import { SmallChevronDownIcon } from "@/features/icons";
 import { useAllCategoryQuery, useSingleSubCategoryQuery } from "@/services";
+import { useRouter } from "next/navigation";
 
 export function Categories() {
+  const router = useRouter();
+
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
     null
@@ -43,6 +46,11 @@ export function Categories() {
       refetchSubCategory();
     }
   };
+  const handleFetchProduct = (subcategoryId: string) => {
+    // const id = "Clothing";
+    // router.push(`/product?category=${id}`);
+    router.push(`/product?category=${subcategoryId}`);
+  };
 
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
@@ -71,6 +79,7 @@ export function Categories() {
                       (subcategory) => (
                         <li
                           key={subcategory?.id}
+                          onClick={() => handleFetchProduct(subcategory?.id)}
                           className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-wrap"
                         >
                           {subcategory.name}

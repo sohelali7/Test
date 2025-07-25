@@ -1,22 +1,24 @@
 "use client";
+
 import { useState } from "react";
-import { CustomerTable, Filters, VendorTable } from "./components";
+import { useRouter } from "next/navigation";
+import * as XLSX from "xlsx";
+
 import {
   Button,
   Dropdown,
   PaginationControls,
   VendorHeadingTitle,
 } from "@/components";
-import { useRouter } from "next/navigation";
-import * as XLSX from "xlsx";
+import { SelectVendorIcon } from "@/features/icons";
 import {
   useAdminCustomerListQuery,
   useAdminVendorListQuery,
   useGetVendorListQuery,
 } from "@/services";
-
 import { formatDate } from "@/services/apis/helpers";
-import { SelectVendorIcon } from "@/features/icons";
+
+import { CustomerTable, Filters, VendorTable } from "./components";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -163,7 +165,6 @@ export const ManageUsers = () => {
         />
         <div className="flex flex-wrap justify-center gap-2 2xl:gap-[1vw] max-w-full">
           {selectedOption === "Customer" && (
-            
             <div className="relative w-[13rem] 2xl:w-[12vw]">
               {isLoading ? (
                 <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
@@ -176,7 +177,6 @@ export const ManageUsers = () => {
               ) : (
                 <Dropdown
                   options={vendorList?.map((vendor) => vendor.name) || []}
-                  
                   placeholder="Select Vendor"
                   selected={selectedVendor}
                   onSelect={(value) => setSelectedVendor(value)}
@@ -185,13 +185,13 @@ export const ManageUsers = () => {
                       <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
                     </div>
                   }
-                  className="w-[20rem] 2xl:w-[12vw]" 
+                  className="w-[20rem] 2xl:w-[12vw]"
                 />
               )}
             </div>
           )}
 
-          <div className="w-[13rem] 2xl:w-[12vw] flex justify-center">
+          <div className="2xl:w-[12vw] flex justify-center">
             <Button
               customeclass="2xl:h-[3.6vw] h-[2.8rem] w-full"
               variant="purple"

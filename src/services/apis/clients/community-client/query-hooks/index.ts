@@ -67,7 +67,6 @@ export { useAdminOrderReportBookingCountQuery } from "./useAdminOrderReportBooki
 export { useAdminVendorListQuery } from "./useAdminVendorListQuery";
 export { useAdminCustomerListQuery } from "./useAdminCustomerListQuery";
 
-
 export { useAdminNewRegistrationsQuery } from "./useAdminNewRegistrationsQuery";
 export { useAdminRefundQuery } from "./useAdminRefundQuery";
 export { useDeleteServiceMutation } from "./useDeleteServiceMutation";
@@ -159,3 +158,4 @@ export { useAllProductSearchListingQuery } from "./useAllProductSearchListingQue
 export { useUpdateRefundStatusMutation } from "./useUpdateRefundStatusMutation";
 export { useUpdateSupportStatusMutation } from "./useUpdateSupportStatusMutation";
 export { useAllPopularTagQuery } from "./useAllPopularTagQuery";
+export { useSubcategoryFilterQuery } from "./useSubcategoryFilterQuery";

@@ -50,7 +50,10 @@ export function Filters({
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-center md:justify-end items-center w-full md:w-[15rem] 2xl:w-[17vw]">
+      <div
+        className="flex justify-center md:justify-end items-center w-full
+       md:w-[15rem] 2xl:w-[17vw] py-2"
+      >
         <Button
           customeclass="py-[0.5rem] w-full md:w-auto"
           heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
