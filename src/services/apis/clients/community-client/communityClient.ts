@@ -316,6 +316,7 @@ import {
   updateRefundStatusUrl,
   updateSupportStatusUrl,
   fetchAllPopularTagUrl,
+  fetchSubcategoryFilterListingUrl,
 } from "./urls";
 import { IApiError } from "@/utils";
 /**
@@ -2606,6 +2607,21 @@ change password for user
     }
 
     return response?.data;
+  };
+
+  public fetchSubcategoryFilterListing = async (id: string) => {
+    const response = await this.get<IProductSearchFilterResponse>(
+      fetchSubcategoryFilterListingUrl(id),
+      {
+        requiresAuth: false,
+      }
+    );
+
+    if (!response?.success) {
+      throw response?.errorData;
+    }
+
+    return response?.data?.data;
   };
 }
 

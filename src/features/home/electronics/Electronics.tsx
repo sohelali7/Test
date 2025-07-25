@@ -18,6 +18,10 @@ export function Electronics() {
   const handleProduct = (id: string) => {
     router.push(`/product/${id}`);
   };
+  
+  if (hasNoData) {
+    return;
+  }
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }

@@ -191,7 +191,7 @@ export const ManageUsers = () => {
             </div>
           )}
 
-          <div className="w-[13rem] 2xl:w-[12vw] flex justify-center">
+          <div className="2xl:w-[12vw] flex justify-center">
             <Button
               customeclass="2xl:h-[3.6vw] h-[2.8rem] w-full"
               variant="purple"

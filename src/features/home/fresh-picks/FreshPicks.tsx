@@ -25,7 +25,9 @@ export function FreshPicks() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
-  const { productData } = useFreshPicksQuery();
+  const { isError, isLoading, productData } = useFreshPicksQuery();
+  const hasNoData = !productData || productData.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
   const { sale, image } = SingleFreshPics;
 
   const [, setQuantities] = useState<{
@@ -63,7 +65,7 @@ export function FreshPicks() {
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/customer");
+      router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (!hashProductInCart) {
@@ -90,6 +92,13 @@ export function FreshPicks() {
       };
     });
   };
+
+  if (hasNoData) {
+    return;
+  }
+  if (shouldRenderFallback) {
+    return <div className="text-center py-4">Loading data...</div>;
+  }
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">

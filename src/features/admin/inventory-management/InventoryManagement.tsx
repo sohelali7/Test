@@ -130,7 +130,7 @@ export function AdminInventoryManagement() {
             { label: "Inventory Management" },
           ]}
         />{" "}
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-col md:flex-row items-center justify-center pl-12  ">
           <div className="relative w-48 2xl:w-[18vw] ">
             {/* <select
               className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 

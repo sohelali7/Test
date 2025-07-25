@@ -47,7 +47,7 @@ export function StepThird({ onPrev, userRole }: StepThreeProps) {
     toast.success(data?.message || "Password reset successfully");
     setTimeout(() => {
       if (userRole === "customer") {
-        router.push("/sign-in/customer");
+        router.push("/sign-in/user")
       } else {
         router.push("/sign-in/vendor");
       }

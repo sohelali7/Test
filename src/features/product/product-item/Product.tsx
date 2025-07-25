@@ -2,7 +2,7 @@
 import { CommonHero, PaginationControls, Rating } from "@/components";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
 import { ProductFilterSidebar } from "../components";
 import {
@@ -23,9 +23,12 @@ import {
   AiOutlinePlus,
 } from "react-icons/ai";
 import { Eye } from "lucide-react";
+import { useSubcategoryFilterListingQuery } from "@/services/apis/clients/community-client/query-hooks/useSubCategoryFilterListingQuery";
 
 export function Product() {
   const id = useSearchParams().get("category");
+  const subcategoryid = useSearchParams().get("category");
+  console.log("subcategory::::::>>>>", subcategoryid);
 
   const route = useRouter();
   const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
@@ -35,12 +38,21 @@ export function Product() {
   const [allProductFilter, setAllProductFilter] = useState<IProductFilter[]>(
     []
   );
+
   const [isFilterActive, setIsFilterActive] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [sortOption, setSortOption] = useState("latest");
 
   const { isError, isLoading, data, productFilterRefetch } =
     useProductFilterListingQuery(id as string);
+
+  const {
+    // isError: SubcategoryError,
+    // isLoading: SubcategoryLoading,
+    data: SubcategoryData,
+    SubcategoryFilterRefetch,
+  } = useSubcategoryFilterListingQuery(id as string);
+  console.log("shouldRenderFallback::::::", SubcategoryData);
 
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -55,14 +67,23 @@ export function Product() {
     { label: "Vegetables" },
   ];
 
-  //  Step 1: Filtered products
+  // Step 1: Filtered products
   const filteredProducts = useMemo(() => {
-    return isFilterActive ? allProductFilter : data ?? [];
-  }, [data, isFilterActive, allProductFilter]);
+    if (isFilterActive && Array.isArray(allProductFilter)) {
+      return allProductFilter;
+    } else if (Array.isArray(data) && data.length) {
+      return data;
+    } else if (Array.isArray(SubcategoryData) && SubcategoryData.length) {
+      return SubcategoryData;
+    } else {
+      return [];
+    }
+  }, [data, isFilterActive, allProductFilter, SubcategoryData]);
 
-  //  Step 2: Sorted products
+  // Step 2: Sorted products
   const sortedProducts = useMemo(() => {
     const productsToSort = [...filteredProducts];
+
     switch (sortOption) {
       case "price-asc":
         return productsToSort.sort((a, b) => Number(a.price) - Number(b.price));
@@ -172,6 +193,14 @@ export function Product() {
     addItem(cartItem);
   };
 
+  useEffect(() => {
+    if (subcategoryid) {
+      setTimeout(() => {
+        SubcategoryFilterRefetch();
+      }, 200);
+    }
+  }, [subcategoryid]);
+
   return (
     <div>
       <CommonHero breadcrumbs={breadcrumbs} />
@@ -240,9 +269,9 @@ export function Product() {
             ) : ( */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
               {paginatedProducts.map((product) => {
-                const hasProductInCart = items?.find(
-                  (item) => item?.id === product.id
-                );
+                const hasProductInCart = Array.isArray(items)
+                  ? items.find((item) => item?.id === product.id)
+                  : null;
                 return (
                   <div
                     key={product.id}
