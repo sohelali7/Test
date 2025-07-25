@@ -154,7 +154,7 @@ export const RefundReturn = () => {
           headerStyles={{
             "Sr. No": "min-w-[8rem] 2xl:min-w-[10vw]",
             // "Request Id": "min-w-[10rem] 2xl:min-w-[10vw]",
-            Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+            Customer: "min-w-[12rem] 2xl:min-w-[15vw]",
             "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
             Reason: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Request Date": "min-w-[10rem] 2xl:min-w-[15vw]",

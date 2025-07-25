@@ -105,30 +105,11 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
+          console.log("data---->>>",item.status);
         if (shouldRenderFallback) {
           return (
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
-        }
-        switch (header) {
-          case "Product ID":
-            return item?.productId;
-          case "Product Name":
-            return item?.name;
-          case "Category":
-            return item?.category?.name;
-          case "Quantity":
-            return item?.quantity;
-          case "Price":
-            return item?.price;
-          case "Offers":
-            return item?.discount;
-          case "Date Added":
-            return formatDate(item?.created_at);
-          case "Status":
-            return (
-              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-            );
         }
         switch (header) {
           case "Product ID":
@@ -149,26 +130,26 @@ export function TableComponent({
             return (
               <span
                 className={
-                  item?.status === "Delivered"
+                  item?.status === "Active"
                     ? "text-green-500"
-                    : item?.status === "Cancelled"
+                    : item?.status === "inActive"
                     ? "text-red-500"
                     : "text-yellow-500"
                 }
               >
-                {item?.status}
+                {item.status}
               </span>
             );
           case "Action":
             return (
               <div className="flex justify-center items-center gap-2">
-                <div
+                <button
                   onClick={() =>
                     handleUpdateForm(item?.id, roleData as UserRole)
                   }
                 >
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                </div>
+                </button>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}

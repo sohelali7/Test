@@ -1,49 +1,82 @@
 "use client";
-import { Button, CommonHero, PaginationControls, Rating } from "@/components";
-// import { ProductsData } from "@/constants";
-import { ShoppingIcon, WishlistSidebar } from "@/features";
+
+import { CommonHero, PaginationControls, Rating } from "@/components";
+
 import Image from "next/image";
-// import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BiMenuAltRight } from "react-icons/bi";
-
 import {
   ICreateWishListPayload,
   ICreateWishListResponse,
+  IWishListGetResponseData,
   useAddRemoveFavoriteMutation,
   useWishListQuery,
 } from "@/services";
 import { useRouter } from "next/navigation";
-
-import { Eye } from "lucide-react";
-import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { IApiError } from "@/utils";
 import { toast } from "react-toastify";
+import { Eye } from "lucide-react";
+import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
+import { WishlistSidebar } from "./component";
 
-/**
- * Product component renders the product listing page
- * with filtering, sorting, and sidebar functionality.
- */
 export function Wishlist() {
   const route = useRouter();
+  const [allProductFilter, setAllProductFilter] = useState<
+    IWishListGetResponseData[]
+  >([]);
+  const [isFilterActive, setIsFilterActive] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  const [sortOption, setSortOption] = useState("latest");
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
-  const handleProduct = (id: string) => {
-    route.push(`/product/${id}`);
-  };
+  const { isError, isLoading, data, wishListRefetch } = useWishListQuery();
+  const hasNoData = !data;
 
-  const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
-    toast.success(data?.message);
-  };
+  const filteredProducts = useMemo(() => {
+    return isFilterActive ? allProductFilter : data ?? [];
+  }, [data, isFilterActive, allProductFilter]);
 
-  const handleFavouriteErrorCallback = (error: IApiError) => {
-    toast.error(error.message);
-  };
+  const sortedProducts = useMemo(() => {
+    const productsToSort = [...filteredProducts];
+    switch (sortOption) {
+      case "price-asc":
+        return productsToSort.sort(
+          (a, b) => Number(a.product.price) - Number(b.product.price)
+        );
+      case "price-desc":
+        return productsToSort.sort(
+          (a, b) => Number(b.product.price) - Number(a.product.price)
+        );
+      case "latest":
+        return productsToSort.sort(
+          (a, b) =>
+            new Date(b.product.created_at).getTime() -
+            new Date(a.product.created_at).getTime()
+        );
+      case "popular":
+        return productsToSort.sort(
+          (a, b) => (b.product.rating ?? 0) - (a.product.rating ?? 0)
+        );
+      default:
+        return productsToSort;
+    }
+  }, [sortOption, filteredProducts]);
+
+  const paginatedProducts = useMemo(() => {
+    return sortedProducts.slice((page - 1) * pageSize, page * pageSize);
+  }, [sortedProducts, page]);
+
+  const totalPages = Math.ceil(sortedProducts.length / pageSize);
+
+  const toggleSidebar = () => setIsSidebarOpen((prev) => !prev);
+
+  const handleProduct = (id: string) => route.push(`/product/${id}`);
 
   const { isPending, onCreateWishList } = useAddRemoveFavoriteMutation({
-    onSuccessCallback: handleFavouriteSuccessCallback,
-    onErrorCallback: handleFavouriteErrorCallback,
+    onSuccessCallback: (data: ICreateWishListResponse) =>
+      toast.success(data?.message),
+    onErrorCallback: (error: IApiError) => toast.error(error.message),
   });
 
   const toggleWishlist = (id: string, isFavorite: boolean) => {
@@ -54,34 +87,10 @@ export function Wishlist() {
     onCreateWishList(body);
     wishListRefetch();
   };
-  // Fetch product listing data using custom hook
-  const { isError, isLoading, data, wishListRefetch } = useWishListQuery();
-  const hasNoData = !data;
+
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // State to manage sidebar visibility
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-
-  // PaginationControls logic
-  const paginatedProducts = useMemo(() => {
-    return data?.slice((page - 1) * pageSize, page * pageSize);
-  }, [data, page]);
-
-  const totalPages = Math.ceil((data?.length ?? 0) / pageSize);
-
-  /**
-   * Toggles the visibility of the product filter sidebar.
-   */
-  const toggleSidebar = () => {
-    setIsSidebarOpen((prev) => !prev);
-  };
-
-  // Breadcrumbs for navigation hierarchy
-  const breadcrumbs = [
-    { label: "Categories", href: "#" },
-    { label: "Vegetables" },
-  ];
-  if (!shouldRenderFallback) {
+  if (shouldRenderFallback) {
     return (
       <p className="text-center text-[1rem] 2xl:text-[1vw] py-10 2xl:py-[2.5vw]">
         Loading or no data available...
@@ -89,9 +98,13 @@ export function Wishlist() {
     );
   }
 
+  const breadcrumbs = [
+    { label: "Categories", href: "#" },
+    { label: "Wishlist" },
+  ];
+
   return (
     <div>
-      {/* Hero section with breadcrumbs */}
       <CommonHero breadcrumbs={breadcrumbs} />
       <div className="p-6 2xl:p-[1.5vw] relative">
         <div className="flex md:space-x-6">
@@ -101,141 +114,113 @@ export function Wishlist() {
               isSidebarOpen
                 ? "translate-x-0"
                 : "lg:translate-x-0 translate-x-[-100%]"
-            } `}
+            }`}
           >
-            <WishlistSidebar setIsSidebarOpen={setIsSidebarOpen} />
+            <WishlistSidebar
+              defaultCategory=""
+              setIsSidebarOpen={setIsSidebarOpen}
+              setAllProductFilter={(
+                filtered: IWishListGetResponseData[] | undefined
+              ) => {
+                const safeData = filtered ?? [];
+                setAllProductFilter(safeData);
+                setIsFilterActive(safeData.length > 0);
+              }}
+              wishlistData={data ?? []}
+            />
           </div>
 
-          {/* Main product listing area */}
+          {/* Product List */}
           <div className="flex flex-col w-full">
-            <div className="flex md:flex-row flex-col gap-4 2xl:gap-[1vw] items-center justify-between w-full p-2 2xl:p-[0.5vw] space-x-4 sm:space-x-8 my-2 2xl:my-[0.5vw]">
-              {/* Sorting Dropdown */}
+            <div className="flex md:flex-row flex-col gap-4 items-center justify-between w-full p-2 my-2">
               <div className="flex justify-between items-center space-x-3 w-full">
-                {/* Sidebar Toggle Button for Mobile View */}
                 <BiMenuAltRight
                   size={30}
-                  className="cursor-pointer flex lg:hidden mt-5 2xl:mt-[1.25vw]"
+                  className="cursor-pointer flex lg:hidden mt-5"
                   onClick={toggleSidebar}
                 />
-                <div className="md:space-x-2">
+                <div>
                   <label
                     htmlFor="sort"
-                    className="text-[1rem] 2xl:text-[1vw] text-gray-700"
+                    className="text-gray-700 text-[1rem] 2xl:text-[1.1vw] mr-2"
                   >
                     Sort by:
                   </label>
                   <select
                     id="sort"
                     name="sort"
-                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring2 focus:ringpurple-500 focus:outline-none"
+                    value={sortOption}
+                    onChange={(e) => setSortOption(e.target.value)}
+                    className="text-[1rem] border rounded-md px-3 py-1 bg-white"
                   >
-                    <option
-                      value="latest"
-                      className="text-sm 2xl:text-[0.875vw]"
-                    >
-                      Latest
-                    </option>
-                    <option
-                      value="popular"
-                      className="text-sm 2xl:text-[0.875vw]"
-                    >
-                      Popular
-                    </option>
-                    <option
-                      value="price-asc"
-                      className="text-sm 2xl:text-[0.875vw]"
-                    >
-                      Price: Low to High
-                    </option>
-                    <option
-                      value="price-desc"
-                      className="text-sm 2xl:text-[0.875vw]"
-                    >
-                      Price: High to Low
-                    </option>
+                    <option value="latest">Latest</option>
+                    <option value="popular">Popular</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
                   </select>
                 </div>
               </div>
-
-              {/* Display Results Count */}
-              <div className="text-[0.9rem] 2xl:text-[0.9vw] font-medium text-gray-700 whitespace-nowrap">
-                <span>{data?.length ?? 0} Results Found</span>
+              <div className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
+                {sortedProducts.length} Results Found
               </div>
             </div>
 
-            {/* Products Grid */}
-            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6 2xl:gap-[1vw]">
-              {paginatedProducts?.map((item) => (
+            {/* Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {paginatedProducts.map((item) => (
                 <div
-                  // href={`/product/${product.id}`}
                   key={item.id}
-                  className=" relative border border-gray rounded-lg 2xl:rounded-[0.5vw] shadow-sm 
-                  p-2 2xl:p-[0.5vw] 2xl:w-full md:w-full flex flex-col justify-center items-center "
+                  className="relative border rounded-lg shadow-sm p-4 flex flex-col items-center"
                 >
-                  {/* Product Image */}
-                  <div className="w-[200px] 2xl:w-[15vw] 2xl:h-[15vw]">
+                  <div className="w-[200px] h-[200px]">
                     <Image
-                      src={item?.product?.gallery[0]}
-                      alt={""}
+                      src={item?.product?.gallery?.[0] || "/no-image.jpg"}
+                      alt={item?.product?.name}
                       width={400}
                       height={400}
-                      className="w-full h-auto object-cover rounded-lg 2xl:rounded-[0.5vw]"
+                      className="w-full h-full object-cover rounded"
                     />
                   </div>
-                  <div className="absolute top-2 right-2 flex flex-col 
-                  items-center gap-2">
+                  <div className="absolute top-2 right-2 flex flex-col gap-2">
                     <button
                       disabled={isPending}
                       onClick={() =>
-                        toggleWishlist(item.product.id, item.product.isFavorite)
+                        toggleWishlist(item?.id, item?.product?.isFavorite)
                       }
-                      className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
+                      className="p-1 bg-white rounded-full shadow"
                     >
-                      {item.product.isFavorite ? (
+                      {item.product?.isFavorite ? (
                         <AiFillHeart className="text-red-500 text-xl" />
                       ) : (
                         <AiOutlineHeart className="text-gray-500 text-xl" />
                       )}
                     </button>
-
-                    <Button customeclass="p-1 bg-white rounded-full shadow hover:scale-110 transition">
+                    <button className="p-1 bg-white rounded-full shadow hover:scale-110 transition">
                       <Eye
                         size={20}
-                        className="text-gray-600"
-                        onClick={() => handleProduct(item.id)}
+                        className="text-gray-600 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
+                        onClick={() => handleProduct(item?.id)}
                       />
-                    </Button>
+                    </button>
                   </div>
-
-                  <div className="w-full">
-                    <div className="flex justify-between items-end">
-                      <div>
-                        {/* Product Name */}
-                        <h3 className="font-bold mt-2 2xl:mt-[0.5vw] text-[1rem] 2xl:text-[1.2vw]">
-                          {item?.product?.name}
-                        </h3>
-                        {/* Product Rating */}
-                        <Rating rating={Math.round(item?.product?.rating)} />
-                        {/* Product Price Details */}
-                        <div className="flex items-center gap-4 2xl:gap-[1vw]">
-                          <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1vw]">
-                            {item?.product?.price}
-                          </p>
-                          <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
-                            {item?.product?.finalPrice}
-                          </p>
-                        </div>
-                      </div>
-                      {/* Add to Cart Button */}
-                      <div className="rounded-full bg-skyBlue p-2">
-                        <ShoppingIcon customSize=" w-[2rem] h-[2rem] 2xl:w-[3vw] 2xl:h-[3vw]" />
-                      </div>
+                  <div className="w-full mt-2 ">
+                    <h3 className="font-bold text-[1rem] 2xl:text-[1.1vw] ">
+                      {item?.product?.name}
+                    </h3>
+                    <Rating rating={Math.round(item?.product?.rating)} />
+                    <div className="flex gap-2 mt-1">
+                      <span className="text-purple-600 font-semibold text-[1rem] 2xl:text-[1.1vw]">
+                        AED {item?.product?.price}
+                      </span>
+                      <span className="line-through text-gray-500 text-[1rem] 2xl:text-[1.1vw]">
+                        AED {item?.product?.finalPrice}
+                      </span>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            {/* Reusable PaginationControls Component */}
+
             <PaginationControls
               page={page}
               setPage={setPage}

@@ -143,7 +143,7 @@ export function Supports() {
                 label="Email"
                 type="email"
                 name="email"
-                value={formData.email}
+                value={formData.email} 
                 onChange={handleChange}
                 className="w-full bg-gray-100 mt-1 p-2 2xl:p-[1vw] rounded-lg focus:outline-none focus:ring2 focus:ringpurple-500 placeholder:text-[1rem] 2xl:placeholder:text-[1vw] placeholder-black"
                 placeholder="Enter your email"

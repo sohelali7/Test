@@ -1,7 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+
 import { VendorHeadingTitle } from "@/components";
+
+import {
+  IAddVendorProductResponse,
+  ProductFormData,
+  TCreateProductResponseData,
+  useAllCategoryQuery,
+  useAuthStore,
+  useSingleSubCategoryQuery,
+  useUpdateVendorProductsMutation,
+  useVendorBrandQuery,
+  useVendorCreateProductMutation,
+} from "@/services";
+import { IApiError } from "@/utils";
+
 import {
   DeliveryPackaging,
   GeneralInformation,
@@ -10,21 +28,6 @@ import {
   ProductImages,
   ProductVariants,
 } from "./components";
-
-import {
-  IAddVendorProductResponse,
-  ProductFormData,
-  TCreateProductResponseData,
-  useAllCategoryQuery,
-  useSingleSubCategoryQuery,
-  useUpdateVendorProductsMutation,
-  useVendorBrandQuery,
-  useVendorCreateProductMutation,
-} from "@/services";
-import { IApiError } from "@/utils";
-import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
 
 const initialFormValues: ProductFormData = {
   name: "",
@@ -76,7 +79,11 @@ export function AddProductForm({
   id?: string;
   editData?: ProductFormData;
 }) {
-  const route = useRouter();
+  const router = useRouter();
+
+  const { activeSession } = useAuthStore();
+  const userRole = activeSession?.user?.role;
+
   const [formData, setFormData] = useState<ProductFormData>(
     editData ? editData : initialFormValues
   );
@@ -163,107 +170,98 @@ export function AddProductForm({
     });
 
   const handleSave = () => {
-    const isNewProduct = !editData;
+    const isNew = !editData;
     let isValid = true;
     const errorLog: Record<string, string> = {};
 
+    //  Field validators
+    const validateRequired = (field: keyof ProductFormData, msg: string) => {
+      const val = formData[field];
+      if (isNew && (!val || val.toString().trim() === "")) {
+        setError(field, { type: "manual", message: msg });
+        errorLog[field] = msg;
+        isValid = false;
+      } else clearErrors(field);
+    };
+
+    const validateNumber = (
+      field: keyof ProductFormData,
+      msg: string,
+      allowZero = false
+    ) => {
+      const value = Number(formData[field]);
+      if (isNaN(value) || value < 0 || (!allowZero && value === 0)) {
+        setError(field, { type: "manual", message: msg });
+        errorLog[field] = msg;
+        isValid = false;
+      } else clearErrors(field);
+    };
+
+    //  Barcode image required
     if (selectBarImage.length === 0) {
-      setError("barcode", {
-        type: "manual",
-        message: "Barcode is required",
-      });
+      setError("barcode", { type: "manual", message: "Barcode is required" });
       return;
     }
 
-    const validateRequiredField = (
-      field: keyof ProductFormData,
-      message: string
-    ) => {
-      if (
-        isNewProduct &&
-        (!formData[field] || formData[field]?.toString().trim() === "")
-      ) {
-        setError(field, { type: "manual", message });
-        errorLog[field] = message;
-        isValid = false;
-      } else {
-        clearErrors(field);
-      }
-    };
+    //  New Product Validations
+    if (isNew) {
+      const requiredFields: [keyof ProductFormData, string][] = [
+        ["name", "Product name is required"],
+        ["description", "Product description is required"],
+        ["sku", "SKU is required"],
+        ["price", "Valid price is required"],
+        ["manageStock", "Manage stock field is required"],
+        ["packagingType", "Packaging type is required"],
+        ["deliveryAvailable", "Delivery availability is required"],
+        ["status", "Status is required"],
+        ["categoryId", "Please select a valid category"],
+        ["subcategoryId", "Please select a valid subcategory"],
+        ["finalPrice", "Final price is required"],
+        ["weightDimension", "Weight dimension is required"],
+        ["material", "Material is required"],
+        ["color", "Color is required"],
+        ["brandName", "Brand name is required"],
+        ["size", "Size is required"],
+        ["weight", "Weight is required"],
+      ];
+      requiredFields.forEach(([field, msg]) => validateRequired(field, msg));
 
-    if (isNewProduct) {
-      // Required fields validation (only for new product)
-      validateRequiredField("name", "Product name is required");
-      validateRequiredField("description", "Product description is required");
-      validateRequiredField("sku", "SKU is required");
-      validateRequiredField("price", "Valid price is required");
-      validateRequiredField("manageStock", "Manage stock field is required");
-
-      validateRequiredField("packagingType", "Packaging type is required");
-      validateRequiredField(
-        "deliveryAvailable",
-        "Delivery availability is required"
-      );
-      validateRequiredField("status", "Status is required");
-      validateRequiredField("categoryId", "Please select a valid category");
-      validateRequiredField(
-        "subcategoryId",
-        "Please select a valid subcategory"
-      );
-      validateRequiredField("finalPrice", "Final price is required");
-      validateRequiredField("weightDimension", "Weight dimension is required");
-      validateRequiredField("material", "Material is required");
-      validateRequiredField("color", "Color is required");
-      validateRequiredField("brandName", "Brand name is required");
-      validateRequiredField("size", "Size is required");
-      validateRequiredField("weight", "Weight is required");
-
-      //  Number fields validation (only for new product)
       const numberFields: {
         field: keyof ProductFormData;
-        message: string;
+        msg: string;
         allowZero?: boolean;
       }[] = [
-        { field: "price", message: "Price must be greater than 0" },
+        { field: "price", msg: "Price must be greater than 0" },
         {
           field: "discount",
-          message: "Discount cannot be negative",
+          msg: "Discount cannot be negative",
           allowZero: true,
         },
-        { field: "tax", message: "Tax cannot be negative", allowZero: true },
+        { field: "tax", msg: "Tax cannot be negative", allowZero: true },
         {
           field: "stockQuantity",
-          message: "Stock quantity cannot be negative",
+          msg: "Stock quantity cannot be negative",
           allowZero: true,
         },
         {
           field: "lowStockAlert",
-          message: "Low stock alert cannot be negative",
+          msg: "Low stock alert cannot be negative",
           allowZero: true,
         },
         {
           field: "shippingCharges",
-          message: "Shipping charges cannot be negative",
+          msg: "Shipping charges cannot be negative",
           allowZero: true,
         },
         {
           field: "variantPrices",
-          message: "Variant prices must be greater than 0",
+          msg: "Variant prices must be greater than 0",
         },
       ];
+      numberFields.forEach(({ field, msg, allowZero }) =>
+        validateNumber(field, msg, allowZero)
+      );
 
-      numberFields.forEach(({ field, message, allowZero }) => {
-        const value = Number(formData[field]);
-        if (isNaN(value) || value < 0 || (!allowZero && value === 0)) {
-          setError(field, { type: "manual", message });
-          errorLog[field] = message;
-          isValid = false;
-        } else {
-          clearErrors(field);
-        }
-      });
-
-      // Popular Tags validation
       if (!formData.popularTags || formData.popularTags.length === 0) {
         setError("popularTags", {
           type: "manual",
@@ -271,11 +269,8 @@ export function AddProductForm({
         });
         errorLog["popularTags"] = "At least one tag is required";
         isValid = false;
-      } else {
-        clearErrors("popularTags");
-      }
+      } else clearErrors("popularTags");
 
-      //  Gallery images validation
       if (selectImage.length === 0) {
         toast.error("At least one product image is required");
         errorLog["gallery"] = "At least one product image is required";
@@ -284,10 +279,8 @@ export function AddProductForm({
     }
 
     console.log("Validation Errors:", errorLog);
-
     if (!isValid) return;
 
-    //  Prepare payload
     const payload: ProductFormData = {
       ...formData,
       price: Number(formData.price),
@@ -308,10 +301,9 @@ export function AddProductForm({
     if (editData) {
       onUpdateProducts({ id: id || "", payload });
     } else {
-      console.log(payload);
       onCreateProduct(payload);
     }
-    // route.push("/vendor/products");
+    router.push(`/${userRole}/products`); // Short role-based redirect
   };
 
   /**

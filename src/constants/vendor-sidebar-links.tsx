@@ -50,7 +50,7 @@ export const vendorSidebarLinks: ISidebarLink[] = [
       name: "Refund & Return",
       path: "/vendor/refund-return",
       grayIcon: (
-        <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+        <IconRegistry.RefundIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
       ),
     },
   {

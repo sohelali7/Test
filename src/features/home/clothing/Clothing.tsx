@@ -86,7 +86,7 @@ export function Clothing() {
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/customer");
+      router.push("/sign-in/user")
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {

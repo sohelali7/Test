@@ -31,7 +31,8 @@ export function SidebarLayout({
     <div className="relative w-full flex ">
       {/* Mobile Sidebar Toggle Button */}
       <button
-        className="md:hidden absolute top-[0rem] left-2 z-50 p-2 bg-gray-800 text-white rounded-md"
+        className="md:hidden absolute top-[0rem] left-2 z-50 p-2 bg-gray-800
+         text-white rounded-md"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
         {isSidebarOpen ? (

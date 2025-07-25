@@ -2,25 +2,24 @@
 
 import { ChangeEvent, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { Button, InputField } from "@/components";
 import { ImageRegistry } from "@/constants";
-import { useRouter } from "next/navigation";
-
+import { FormData } from "@/constants/login";
+import { EmailIcon, LoginLockIcon } from "@/features/icons";
 import {
   ILoginUserResponseData,
   useAuthStore,
   useLoginMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { FormData } from "@/constants/login";
-import { Button, InputField } from "@/components";
+
 import { ForgetPassword } from "../forget-password";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { CiLock } from "react-icons/ci";
-import { EmailIcon } from "@/features/icons";
-import Link from "next/link";
 
 type Errors = Partial<Record<keyof FormData, string>>;
 export interface ISignUpProps {
@@ -70,25 +69,30 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
+    const userRole = data?.data?.user?.role;
+
+    // ✅ Correct role validation
+    if (role !== userRole && userRole !== "admin") {
+      toast.error("You are trying to login with the wrong Page!!.");
+      return;
+    }
+
     addNewSession({
       user: data.data.user,
       access_token: data?.data.access_token || "",
       refresh_token: data?.data.refresh_token || "",
     });
 
-    const role = data?.data?.user?.role;
-
     toast.success("Logged in successfully", {
       position: "top-right",
       autoClose: 2000,
     });
 
-    // Direct Navigate for Fast Experience
-    if (role === "user") {
+    if (userRole === "user") {
       router.replace("/");
-    } else if (role === "vendor") {
+    } else if (userRole === "vendor") {
       router.replace("/vendor/dashboard");
-    } else if (role === "admin") {
+    } else if (userRole === "admin") {
       router.replace("/admin/dashboard");
     }
 
@@ -109,11 +113,12 @@ export function SignIn({ role }: ISignUpProps) {
     onSuccessCallback: handleSuccessCallback,
     onErrorCallback: handleErrorCallback,
   });
+
   // const handleNavigateSignup = () => {
   //   router.push("./sign-up/vendor");
   // };
 
-  const nextRole = role === "customer" ? "vendor" : "customer";
+  const nextRole = role === "user" ? "vendor" : "user";
 
   const handleSwitchRole = () => {
     router.push(`/sign-in/${nextRole}`);
@@ -125,36 +130,39 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   return (
-    <div className="flex h-[97vh] w-full">
-      <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
+    <div className="flex h-full md:h-[35rem] xl:h-[38.5rem] 2xl:h-[42vw] w-full">
+      <div
+        className="hidden relative md:flex flex-col justify-center items-start w-1/2
+       bg-signupbg text-white p-8"
+      >
         <div className="m-4 2xl:m-4">
-          <div className="w-[90%] 2xl:w-[80%] absolute">
+          <div className="w-[80%] 2xl:w-[80%] absolute opacity-20 -z-2">
             <Image
-              src={ImageRegistry.Loginscreen}
+              src={ImageRegistry.AsraeLogo}
               alt="Asraq Logo"
               width={150}
               height={50}
               className="w-full h-full"
             />
           </div>
-          <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw]">
+          <div className="mt-[12rem] md:mt-[6rem] xl:mt-[10rem] 2xl:mt-[12vw]">
             <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">Start your</h1>
-            <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
+            <h1 className="text-[3rem] 2xl:text-[3vw]  mb-6">
               journey with us.
             </h1>
-            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem]">
+            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem] 2xl:leading-[2vw]">
               There are many variations of passages of Lorem Ipsum available,
               but the majority have suffered alteration in some form, by
               injected humour.
             </p>
           </div>
-          <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4">
+          <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4 2xl:mt-[1vw]">
             <div className="h-full bg-gray-300" style={{ width: "40%" }}></div>
           </div>
         </div>
       </div>
 
-      <div className=" relative w-full md:w-1/2 ">
+      <div className="relative w-full md:w-1/2">
         <div className="flex justify-end right-4 top-[2rem] absolute ">
           <Button
             customeclass=""
@@ -165,8 +173,8 @@ export function SignIn({ role }: ISignUpProps) {
           />
         </div>
         <div
-          className="flex flex-col justify-center items-center w-full pt-[5rem] 2xl:pt-[5vw]  
-        p-4 xl:px-[8rem]"
+          className="flex flex-col justify-center items-center w-full 
+          pt-[6rem] xl:pt-[6rem] 2xl:pt-[5vw] p-4 xl:px-[8rem]"
         >
           <div className="w-[12rem] 2xl:w-[18vw]">
             <Image
@@ -183,7 +191,10 @@ export function SignIn({ role }: ISignUpProps) {
           </h2>
 
           {showForgotPassword ? (
-            <ForgetPassword userRole={role} goBack={() => setShowForgotPassword(false)} />
+            <ForgetPassword
+              userRole={role}
+              goBack={() => setShowForgotPassword(false)}
+            />
           ) : (
             <>
               <div className="w-full 2xl:w-[30vw] mt-6">
@@ -200,10 +211,10 @@ export function SignIn({ role }: ISignUpProps) {
                       handleInputChange("email", e.target.value)
                     }
                     error={errors.email}
-                    customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw] 
+                    customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[4vw] 
                   border-2 border-gray-300 rounded-xl 2xl:text-[1.3vw] "
                     lefticon={
-                      <EmailIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                      <EmailIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                     }
                   />
                 </div>
@@ -219,23 +230,20 @@ export function SignIn({ role }: ISignUpProps) {
                     }
                     onKeyDown={handleKeyDown}
                     error={errors.password}
-                    customClassName="bg-transparent border-1 border-[#656565] h-[4rem] 2xl:h-[4vw]
-                   border-2 border-gray-300 pr-12 rounded-xl 2xl:text-[1.3vw] "
+                    customClassName="bg-transparent border-1 border-[#656565] h-[3rem] 2xl:h-[4vw]
+                    border-2 border-gray-300 pr-12 rounded-xl 2xl:text-[1.3vw]"
                     lefticon={
-                      <CiLock className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[1.5vw]" />
+                      <LoginLockIcon customSize="w-[2rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw] text-[#101010] 2xl:ml-[0.2vw]" />
                     }
+                    righticon={
+                      showPassword ? (
+                        <AiOutlineEye className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                      ) : (
+                        <AiOutlineEyeInvisible className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                      )
+                    }
+                    onButtonChange={() => setShowPassword((prev) => !prev)}
                   />
-
-                  <div
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    {showPassword ? (
-                      <AiOutlineEye className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
-                    ) : (
-                      <AiOutlineEyeInvisible className="w-[1.5rem] h-[1.5rem]  2xl:w-[2vw] 2xl:h-[2vw]" />
-                    )}
-                  </div>
                 </div>
 
                 {loginApiError?.error && (
@@ -243,26 +251,19 @@ export function SignIn({ role }: ISignUpProps) {
                     {loginApiError.description}
                   </div>
                 )}
-                <div className="flex flex-col justify-center items-start">
-                  <div
-                    className=" flex flex-row text-start  text-[1rem] 2xl:text-[1.1vw] font-medium
-                   text-signuptext mb-4 cursor-pointer"
-                  >
-                    <span>New here? </span>
-                    {""}
-                    <p className="underline ">
-                      <Link
-                        href={
-                          role === "customer"
-                            ? "/sign-up/customer"
-                            : "/sign-up/vendor"
-                        }
-                        className="font-bold pl-1 italic"
-                      >
-                        Create your account now!
-                      </Link>
-                    </p>
+                <div className="flex flex-col justify-center items-start 2xl:py-5">
+                  <div className="text-start text-[1rem] 2xl:text-[1.1vw] text-signuptext font-semibold mb-4">
+                    <span className="whitespace-nowrap">New here?</span>
+                    <Link
+                      href={
+                        role === "user" ? "/sign-up/user" : "/sign-up/vendor"
+                      }
+                      className="underline font-semibold pl-1 tracking-wider break-words"
+                    >
+                      Create your account now!
+                    </Link>
                   </div>
+
                   <div
                     onClick={() => setShowForgotPassword(true)}
                     className="text-start text-[1rem] 2xl:text-[1.1vw] font-medium text-customLightPurple mb-4 cursor-pointer"
@@ -270,6 +271,7 @@ export function SignIn({ role }: ISignUpProps) {
                     Forgot Password?
                   </div>
                 </div>
+
                 <Button
                   customeclass=""
                   title="Login"
