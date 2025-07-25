@@ -60,9 +60,12 @@ export function NewArrivals() {
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  if (shouldRenderFallback) {
-    return <div className="text-center py-4">Loading data...</div>;
-  }
+if (hasNoData) {
+  return;
+}
+if (shouldRenderFallback) {
+  return <div className="text-center py-4">Loading data...</div>;
+}
 
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {

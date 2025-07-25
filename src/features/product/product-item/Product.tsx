@@ -240,9 +240,9 @@ export function Product() {
             ) : ( */}
             <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
               {paginatedProducts.map((product) => {
-                const hasProductInCart = items?.find(
-                  (item) => item?.id === product.id
-                );
+                const hasProductInCart = Array.isArray(items)
+                  ? items.find((item) => item?.id === product.id)
+                  : null;
                 return (
                   <div
                     key={product.id}
@@ -338,7 +338,7 @@ export function Product() {
                       </div>
                     </div>
                   </div>
-                );
+                ) 
               })}
             </div>
             {/* )} */}

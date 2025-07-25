@@ -19,7 +19,7 @@ export const sidebarLinks = [
   {
     path: "/customer/account",
     name: "Account",
-    blueIcon: <UserIcon stroke="skyBlue" />,
+    blueIcon: <UserIcon stroke="skyBlue"/>,
     hoverIcon: <UserIcon stroke="#000" />,
   },
   {

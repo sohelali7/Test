@@ -37,7 +37,7 @@ export function Sidebar({ sidebarLinks }: SidebarProps) {
                : "text-gray-700"
            }`}
               >
-                <div className="w-[1.5rem] 2xl:w-[1.5vw] h-[1.5rem] 2xl:h-[1.5vw]">
+                <div className="w-[1.5rem] 2xl:w-[1.6vw] h-[1.5rem] 2xl:h-[1.5vw]">
                   {isActive ? link.blueIcon : link.hoverIcon}
                 </div>
                 <span
