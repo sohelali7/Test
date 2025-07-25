@@ -5,6 +5,10 @@ import { GoDownload } from "react-icons/go";
 import { MdOutlineFilterList } from "react-icons/md";
 import { Button, InputField, ToggleSwitch } from "@/components";
 
+export enum UserType {
+  CUSTOMER = "Customer",
+  VENDOR = "Vendor",
+}
 interface FiltersProps {
   filters: {
     id?: string;
@@ -74,7 +78,7 @@ export function Filters({
             <option value="">Filter</option>
 
             {/* Corrected condition based on Customer/Vendor */}
-            {selectedSwitch === "Vendor" ? (
+            {selectedSwitch === UserType.VENDOR ? (
               <>
                 <option className="text-[1rem] 2xl:text-[0.8vw]" value="active">
                   Active

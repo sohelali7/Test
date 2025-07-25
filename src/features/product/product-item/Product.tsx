@@ -12,6 +12,7 @@ import {
   useAddRemoveFavoriteMutation,
   useCartStore,
   useProductFilterListingQuery,
+  useSubcategoryFilterQuery,
 } from "@/services";
 import { useRouter, useSearchParams } from "next/navigation";
 import { IApiError } from "@/utils";
@@ -23,12 +24,10 @@ import {
   AiOutlinePlus,
 } from "react-icons/ai";
 import { Eye } from "lucide-react";
-import { useSubcategoryFilterListingQuery } from "@/services/apis/clients/community-client/query-hooks/useSubCategoryFilterListingQuery";
 
 export function Product() {
   const id = useSearchParams().get("category");
   const subcategoryid = useSearchParams().get("category");
-  console.log("subcategory::::::>>>>", subcategoryid);
 
   const route = useRouter();
   const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
@@ -50,9 +49,8 @@ export function Product() {
     // isError: SubcategoryError,
     // isLoading: SubcategoryLoading,
     data: SubcategoryData,
-    SubcategoryFilterRefetch,
-  } = useSubcategoryFilterListingQuery(id as string);
-  console.log("shouldRenderFallback::::::", SubcategoryData);
+    subcategoryFilterRefetch,
+  } = useSubcategoryFilterQuery(id as string);
 
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
@@ -196,9 +194,10 @@ export function Product() {
   useEffect(() => {
     if (subcategoryid) {
       setTimeout(() => {
-        SubcategoryFilterRefetch();
+        subcategoryFilterRefetch();
       }, 200);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subcategoryid]);
 
   return (

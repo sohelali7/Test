@@ -18,7 +18,7 @@ export default function VendorOrderDetailsPage() {
 
   // Directly assign since it's already a string
   const id = orderId as string;
-  const { isError, isLoading, data, RefetchOrderDetails } =
+  const { isError, isLoading, data, refetchOrderDetails } =
     useVendorOrderDetailsQuery(id);
 
   // Ensure data is always an array
@@ -32,7 +32,7 @@ export default function VendorOrderDetailsPage() {
   return (
     <AdminOrderDetails
       data={data as TVendorgetOrderHistroyDetailResponseData}
-      RefetchOrderDetails={RefetchOrderDetails}
+      refetchOrderDetails={refetchOrderDetails}
     />
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CustomerDetails, PaymentDetails, ProductDetails } from "./components";
+
 import { ModalCard, VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants";
 import {
@@ -10,15 +10,16 @@ import {
   useCreateDownloadInvoiceMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
+
+import { CustomerDetails, PaymentDetails, ProductDetails } from "./components";
 import { DropdownModalContent } from "./dropdown-Modal-Content";
-// make sure it's correctly imported
 
 /**
  * Props type definition for OrderDetails component.
  */
 interface OrderDetailsProps {
   data: TVendorgetOrderHistroyDetailResponseData;
-  RefetchOrderDetails: () => void;
+  refetchOrderDetails: () => void;
 }
 
 export function AdminOrderDetails({ data }: OrderDetailsProps) {
@@ -41,7 +42,7 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
     setNextStatus(null);
   };
 
-  const RefetchOrderDetails = () => {
+  const refetchOrderDetails = () => {
     // You can trigger a refetch here if needed
     setIsModalOpen(false);
   };
@@ -167,7 +168,7 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
                 | "COMPLETED"
             }
             onCancel={handleCancel}
-            onSuccess={RefetchOrderDetails}
+            onSuccess={refetchOrderDetails}
           />
         )}
       </ModalCard>

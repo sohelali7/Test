@@ -1,15 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+
 import { VendorHeadingTitle } from "@/components";
-import {
-  DeliveryPackaging,
-  GeneralInformation,
-  InventoryStock,
-  PricingDiscounts,
-  ProductImages,
-  ProductVariants,
-} from "./components";
 
 import {
   IAddVendorProductResponse,
@@ -23,10 +19,15 @@ import {
   useVendorCreateProductMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
-import { toast } from "react-toastify";
-// import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
+
+import {
+  DeliveryPackaging,
+  GeneralInformation,
+  InventoryStock,
+  PricingDiscounts,
+  ProductImages,
+  ProductVariants,
+} from "./components";
 
 const initialFormValues: ProductFormData = {
   name: "",
@@ -79,7 +80,7 @@ export function AddProductForm({
   editData?: ProductFormData;
 }) {
   const router = useRouter();
-  // const { role: userRole } = useAuthStore();
+
   const { activeSession } = useAuthStore();
   const userRole = activeSession?.user?.role;
 

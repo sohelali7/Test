@@ -101,7 +101,7 @@ CartSummaryProps): JSX.Element {
       <Button
         customeclass=""
         variant="teal"
-        title="Check outtt"
+        title="Check out"
         widthClass="w-full p-2 mt-4 2xl:mt-[3vw]"
         onClick={handleNavigation}
       />

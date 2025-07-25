@@ -10,7 +10,7 @@ const SubCategory_Filter_LISTING_QUERY_KEY =
 /**
  * This hook fetches a list of all the Subcategory Filter in the Market Place.
  */
-export const useSubcategoryFilterListingQuery = (id: string) => {
+export const useSubcategoryFilterQuery = (id: string) => {
   const { data, isError, error, isLoading, isPending, refetch } = useQuery({
     queryKey: [SubCategory_Filter_LISTING_QUERY_KEY],
     queryFn: () => COMMUNITY_CLIENT.fetchSubcategoryFilterListing(id),
@@ -23,6 +23,6 @@ export const useSubcategoryFilterListingQuery = (id: string) => {
     data,
     isLoading,
     isPending,
-    SubcategoryFilterRefetch: refetch,
+    subcategoryFilterRefetch: refetch,
   };
 };
