@@ -1,20 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { toast } from "react-toastify";
+import { UploadIcon } from "lucide-react";
+
 import { Button, Dropdown } from "@/components";
 import { ReturnProductIcon, RightCircleIcon } from "@/features";
-import { UploadIcon } from "lucide-react";
 import { IApiError } from "@/utils";
-import { toast } from "react-toastify";
 import {
   TCustomerRefundResponseData,
   TgetOrderDetailResponseData,
   useCreateOrderRefundMutation,
   useUploadImagesToS3Mutation,
 } from "@/services";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
 
 interface refundSummaryprops {
   data: TgetOrderDetailResponseData;
@@ -113,7 +114,6 @@ export function ReturnProduct({ data }: refundSummaryprops) {
           requestDate: new Date().toISOString(),
         };
 
-        // console.log("Payload --->", payload);
         await onCreateRefund(payload);
       }
     } catch (error) {

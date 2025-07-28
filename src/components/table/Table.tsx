@@ -12,7 +12,7 @@ export interface ITableProps<T> {
   variant?: "normal" | "short";
   columnKeyMap?: Record<string, keyof T>;
   containerClassName?: string;
-  customSortHandlers?: Record<string, (a: T, b: T) => number>; // ✅ NEW
+  customSortHandlers?: Record<string, (a: T, b: T) => number>;
 }
 
 //  Generic Reusable Table Component
@@ -87,10 +87,10 @@ export function Table<T>({
     <div
       className={`table-container overflow-x-auto rounded-xl scrollbar-thin 
         scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
-        variant === "short"
-          ? "text-[1rem] 2xl:text-[1.2vw]"
-          : "text-[1rem] 2xl:text-[1.2vw]"
-      } ${containerClassName}`}
+          variant === "short"
+            ? "text-[1rem] 2xl:text-[1.2vw]"
+            : "text-[1rem] 2xl:text-[1.2vw]"
+        } ${containerClassName}`}
     >
       <table className="min-w-full border border-gray-300 rounded-lg">
         <thead className="bg-gray-100 border-b">

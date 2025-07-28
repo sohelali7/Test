@@ -237,7 +237,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
                   value={method}
                   checked={paymentMethod === method}
                   onChange={() => setPaymentMethod(method)}
-                  customClassName=" w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw]  accent-limeGreen"
+                  customClassName=" w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw] accent-limeGreen"
                 />
                 <span className="text-[0.875rem] text-textGrays 2xl:text-[1.3vw] 2xl:leading-[3vw]">
                   {method === "STRIPE" ? "Pay Online" : method}

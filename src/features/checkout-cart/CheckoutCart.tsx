@@ -1,11 +1,6 @@
 "use client";
 import { HeadingTitle } from "@/components";
 import { BillingInformation, OrderSummary, SavedAddress } from "./components";
-// import {
-//   IServiceItem,
-//   useFetchServiceDetailsQuery,
-//   useServiceStore,
-// } from "@/services";
 import { useState } from "react";
 type BillingFormInputs = {
   firstName: string;

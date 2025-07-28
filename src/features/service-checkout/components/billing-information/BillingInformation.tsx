@@ -92,7 +92,9 @@ export function BillingInformation({
             disabled
           />
           <div>
-            <label className="block 2xl:text-[1vw] pb-2 2xl:pb-[0.5vw] font-normal">Note</label>
+            <label className="block text-[1rem] 2xl:text-[1.1vw] pb-2 2xl:pb-[0.5vw] font-normal">
+              Note
+            </label>
             <textarea
               placeholder="Notes about your order"
               value={data?.note || ""}

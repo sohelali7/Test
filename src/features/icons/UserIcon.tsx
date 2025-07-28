@@ -11,12 +11,7 @@ type TUserIconProps = {
  * ---------------------------------------------------------------------------
  * A user icon with two main paths for the head and shoulders.
  */
-export function UserIcon({
-  // width = 20,
-  // height = 20,
-  // stroke = "#ffff",
-  customSize = "",
-}: TUserIconProps) {
+export function UserIcon({ customSize = "" }: TUserIconProps) {
   return (
     <svg
       width=""
@@ -25,7 +20,6 @@ export function UserIcon({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={customSize}
-     
     >
       <path
         fillRule="evenodd"

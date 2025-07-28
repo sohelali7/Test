@@ -93,10 +93,7 @@ export function ShoppingCart() {
 
           {/* Only passing applyCoupon */}
           <ProductCouponCart applyCoupon={applyCoupon} />
-        
-        
         </div>
-        
 
         {/* Payment Summary Section */}
         <ProductTotalPayment

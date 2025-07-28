@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+
 import { useFetchServiceDetailsQuery, useServiceStore } from "@/services";
 import { HeadingTitle, ModalOverlay } from "@/components";
-import { CleanServiceModel } from "../cleaning-services-model";
+import { CleanServiceModel } from "@/features/cleaning-services-model";
 
 export function PropertyMaintenance() {
   const { addItem } = useServiceStore();
@@ -21,7 +22,7 @@ export function PropertyMaintenance() {
     const body = [];
     body.push(id);
     addItem({ subservices: body });
-    
+
     setIsModalOpen(true);
   };
 

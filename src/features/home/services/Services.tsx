@@ -62,7 +62,7 @@ export function Services() {
             console.log(tab);
             return (
               <div
-                key={tab.id} // id ko key me lagana sahi hai
+                key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center p-[1.3rem] xl:p-[2.5rem] 2xl:p-[3vw] rounded-2xl transition-all space-y-2 shadow-md ${
                   activeTab === tab.id
@@ -71,15 +71,15 @@ export function Services() {
                 } text-black`}
               >
                 <div
-                  className="bg-white p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md"
+                  className="bg-white lg:p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md"
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
                 >
                   <Image
                     src={tab.imageUrl}
                     alt={tab.serviceName}
-                    width={100}
-                    height={100}
-                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
+                    width={300}
+                    height={200}
+                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw] object-fill "
                   />
                 </div>
                 <div>

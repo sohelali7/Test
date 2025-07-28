@@ -78,7 +78,7 @@ export function SelectFrequency() {
         <div className="my-4 2xl:my-[1vw] space-y-3 w-full md:w-[33rem] 2xl:w-[33vw] ">
           <div className="flex flex-col md:flex-row gap-3 2xl:gap-[0.75vw]">
             <div className="w-full">
-              <p className="text-sm text-mutedBlueGray 2xl:text-[1vw] 2xl:pb-[0.5vw]">
+              <p className="text-mutedBlueGray text-[1rem] font-semibold 2xl:text-[1.1vw] 2xl:pb-[0.5vw]">
                 Address
               </p>
               <InputField
@@ -103,7 +103,7 @@ export function SelectFrequency() {
             </div> */}
           </div>
           <div>
-            <p className="text-sm  text-mutedBlueGray 2xl:text-[1vw] 2xl:pb-[0.5vw]">
+            <p className="text-[1rem] font-semibold text-mutedBlueGray 2xl:text-[1.1vw] 2xl:pb-[0.5vw]">
               Notes
             </p>
             <textarea
