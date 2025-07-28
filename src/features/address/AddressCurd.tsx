@@ -71,7 +71,9 @@ export function AddressCurd() {
 
   //if data is not coming then show
   if (!shouldRenderFallback) {
-    return <p className="text-center mr-[10rem] 2xl:mr-[2.5vw]">Loading data...</p>;
+    return (
+      <p className="text-center mr-[10rem] 2xl:mr-[2.5vw]">Loading data...</p>
+    );
   }
 
   // Function to delete an address with confirmation
@@ -89,7 +91,7 @@ export function AddressCurd() {
       <div className="w-full bg-white p-3 2xl:p-[0.75vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg">
         {/* Address Header with Add Button */}
         <div className="flex justify-between items-center mb-4 2xl:mb-[1vw]">
-           <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold text-customLightPurple ">
+          <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold text-customLightPurple ">
             Address
           </h2>
 
@@ -97,7 +99,7 @@ export function AddressCurd() {
             customeclass=""
             title="Add Address"
             variant="teal"
-            onClick={() => handleAddOpenModel()}
+            onClick={handleAddOpenModel}
             heightClass="h-[3.2rem] w-[7rem] 2xl:h-[3vw] 2xl:w-[9vw] 2xl:pl-[1vw]"
           />
         </div>
