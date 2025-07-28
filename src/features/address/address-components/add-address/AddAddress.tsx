@@ -33,7 +33,7 @@ interface AddressFormValues {
 /**
  * AddAddress Component: Allows users to add or edit an address.
  */
-export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: AddAddressModalProps) {
+export function AddAddress({ isOpen, onClose, addressListRefetch, address }: AddAddressModalProps) {
   const isEditMode = address?.id ? true : false; // Check if editing or adding new
 
 
@@ -77,7 +77,7 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
       } else {
         await onCreateAddress(apiData); // Add new
       }
-   
+
     },
   });
 
@@ -85,13 +85,12 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
    * Mutation to handle adding a new address.
    */
   const { onCreateAddress } = useAddAddressMutation({
-    onSuccessCallback: (data) =>
-      {
-        alert(data.message); // Show success message
+    onSuccessCallback: (data) => {
+      alert(data.message); // Show success message
       formik.resetForm(); // Clear form fields
       addressListRefetch(); // Refetch the address list
       onClose(); // Close modal
-      },
+    },
     onErrorCallback: (error: IApiError) =>
       console.error("Error saving address", error),
   });
@@ -112,135 +111,156 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 z-50">
-      <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">
-        <h2 className="text-lg font-semibold mb-4">{isEditMode ? "Edit Address" : "Add Address"}</h2>
-        <form onSubmit={formik.handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-[1rem]">
+    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[4vw] z-50">
+      <div className="bg-white p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg w-full max-w-3xl 2xl:max-w-[72vw]">
+        <h2 className="text-lg 2xl:text-[1.125vw] font-semibold 2xl:font-bold mb-4 2xl:mb-[1vw]">{isEditMode ? "Edit Address" : "Add Address"}</h2>
+        <form onSubmit={formik.handleSubmit} className="flex flex-col gap-4 2xl:gap-[1vw]">
+          <div className=" flex flex-col sm:grid sm:grid-cols-3 gap-[1rem] 2xl:gap-[1vw]">
             <div>
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">First name</h2>
+                <input
+                  name="firstName"
+                  placeholder="Your first name"
+                  className="border p-[0.5rem] 2xl:text-[1vw] rounded 2xl:rounded-[0.25vw] bg-white text-black w-full"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.firstName}
+                />
+                {formik.touched.firstName && formik.errors.firstName && (
+                  <p className="text-red-500 text-sm 2xl:text-[0.875vw]">
+                    {formik.errors.firstName}
+                  </p>
+                )}</div>
+            </div>
+
+            <div>
+              <div className=" flex flex-col gap-1 2xl:gap-[0.25vw]">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">Last name</h2>
+                <input
+                  name="lastName"
+                  placeholder="Your last name"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.lastName}
+                />
+                {formik.touched.lastName && formik.errors.lastName && (
+                  <p className="text-red-500 text-sm">{formik.errors.lastName}</p>
+                )}
+              </div>
+            </div>
+            <div className=" flex flex-col gap-1 2xl:gap-[0.25vw]">
+              <h2 className="text-[1rem] 2xl:text-[1vw]">Company Name (optional)</h2>
               <input
-                name="firstName"
-                placeholder="Your first name"
-                className="border p-[0.5rem] rounded bg-white text-black w-full"
+                name="companyName"
+                placeholder="Company name "
+                className="border p-[0.5rem] rounded w-full 2xl:text-[1vw] bg-white text-black"
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                value={formik.values.firstName}
+                value={formik.values.companyName}
               />
-              {formik.touched.firstName && formik.errors.firstName && (
-                <p className="text-red-500 text-sm">
-                  {formik.errors.firstName}
+            </div>
+          </div>
+          <div>
+            <div className="grid grid-row-3 sm:flex sm:flex-col gap-2 2xl:gap-[0.25vw]">
+              <h2 className="text-[1rem] 2xl:text-[1vw]">Street Address</h2>
+              <input
+                name="streetAddress"
+                placeholder="Email"
+                className="border p-[0.5rem] 2xl:p-[0.5vw] 2xl:text-[1vw] rounded w-full bg-white text-black"
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                value={formik.values.streetAddress}
+              />
+              {formik.touched.streetAddress && formik.errors.streetAddress && (
+                <p className="text-red-500 text-sm 2xl:text-lg">
+                  {formik.errors.streetAddress}
                 </p>
               )}
             </div>
+          </div>
+
+          <div className="flex flex-col sm:flex sm:flex-row gap-[1rem] 2xl:gap-[1vw]">
+            <div>
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">Country / Region</h2>
+                <select
+                  name="country"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.country}
+                >
+                  <option value="">Select</option>
+                  <option value="USA">USA</option>
+                  <option value="Canada">Canada</option>
+                </select>
+                {formik.touched.country && formik.errors.country && (
+                  <p className="text-red-500 text-sm">{formik.errors.country}</p>
+                )}
+              </div>
+            </div>
 
             <div>
-              <input
-                name="lastName"
-                placeholder="Your last name"
-                className="border p-[0.5rem] rounded bg-white text-black w-full"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.lastName}
-              />
-              {formik.touched.lastName && formik.errors.lastName && (
-                <p className="text-red-500 text-sm">{formik.errors.lastName}</p>
-              )}
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">States</h2>
+                <select
+                  name="state"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.state}
+                >
+                  <option value="">Select State</option>
+                  <option value="NY">New York</option>
+                  <option value="CA">California</option>
+                </select>
+                {formik.touched.state && formik.errors.state && (
+                  <p className="text-red-500 text-sm">{formik.errors.state}</p>
+                )}
+              </div>
             </div>
           </div>
 
-          <input
-            name="companyName"
-            placeholder="Company name (optional)"
-            className="border p-[0.5rem] rounded w-full bg-white text-black"
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            value={formik.values.companyName}
-          />
-
-          <div>
-            <input
-              name="streetAddress"
-              placeholder="Street Address"
-              className="border p-[0.5rem] rounded w-full bg-white text-black"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.streetAddress}
-            />
-            {formik.touched.streetAddress && formik.errors.streetAddress && (
-              <p className="text-red-500 text-sm">
-                {formik.errors.streetAddress}
-              </p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 gap-[1rem]">
+          <div className="flex flex-col sm:grid sm:grid-cols-2 gap-[1rem]">
             <div>
-              <select
-                name="country"
-                className="border p-[0.5rem] rounded bg-white text-black w-full"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.country}
-              >
-                <option value="">Select Country</option>
-                <option value="USA">USA</option>
-                <option value="Canada">Canada</option>
-              </select>
-              {formik.touched.country && formik.errors.country && (
-                <p className="text-red-500 text-sm">{formik.errors.country}</p>
-              )}
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">Email</h2>
+                <input
+                  name="email"
+                  placeholder="Email Address"
+                  className="border p-[0.5rem] rounded 2xl:rounded-[0.25vw] 2xl:text-[1vw] bg-white text-black w-full"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.email}
+                />
+                {formik.touched.email && formik.errors.email && (
+                  <p className="text-red-500 text-sm">{formik.errors.email}</p>
+                )}
+              </div>
             </div>
 
             <div>
-              <select
-                name="state"
-                className="border p-[0.5rem] rounded bg-white text-black w-full"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.state}
-              >
-                <option value="">Select State</option>
-                <option value="NY">New York</option>
-                <option value="CA">California</option>
-              </select>
-              {formik.touched.state && formik.errors.state && (
-                <p className="text-red-500 text-sm">{formik.errors.state}</p>
-              )}
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">Phone</h2>
+                <input
+                  name="phone"
+                  placeholder="Phone number"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.phone}
+                />
+                {formik.touched.phone && formik.errors.phone && (
+                  <p className="text-red-500 text-sm">{formik.errors.phone}</p>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-[1rem]">
-            <div>
-              <input
-                name="email"
-                placeholder="Email Address"
-                className="border p-[0.5rem] rounded bg-white text-black w-full"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.email}
-              />
-              {formik.touched.email && formik.errors.email && (
-                <p className="text-red-500 text-sm">{formik.errors.email}</p>
-              )}
-            </div>
-
-            <div>
-              <input
-                name="phone"
-                placeholder="Phone number"
-                className="border p-[0.5rem] rounded bg-white text-black w-full"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.phone}
-              />
-              {formik.touched.phone && formik.errors.phone && (
-                <p className="text-red-500 text-sm">{formik.errors.phone}</p>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center">
-            <label className="mr-4">
+          <div className="flex items-center gap-4 2xl:gap-[1rem]">
+            <label className="flex gap-1 2xl:gap-[0.25vw] 2xl:text-[1vw]">
               <input
                 type="radio"
                 name="addressType"
@@ -251,7 +271,7 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
               Home
             </label>
 
-            <label>
+            <label className=" flex gap-1 2xl:gap-[0.25vw] 2xl:text-[1vw]">
               <input
                 type="radio"
                 name="addressType"
@@ -263,19 +283,20 @@ export function AddAddress({ isOpen, onClose ,addressListRefetch,address  }: Add
             </label>
           </div>
 
-          <div className="flex justify-end gap-4 mt-4">
+          <div className="flex justify-end gap-4 2xl:gap-[1vw] pt-10 2xl:pt-[2.5vw]">
             <button
               type="button"
               onClick={onClose}
-              className="bg-gray-400 text-black rounded px-4 py-2"
+              className="bg-mediumgray text-black rounded px-4 2xl:px-[1vw] 2xl:text-[1.125vw] py-2 2xl:py-[0.5vw]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="bg-teal-600 text-white rounded px-4 py-2"
+              className="bg-skyBlue text-white rounded px-4 2xl:px-[1vw] 2xl:text-[1.125vw] py-2 2xl:py-[0.5vw] "
             >
-            {isEditMode ? "Update Address" : "Add Address"} 
+              {isEditMode ? "Update Address" : "Save"}
+
             </button>
           </div>
         </form>

@@ -136,13 +136,13 @@ export function BookTiming() {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-5xl">
-      <h1 className="text-center text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-[48vw]">
+      <h1 className="text-center text-2xl 2xl:text-[1.5vw] sm:text-3xl md:text-4xl font-bold 2xl:mb-[1vw] mb-4">
         Book Timing
       </h1>
 
       {/* Month Navigation */}
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center 2xl:mb-[1vw] mb-4">
         <button
           onClick={handlePreviousMonth}
           disabled={isCurrentMonth()}
@@ -152,10 +152,10 @@ export function BookTiming() {
               : "hover:text-black"
           }`}
         >
-          <FaArrowLeft size={20} className="text-gray-700" />
+          <FaArrowLeft size={20} className="text-mutedBlueGray]" />
         </button>
 
-        <div className="flex gap-6 font-medium text-gray-600">
+        <div className="flex gap-6 2xl:gap-[1.5vw] font-semibold 2xl:text-[1vw] text-mutedBlueGray">
           <span>{getPreviousMonth()}</span>
           <span className="text-black font-semibold">
             {getMonthYear(baseDate)}
@@ -164,7 +164,10 @@ export function BookTiming() {
         </div>
 
         <button onClick={handleNextMonth}>
-          <FaArrowRight size={20} className="text-gray-700 hover:text-black" />
+          <FaArrowRight
+            size={20}
+            className="text-mutedBlueGray hover:text-black"
+          />
         </button>
       </div>
 
@@ -255,7 +258,8 @@ export function BookTiming() {
             selectedDate && selectedTime
               ? "bg-teal-500 hover:bg-teal-600 cursor-pointer"
               : "bg-gray-300 cursor-not-allowed"
-          } text-white px-6 py-2 rounded w-full max-w-[200px] font-semibold`}
+          } text-white px-6 py-2 rounded w-full 2xl:px-[1.25vw] 2xl:py-[0.5vw] 2xl:rounded-[0.25vw] 
+            max-w-[12rem] 2xl:max-w-[13vw] font-bold text-xl 2xl:text-[1.25vw] hover:bg-skyBlue"`}
           onClick={handleNextClick}
           disabled={!selectedDate || !selectedTime}
         >

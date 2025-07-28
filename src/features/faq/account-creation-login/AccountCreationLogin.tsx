@@ -24,7 +24,8 @@ export function AccountCreationLogin({
           faqs.map((faq, index) => (
             <div key={index} className="border mt-5 rounded-md">
               <button
-                className="w-full text-left p-4 font-semibold flex justify-between items-center"
+                className="w-full text-left p-4 2xl:p-[1vw] font-semibold text-[1rem] 2xl:text-[1.3vw]
+                 flex justify-between items-center"
                 onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
               >
                 {faq.question}
@@ -37,7 +38,9 @@ export function AccountCreationLogin({
                 </span>
               </button>
               {openFAQ === index && (
-                <p className="p-4 text-gray-600">{faq.answer}</p>
+                <p className="p-4 2xl:p-[1vw] text-[1rem] 2xl:text-[1.1vw]  text-priceColor">
+                  {faq.answer}
+                </p>
               )}
             </div>
           ))

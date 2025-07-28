@@ -49,27 +49,28 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
   const total: number = subtotal - subtotal * discount;
 
   if (!data) return <div>No customer details available</div>;
+  
   return (
-    <div className="pb-[15rem] 2xl:pb-[15vw]">
-      <div className="w-full bg-white p-4 md:p-6 rounded-lg shadow-lg">
-        <div className="flex flex-col md:flex-row justify-start items-center py-2 2xl:py-[0.5vw]">
-          <h2 className="text-[1.2rem] 2xl:text-[1.5vw] font-semibold text-purple-700 ">
+    <div className="pb-[5rem] 2xl:pb-[5vw] ">
+      <div className="w-full bg-white p-4 md:p-6 2xl:rounded-[0.5vw] rounded-lg shadow-lg">
+        <div className="flex flex-col gap-4 2xl:gap-[1vw] md:flex-row justify-start items-center py-2 2xl:py-[0.5vw]">
+          <h2 className="text-[1.3rem] 2xl:text-[1.5vw] font-bold text-customLightPurple ">
             Order History
           </h2>
-          <span className="pl-4 text-[1rem] 2xl:text-[1.3vw] font-semibold">
+          <span className=" text-[1rem] 2xl:text-[1.3vw] font-medium">
             {formatDateTime(data?.orderDate, "datetime")}
           </span>
         </div>
         {/* Progress bar for order status */}
-        <div className="py-2 2xl:py-[0.5vw]">
-          <ProgressBar data={data} />
+        <div className="py-4 2xl:py-[1vw]">
+          <ProgressBar />
         </div>
         {/* Order details including items list */}
         <OrderDetails orderItems={orderItem} setOrderItems={setOrderItem} />
 
-        <div className="flex flex-col xl:flex-row justify-start lg:justify-between items-start xl:items-center py-[4rem]">
+        <div className="flex flex-col xl:flex-row justify-start lg:justify-between items-start xl:items-center py-[2rem] 2xl:py-[2vw]">
           {/* Billing and Shipping Address */}
-          <div className="flex flex-col md:flex-row gap-2 2xl:gap-[1vw]">
+          <div className="flex flex-col md:flex-row  gap-4 2xl:gap-[1vw]">
             <AddressCard
               title={"Billing Address"}
               name={data?.billingAddress.fullName}

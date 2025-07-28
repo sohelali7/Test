@@ -24,10 +24,10 @@ export function BillingInformation({
     <div className="bg-white space-y-6">
       {/* Customize Your Requirements Information */}
       <div>
-        <h2 className="text-[1rem] 2xl:text-[1.3vw] font-semibold mb-4">
+        <h2 className="text-[1.5rem] 2xl:text-[1.5vw] font-semibold mb-4 2xl:mb-[1vw]">
           Customize Your Requirements
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 2xl:gap-[1vw] ">
           <InputField
             name=""
             label="Number Of Bedrooms"
@@ -44,7 +44,7 @@ export function BillingInformation({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 mt-4">
+        <div className="grid grid-cols-1 gap-4 mt-4 2xl:mt-[1vw]">
           <InputField
             name=""
             label="Service"
@@ -57,10 +57,10 @@ export function BillingInformation({
 
       {/* Booking Date & Time */}
       <div>
-        <h2 className="text-[1rem] 2xl:text-[1.3vw] font-semibold mb-4">
+        <h2 className="text-[1.5rem] 2xl:text-[1.5vw] font-semibold py-4 2xl:py-[1vw]">
           Booking Date & Time
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 2xl:gap-[1vw]">
           <InputField
             name=""
             label="Date"
@@ -80,10 +80,10 @@ export function BillingInformation({
 
       {/* Frequency Info */}
       <div>
-        <h2 className="text-[1rem] 2xl:text-[1.5vw] font-semibold mb-2">
+        <h2 className="text-[1.5rem] 2xl:text-[1.5vw] font-semibold py-2 2xl:py-[0.5vw]">
           Select Frequency
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-1 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-1 gap-5 2xl:gap-[1.25vw]">
           <InputField
             name=""
             label="Recurring"
@@ -92,12 +92,12 @@ export function BillingInformation({
             disabled
           />
           <div>
-            <label className="block mb-1 font-medium">Note</label>
+            <label className="block 2xl:text-[1vw] pb-2 2xl:pb-[0.5vw] font-normal">Note</label>
             <textarea
               placeholder="Notes about your order"
               value={data?.note || ""}
               disabled
-              className="w-full px-4 py-2 border rounded-md h-24 border-gray-500 text-[1rem] 2xl:text-[1.1vw] bg-gray-100"
+              className="w-full px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] border 2xl:rounded-[0.375vw] 2xl:border rounded-md h-24 border-priceColor text-[1rem] 2xl:text-[1.1vw] bg-lightMistGray"
             />
           </div>
         </div>
