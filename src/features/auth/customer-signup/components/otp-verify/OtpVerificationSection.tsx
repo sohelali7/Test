@@ -109,7 +109,7 @@ export function OtpVerificationSection({
             value={digit}
             onChange={(e) => handleChange(index, e.target.value)}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            className="border border-gray-400 w-10 h-10 2xl:w-[3vw] 2xl:h-[3vw] text-center text-lg rounded focus:outline-primary"
+            className="border border-gray-400 w-10 h-10 2xl:w-[3vw] 2xl:h-[3vw] text-center text-lg  rounded-xl "
           />
         ))}
       </div>

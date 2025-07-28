@@ -13,7 +13,7 @@ export const CommonHeader = () => {
 
   const handleNavigation = async () => {
     await removeSession();
-    router.push("/sign-in/customer");
+    router.push("/sign-in/user");
   };
 
   // const handleProfileNavigation = () => {

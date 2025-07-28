@@ -88,7 +88,12 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
         {/* ✅ Total Row */}
         <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
-          <span className="ml-4 text-gray-900">AED {data[0]?.subtotal}</span>
+          <span className="ml-4 text-gray-900">
+            AED{" "}
+            {Array.isArray(data) && data.length > 0
+              ? data[0]?.subtotal
+              : "0.00"}
+          </span>
         </div>
       </div>
     </section>

@@ -184,7 +184,7 @@ export function AdminOrderManagement() {
         ]}
       />
 
-      <div className="bg-white rounded-lg shadow-md p-5">
+      <div className="bg-white rounded-lg shadow-md p-6">
         <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}

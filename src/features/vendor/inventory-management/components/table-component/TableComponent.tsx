@@ -136,14 +136,14 @@ export function TableComponent({
             return (
               <div className="flex justify-around items-center">
                 <div onClick={() => handleUpdateForm(item?.id)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </div>
 
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

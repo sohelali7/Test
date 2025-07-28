@@ -560,3 +560,9 @@ export const updateSupportStatusUrl = (id: string) => `/support/${id}`;
  * @returns {string} API endpoint for fetching Popular tag.
  */
 export const fetchAllPopularTagUrl = () => "/product-tag";
+/**
+ * Fetches the URL to retrieve all Popular tag.
+ * @returns {string} API endpoint for fetching Popular tag.
+ */
+export const fetchSubcategoryFilterListingUrl = (id: string) =>
+  `/admin/subcategory/${id}`;

@@ -27,7 +27,7 @@ export function CustomerTable({
   const route = useRouter();
 
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
+    toast.success(data.message || "User delete successfully");
     AdminCustomerListRefetch();
   };
 

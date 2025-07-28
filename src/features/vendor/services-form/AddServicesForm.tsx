@@ -56,6 +56,8 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
   const { activeSession } = useAuthStore();
   const router = useRouter();
+  
+    const userRole = activeSession?.user?.role;
   const [productImage, setProductImage] = useState<string>("");
 
   useEffect(() => {
@@ -111,7 +113,8 @@ export function AddServicesForm({ editForm, editData }: IAddServicesProps) {
 
   const handleUpdateSuccess = (data: IUpdateVendorServiceResponseData) => {
     toast.success(data.message);
-    router.push("/vendor/services");
+    // router.push("/vendor/services");
+      router.push(`/${userRole}/services`);
     reset();
   };
 

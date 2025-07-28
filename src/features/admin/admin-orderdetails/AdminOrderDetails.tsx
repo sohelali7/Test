@@ -1,8 +1,8 @@
 "use client";
 
-import { CustomerDetails, PaymentDetails, ProductDetails } from "./components";
-import { VendorHeadingTitle } from "@/components";
-import { BiChevronDown } from "react-icons/bi";
+import { useState } from "react";
+
+import { ModalCard, VendorHeadingTitle } from "@/components";
 import { IconRegistry } from "@/constants";
 import {
   IInvoice,
@@ -11,14 +11,43 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 
+import { CustomerDetails, PaymentDetails, ProductDetails } from "./components";
+import { DropdownModalContent } from "./dropdown-Modal-Content";
+
 /**
  * Props type definition for OrderDetails component.
  */
 interface OrderDetailsProps {
   data: TVendorgetOrderHistroyDetailResponseData;
+  refetchOrderDetails: () => void;
 }
 
 export function AdminOrderDetails({ data }: OrderDetailsProps) {
+  const currentStatus = data?.orderStatus;
+
+  // Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [orderId, setOrderId] = useState<string | null>(null);
+  const [nextStatus, setNextStatus] = useState<string | null>(null);
+
+  const handleOpenModal = (id: string) => {
+    setOrderId(id);
+    setNextStatus(currentStatus);
+    setIsModalOpen(true);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+    setOrderId(null);
+    setNextStatus(null);
+  };
+
+  const refetchOrderDetails = () => {
+    // You can trigger a refetch here if needed
+    setIsModalOpen(false);
+  };
+
+  // Invoice Download
   const handleDownloadSuccessCallback = (invoiceData: IInvoice) => {
     if (invoiceData?.pdfPath) {
       window.open(invoiceData.pdfPath, "_blank");
@@ -53,7 +82,6 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
 
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
-      
       <div className="flex flex-col xl:flex-row justify-between mb-[0.6rem]">
         <div>
           <VendorHeadingTitle
@@ -69,14 +97,36 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
         {/* Header buttons and heading title */}
         <div className="flex flex-col sm:flex-row justify-end sm:items-center items-end gap-[1rem] sm:gap-[1rem] 2xl:gap-[1vw]">
           {/* Status Dropdown */}
-          <div className="flex items-center bg-white px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] rounded-lg shadow-sm">
-            <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] font-medium">
-              Status:
+          <div
+            className="flex items-center bg-white px-4 py-2 rounded-lg shadow-sm cursor-pointer"
+            onClick={() => {
+              if (
+                currentStatus === "PENDING" ||
+                currentStatus === "PROCESSING" ||
+                currentStatus === "ON_THE_WAY"
+              ) {
+                handleOpenModal(data?.id);
+              }
+            }}
+          >
+            <span className="text-[1rem] 2xl:text-[1vw] font-medium">
+              Change Status:
             </span>
-            <span className="text-lightOrange font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2">
-              Pending
+            <span
+              className={`font-medium mx-2 text-[1rem] 2xl:text-[1vw] ${
+                currentStatus === "PENDING"
+                  ? "text-lightOrange"
+                  : currentStatus === "PROCESSING"
+                  ? "text-limeGreen"
+                  : currentStatus === "ON_THE_WAY"
+                  ? "text-blue-500"
+                  : currentStatus === "COMPLETED"
+                  ? "text-green-500"
+                  : "text-gray-500"
+              }`}
+            >
+              {currentStatus}
             </span>
-            <BiChevronDown className="xl:text-[1.5rem] text-[1.3rem] 2xl:text-[1.3vw] text-gray-400" />
           </div>
 
           {/* Download Invoice Button */}
@@ -92,14 +142,36 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
         </div>
       </div>
 
-      {/* Order Details Sections */}
+      {/*  Order Details Sections */}
       <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
         <CustomerDetails customerdata={data} />
         <ProductDetails customerdata={data} />
-
-        {/* Payment details section */}
-          <PaymentDetails customerdata={data}/>
+        <PaymentDetails customerdata={data} />
       </div>
+
+      {/*  Status Change Modal */}
+      <ModalCard
+        isOpen={isModalOpen}
+        onClose={handleCancel}
+        title=""
+        height="h-[25rem] md:h-[23rem] 2xl:h-[20vw]"
+        width="w-[28rem] 2xl:w-[30vw]"
+      >
+        {orderId && (
+          <DropdownModalContent
+            orderId={orderId}
+            status={
+              (nextStatus?.toUpperCase() || currentStatus?.toUpperCase()) as
+                | "PENDING"
+                | "PROCESSING"
+                | "ON_THE_WAY"
+                | "COMPLETED"
+            }
+            onCancel={handleCancel}
+            onSuccess={refetchOrderDetails}
+          />
+        )}
+      </ModalCard>
     </div>
   );
 }

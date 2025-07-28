@@ -64,7 +64,7 @@ export function OrderTable({
     Customer: (a, b) =>
       (a.customerId?.name || "").localeCompare(b.customerId?.name || ""),
 
-    Product: (a, b) =>
+    Products: (a, b) =>
       (a.orderItems?.[0]?.productId?.name || "").localeCompare(
         b.orderItems?.[0]?.productId?.name || ""
       ),
@@ -172,7 +172,7 @@ export function OrderTable({
                   className=" flex justify-center cursor-pointer text-gray-500"
                   onClick={() => handleNavigate(item.id)}
                 >
-                  <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                  <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </div>
 
                 <button

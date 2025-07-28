@@ -26,7 +26,6 @@ export const CustomerDetails = ({
   const [nextStatus, setNextStatus] = useState<string | null>(null);
 
   const currentStatus = customerdata?.orderStatus;
-  console.log("currentStatus", customerdata.orderStatus);
 
   const { onCancelOrderByVendor, isPending } = useUpdateOrderCancelMutation({
     onSuccessCallback: (response) => {
@@ -182,7 +181,7 @@ export const CustomerDetails = ({
               Cancel Order
             </span>
           </button>
-        </div>
+        </div> 
       </div>
 
       {/* Modal for Status Update */}

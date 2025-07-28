@@ -87,7 +87,8 @@ export function ContactForm() {
         <textarea
           placeholder="Message"
           {...register("message", { required: "Message is required" })}
-          className="w-full px-4 py-2 border rounded-md focus-border focus:border-red-600 h-24 text-[1rem] 2xl:text-[1.2vw]"
+          className="w-full px-4 py-2 border border-gray-500 rounded-md h-24 text-[1rem] 2xl:text-[1.2vw]
+             focus:outline-none focus:border-gray-500 focus:ring-0"
         />
         {errors.message && (
           <p className="text-red-500 text-sm">{errors.message.message}</p>

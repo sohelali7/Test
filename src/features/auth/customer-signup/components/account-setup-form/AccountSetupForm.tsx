@@ -26,7 +26,7 @@ export const AccountSetupForm = ({
     <div className="w-[18rem] lg:w-[26rem] 2xl:w-[40vw] 2xl:leading-[4vw] space-y-2">
       <InputField
         placeholder="Full Name"
-        customClassName="bg-transparent border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
+        customClassName="bg-transparent border-[#656565] rounded-xl h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
         name="fullname"
         value={formData.fullName}
         onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -42,7 +42,7 @@ export const AccountSetupForm = ({
           handleInputChange("email", e.target.value)
         }
         error={errors.email}
-        customClassName="bg-transparent border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300"
+        customClassName="bg-transparent border-[#656565] rounded-xl h-[3rem] 2xl:h-[3vw] border-2 border-gray-300"
       />
       <InputField
         placeholder="Phone Number"
@@ -53,7 +53,7 @@ export const AccountSetupForm = ({
           handleInputChange("phoneNumber", e.target.value)
         }
         error={errors.phoneNumber}
-        customClassName="bg-transparent border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
+        customClassName="bg-transparent border-[#656565] rounded-xl h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
         minLength={10}
         maxLength={10}
       />
@@ -66,7 +66,7 @@ export const AccountSetupForm = ({
           handleInputChange("address", e.target.value)
         }
         error={errors.address}
-        customClassName="bg-transparent border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
+        customClassName="bg-transparent border-[#656565] rounded-xl h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
       />
 
       {/* Password Field */}
@@ -87,7 +87,7 @@ export const AccountSetupForm = ({
             )
           }
           onButtonChange={() => setShowPassword((prev) => !prev)}
-          customClassName="bg-transparent border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
+          customClassName="bg-transparent border-[#656565] rounded-xl h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
         />
       </div>
 
@@ -109,7 +109,7 @@ export const AccountSetupForm = ({
             )
           }
           onButtonChange={() => setShowConfirmPassword((prev) => !prev)}
-          customClassName="bg-transparent border-[#656565] h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
+          customClassName="bg-transparent border-[#656565] rounded-xl h-[3rem] 2xl:h-[3vw] border-2 border-gray-300 pr-12"
         />
       </div>
     </div>

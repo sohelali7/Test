@@ -28,7 +28,7 @@ export function VendorTable({
 }: TableProps) {
   const route = useRouter();
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
+    toast.success(data.message || "Vendor delete successfully");
     AdminVendorListRefetch();
   };
 

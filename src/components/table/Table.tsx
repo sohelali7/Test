@@ -85,7 +85,8 @@ export function Table<T>({
 
   return (
     <div
-      className={`table-container overflow-x-auto ${
+      className={`table-container overflow-x-auto rounded-xl scrollbar-thin 
+        scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
         variant === "short"
           ? "text-[1rem] 2xl:text-[1.2vw]"
           : "text-[1rem] 2xl:text-[1.2vw]"

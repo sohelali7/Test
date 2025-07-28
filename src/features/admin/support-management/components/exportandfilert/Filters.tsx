@@ -46,20 +46,25 @@ export function Filters({
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] hover:border-gray-500"
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-between items-center w-[17rem]  2xl:w-[17vw] gap-4">
+      <div
+        className="flex justify-between items-center gap-2  w-full md:w-[15.5rem]
+       2xl:w-[18vw] py-2 md:py-0"
+      >
         <div className="relative">
           <select
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
-            className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 2xl:px-[1.4vw]
-             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw]"
+            className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 
+           2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
+           focus:outline-none focus:border-gray-500 hover:border-gray-500 
+           transition-all duration-200"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter

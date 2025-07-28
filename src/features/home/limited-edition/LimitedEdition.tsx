@@ -33,13 +33,13 @@ export function LimitedEdition() {
   const storageKey = "limitedEditionExpiryTime";
   let expiryTime: number;
 
-  // ✅ Step 1: Try to get from localStorage
+  //  Step 1: Try to get from localStorage
   const storedExpiry = localStorage.getItem(storageKey);
 
   if (storedExpiry) {
     expiryTime = parseInt(storedExpiry, 10);
   } else {
-    // ✅ Step 2: Create new expiryTime only once
+    //  Step 2: Create new expiryTime only once
     const timeParts = data[0].time.split(":");
     if (timeParts.length !== 3) return;
 
@@ -50,11 +50,11 @@ export function LimitedEdition() {
     const now = new Date().getTime();
     expiryTime = now + hours * 60 * 60 * 1000 + minutes * 60 * 1000 + seconds * 1000;
 
-    // ✅ Save it only first time
+    //  Save it only first time
     localStorage.setItem(storageKey, expiryTime.toString());
   }
 
-  // ✅ Step 3: Start countdown timer
+  //  Step 3: Start countdown timer
   const countdown = setInterval(() => {
     const now = new Date().getTime();
     const timeRemaining = expiryTime - now;
@@ -114,7 +114,7 @@ export function LimitedEdition() {
           </div>
 
           {/* Content Section */}
-          <div className="flex flex-col items-center lg:items-start gap-4">
+          <div className="flex flex-col items-center lg:items-start gap-4 py-8 px-8 ">
             <p className="text-[0.9rem] md:text-[1rem] 2xl:text-[1vw] text-skyBlue font-medium">
               {data[0].name}
             </p>
@@ -124,7 +124,7 @@ export function LimitedEdition() {
             <p className="text-[1rem] md:text-[1.2rem] 2xl:text-[1.2vw] font-light">
               {data[0].description}
             </p>
-            <p className="text-[1rem] md:text-[0.9rem] 2xl:text-[1.1vw] font-light">
+            <p className="text-[1rem] 2xl:text-[1.1vw] font-light">
               Offer expires in:
             </p>
 

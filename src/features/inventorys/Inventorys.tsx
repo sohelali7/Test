@@ -7,6 +7,7 @@ import {
   IVendorInventoryResponsePayload,
   TVendorInventoryResponseData,
   useAllCategoryQuery,
+  useAuthStore,
   useCreateInventoryMutation,
   useSingleSubCategoryQuery,
   useUpdateInventoryMutation,
@@ -45,6 +46,8 @@ export function Inventorys({
   editData?: TVendorInventoryResponseData;
 }) {
   const route = useRouter();
+  const { activeSession } = useAuthStore();
+  const userRole = activeSession?.user?.role;
 
   // Initialize react-hook-form
   const { register, handleSubmit, setValue, reset } = useForm<FormData>();
@@ -154,11 +157,11 @@ export function Inventorys({
     if (editData) {
       // Update existing inventory
       onUpdateInventory({ id: editData.id, payload });
-      route.push("/vendor/inventory");
+      route.push(`/${userRole}/inventory`);
     } else {
       // Create new inventory
       onCreateInventory(payload);
-      route.push("/vendor/inventory");
+      route.push(`/${userRole}/inventory`);
     }
   };
 

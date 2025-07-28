@@ -1,18 +1,24 @@
 "use client";
+
 import { useState } from "react";
-import { CustomerTable, VendorTable } from "./components";
-import {
-  Button,
-  PaginationControls,
-  TableFilterButton,
-  VendorHeadingTitle,
-} from "@/components";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
-import { useAdminCustomerListQuery, useAdminVendorListQuery, useGetVendorListQuery } from "@/services";
 
+import {
+  Button,
+  Dropdown,
+  PaginationControls,
+  VendorHeadingTitle,
+} from "@/components";
+import { SelectVendorIcon } from "@/features/icons";
+import {
+  useAdminCustomerListQuery,
+  useAdminVendorListQuery,
+  useGetVendorListQuery,
+} from "@/services";
 import { formatDate } from "@/services/apis/helpers";
-import { ChevronDownIcon } from "lucide-react";
+
+import { CustomerTable, Filters, VendorTable } from "./components";
 
 export const ManageUsers = () => {
   const router = useRouter();
@@ -45,7 +51,7 @@ export const ManageUsers = () => {
   } = useAdminCustomerListQuery();
 
   const { isError, isLoading, data: vendorList } = useGetVendorListQuery();
-
+  const [selectedVendor, setSelectedVendor] = useState<string>("");
   const customerData = customerListData || [];
   const vendorData = vendorListData || [];
 
@@ -157,56 +163,47 @@ export const ManageUsers = () => {
             { label: "Manage User" },
           ]}
         />
-        <div className="flex flex-wrap justify-center gap-2">
-          <div className="relative w-48 2xl:w-[12vw]">
-            {isLoading ? (
-              <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
-                Loading vendors...
-              </div>
-            ) : isError ? (
-              <div className="text-[1rem] 2xl:text-[1vw] text-red-500">
-                Failed to load vendors
-              </div>
-            ) : (
-              // <div className="relative sm:w-[20rem] w-[17rem]">
-              //   <Dropdown
-              //     placeholder="Select Vendor"
-              //     options={vendorList?.map((vendor) => ({
-              //       label: vendor?.name,
-              //       value: vendor?.id,
-              //     }))}
-              //     selected={selectedVendor}
-              //     setSelected={(val) => setSelectedVendor(val)}
-              //     customClass="w-full 2xl:w-[12vw]"
-              //   />
-              // </div>
-              <select
-                className="appearance-none w-full border border-gray-300 
-              rounded px-2 2xl:px-[1vw] 2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw]
-               text-black"
-              >
-                <option value="">Select Vendor</option>
-                {vendorList?.map((vendor) => (
-                  <option key={vendor.id} value={vendor.id}>
-                    {vendor?.name}
-                  </option>
-                ))}
-              </select>
-            )}
-            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
-          </div>
+        <div className="flex flex-wrap justify-center gap-2 2xl:gap-[1vw] max-w-full">
+          {selectedOption === "Customer" && (
+            <div className="relative w-[13rem] 2xl:w-[12vw]">
+              {isLoading ? (
+                <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
+                  Loading vendors...
+                </div>
+              ) : isError ? (
+                <div className="text-[1rem] 2xl:text-[1vw] text-red-500">
+                  Failed to load vendors
+                </div>
+              ) : (
+                <Dropdown
+                  options={vendorList?.map((vendor) => vendor.name) || []}
+                  placeholder="Select Vendor"
+                  selected={selectedVendor}
+                  onSelect={(value) => setSelectedVendor(value)}
+                  leftIcon={
+                    <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+                      <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
+                    </div>
+                  }
+                  className="w-[20rem] 2xl:w-[12vw]"
+                />
+              )}
+            </div>
+          )}
 
-          <Button
-            customeclass="2xl:h-[3.6vw]"
-            variant="purple"
-            title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
-            onClick={handleNavigate}
-          />
+          <div className="2xl:w-[12vw] flex justify-center">
+            <Button
+              customeclass="2xl:h-[3.6vw] h-[2.8rem] w-full"
+              variant="purple"
+              title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
+              onClick={handleNavigate}
+            />
+          </div>
         </div>
       </div>
 
       <div className="bg-white rounded-lg shadow-md p-5">
-        <TableFilterButton
+        <Filters
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
