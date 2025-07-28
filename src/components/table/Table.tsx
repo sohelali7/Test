@@ -87,10 +87,10 @@ export function Table<T>({
     <div
       className={`table-container overflow-x-auto rounded-xl scrollbar-thin 
         scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
-        variant === "short"
-          ? "text-[1rem] 2xl:text-[1.2vw]"
-          : "text-[1rem] 2xl:text-[1.2vw]"
-      } ${containerClassName}`}
+          variant === "short"
+            ? "text-[1rem] 2xl:text-[1.2vw]"
+            : "text-[1rem] 2xl:text-[1.2vw]"
+        } ${containerClassName}`}
     >
       <table
         className={`min-w-full ${
@@ -100,7 +100,7 @@ export function Table<T>({
         }`}
       >
         {/* Table Header */}
-        <thead className="bg-gray-100 border-b overflow-hidden" >
+        <thead className="bg-gray-100 border-b overflow-hidden">
           <tr>
             {headers.map((header, index) => (
               <th
@@ -136,7 +136,10 @@ export function Table<T>({
               }
             >
               {headers.map((header, colIndex) => (
-                <td key={colIndex} className="text-center px-3 py-4 text-[1rem] 2xl:text-[1vw]">
+                <td
+                  key={colIndex}
+                  className="text-center px-3 py-4 text-[1rem] 2xl:text-[1vw]"
+                >
                   {renderCell(item, header, rowIndex)}
                 </td>
               ))}
