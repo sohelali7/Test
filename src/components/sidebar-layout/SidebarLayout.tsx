@@ -60,7 +60,9 @@ export function SidebarLayout({
         <Sidebar sidebarLinks={sidebarLinks} />
       </div>
       {/* Main Content */}
-      <div className="w-full lg:w-[75%] xl:w-[80%] p-4 2xl:p-[1vw]">{children}</div>
+      <div className="w-full lg:w-[75%] xl:w-[80%] p-4 2xl:p-[1vw]">
+        {children}
+      </div>
          
     </div>
   );
