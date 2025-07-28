@@ -47,12 +47,12 @@ export function Pagination({
   };
 
   return (
-    <div className="flex items-center justify-end space-x-2 mt-4">
+    <div className="flex items-center justify-end space-x-2 mt-4 2xl:mt-[1vw]">
       {/* Previous Button */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="p-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+        className="p-2 2xl:p-[0.5vw] rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -80,7 +80,7 @@ export function Pagination({
               ${
                 currentPage === page
                   ? "bg-teal-500 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-300"
+                  : "hover:bg-gray-200"
               }
               ${page === "..." ? "cursor-default text-gray-400" : ""}`}
             disabled={page === "..."}

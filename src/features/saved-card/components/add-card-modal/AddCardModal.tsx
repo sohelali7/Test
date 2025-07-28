@@ -1,5 +1,3 @@
-import { Button } from "@/components"; // Importing the Button component
-import { RxCross2 } from "react-icons/rx"; // Importing the close (cross) icon from react-icons
 import { CardForm } from "../card-form"; // Importing the CardForm component
 
 // Define the props interface for the modal component
@@ -22,27 +20,11 @@ export function AddCardModal({ isOpen, onClose, refetchSaveCard }: ModalProps) {
 
   return (
     // Modal overlay with dark background
-    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[1vw] z-50">
       
       {/* Modal container with white background, padding, rounded corners, and shadow */}
-      <div className="bg-white p-4 lg:p-6 rounded-lg shadow-xl w-[90%] max-w-lg">
-        
-        {/* Header: Contains Close Button */}
-        <div className="flex justify-between items-center mb-4">
-          {/* Close button to dismiss the modal */}
-          <Button
-            customeclass=""
-            onClick={onClose} // Closes the modal when clicked
-            className="text-gray-500 hover:text-black text-2xl"
-            leftIcon={
-              <RxCross2
-                size={20} // Icon size
-                fill="#ffff" // Icon color
-                className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
-              />
-            }
-          />
-        </div>
+      <div className="bg-white p-4 lg:p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-xl w-[90%] max-w-lg">
+
 
         {/* CardForm Component: Displays the form to add a new card */}
         <CardForm onCancel={onClose} refetchSaveCard={handleRefetchCards} />

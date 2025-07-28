@@ -2,7 +2,12 @@
 
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { IUpdateAddressPayload, IUpdateAddressResponseData, useAddAddressMutation, useUpdateAddressMutation } from "@/services";
+import {
+  IUpdateAddressPayload,
+  IUpdateAddressResponseData,
+  useAddAddressMutation,
+  useUpdateAddressMutation,
+} from "@/services";
 import { IApiError } from "@/utils";
 
 /**
@@ -33,9 +38,13 @@ interface AddressFormValues {
 /**
  * AddAddress Component: Allows users to add or edit an address.
  */
-export function AddAddress({ isOpen, onClose, addressListRefetch, address }: AddAddressModalProps) {
+export function AddAddress({
+  isOpen,
+  onClose,
+  addressListRefetch,
+  address,
+}: AddAddressModalProps) {
   const isEditMode = address?.id ? true : false; // Check if editing or adding new
-
 
   /**
    * Formik initialization for handling form state and validation.
@@ -63,7 +72,7 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
         .matches(/^\d+$/, "Phone must be numeric")
         .required("Phone number is required"),
     }),
-    enableReinitialize: true, // Update form when address changes
+    enableReinitialize: true,
     onSubmit: async (values) => {
       const apiData = {
         name: values.firstName,
@@ -73,11 +82,10 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
         pincode: "453112",
       };
       if (isEditMode && address?.id) {
-        await onUpdateAddress({ id: address.id, payload: apiData }); // Update existing
+        await onUpdateAddress({ id: address.id, payload: apiData });
       } else {
-        await onCreateAddress(apiData); // Add new
+        await onCreateAddress(apiData);
       }
-
     },
   });
 
@@ -113,8 +121,13 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
   return (
     <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[4vw] z-50">
       <div className="bg-white p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg w-full max-w-3xl 2xl:max-w-[72vw]">
-        <h2 className="text-lg 2xl:text-[1.125vw] font-semibold 2xl:font-bold mb-4 2xl:mb-[1vw]">{isEditMode ? "Edit Address" : "Add Address"}</h2>
-        <form onSubmit={formik.handleSubmit} className="flex flex-col gap-4 2xl:gap-[1vw]">
+        <h2 className="text-lg 2xl:text-[1.125vw] font-semibold 2xl:font-bold mb-4 2xl:mb-[1vw]">
+          {isEditMode ? "Edit Address" : "Add Address"}
+        </h2>
+        <form
+          onSubmit={formik.handleSubmit}
+          className="flex flex-col gap-4 2xl:gap-[1vw]"
+        >
           <div className=" flex flex-col sm:grid sm:grid-cols-3 gap-[1rem] 2xl:gap-[1vw]">
             <div>
               <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
@@ -131,7 +144,8 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
                   <p className="text-red-500 text-sm 2xl:text-[0.875vw]">
                     {formik.errors.firstName}
                   </p>
-                )}</div>
+                )}
+              </div>
             </div>
 
             <div>
@@ -146,12 +160,16 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
                   value={formik.values.lastName}
                 />
                 {formik.touched.lastName && formik.errors.lastName && (
-                  <p className="text-red-500 text-sm">{formik.errors.lastName}</p>
+                  <p className="text-red-500 text-sm">
+                    {formik.errors.lastName}
+                  </p>
                 )}
               </div>
             </div>
             <div className=" flex flex-col gap-1 2xl:gap-[0.25vw]">
-              <h2 className="text-[1rem] 2xl:text-[1vw]">Company Name (optional)</h2>
+              <h2 className="text-[1rem] 2xl:text-[1vw]">
+                Company Name (optional)
+              </h2>
               <input
                 name="companyName"
                 placeholder="Company name "
@@ -197,7 +215,9 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
                   <option value="Canada">Canada</option>
                 </select>
                 {formik.touched.country && formik.errors.country && (
-                  <p className="text-red-500 text-sm">{formik.errors.country}</p>
+                  <p className="text-red-500 text-sm">
+                    {formik.errors.country}
+                  </p>
                 )}
               </div>
             </div>
@@ -220,6 +240,19 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
                   <p className="text-red-500 text-sm">{formik.errors.state}</p>
                 )}
               </div>
+            </div>
+            <div className="flex flex-col gap-2 2xl:gap-[0.5vw] w-full">
+              <h1 className="text-[1rem] 2xl:text-[1vw]">
+                Company Name (optional)
+              </h1>
+              <input
+                name="companyName"
+                placeholder="Company Name"
+                className="border p-[0.5rem] rounded w-full bg-white text-black text-[1rem] 2xl:text-[0.9vw]"
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                value={formik.values.companyName}
+              />
             </div>
           </div>
 
@@ -296,7 +329,6 @@ export function AddAddress({ isOpen, onClose, addressListRefetch, address }: Add
               className="bg-skyBlue text-white rounded px-4 2xl:px-[1vw] 2xl:text-[1.125vw] py-2 2xl:py-[0.5vw] "
             >
               {isEditMode ? "Update Address" : "Save"}
-
             </button>
           </div>
         </form>
