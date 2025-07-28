@@ -63,38 +63,36 @@ export function AccountForm(): JSX.Element {
     });
 
   return (
-    <div className="bg-white px-4 md:px-16 py-8 md:py-16 rounded-lg shadow-md">
-      <h2 className="text-lg 2xl:text-2xl font-semibold text-purple-700 mb-4">
+    <div className="flex flex-col gap-4 2xl:gap-[1.5vw] bg-white px-4 2xl:p-[4vw] md:px-16 lg:px-28 xl:px-32 2xl:px-[8vw] py-8 2xl:py-[2vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg">
+      <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold text-[#AF5AD0] ">
         Edit Your Profile
       </h2>
 
-      {/* First Name & Last Name */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
+      <div className="w-full flex flex-col gap-3 md:flex-row md:gap-6 lg:gap-12 2xl:gap-[3vw]">
+        <div className="w-full md:w-[50%]">
           <InputField
             label="First Name"
             name="firstName"
             value={userName}
             onChange={(event) => setUserName(event.target.value)}
             placeholder="John"
-            labelStyle="font-semibold"
+            labelStyle="font-medium"
           />
         </div>
-        <div>
+        <div className="w-full md:w-[50%]">
           <InputField
             label="Last Name"
             name="lastName"
             value={lastName}
             onChange={(event) => setLastName(event.target.value)}
             placeholder="Doe"
-            labelStyle="font-semibold"
+            labelStyle="font-medium"
           />
         </div>
       </div>
 
-      {/* Email & Address */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-        <div>
+      <div className="w-full flex flex-col gap-3 md:flex-row md:gap-6 lg:gap-12 2xl:gap-[3vw]">
+        <div className="w-full md:w-[50%]">
           <InputField
             label="Email"
             name="email"
@@ -102,23 +100,46 @@ export function AccountForm(): JSX.Element {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="example@gmail.com"
-            labelStyle="font-semibold"
+            labelStyle="font-medium"
           />
         </div>
-        <div>
+        <div className="w-full md:w-[50%]">
           <InputField
             label="Address"
             name="address"
             value={address}
             onChange={(event) => setAddress(event.target.value)}
             placeholder="123 Main St, City"
-            labelStyle="font-semibold"
+            labelStyle="font-medium"
           />
         </div>
       </div>
 
+      <div className="w-full">
+        <InputField
+          label="Password Changes"
+          name="password_change"
+          placeholder="Current Password"
+          labelStyle="font-medium"
+        />
+      </div>
+      <div className="w-full">
+        <InputField
+          name="new_password"
+          placeholder="New Password"
+          labelStyle="font-medium"
+        />
+      </div>
+      <div className="w-full">
+        <InputField
+          name="confirm_password"
+          placeholder="Confirm New Password"
+          labelStyle="font-medium"
+        />
+      </div>
+
       {/* Buttons */}
-      <div className="flex flex-col md:flex-row justify-center md:justify-end mt-6 gap-4">
+      <div className="flex flex-col md:flex-row justify-center md:justify-end gap-4 2xl:gap-[1vw]">
         <Button title="Cancel" type="button" customeclass={""} />
         <Button
           title="Save Changes"

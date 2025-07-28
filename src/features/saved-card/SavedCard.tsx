@@ -12,7 +12,7 @@ export function SavedCard() {
 
   // Function: Opens the modal
   const handleOpenModal = () => setIsModalOpen(true);
-  
+
   // Function: Closes the modal
   const handleCloseModal = () => setIsModalOpen(false);
 
@@ -43,12 +43,10 @@ export function SavedCard() {
   return (
     <div className="flex flex-col items-center pb-[15rem] 2xl:pb-[15vw]">
       {/* Card container with shadow and padding */}
-      <div className="w-full bg-white p-4 rounded-lg shadow-lg">
+      <div className="w-full bg-white p-4 2xl:p-[1vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg">
         {/* Header section with title and Add Card button */}
-        <div className="flex justify-between items-center mb-4">
-          <h2
-            className="text-lg 2xl:text-[1.5vw] font-semibold text-[#AF5AD0]"
-          >
+        <div className="flex justify-between items-center mb-4 2xl:mb-[1vw]">
+          <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold text-customLightPurple ">
             Saved Card
           </h2>
 

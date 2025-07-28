@@ -74,7 +74,7 @@ export function CardForm({ onCancel, refetchSaveCard }: CardFormProps) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4 2xl:gap-[1vw]">
       <InputField
         name=""
         label="Credit Card Number"
@@ -92,7 +92,7 @@ export function CardForm({ onCancel, refetchSaveCard }: CardFormProps) {
         value={nameOnCard}
         onChange={(e) => setNameOnCard(e.target.value)}
       />
-      <div className="flex  ">
+      <div className="flex flex-col md:flex-row gap-4 2xl:gap-[1vw] w-full">
         <InputField
           name=""
           label="Expiry Date"
@@ -101,7 +101,7 @@ export function CardForm({ onCancel, refetchSaveCard }: CardFormProps) {
           maxLength={5}
           value={expiryDate}
           onChange={(e) => setExpiryDate(e.target.value)}
-          customClassName="lg:w-[13rem] xl:w-[20rem] 2xl:w-[25vw] mr-5 "
+          customClassName="w-full"
         />
         <InputField
           name=""
@@ -111,11 +111,11 @@ export function CardForm({ onCancel, refetchSaveCard }: CardFormProps) {
           maxLength={3}
           value={cvv}
           onChange={(e) => setCvv(e.target.value)}
-          customClassName="xl:w-full"
+          customClassName="w-[40%]"
         />
       </div>
 
-      <div className="flex justify-between mt-4 ">
+      <div className="flex gap-6 2xl:gap-[1.5vw] items-center justify-center">
         <Button
           customeclass=""
           title="Cancel"

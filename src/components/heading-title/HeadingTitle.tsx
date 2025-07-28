@@ -26,14 +26,14 @@ export function HeadingTitle({
         <p
           className={`${
             products ? "text-left" : "text-center"
-          } text-customLightPurple font-bold text-[1rem] 2xl:text-[1.5vw]`}
+          } text-customLightPurple font-medium text-[1.2rem] 2xl:text-[1.2vw]`}
         >
-          {title}
+          {title} -
         </p>
         <h1
           className={`${
             products ? "text-left" : "text-center"
-          } text-[1.5rem] 2xl:text-[2.5vw] font-bold mb-6`}
+          } text-[1.4rem] 2xl:text-[2.4vw] font-semibold mb-6 2xl:mb-[1.5vw] `}
         >
           {subtitle}
         </h1>

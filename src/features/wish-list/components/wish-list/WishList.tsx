@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import { MdOutlineCancel } from "react-icons/md";
+
 import { Button, Table } from "@/components";
 import { Icons } from "@/constants";
 import { useWishListQuery } from "@/services";
-import Image from "next/image";
-import { MdOutlineCancel } from "react-icons/md";
 
 /**
  * WishList Component
@@ -25,10 +26,10 @@ export function WishList() {
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   if (shouldRenderFallback) {
-    return <p className="text-center py-10">Loading or no data available...</p>;
+    return <p className="text-center py-10 2xl:py-[2.5vw]">Loading or no data available...</p>;
   }
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 overflow-x-auto">
       {/* Table Component displaying wishlist items */}
       <Table
         headerStyles={{
@@ -43,13 +44,13 @@ export function WishList() {
           switch (header) {
             case "PRODUCTS":
               return (
-                <div className="flex items-center gap-2 2xl:gap-4">
-                  <div className=" w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]  ">
+                <div className="flex items-center gap-4 2xl:gap-[1vw]">
+                  <div className="w-[5rem] h-[4rem] 2xl:w-[6vw] 2xl:h-[5vw]">
                     <Image
                       src={item?.product?.gallery[0] ?? "/fallback-image.png"}
                       alt={item.product.name}
-                      width={200}
-                      height={50}
+                      width={150}
+                      height={40}
                       className="w-full h-full"
                     />
                   </div>
@@ -61,8 +62,8 @@ export function WishList() {
             case "STOCK STATUS":
               return (
                 <div
-                  className={`text-[1.2rem] 2xl:text-[1.5vw] px-2 py-1 rounded-lg w-[9rem] 2xl:w-[11vw] ${
-                    item?.product?.status ? "text-green-600" : "text-red-500"
+                  className={`text-[1.1rem] 2xl:text-[1.1vw] py-1 2xl:py-[0.25vw] rounded-lg 2xl:rounded-[0.5vw] w-[8rem] 2xl:w-[8vw] bg-[#20B52633] ${
+                    item?.product?.status ? "text-[#2C742F]" : "text-red-500"
                   }`}
                 >
                   {item?.product?.status ? "In Stock" : "Out of Stock"}
@@ -70,7 +71,7 @@ export function WishList() {
               );
             case "Action":
               return (
-                <div className="flex justify-center items-center gap-5">
+                <div className="flex justify-center items-center gap-5 2xl:gap-[1.5vw]">
                   <Button customeclass="" variant="teal" title="Add to Cart" />
                   <MdOutlineCancel
                     color="gray"
@@ -85,14 +86,14 @@ export function WishList() {
       />
 
       {/* Share Wishlist Section */}
-      <div className="flex flex-col md:flex-row gap-2 items-start md:items-center py-4 2xl:py-[1vw]">
-        <h2 className="text-lg 2xl:text-[1.5vw] font-semibold">Share :</h2>
-        <div className="flex flex-row gap-2">
+      <div className="flex flex-col md:flex-row gap-2 2xl:gap-[0.5w] items-start md:items-center py-4 2xl:py-[1vw]">
+        <h2 className=" 2xl:text-[1vw] font-medium">Share :</h2>
+        <div className="flex flex-row gap-2 2xl:gap-[0.5vw]">
           {Icons.map((items) => {
             return (
               <div
                 key={items.id}
-                className="p-[0.7rem] 2xl:p-[0.7vw] rounded-full bg-teal-500"
+                className=" p-[0.4rem] 2xl:p-[0.4vw] rounded-full bg-teal-500"
               >
                 {items.icon}
               </div>
