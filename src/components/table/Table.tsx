@@ -12,7 +12,7 @@ export interface ITableProps<T> {
   variant?: "normal" | "short";
   columnKeyMap?: Record<string, keyof T>;
   containerClassName?: string;
-  customSortHandlers?: Record<string, (a: T, b: T) => number>; // ✅ NEW
+  customSortHandlers?: Record<string, (a: T, b: T) => number>;
 }
 
 //  Generic Reusable Table Component

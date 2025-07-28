@@ -1,8 +1,8 @@
 import React from "react";
 
 type TUserIconProps = {
-  width?: number;
-  height?: number;
+  //width?: number;
+  //height?: number;
   stroke?: string;
   customSize?: string;
 };
@@ -11,21 +11,15 @@ type TUserIconProps = {
  * ---------------------------------------------------------------------------
  * A user icon with two main paths for the head and shoulders.
  */
-export function UserIcon({
-  // width = 20,
-  // height = 20,
-  // stroke = "#ffff",
-  customSize = "",
-}: TUserIconProps) {
+export function UserIcon({ customSize = "" }: TUserIconProps) {
   return (
     <svg
-      width={22}
-      height={28}
-      viewBox="0 0 22 28"
+      width=""
+      height=""
+      viewBox="0 0 16 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={customSize}
-     
     >
       <path
         fillRule="evenodd"

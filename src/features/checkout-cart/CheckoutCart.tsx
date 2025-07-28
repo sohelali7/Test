@@ -1,11 +1,6 @@
 "use client";
 import { HeadingTitle } from "@/components";
 import { BillingInformation, OrderSummary, SavedAddress } from "./components";
-// import {
-//   IServiceItem,
-//   useFetchServiceDetailsQuery,
-//   useServiceStore,
-// } from "@/services";
 import { useState } from "react";
 type BillingFormInputs = {
   firstName: string;
@@ -40,16 +35,16 @@ export function CheckoutCart() {
       </div>
 
       <div className=" w-full">
-        <div className="flex flex-col lg:flex-row gap-6">
+        <div className="flex flex-col lg:flex-row gap-6 2xl:gap-[1.5rem]">
           {/* Left Section (Address & Billing) */}
-          <div className="flex-1 space-y-6">
+          <div className="flex-1 space-y-6 2xl:space-y-[1.5vw]">
             <SavedAddress setAddress={setAddress} />
 
             <BillingInformation setInfo={setInfo} />
           </div>
 
           {/* Right Section (Order Summary) */}
-          <div className="md:w-full lg:w-[35%] mb-3">
+          <div className="md:w-full lg:w-[35%] mb-3 2xl:mb-[0.75vw]">
             <OrderSummary info={info} address={address} />
           </div>
         </div>

@@ -32,22 +32,19 @@ export function ProductTotalPayment({
   subtotal,
   discount,
   total,
-}:
-CartSummaryProps): JSX.Element {
+}: CartSummaryProps): JSX.Element {
   const router = useRouter();
   const { activeSession } = useAuthStore();
 
-
   const handleNavigation = () => {
     if (!activeSession) {
-      console.log("activeSession",activeSession);
+      console.log("activeSession", activeSession);
 
       toast.warning("Please log in to add items to your cart.");
-      return router.push("/sign-in/user")
+      return router.push("/sign-in/user");
     }
     router.push("/checkout-cart");
   };
-
 
   return (
     <div className="w-full md:w-1/3 border-2  border-lightGray p-4 rounded-lg  bg-white">

@@ -39,7 +39,7 @@ export function AddressCard({
 }: AddressCardProps): JSX.Element {
   return (
     <div className="w-[17rem] 2xl:w-[20vw]">
-      <h2 className="text-[1.1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-semibold mb-3 border-b">
+      <h2 className="text-[1.1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-semibold mb-3 2xl:mb-[0.75vw] border-b 2xl:border-b">
         <span>{title}</span>
       </h2>
       <p className="text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw] font-semibold">
@@ -48,7 +48,7 @@ export function AddressCard({
       <p className="text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
         {address}
       </p>
-      <p className="text-gray-400 mt-2">
+      <p className="text-priceColor mt-2 2xl:mt-[0.5vw]">
         <span className="font-semibold text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
           EMAIL
         </span>
@@ -60,12 +60,12 @@ export function AddressCard({
           {email}
         </a>
       </p>
-      <p className="text-gray-400 mt-2 text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
-        <span className="font-semibold text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
+      <p className="text-priceColor 2xl:mt-[0.5vw] mt-2 text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
+        <span className="font-semibold  text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
           PHONE
         </span>
         <br />
-        {phone}
+        <p className="text-black"> {phone}</p>
       </p>
     </div>
   );

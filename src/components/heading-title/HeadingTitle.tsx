@@ -33,7 +33,7 @@ export function HeadingTitle({
         <h1
           className={`${
             products ? "text-left" : "text-center"
-          } text-[1.4rem] 2xl:text-[2.4vw] font-semibold mb-6 2xl:mb-[1.5vw] `}
+          } text-[1.5rem] 2xl:text-[2.5vw] font-bold mb-6 2xl:mb-[1.5vw]`}
         >
           {subtitle}
         </h1>
@@ -43,7 +43,7 @@ export function HeadingTitle({
         {products && onClick && (
           <button
             onClick={onClick}
-            className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 gap-1"
+            className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 2xl:gap-[0.25vw] gap-1"
           >
             {buttonText || "More Products"}
             <span>

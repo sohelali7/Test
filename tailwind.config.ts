@@ -51,6 +51,12 @@ const config: Config = {
         darkRed: "#BC090C",
         darkOrange: "#FF0000",
         darkGreen: "#0ABC16",
+        navy: "#0B0C36",
+        mutedBlueGray: "#4F6071",
+        textGrays: "#4D4D4D",
+        blue: "#573CF4",
+        mediumgray: "#E2E2E2",
+        green: "#00B207",
       },
       screens: {
         xxl: "1600px",

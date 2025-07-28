@@ -1,5 +1,6 @@
 "use client";
-import { InputField } from "@/components";
+
+import { HeadingTitle, InputField } from "@/components";
 import { IoSearchOutline } from "react-icons/io5";
 import { tabs } from "@/constants/can-we-help";
 import { Faqs } from "@/constants/account-creation-login";
@@ -11,32 +12,39 @@ interface ICanWeHelpProps {
 
 export function CanWeHelp({ activeTab, setActiveTab }: ICanWeHelpProps) {
   return (
-    <div className="flex justify-center mt-10 w-full">
-      <div className="flex flex-col justify-center items-center">
-        <div className="flex items-center justify-start border border-gray-300 rounded-md md:w-[50%] 2xl:w-[60%] w-full px-2 mb-8">
+    <div className="flex justify-center w-full">
+      <div className=" flex flex-col justify-center items-center ">
+        <div className="flex justify-center items-center w-full text-[2.5rem] 2xl:text-[2.5vw] font-medium">
+          <HeadingTitle
+            title="Support -"
+            subtitle="How can we help?"
+            products={false}
+          />
+        </div>
+        <div className="flex items-center justify-start border border-gray-300 rounded-md 2xl:rounded-[0.375vw] md:w-[50%] 2xl:w-[60%] w-full px-2 mb-8 2xl:px-[0.5vw] 2xl:mb-[2vw] ">
           <IoSearchOutline
             size={30}
-            className="mr-2 text-gray-500 2xl:w-[2vw] 2xl:h-[2vw]"
+            className="text-gray-500 2xl:w-[2vw] 2xl:h-[2vw] "
           />
           <InputField
             type="search"
             name="ask me"
             placeholder="Ask A question"
-            customClassName="border-none outline-none focus:ring-0 focus:border-transparent"
+            customClassName="border-none outline-none"
           />
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 bg-white">
+        {/* <div className="flex flex-col md:flex-row justify-center  items-center w-full gap-5 2xl:gap-[2vw]"> */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 2xl:gap-[1vw] bg-white">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
               <div
                 key={tab.name}
                 onClick={() => setActiveTab(tab.name)}
-                className={`flex flex-col items-center p-[1.3rem] md:p-[2.5rem] rounded-2xl transition-all space-y-2 ${
+                className={`flex flex-col items-center p-[1.3rem] md:p-[2.5rem] rounded-2xl  2xl:rounded-[1vw] transition-all space-y-2 ${
                   activeTab === tab.name
-                    ? "border border-purple-500 bg-purple-50 text-purple-700"
-                    : "bg-[#FBF9FC] text-black"
+                    ? "border border-cardViolet bg-mediumGray text-cardViolet"
+                    : "bg-mediumGray text-black"
                 }`}
               >
                 <Icon

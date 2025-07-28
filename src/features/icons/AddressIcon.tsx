@@ -1,11 +1,10 @@
 import React from "react";
 
 type TUserIconProps = {
-  width?: number;
-  height?: number;
-  stroke?: string;
-  customSize?: string;
-  fill?: string;
+
+  stroke?:string;
+  customSize?: string
+  fill?:string
 };
 
 /**
@@ -13,8 +12,7 @@ type TUserIconProps = {
  * A user icon with two main paths for the head and shoulders.
  */
 export function AddressIcon({
-  // width = 20,
-  // height = 20,
+ 
   stroke = "black",
   customSize = "",
 }: TUserIconProps) {
