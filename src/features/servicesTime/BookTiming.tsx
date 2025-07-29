@@ -19,6 +19,7 @@ const generateDates = (baseDate: Date) => {
       day: date.getDate(),
       month: date.toLocaleString("default", { month: "long" }),
       full: `${day}-${month}-${year}`,
+      raw: date,
     });
   }
   return dates;
@@ -29,13 +30,12 @@ export function BookTiming() {
   const router = useRouter();
 
   const today = new Date();
+  const todayDateString = today.toDateString();
   const [baseDate, setBaseDate] = useState(
     new Date(today.getFullYear(), today.getMonth(), 1)
   );
-  const [selectedDate, setSelectedDate] = useState(
-    generateDates(today)[2].full
-  );
-  const [selectedTime, setSelectedTime] = useState("09:00 AM");
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   const dates = generateDates(baseDate);
 
@@ -96,7 +96,6 @@ export function BookTiming() {
       const displayMinutes = minutes.toString().padStart(2, "0");
 
       timeSlots.push(`${displayHour}:${displayMinutes} ${period}`);
-
       start.setMinutes(start.getMinutes() + intervalMinutes);
     }
 
@@ -105,14 +104,45 @@ export function BookTiming() {
 
   const timeSlots = generateTimeSlots();
 
+  const handleImmediateClick = () => {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, "0");
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const year = now.getFullYear();
+    const fullDate = `${day}-${month}-${year}`;
+
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const period = hours >= 12 ? "PM" : "AM";
+    const displayHour = hours % 12 === 0 ? 12 : hours % 12;
+    const displayMinutes = String(minutes).padStart(2, "0");
+    const time = `${displayHour}:${displayMinutes} ${period}`;
+
+    addItem({
+      orderDate: fullDate,
+      arrivalTime: time,
+    });
+
+    router.push("/frequency");
+  };
+
+  const handleNextClick = () => {
+    if (!selectedDate || !selectedTime) return;
+    addItem({
+      orderDate: selectedDate,
+      arrivalTime: selectedTime,
+    });
+    router.push("/frequency");
+  };
+
   return (
-    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-5xl">
-      <h1 className="text-center text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 md:p-10 lg:p-16 xl:p-20 2xl:max-w-[48vw]">
+      <h1 className="text-center text-2xl 2xl:text-[1.5vw] sm:text-3xl md:text-4xl font-bold 2xl:mb-[1vw] mb-4">
         Book Timing
       </h1>
 
       {/* Month Navigation */}
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center 2xl:mb-[1vw] mb-4">
         <button
           onClick={handlePreviousMonth}
           disabled={isCurrentMonth()}
@@ -122,10 +152,10 @@ export function BookTiming() {
               : "hover:text-black"
           }`}
         >
-          <FaArrowLeft size={20} className="text-gray-700" />
+          <FaArrowLeft size={20} className="text-mutedBlueGray]" />
         </button>
 
-        <div className="flex gap-6 font-medium text-gray-600">
+        <div className="flex gap-6 2xl:gap-[1.5vw] font-semibold 2xl:text-[1vw] text-mutedBlueGray">
           <span>{getPreviousMonth()}</span>
           <span className="text-black font-semibold">
             {getMonthYear(baseDate)}
@@ -134,65 +164,104 @@ export function BookTiming() {
         </div>
 
         <button onClick={handleNextMonth}>
-          <FaArrowRight size={20} className="text-gray-700 hover:text-black" />
+          <FaArrowRight
+            size={20}
+            className="text-mutedBlueGray hover:text-black"
+          />
         </button>
       </div>
 
       {/* Date Selection */}
       <div className="flex items-center gap-2 sm:gap-3 mb-4 overflow-x-auto scrollbar-hide whitespace-nowrap">
-        {dates.map((date) => (
-          <div
-            key={date.full}
-            onClick={() => setSelectedDate(date.full)}
-            className={`flex-shrink-0 w-20 h-10 px-[2rem] py-2 flex items-center sm:w-12 sm:h-12 rounded border text-sm sm:text-base justify-center cursor-pointer ${
-              selectedDate === date.full
-                ? "bg-purple-100 border-purple-500 text-purple-600"
-                : "bg-white border-gray-300 text-gray-800"
-            }`}
-          >
-            {date.day}
-          </div>
-        ))}
+        {dates.map((date) => {
+          const isDisabled = date.raw < new Date(todayDateString);
+          return (
+            <div
+              key={date.full}
+              onClick={() => {
+                if (!isDisabled) setSelectedDate(date.full);
+              }}
+              className={`flex-shrink-0 w-20 h-10 px-[2rem] py-2 flex items-center sm:w-12 sm:h-12 rounded border text-sm sm:text-base justify-center ${
+                isDisabled
+                  ? "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+                  : selectedDate === date.full
+                  ? "bg-purple-100 border-purple-500 text-purple-600"
+                  : "bg-white border-gray-300 text-gray-800 cursor-pointer"
+              }`}
+            >
+              {date.day}
+            </div>
+          );
+        })}
       </div>
 
       {/* Flexible Timing Offer */}
-      <div className="bg-white border-2 border-teal-300 rounded p-4 mb-4">
+      <div
+        onClick={handleImmediateClick}
+        className="bg-white border-2 border-teal-300 rounded p-4 mb-4 cursor-pointer hover:bg-teal-50 transition"
+      >
         <div className="flex justify-between items-center font-semibold text-gray-800">
-          <span className="text-black font-bold">Flexible</span>
+          <span className="text-black font-bold">Immediate</span>
         </div>
-        <p className="text-sm text-gray-600 mt-1">
-          Cleaner will arrive {selectedTime}
-        </p>
       </div>
 
       {/* Time Slots */}
       <div className="grid grid-cols-1 gap-2 mb-6 overflow-y-auto max-h-[44vh] scrollbar-hide">
-        {timeSlots.map((slot) => (
-          <button
-            key={slot}
-            onClick={() => setSelectedTime(slot)}
-            className={`py-2 text-sm 2xl:text-[1vw] sm:text-base rounded-xl border w-full ${
-              selectedTime === slot
-                ? "border-purple-500 bg-purple-100 text-purple-600"
-                : "border-gray-300 text-gray-700"
-            }`}
-          >
-            {slot}
-          </button>
-        ))}
+        {timeSlots.map((slot) => {
+          const [hourMinute, period] = slot.split(" ");
+          const [hourStr, minuteStr] = hourMinute.split(":");
+          const hour = parseInt(hourStr, 10);
+          const minute = parseInt(minuteStr, 10);
+          const slot24Hr =
+            period === "PM" && hour !== 12
+              ? hour + 12
+              : period === "AM" && hour === 12
+              ? 0
+              : hour;
+
+          const slotDate = new Date();
+          slotDate.setHours(slot24Hr, minute, 0, 0);
+
+          const now = new Date();
+          const isToday =
+            selectedDate ===
+            `${String(now.getDate()).padStart(2, "0")}-${String(
+              now.getMonth() + 1
+            ).padStart(2, "0")}-${now.getFullYear()}`;
+          const isPast = isToday && slotDate <= now;
+
+          return (
+            <button
+              key={slot}
+              onClick={() => {
+                if (!isPast) setSelectedTime(slot);
+              }}
+              disabled={isPast}
+              className={`py-2 text-sm 2xl:text-[1vw] sm:text-base rounded-xl border w-full ${
+                selectedTime === slot
+                  ? "border-purple-500 bg-purple-100 text-purple-600"
+                  : isPast
+                  ? "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+                  : "border-gray-300 text-gray-700"
+              }`}
+            >
+              {slot}
+            </button>
+          );
+        })}
       </div>
 
       {/* CTA */}
       <div className="flex justify-center">
         <button
-          className="bg-teal-500 text-white px-6 py-2 rounded w-full max-w-[200px] font-semibold hover:bg-teal-600"
-          onClick={() => {
-            addItem({
-              orderDate: selectedDate,
-              arrivalTime: selectedTime,
-            });
-            router.push("/frequency");
-          }}
+          className={`${
+            selectedDate && selectedTime
+              ? "bg-teal-500 hover:bg-teal-600 cursor-pointer"
+              : "bg-gray-300 cursor-not-allowed"
+          } text-white px-6 py-2 rounded w-full 2xl:px-[1.25vw] 2xl:py-[0.5vw] 2xl:rounded-[0.25vw] 
+            max-w-[12rem] 2xl:max-w-[13vw] font-bold text-xl 2xl:text-[1.25vw] hover:bg-skyBlue"`}
+          onClick={handleNextClick}
+          disabled={!selectedDate || !selectedTime}
         >
           Next
         </button>

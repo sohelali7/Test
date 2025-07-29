@@ -100,27 +100,28 @@ export interface ICreateProductPayload {
 export type TNewArrival = {
   id: string;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
   name: string;
-  description: string;
+  description?: string;
   price: number;
-  originalPrice: number;
+  originalPrice?: number;
   productQuantity: number;
   quantity: number;
   discount: number;
   gallery: string[];
-  isApproved: boolean;
+  isApproved?: boolean;
   status: string;
-  isFeatured: boolean;
+  isFeatured?: boolean;
   total: number;
-  stockQuantity?: number;
+  stockQuantity: number;
   rating: number;
-  popularTags: string[] | null;
+  popularTags?: string[] | null;
   offer: string | null;
-  vendorId: Vendor;
+  vendorId?: IVendor | string;
+  isFavorite: boolean;
 };
 
-export interface Vendor {
+export interface IVendor {
   id: string;
   name: string;
   email: string;
@@ -192,7 +193,7 @@ export type TElectronic = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[];
+  popularTags?: string[] | null;
   isFavorite: boolean;
   brandName: string;
   type: string | null;
@@ -261,11 +262,28 @@ export interface IUltimateFashionResponse {
   data: TNewArrival[];
 }
 
+export interface IOffer {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  name: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  discount: number;
+  startDate: string;
+  endDate: string;
+  status: boolean;
+  image: string;
+  time: string;
+  offerCategory: string;
+}
+
 export interface ILimitedEditionResponse {
   status: boolean;
   message: string;
   success: true;
-  data: TNewArrival[];
+  data: IOffer[];
 }
 
 export interface ISupportDeskResponse {
@@ -300,11 +318,7 @@ export interface IOrderHistory {
   updated_at: string;
   orderNumber: string;
   totalAmount: number;
-  orderStatus:  | "PENDING"
-    | "PROCESSING"
-    | "ON_THE_WAY"
-    | "COMPLETED"
-    | string;
+  orderStatus: "PENDING" | "PROCESSING" | "ON_THE_WAY" | "COMPLETED" | string;
   paymentMethod: "Pending" | "In Progress" | "Completed" | "Cancelled";
   deliveryMethod: string;
   paymentStatus: string;
@@ -384,15 +398,27 @@ export interface IPackagesResponse {
 
 export type IProductList = {
   id: string;
+  popularTags?: string[] | null;
   rating: number;
-  originalPrice: number;
-  slug: ReactNode;
+  originalPrice?: number;
   created_at: string;
-  description: string;
+  updated_at?: string;
+  description?: string;
   discount: number;
   gallery: string[];
-  price: number;
+  isApproved?: boolean;
+  isFeatured?: boolean;
   name: string;
+  price: number;
+  quantity: number;
+  status: string;
+  isFavorite: boolean;
+  productQuantity: number;
+  stockQuantity: number;
+  offer: string;
+  finalPrice: number;
+  vendorId: string;
+  total: number;
 };
 
 export interface IPackagesResponse {
@@ -492,24 +518,31 @@ export interface IProductDetailsResponse {
 }
 
 export type IProductFilter = {
+  id: string;
+  popularTags?: string[] | null;
   rating: number;
-  originalPrice: number;
+  originalPrice?: number;
   created_at: string;
-  description: string;
+  updated_at?: string;
+  description?: string;
   discount: number;
   gallery: string[];
-  id: string;
-  isApproved: boolean;
-  isFeatured: boolean;
+  isApproved?: boolean;
+  isFeatured?: boolean;
   name: string;
   price: number;
   quantity: number;
   status: string;
-  updated_at: string;
+  isFavorite: boolean;
+  productQuantity: number;
+  stockQuantity: number;
+  offer: string;
+  finalPrice?: number;
+  vendorId?: string;
+  total: number;
 };
 
 export interface IProductFilterResponse {
-  status: boolean;
   message: string;
   success: true;
   data: IProductFilter;
@@ -542,10 +575,11 @@ export type TClothingProduct = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[];
+  popularTags?: string[] | null;
   offer: string;
   stockQuantity?: number;
   vendorId: string;
+  isFavorite: boolean;
 };
 
 export interface IClothingResponse {
@@ -629,7 +663,7 @@ export type IProductManagementListResponseData = {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[];
+  popularTags?: string[] | null;
   offer: string;
   stockQuantity?: number;
 };
@@ -774,8 +808,7 @@ export type ICreateWishListResponseData = {
   id: string;
   name: string;
   image: string[];
-  href: string;
-  message: string;
+  // message: string;
 };
 
 export interface ICreateWishListResponse {
@@ -1002,7 +1035,7 @@ export interface IProduct {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string;
+  popularTags?: string[] | null;
   isFavorite: boolean;
 }
 /**
@@ -1390,7 +1423,7 @@ export interface IAddVendorAccountResponse {
 
 export interface IUpdateAccountResponsePayload {
   name: string;
-
+  photo: string;
   email: string;
   address: string;
 }
@@ -1607,6 +1640,7 @@ export type TgetOrderDetailResponseData = {
   orderDate: string;
   deliveredAt: string;
   customerId: IUserdetails;
+  transactionId: string;
   orderItems: IOrderItem[];
   billingAddress: {
     fullName: string;
@@ -1752,6 +1786,7 @@ export interface TAdminGetBookingDetailsResponseData {
   deliveryMethod: string;
   paymentStatus: string;
   message: string;
+  transactionId: string;
   deliveredAt: string;
   customerId: IUserdetails;
   orderItems: IOrderItem[];
@@ -1767,6 +1802,7 @@ export type TVendorgetOrderHistroyDetailResponseData = {
   orderStatus: string;
   deliveryMethod: string;
   paymentStatus: string;
+  transactionId: string;
   paymentMethod: string;
   orderDate: string;
   message: string;
@@ -1912,6 +1948,7 @@ export interface IAddService {
 export type TOrderReportBookingCountResponseData = {
   orders: number;
   bookings: number;
+  month: string;
 };
 /**
  * This API response of all the get Customer Save Card Response on the platform
@@ -1950,30 +1987,11 @@ export type TAdminCustomerListResponseData = {
   id: string;
   name: string;
   created_at: string;
-  // updated_at: string;
-  // lastName: string;
   fullName: string;
   email: string;
   phoneNumber: string;
-  // businessType: string;
-  // userType: string;
-  // city: string;
-  // country: string;
   address: string;
-  // registrationId: string;
-  // businessLicense: string;
-  // username: string;
-  // role: string;
   photo: string;
-  // isVendorApproved: string;
-  // provider: string;
-  // providerId: string;
-  // authToken: string;
-  // refreshToken: string;
-  // isSocialLogin: string;
-  // otp: string;
-  // otpExpiresAt: string;
-  // isOtpVerified: string;
   status: string;
 };
 
@@ -2130,7 +2148,7 @@ interface IRefundListResponseData {
     status: string;
     isFeatured: boolean;
     rating: number;
-    popularTags: string;
+    popularTags?: string[] | null;
     isFavorite: boolean;
     brandName: string;
     type: string;
@@ -2641,6 +2659,7 @@ export type ServicesList = {
   subCategory: boolean;
   imageUrl: string;
   status: string;
+  vendorId?: string;
   subservices: Subservice[];
 };
 export interface Subservice {
@@ -2700,9 +2719,10 @@ export interface ICreateBookingPayload {
   totalAmount: number;
   subtotal: number;
   paymentMethod: "COD" | "DEBIT_CARD" | "STRIPE" | string;
-  subservices: string[]; // UUIDs
-  packages: string[]; // UUIDs
-  addServiceId: string; // UUID
+  subservices: string[];
+  packages: string[];
+  addServiceId?: string;
+  orderId?: string;
 }
 
 //interface for add address api response
@@ -2870,16 +2890,48 @@ export interface IUpdateVendorResponse {
 
 export interface IWishListGetResponseData {
   id: string;
+  created_at?: string;
+  updated_at?: string;
   product: {
-    id: string;
+    id?: string;
+    created_at: string;
+    updated_at: string;
+    productId: string;
     name: string;
-    rating: number;
-    isFavorite: boolean;
+    description?: string;
+    sku: string;
     price: number;
+    discount: number;
+    tax?: number;
     finalPrice: number;
-    image: string;
-    status: string;
+    weightDimension?: string;
+    stockQuantity: number;
+    quantity: number;
+    lowStockAlert?: number;
+    manageStock?: boolean;
+    barcode?: string;
+    weight?: number;
+    length?: number;
+    material?: string;
+    color?: string;
+    width?: number;
+    height?: number;
+    packagingType?: string;
+    shippingCharges?: number;
+    deliveryAvailable?: boolean;
     gallery: string[];
+    isApproved?: boolean;
+    status?: string;
+    isFeatured?: boolean;
+    rating: number;
+    popularTags?: string[] | null;
+    isFavorite: boolean;
+    brandName?: string;
+    type?: string;
+    variantPrices?: number | string; // You can replace `any` with the correct structure
+    size?: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    limitedEditionConfig?: any; // Same here
   };
 }
 
@@ -2896,6 +2948,7 @@ interface IOrderItems {
   vendorId: string;
 }
 export interface ICreateBillingPayload {
+  id?: string;
   customerId: string;
   paymentMethod: "COD" | "STRIPE" | string;
   deliveryMethod: "STANDARD" | "EXPRESS" | string;
@@ -2911,6 +2964,7 @@ export interface ICreateBillingPayload {
     postalCode: string;
     country: string;
   };
+  orderNumber?: string;
   orderNote: string;
   orderItems: IOrderItems[];
 }
@@ -2998,6 +3052,9 @@ export interface TCustomerGetRefundDetailsResponseData {
   paymentMethod: string;
   orderPlacedDate: string;
   customer: Customer;
+  transactionId: string;
+  trackingNumber: string;
+  sellerName: string;
   product: Product;
   order: Order;
 }
@@ -3067,7 +3124,7 @@ export interface Product {
   status: string;
   isFeatured: boolean;
   rating: number;
-  popularTags: string[] | null;
+  popularTags?: string[] | null;
   isFavorite: boolean;
   brandName: string | null;
   type: string | null;
@@ -3173,4 +3230,285 @@ export type IUpdateRegistrationStatusPayload = {
 export interface ICancelOrderResponse {
   status: string;
   message: string;
+}
+
+//interface for limited edition payload
+export interface IDiscountDataPayload {
+  name?: string;
+  discount?: number;
+  startDate?: string;
+  endDate?: string;
+  status?: boolean;
+  time?: string;
+  image?: string;
+  title?: string | null;
+  subtitle?: string | null;
+  description?: string | null;
+  offerCategory?: string | null;
+}
+
+//interface for limited edition offer  response
+export interface IDiscountDataResponseData {
+  status: string;
+  message: string;
+  data: IDiscountDataPayload;
+}
+
+export interface IRegisterCleanerRequestPayload {
+  fullName: string;
+  email: string;
+  phoneNumber?: string;
+  address: string;
+  password?: string;
+  confirmPassword?: string;
+}
+
+export interface IRegisterVendorRequestPayload {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  username: string;
+  password: string;
+  confirmPassword: string;
+  accountNumber: string;
+  iban: string;
+  bankAddress: string;
+  swiftCode: string;
+  recipientName: string;
+  businessName: string;
+  businessEmail: string;
+  businessAddress: string;
+  registrationId: string;
+  businessLicense: string;
+  city: string;
+  country: string;
+  role: string;
+  agreeTermsAndCondition: boolean;
+}
+
+export type TRegisterRequestPayload =
+  | IRegisterCleanerRequestPayload
+  | IRegisterVendorRequestPayload;
+export interface IRegisterError {
+  success: string;
+  errorData: string;
+}
+export interface IRegisterResponseData {
+  status: string;
+  message: string;
+}
+export interface IRegisterResponse {
+  success: string;
+  message: string;
+  data: IRegisterResponseData;
+}
+export type TNewRegistrationCountResponseData = {
+  date: string;
+  count: number;
+};
+
+//interface for fetch dashboard count
+export interface INewRegistrationCountResponse {
+  status: string;
+  message: string;
+  data: TNewRegistrationCountResponseData[];
+}
+
+export type TTotalRevenueCountResponseData = {
+  month: string;
+  buyer: number;
+  seller: number;
+  totalRevenue: number;
+};
+
+//interface for fetch dashboard count
+export interface ITotalRevenueCountResponse {
+  status: string;
+  message: string;
+
+  data: TTotalRevenueCountResponseData[];
+}
+
+export type TReportBookingCountResponseData = {
+  orders: number;
+  bookings: number;
+};
+
+//interface for fetch dashboard count
+export interface IReportBookingCountResponse {
+  status: string;
+  message: string;
+  data: TReportBookingCountResponseData;
+}
+
+export type TSupportResponseData = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  subject: string;
+  message: string;
+  status: string;
+  userType?: string;
+  supportId?: string;
+  vendorId?: string;
+};
+
+//interface for fetch dashboard count
+export interface ISupportResponse {
+  success: boolean;
+  message: string;
+  data: TSupportResponseData[];
+}
+
+export interface IDeleteSupportResponse {
+  status: string;
+  message: string;
+}
+
+export interface ISupportListResponse {
+  status: boolean;
+  message: string;
+  data: TadminGetSupportDetailsResponseData;
+}
+
+export interface TadminGetSupportDetailsResponseData {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  fullName: string | null;
+  email: string | null;
+  mobile: string | null;
+  subject: string | null;
+  message: string;
+  status: "Pending" | "Accepted" | "Rejected";
+}
+
+export interface IDownloadInvoiceResponseData {
+  success: boolean;
+  message: string;
+  data: IInvoice;
+}
+
+export interface IInvoice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  invoiceNumber: string;
+  issueDate: string;
+  totalAmount: number;
+  status: string;
+  pdfPath: string;
+}
+
+export interface ICreateDownloadInvoiceResponseData {
+  success: boolean;
+  message: string;
+  data: IInvoice;
+}
+
+export interface ICreateInvoice {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  invoiceNumber: string;
+  issueDate: string;
+  totalAmount: number;
+  status: string;
+  pdfPath: string;
+}
+
+export interface IUpdateProductSearchPayload {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  productId: string | null;
+  name: string;
+  description: string;
+  sku: string | null;
+  price: number;
+  discount: number | null;
+  tax: number | null;
+  finalPrice: number | null;
+  weightDimension: string | null;
+  stockQuantity: number | null;
+  quantity: number | null;
+  lowStockAlert: number | null;
+  manageStock: boolean;
+  barcode: string | null;
+  weight: number | null;
+  length: number | null;
+  material: string | null;
+  color: string | null;
+  width: number | null;
+  height: number | null;
+  packagingType: string | null;
+  shippingCharges: number | null;
+  deliveryAvailable: boolean;
+  gallery: string[];
+  isApproved: boolean;
+  status: string;
+  isFeatured: boolean;
+  rating: number;
+  popularTags?: string[] | null;
+  isFavorite: boolean;
+  brandName: string | null;
+  type: string | null;
+  variantPrices: string;
+  size: string | null;
+  limitedEditionConfig: string;
+  category: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    categoryId: string | null;
+    name: string;
+  };
+  subcategory: {
+    id: string;
+    created_at: string;
+    updated_at: string;
+    subCategoryId: string | null;
+    name: string;
+  };
+}
+
+export interface IProductSearchFilterResponse {
+  success: boolean;
+  message: string;
+  data: IUpdateProductSearchPayload;
+}
+
+export type IUpdateRefundStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+export type IUpdateRefundStatusPayload = {
+  status: "Approved" | "Pending" | "Rejected";
+};
+
+export type IUpdateSupportStatusResponseData = {
+  status: string;
+  message: string;
+  data: [];
+};
+export type IUpdateSupportStatusPayload = {
+  status: "Approved" | "Pending" | "Rejected";
+};
+export type IPopularTagResponseData = {
+  id: string;
+  name: string;
+};
+
+/**
+ * This API response of all the category on the platform
+ */
+export interface IPopularTagResponse {
+  status: boolean;
+  message: string;
+  data: IPopularTagResponseData[];
 }

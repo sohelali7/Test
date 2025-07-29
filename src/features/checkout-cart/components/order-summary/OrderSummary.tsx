@@ -16,7 +16,8 @@ import {
 import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import { useRouter } from "next/navigation";
-import { UnionIcon } from "@/features/icons";
+// import { UnionIcon } from "@/features/icons";
+import { RiShoppingBag3Fill } from "react-icons/ri";
 
 type BillingFormInputs = {
   firstName: string;
@@ -53,7 +54,6 @@ export function OrderSummary({ info, address }: Props) {
   const { items, clearCart } = useCartStore();
 
   const orderData = items;
-  console.log("OrderSummaryitem", orderData);
 
   const subtotal = orderData?.reduce(
     (acc, product) =>
@@ -77,7 +77,9 @@ export function OrderSummary({ info, address }: Props) {
 
   const handleCreateSuccess = (data: ICreateBillingResponseData) => {
     toast.success(data.message);
-    router.push("/thankyou");
+    router.push(
+      `/thankyou?orderid=${data.data.orderNumber}&trackId=${data.data.id}`
+    );
     clearCart();
   };
 
@@ -159,7 +161,7 @@ export function OrderSummary({ info, address }: Props) {
         firstName: info?.firstName || "",
         lastName: info?.lastName || "",
         email: info?.email || "",
-        companyName:info?.companyName || "",
+        companyName: info?.companyName || "",
         phone: info?.phoneNumber?.toString() || "",
         addressLine1: info?.streetAddress || "",
         addressLine2: info?.shipToDifferentAddress || "",
@@ -204,12 +206,13 @@ export function OrderSummary({ info, address }: Props) {
       onCreatePayment(stripePayload);
     }
   };
+
   return (
-    <div className="p-4 rounded-lg border border-gray-300">
+    <div className="p-4 2xl:p-[1vw] rounded-lg 2xl:rounded-[0.5vw] border border-gray-300">
       <h2 className=" text-[1rem] 2xl:text-[1.5vw] 2xl:leading-[1vw] 2xl:my-[1.5vw]">
         Order Summary
       </h2>
-      <div className="space-y-2">
+      <div className="space-y-2 2xl:space-y-[0.5vw]">
         {items?.map((item) => (
           <div
             key={item.id}
@@ -227,7 +230,7 @@ export function OrderSummary({ info, address }: Props) {
               />
             </div>
             <div className="flex md:flex-row flex-col md:justify-between md:items-end justify-end items-end  md:w-full ">
-              <div className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold gap-2 ">
+              <div className="flex justify-start items-center md:mr-[5.25rem] lg:mr-[0.8rem] text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] font-semibold gap-2 2xl:gap-[0.5vw]">
                 <span>
                   {item?.name?.length > 18
                     ? `${item.name.substring(0, 15)}...`
@@ -267,15 +270,15 @@ export function OrderSummary({ info, address }: Props) {
         </div>
       </div>
 
-      <div className="mt-4">
-        <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4">
+      <div className="mt-4 2xl:mt-[1vw]">
+        <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4 2xl:mb-[1vw]">
           Payment Method
         </h3>
         <div>
           {paymentMethods.map((method) => (
             <div
               key={method}
-              className="flex flex-row items-center space-x-2 2xl:ml-[0.2vw] "
+              className="flex flex-row items-center space-x-2 2xl:space-x-[0.5vw] 2xl:ml-[0.2vw]  "
             >
               <InputField
                 type="radio"
@@ -283,25 +286,32 @@ export function OrderSummary({ info, address }: Props) {
                 value={method}
                 checked={paymentMethod === method}
                 onChange={() => setPaymentMethod(method)}
-                customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
+                customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green  "
               />
               <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
-                 {method === "STRIPE" ? "Pay Online" : method}
+                {method === "STRIPE" ? "Pay Online" : method}
               </span>
             </div>
           ))}
         </div>
       </div>
-
-      <Button
-        customeclass=""
-        variant="teal"
-        title="Check Out"
-        onClick={() => handleSubmit()}
-        widthClass="w-[100%] "
-        disabled={isPending || isPaymentPending}
-        leftIcon={<UnionIcon customSize="h-[1.2rem] w-[1.2rem] 2xl:w-[1.3vw] 2xl:h-[1.3vw]" />}
-      />
+      <div className="pt-4 2xl:pt-[1vw]">
+        <Button
+          customeclass=""
+          variant="teal"
+          title="Check Out"
+          onClick={() => handleSubmit()}
+          widthClass="w-[100%] "
+          disabled={isPending || isPaymentPending}
+          leftIcon={
+            <RiShoppingBag3Fill
+              size={20}
+              fill="#ffff"
+              className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+            />
+          }
+        />
+      </div>
     </div>
   );
 }

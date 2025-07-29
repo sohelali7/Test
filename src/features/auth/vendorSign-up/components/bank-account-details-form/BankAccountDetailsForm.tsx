@@ -1,28 +1,28 @@
 "use client";
 
-import { JSX } from "react";
+import { ChangeEvent, JSX } from "react";
 import { InputField } from "@/components";
-// import { IRegisterVendorRequestPayload } from "@/services";
+import { IRegisterVendorRequestPayload } from "@/services";
 // import { ChangeEvent } from "react";
 
 /**
  * Props for the `BankAccountDetailsForm` component.
  */
-// interface BusinessDetailsFormProps {
-//   formData: Partial<IRegisterVendorRequestPayload>;
-//   errors: Partial<{
-//     accountNumber: string;
-//     iban: string;
-//     bankAddress: string;
-//     swiftCode: string;
-//     photo: string;
-//     recipientName: string;
-//   }>;
-//   handleInputChange: <T extends keyof IRegisterVendorRequestPayload>(
-//     field: T,
-//     value: string | File | null
-//   ) => void;
-// }
+interface BusinessDetailsFormProps {
+  formData: Partial<IRegisterVendorRequestPayload>;
+  errors: Partial<{
+    accountNumber: string;
+    iban: string;
+    bankAddress: string;
+    swiftCode: string;
+    photo: string;
+    recipientName: string;
+  }>;
+  handleInputChange: <T extends keyof IRegisterVendorRequestPayload>(
+    field: T,
+    value: string | File | null
+  ) => void;
+}
 
 /**
  * `BankAccountDetailsForm` component renders the form for collecting bank account details,
@@ -31,12 +31,11 @@ import { InputField } from "@/components";
  * @param {BusinessDetailsFormProps} props - Props containing form data, errors, and a handler for input changes.
  * @returns {JSX.Element} The rendered form.
  */
-export const BankAccountDetailsForm = (): //   {
-//   formData,
-//   errors,
-//   handleInputChange,
-// }: BusinessDetailsFormProps
-JSX.Element => {
+export const BankAccountDetailsForm = ({
+  formData,
+  errors,
+  handleInputChange,
+}: BusinessDetailsFormProps): JSX.Element => {
   return (
     <div className="w-[18rem] lg:w-[27rem] 2xl:w-[40vw] 2xl:leading-[4vw]">
       {/* Account Number Input */}
@@ -45,11 +44,11 @@ JSX.Element => {
         placeholder="Account Number"
         name="accountNumber"
         type="number"
-        // value={formData.accountNumber}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("accountNumber", e.target.value)
-        // }
-        // error={errors.accountNumber}
+        value={formData.accountNumber}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("accountNumber", e.target.value)
+        }
+        error={errors.accountNumber}
       />
 
       {/* IBAN Input */}
@@ -57,11 +56,11 @@ JSX.Element => {
         customClassName="bg-transparent border-1 border-[#000000]"
         placeholder="IBAN"
         name="iban"
-        // value={formData.iban}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("iban", e.target.value)
-        // }
-        // error={errors.iban}
+        value={formData.iban}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("iban", e.target.value)
+        }
+        error={errors.iban}
       />
 
       {/* Bank Address Input */}
@@ -69,11 +68,11 @@ JSX.Element => {
         customClassName="bg-transparent border-1 border-[#000000]"
         placeholder="Bank Address"
         name="bankAddress"
-        // value={formData.bankAddress}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("bankAddress", e.target.value)
-        // }
-        // error={errors.bankAddress}
+        value={formData.bankAddress}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("bankAddress", e.target.value)
+        }
+        error={errors.bankAddress}
       />
 
       {/* SWIFT Code Input */}
@@ -81,11 +80,11 @@ JSX.Element => {
         customClassName="bg-transparent border-1 border-[#000000]"
         placeholder="SWIFT Code"
         name="swiftCode"
-        // value={formData.swiftCode}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("swiftCode", e.target.value)
-        // }
-        // error={errors.swiftCode}
+        value={formData.swiftCode}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("swiftCode", e.target.value)
+        }
+        error={errors.swiftCode}
       />
 
       {/* Recipient Name Input */}
@@ -93,15 +92,15 @@ JSX.Element => {
         customClassName="bg-transparent border-1 border-[#000000]"
         placeholder="Recipient Name"
         name="recipientName"
-        // value={formData.recipientName}
-        // onChange={(e: ChangeEvent<HTMLInputElement>) =>
-        //   handleInputChange("recipientName", e.target.value)
-        // }
-        // error={errors.recipientName}
+        value={formData.recipientName}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleInputChange("recipientName", e.target.value)
+        }
+        error={errors.recipientName}
       />
 
       {/* Display photo upload error */}
-      {/* {errors.photo && <span className="text-red-500">{errors.photo}</span>} */}
+      {errors.photo && <span className="text-red-500">{errors.photo}</span>}
     </div>
   );
 };

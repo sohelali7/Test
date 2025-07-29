@@ -1,13 +1,18 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Filters, TableComponent } from "./components";
-import { Button, PaginationControls, VendorHeadingTitle } from "@/components";
+import {
+  Button,
+  Dropdown,
+  PaginationControls,
+  VendorHeadingTitle,
+} from "@/components";
 import { useVendorInventoryQuery } from "@/services/apis/clients/community-client/query-hooks/useVendorInventoryQuery";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
 import { useGetVendorListQuery } from "@/services";
-import { ChevronDownIcon } from "lucide-react";
-
+import { SelectVendorIcon } from "@/features/icons";
+// import { ChevronDownIcon } from "lucide-react";
 
 export function AdminInventoryManagement() {
   const route = useRouter();
@@ -29,7 +34,7 @@ export function AdminInventoryManagement() {
 
   const [page, setPage] = useState(1);
   const pageSize = 5;
-
+  const [selectedVendor, setSelectedVendor] = useState<string>("");
   const { data: vendorList } = useGetVendorListQuery();
   // Filtering logic
   const filteredProducts = useMemo(() => {
@@ -125,27 +130,54 @@ export function AdminInventoryManagement() {
             { label: "Inventory Management" },
           ]}
         />{" "}
-        <div className="flex flex-wrap gap-2">
-          <div className="relative w-48">
-            <select
+        <div className="flex gap-2 flex-col md:flex-row items-center justify-center pl-12  ">
+          <div className="relative w-48 2xl:w-[18vw] ">
+            {/* <select
               className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 
             2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-black"
             >
               <option value="">Select Vendor</option>
               {vendorList?.map((vendor) => (
-                <option key={vendor.id} value={vendor.id}>
+                <option key={vendor.id} value={vendor.id} className="">
                   {vendor?.name}
                 </option>
               ))}
             </select>
-            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
+            <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none w-5 h-5 2xl:w-[1.2vw] 2xl:h-[1.2vw]" /> */}
+
+            {shouldRenderFallback ? (
+              <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
+                {isLoading
+                  ? "Loading vendors..."
+                  : isError
+                  ? "Failed to load vendors"
+                  : "No vendors available"}
+              </div>
+            ) : (
+              // <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
+              <Dropdown
+                options={vendorList?.map((vendor) => vendor.name) || []}
+                placeholder="Select Vendor"
+                selected={selectedVendor}
+                onSelect={(value) => setSelectedVendor(value)}
+                leftIcon={
+                  <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+                    <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
+                  </div>
+                }
+                className="w-[20%] 2xl:w-[18vw]"
+              />
+              // </div>
+            )}
           </div>
-          <Button
-            customeclass=""
-            variant="purple"
-            title="Add Inventory"
-            onClick={handleNavigate}
-          />
+          <div className="flex justify-center md:justify-end w-full">
+            <Button
+              customeclass="2xl:py-3"
+              variant="purple"
+              title="Add Inventory"
+              onClick={handleNavigate}
+            />
+          </div>
         </div>
       </div>
       {/* inventory table */}

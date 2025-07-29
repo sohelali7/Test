@@ -2,7 +2,6 @@
 
 import { Button, InputField } from "@/components";
 import { useState } from "react";
-import { RiShoppingBag3Fill } from "react-icons/ri";
 import Image from "next/image";
 import {
   ICreateBookingPayload,
@@ -56,7 +55,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
 
   const handleCreateSuccess = (data: ICreateBookingResponseData) => {
     toast.success(data.message);
-    router.push("/thankyou");
+    router.push(`/thankyou?orderid=${data.data.orderId}&trackId=false`);
     clearService();
   };
 
@@ -128,7 +127,7 @@ export function OrderSummary({ data, products, address, billing }: Props) {
       onCreateBooking(payload);
     } else if (paymentMethod === "STRIPE") {
       // Save booking payload for after payment
-      sessionStorage.setItem('pendingBooking', JSON.stringify(payload));
+      sessionStorage.setItem("pendingBooking", JSON.stringify(payload));
       const stripePayload: ICreatePaymentPayload = {
         items: matchedPackage.map((item) => ({
           price: Number(item.price),
@@ -150,16 +149,25 @@ export function OrderSummary({ data, products, address, billing }: Props) {
     }
   };
 
+  const frequency = billing?.frequency || "One-time";
+
+  const frequencyMultiplier =
+    frequency === "Weekly" ? 4 : frequency === "Bi-weekly" ? 2 : 1; // One-time & Monthly = 1
+
+  const frequencyTotal = frequencyMultiplier * (totalServicePrice || 0);
   return (
-    <div className="p-4 rounded-lg border border-gray-300">
-      <h2 className=" text-[1rem] 2xl:text-[1.5vw] 2xl:leading-[1vw] 2xl:my-[1.5vw]">
+    <div className="p-4 2xl:p-[1vw] rounded-lg 2xl:rounded-[0.5vw] border border-iconGray">
+      <h2 className=" text-[1.3rem] 2xl:text-[1.5vw] font-semibold 2xl:leading-[1vw] 2xl:my-[1.5vw]">
         Order Summary
       </h2>
 
       {/* Show matched service package */}
       {matchedPackage?.map((item) => {
         return (
-          <div className="flex justify-between items-center mb-4" key={item.id}>
+          <div
+            className="flex justify-between items-center mb-4 2xl:mb-[1vw]"
+            key={item.id}
+          >
             <div className="flex flex-row justify-between items-center space-x-4 w-full">
               <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
                 <Image
@@ -171,12 +179,12 @@ export function OrderSummary({ data, products, address, billing }: Props) {
                 />
               </div>
 
-              <h3 className="font-semibold text-[1rem] 2xl:text-[1.3vw]">
+              <h3 className="font-semibold text-[0.98rem] 2xl:text-[1.3vw]">
                 {item.name}
               </h3>
 
-              <p className="text-[1rem] 2xl:text-[1.2vw] text-black font-semibold">
-                ${Number(item?.price)?.toFixed(2)}
+              <p className="text-[1rem] 2xl:text-[1.5vw] text-black font-semibold">
+                AED{Number(item?.price)?.toFixed(2)}
               </p>
             </div>
           </div>
@@ -185,63 +193,70 @@ export function OrderSummary({ data, products, address, billing }: Props) {
 
       <div className="space-y-2">
         <div className="flex justify-between">
-          <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ">
+          <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] text-black font-semibold">
             Subtotal:
           </span>
-          <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
-            ${Number(totalServicePrice).toFixed(2)}
+          <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] text-black font-semibold">
+            AED {Number(totalServicePrice).toFixed(2)}
           </span>
         </div>
+
+        {/* Frequency Based Multiplier Display */}
+        <div className="flex justify-between">
+          <span className="text-[1rem]  2xl:text-[1.2vw] capitalize text-black font-semibold">
+            {frequency}:
+            <span className="pl-[3rem]">
+              {frequencyMultiplier} × {Number(totalServicePrice).toFixed(2)}
+            </span>
+          </span>
+          <span className="text-[1rem]  2xl:text-[1.2vw] text-black font-semibold">
+            AED {frequencyTotal.toFixed(2)}
+          </span>
+        </div>
+
         <hr />
-        <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
-          <span className="font-bold">Total:</span>
-          <span> ${Number(totalServicePrice).toFixed(2)}</span>
+        <div className="flex justify-between text-[0.875rem]  2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
+          <span className="font-normal text-textGrays">Total:</span>
+          <span> AED {frequencyTotal.toFixed(2)}</span>
         </div>
-      </div>
 
-      {/* Payment Method */}
-      <div className="mt-4">
-        <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4">
-          Payment Method
-        </h3>
-        <div>
-          {paymentMethods.map((method) => (
-            <div
-              key={method}
-              className="flex flex-row items-center space-x-2 2xl:ml-[0.2vw] "
-            >
-              <InputField
-                type="radio"
-                name="payment"
-                value={method}
-                checked={paymentMethod === method}
-                onChange={() => setPaymentMethod(method)}
-                customClassName=" w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-green-500 "
-              />
-              <span className=" text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1.3vw]">
-                 {method === "STRIPE" ? "Pay Online" : method}
-              </span>
-            </div>
-          ))}
+        {/* Payment Method */}
+        <div className="mt-4">
+          <h3 className="text-[1.3rem] 2xl:text-[1.5vw] font-semibold 2xl:leading-[3vw] ">
+            Payment Method
+          </h3>
+          <div>
+            {paymentMethods.map((method) => (
+              <div
+                key={method}
+                className="flex flex-row items-center space-x-3 "
+              >
+                <InputField
+                  type="radio"
+                  name="payment"
+                  value={method}
+                  checked={paymentMethod === method}
+                  onChange={() => setPaymentMethod(method)}
+                  customClassName=" w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw] accent-limeGreen"
+                />
+                <span className="text-[0.875rem] text-textGrays 2xl:text-[1.3vw] 2xl:leading-[3vw]">
+                  {method === "STRIPE" ? "Pay Online" : method}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* Checkout Button */}
-      <Button
-        customeclass=""
-        variant="teal"
-        title="Check Out"
-        widthClass="w-[100%] "
-        onClick={() => handleSubmit()}
-        disabled={isLoading || isPaymentPending}
-        leftIcon={
-          <RiShoppingBag3Fill
-            size={20}
-            fill="#ffff"
-            className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
-          />
-        }
-      />
+        {/* Checkout Button */}
+        <Button
+          customeclass=""
+          variant="teal"
+          title="Pay Now"
+          widthClass="w-[100%] "
+          onClick={() => handleSubmit()}
+          disabled={isLoading || isPaymentPending}
+        />
+      </div>
     </div>
   );
 }

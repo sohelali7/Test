@@ -26,49 +26,8 @@ export function CustomerTable({
 }: TableProps) {
   const route = useRouter();
 
-  // const [editCustomerId, setEditCustomerId] = useState<string | null>(null);
-  // const [editFullName, setEditFullName] = useState<string>("");
-
-  // const [editEmail, setEditEmail] = useState<string>("");
-  // const [editPhoneNumber, setEditPhoneNumber] = useState<string>("");
-
-  // const [editPhoto, setEditPhoto] = useState<string>("");
-  // const [editStatus, setEditStatus] = useState<string>("");
-
-  // const resetEditFields = () => {
-  //   setEditFullName("");
-
-  //   setEditEmail("");
-  //   setEditPhoneNumber("");
-
-  //   setEditPhoto("");
-  //   setEditStatus("");
-  // };
-
-  // const handleEditCustomer = (item: TAdminVendorListResponseData) => {
-  //   setEditCustomerId(item.id);
-  //   setEditFullName(item.name || "");
-
-  //   setEditEmail(item.email || "");
-  //   setEditPhoneNumber(item.phoneNumber || "");
-
-  //   setEditPhoto(item.photo || "");
-  //   setEditStatus(item.status || "");
-  // };
-
-  // const handleUpdateSuccessCallback = () => {
-  //   toast.success("Vendor updated successfully");
-  //   resetEditFields();
-  //   setEditCustomerId(null);
-  //   AdminCustomerListRefetch();
-  // };
-
-  // const handleUpdateErrorCallback = (error: IApiError) => {
-  //   toast.error(error.message);
-  // };
-
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
+    toast.success(data.message || "User delete successfully");
     AdminCustomerListRefetch();
   };
 
@@ -82,38 +41,27 @@ export function CustomerTable({
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  // const { isPending: isUpdating, onUpdateVendorCustomerList } =
-  //   useUpdateVendorCustomerListMutation({
-  //     onSuccessCallback: handleUpdateSuccessCallback,
-  //     onErrorCallback: handleUpdateErrorCallback,
-  //   });
-
   const handleDeleteProduct = (id: string) => {
     onDeleteVendorList(id);
   };
-
-  // const handleUpdateVendor = () => {
-  //   if (!editCustomerId) return;
-
-  //   const payload = {
-  //     listId: editCustomerId,
-  //     payload: {
-  //       fullName: editFullName,
-  //       email: editEmail,
-  //       phoneNumber: editPhoneNumber,
-  //       photo: editPhoto,
-  //       status: editStatus,
-  //     },
-  //   };
-  //   onUpdateVendorCustomerList(payload);
-  // };
 
   const handleUpdateForm = (id: string) => {
     route.push(`/admin/add-user/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "ID": "id",
+    "Full Name": "fullName",
+    "Email": "email",
+    "Mobile": "phoneNumber",
+    "Created": "created_at",
+    "Status": "status",
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         Id: "min-w-[25rem] 2xl:min-w-[8vw]",
         "Full Name": "min-w-[25rem] 2xl:min-w-[8vw]",
@@ -124,6 +72,15 @@ export function CustomerTable({
         Action: "min-w-[8rem]",
       }}
       headers={[
+        "ID",
+        "Full Name",
+        "Email",
+        "Mobile",
+        "Created",
+        "Status",
+        "Action",
+      ]}
+      sortable={[
         "ID",
         "Full Name",
         "Email",

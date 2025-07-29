@@ -12,34 +12,33 @@ import {
   ChartData,
 } from "chart.js";
 import { Button } from "@/components";
+import { useAdminNewRegistrationCountQuery } from "@/services";
 
 // Register required chart elements
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip);
-
-// Interface to define shape of registration data
-interface IRegistrationData {
-  value: number;
-  date: string;
-}
-
-// Sample mock registration data
-const registrationData: IRegistrationData[] = [
-  { value: 55, date: "2025-01-15" },
-  { value: 90, date: "2025-02-12" },
-  { value: 60, date: "2025-03-05" },
-  { value: 100, date: "2025-04-22" },
-  { value: 95, date: "2025-05-19" },
-  { value: 40, date: "2025-06-11" },
-  { value: 30, date: "2025-07-20" },
-];
 
 // Component to render new registration bar chart
 export function NewRegistrationsCard() {
   // Track index of hovered bar for active styling
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
+  const {
+    data: newRegistrationData,
+    isError,
+    isLoading,
+  } = useAdminNewRegistrationCountQuery();
+  const hasNoData = newRegistrationData?.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  // console.log(shouldRenderFallback);
+  console.log("object", newRegistrationData);
+
+  if (shouldRenderFallback) {
+    return <p>loading data......</p>;
+  }
+
   // Format labels using short month names from dates
-  const labels = registrationData.map((d) =>
+  const labels = newRegistrationData?.map((d) =>
     new Date(d.date).toLocaleString("en-US", { month: "short" })
   );
 
@@ -49,9 +48,9 @@ export function NewRegistrationsCard() {
     datasets: [
       {
         label: "Registrations",
-        data: registrationData.map((d) => d.value),
+        data: newRegistrationData?.map((d) => d.count) || [],
         // Highlight active bar in purple, others in gray
-        backgroundColor: registrationData.map((_, i) =>
+        backgroundColor: newRegistrationData?.map((_, i) =>
           i === activeIndex ? "#7C3AED" : "#E5E7EB"
         ),
         borderRadius: 8,
@@ -89,17 +88,19 @@ export function NewRegistrationsCard() {
     plugins: {
       tooltip: {
         callbacks: {
-          // Custom tooltip title with full date
+          // ✅ Correct place for `title`
           title: (tooltipItems) => {
             const index = tooltipItems[0].dataIndex;
-            const date = new Date(registrationData[index].date);
+            const dateStr = newRegistrationData?.[index]?.date;
+            if (!dateStr) return "No date";
+            const date = new Date(dateStr);
             return date.toLocaleDateString("en-US", {
               weekday: "long",
               month: "long",
               day: "numeric",
             });
           },
-          // Tooltip label showing $value
+          // ✅ Tooltip label
           label: (context) => `AED${context.raw}`,
         },
         backgroundColor: "#fff",
@@ -111,7 +112,6 @@ export function NewRegistrationsCard() {
         bodyFont: { size: 12 },
         padding: 10,
       },
-      // Hide chart legend
       legend: { display: false },
     },
   };
@@ -129,11 +129,12 @@ export function NewRegistrationsCard() {
       </div>
 
       {/* Optional Details Button */}
-      <Button title="Details" customeclass="mt-6 w-full bg-purple-100
+      <Button
+        title="Details"
+        customeclass="mt-6 w-full bg-purple-100
        text-purple-700 font-medium py-2 rounded-xl
-        hover:bg-purple-200 transition"/>
-        
-      
+        hover:bg-purple-200 transition"
+      />
     </div>
   );
 }

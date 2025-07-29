@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components";
 import { UnionIcon } from "@/features/icons";
 import Image from "next/image";
@@ -16,7 +17,7 @@ export function HeroSection() {
       <div className=" w-max flex  flex-col items-center justify-center text-center gap-2">
         {/* Headline */}
         <h1 className="text-[1.5rem] xl:text-[4rem] lg:text-[3rem] md:text-[2.2rem] 2xl:text-[4vw]  text-white font-light">
-          FRESH DEALS,
+          FRESH DEALS
         </h1>
         <h1 className="text-[1.5rem] xl:text-[4rem] lg:text-[3rem] md:text-[2.2rem] 2xl:text-[4vw] text-white font-extrabold">
           FRESH{" "}

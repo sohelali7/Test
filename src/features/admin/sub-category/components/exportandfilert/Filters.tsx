@@ -35,7 +35,7 @@ export function Filters({
   handleExport,
 }: FiltersProps) {
   return (
-    <div className="flex flex-col md:flex-row justify-between mb-4  gap-[10rem]">
+    <div className="flex flex-col md:flex-row justify-between mb-4 md:gap-[10rem]">
       {/* Search Input Field */}
       <InputField
         type="text"
@@ -43,21 +43,24 @@ export function Filters({
         value={filters.search}
         onChange={handleFilterChange}
         placeholder="Search"
-        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw]"
+        customClassName="bg-transparent border-2 border-gray-300 2xl:h-[3vw] hover:border-gray-500"
         lefticon={
           <CiSearch className="w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         }
       />
 
       {/* Action Buttons: Filter and Export */}
-      <div className="flex justify-end items-center w-[15rem] 2xl:w-[17vw]">
+      <div className="flex justify-center md:justify-end items-center w-full
+       md:w-[15rem] 2xl:w-[17vw] py-2 ">
         <Button
-          customeclass="py-[0.5rem]"
+          customeclass="py-[0.5rem] w-full md:w-auto"
           heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"
           onClick={handleExport}
-          rightIcon={<GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />}
+          rightIcon={
+            <GoDownload className="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
+          }
         />
       </div>
     </div>

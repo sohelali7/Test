@@ -13,41 +13,27 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/navigation";
 
-/**
- * Interface defining the props for the TableComponent.
- * @property {IProductManagementListResponseData[]} paginatedProducts - The list of products to be displayed in the table.
- */
-
 interface TableProps {
   paginatedProducts: IProductManagementListResponseData[];
   ProductManagementListRefetch: () => void;
   shouldRenderFallback: boolean;
 }
 
-/**
- * TableComponent - A reusable table component for displaying product details.
- *
- * @param {TableProps} props - The properties object.
- * @returns {JSX.Element} - The table component displaying product data.
- */
 export function TableComponent({
   paginatedProducts,
   ProductManagementListRefetch,
   shouldRenderFallback,
 }: TableProps) {
   const router = useRouter();
-
-  const {activeSession} = useAuthStore();
-
-  
+  const { activeSession } = useAuthStore();
 
   const handleDeleteProduct = (id: string) => {
     onDeleteProducts(id);
   };
+
   const handleDeleteSuccessCallback = (data: IVendorDeleteProductResponse) => {
     toast.success(data.message);
     ProductManagementListRefetch();
-    // router.push("/vendor/product-management");
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
@@ -61,16 +47,28 @@ export function TableComponent({
     });
 
   const roleData = activeSession?.user?.role;
-    type UserRole = "admin" | "vendor";
+  type UserRole = "admin" | "vendor";
 
-    const handleUpdateForm = (id: string, role: UserRole) => {
-      const basePath = role === "admin" ? "admin" : "vendor";
-      router.push(`/${basePath}/add-product/${id}`);
-    };
-    
+  const handleUpdateForm = (id: string, role: UserRole) => {
+    const basePath = role === "admin" ? "admin" : "vendor";
+    router.push(`/${basePath}/add-product/${id}`);
+  };
+
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Product ID": "id",
+    "Product Name": "name",
+    Category: "category",
+    Quantity: "quantity",
+    Price: "price",
+    Offers: "discount",
+    "Date Added": "created_at",
+    Status: "status",
+  };
 
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         "Product ID": "min-w-[12rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[20rem] 2xl:min-w-[18vw]",
@@ -94,9 +92,21 @@ export function TableComponent({
         "Status",
         "Action",
       ]}
+      sortable={[
+        "Product ID",
+        "Product Name",
+        "Category",
+        "Quantity",
+        "Price",
+        "Offers",
+        "Date Added",
+        "Status",
+        "Action",
+      ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-       if (shouldRenderFallback) {
+          console.log("data---->>>",item.status);
+        if (shouldRenderFallback) {
           return (
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
           );
@@ -113,34 +123,33 @@ export function TableComponent({
           case "Price":
             return item?.price;
           case "Offers":
-            return item?.discount;
+            return `${item?.discount}%`;
           case "Date Added":
             return formatDate(item?.created_at);
           case "Status":
             return (
               <span
                 className={
-                  item?.status === "Delivered"
+                  item?.status === "Active"
                     ? "text-green-500"
-                    : item?.status === "Cancelled"
+                    : item?.status === "inActive"
                     ? "text-red-500"
                     : "text-yellow-500"
                 }
               >
-                {item?.status}
+                {item.status}
               </span>
             );
           case "Action":
             return (
               <div className="flex justify-center items-center gap-2">
-                {/* <IoEyeOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] " /> */}
-                <div
+                <button
                   onClick={() =>
                     handleUpdateForm(item?.id, roleData as UserRole)
                   }
                 >
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                </div>
+                </button>
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
@@ -150,6 +159,7 @@ export function TableComponent({
               </div>
             );
           default:
+            return null;
         }
       }}
     />

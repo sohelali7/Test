@@ -15,7 +15,7 @@ interface IBookingDetailsProps {
   VendorMyBookingByIdRefetch: () => void;
 }
 
-export const CustomerDetails = ({
+export const CustomerDetails = ({ 
   data,
   VendorMyBookingByIdRefetch,
 }: IBookingDetailsProps) => {
@@ -89,13 +89,13 @@ export const CustomerDetails = ({
               }
             }}
           >
-            <span className="text-[1rem] 2xl:text-[1vw] font-medium">
-              Change Status :
-            </span>
+            <span className="text-[0.9rem] font-medium">Change Status :</span>
             <span
-              className={`font-medium mx-2 text-[1rem] 2xl:text-[1vw] ${
+              className={`font-medium mx-2 ${
                 currentStatus === "PENDING"
                   ? "text-lightOrange"
+                  : currentStatus === "PROCESSING"
+                  ? "text-blue-700"
                   : currentStatus === "ON_THE_WAY"
                   ? "text-[#9E59C9]"
                   : currentStatus === "COMPLETED"
@@ -108,8 +108,8 @@ export const CustomerDetails = ({
           </div>
 
           <button className="flex items-center bg-white shadow-sm px-4 py-2 rounded-lg">
-            <IconRegistry.InvoiceIcon customSize="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-            <span className="text-[1rem] 2xl:text-[1vw] font-medium ml-2">
+            <IconRegistry.InvoiceIcon customSize="w-[1rem] h-[1rem]" />
+            <span className="text-[0.9rem] font-medium ml-2">
               Download Invoice
             </span>
           </button>
@@ -119,37 +119,34 @@ export const CustomerDetails = ({
       {/* Customer Info + Actions */}
       <div className="bg-white rounded-lg shadow-md p-5 flex md:flex-row flex-col gap-10 items-baseline">
         <div className="flex flex-col gap-4">
-          <h2 className="font-light text-[1rem] 2xl:text-[1vw]">
+          <h2 className="font-light">
             Customer Name:{" "}
-            <span className="font-semibold text-[1rem] 2xl:text-[1vw]">
-              {data?.customerName}
-            </span>
+            <span className="font-semibold">{data?.customerName}</span>
           </h2>
-          <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-            <IconRegistry.GmailIcon customSize="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />{" "}
-            {data?.customerEmail}
+          <p className="flex gap-2">
+            <IconRegistry.GmailIcon customSize="w-5" /> {data?.customerEmail}
           </p>
-          <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-            <IconRegistry.DashboardCallIcon customSize="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />{" "}
+          <p className="flex gap-2">
+            <IconRegistry.DashboardCallIcon customSize="w-5" />{" "}
             {data?.customerPhone}
           </p>
-          <p className="flex gap-2 text-[1rem] 2xl:text-[1vw]">
-            <IconRegistry.DashboardLocationIcon customSize="w-5 h-5 2xl:w-[1.6vw] 2xl:h-[1.6vw]" />{" "}
+          <p className="flex gap-2">
+            <IconRegistry.DashboardLocationIcon customSize="w-6" />{" "}
             {data?.customerAddress}
           </p>
         </div>
 
         <div className="flex flex-col gap-3 items-start">
-          <h2 className="font-light text-[1rem] 2xl:text-[1vw]">
+          <h2 className="font-light">
             Booking Date:{" "}
-            <span className="font-semibold text-[1rem] 2xl:text-[1vw]">
+            <span className="font-semibold">
               {data?.orderDate} | {data?.arrivalTime}
             </span>
           </h2>
-          <p className="text-purple-600 font-semibold text-[1rem] 2xl:text-[1vw]">
+          <p className="text-purple-600 font-semibold text-lg">
             {data?.totalAmount}
           </p>
-          <p className="font-light text-[1rem] 2xl:text-[1vw]">Total Amount</p>
+          <p className="font-light">Total Amount</p>
 
           {/* Show only when status is Pending */}
           {currentStatus === "PENDING" && (
@@ -162,22 +159,18 @@ export const CustomerDetails = ({
                     payload: { status: "PENDING" },
                   })
                 }
-                className="bg-lightRed text-white py-2 pl-[0.5rem] pr-[2rem] rounded-lg flex items-center gap-2"
+                className="bg-lightRed text-white py-2 px-6 rounded-lg flex items-center gap-2"
               >
-                <span className="bg-red-500 p-[0.3rem] rounded-md">
-                  <WhiteCrossIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
-                </span>
-                <span className="text-[0.9rem] 2xl:text-[0.9vw]">Reject</span>
+                <WhiteCrossIcon customSize="w-[0.8rem]" />
+                <span>Reject</span>
               </button>
               <button
                 disabled={isPending}
                 onClick={() => handleOpenModal(data?.id)}
-                className="bg-limeGreen text-white py-2 pl-[0.5rem] pr-[2rem] rounded-lg flex items-center gap-2"
+                className="bg-limeGreen text-white py-2 px-6 rounded-lg flex items-center gap-2"
               >
-                <span className="bg-green-700 p-[0.3rem] rounded-md">
-                  <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
-                </span>
-                <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>
+                <WhiteSuccessIcon customSize="w-[0.9rem]" />
+                <span>Accept</span>
               </button>
             </div>
           )}
@@ -200,7 +193,7 @@ export const CustomerDetails = ({
                 | "PENDING"
                 | "PROCESSING"
                 | "ON_THE_WAY"
-                | "COMPLETED"
+                | "COMPLETED" 
             }
             onCancel={handleCancel}
             onSuccess={VendorMyBookingByIdRefetch}

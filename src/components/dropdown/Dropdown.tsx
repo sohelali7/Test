@@ -40,13 +40,16 @@ export const Dropdown: React.FC<IDropdownProps> = ({
     <div className={`relative inline-block w-full ${className}`}>
       <button
         type="button"
-        className="w-full 2xl:h-[3vw] py-3 pl-12 2xl:py-[0.7vw] text-left 
-        border rounded-lg bg-white 
-         flex justify-between items-center text-[1rem] 2xl:text-[1vw] relative z-10"
+        className={`
+          w-full 2xl:h-[3.8vw] py-3 2xl:py-[0.7vw] text-left 
+          border rounded-lg bg-white flex justify-between items-center 
+          text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2 text-nowrap
+          ${leftIcon ? "pl-12" : "pl-4"}
+        `}
         onClick={toggleDropdown}
       >
         {leftIcon && (
-          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
+          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10 ">
             {leftIcon}
           </div>
         )}
@@ -65,13 +68,13 @@ export const Dropdown: React.FC<IDropdownProps> = ({
       {isOpen && (
         <ul
           className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md 
-    z-[1000] h-[10rem] 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
+    z-[1000] h-auto 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
     overflow-y-scroll scroll-smooth"
         >
           {options?.map((option, index) => (
             <li
               key={index}
-              className={`px-4 py-2 cursor-pointer bg-white text-[1rem] 2xl:text-[1.2vw] ${
+              className={`px-4 py-2 cursor-pointer bg-white text-[1rem] text-nowrap 2xl:text-[1.2vw] ${
                 internalSelected === option ? "bg-purple-100" : ""
               }`}
               onClick={() => handleSelect(option)}

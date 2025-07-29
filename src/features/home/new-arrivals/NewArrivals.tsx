@@ -1,7 +1,10 @@
 "use client";
 import { Button, HeadingTitle, Rating } from "@/components";
 import {
+  ICreateWishListPayload,
+  ICreateWishListResponse,
   TNewArrival,
+  useAddRemoveFavoriteMutation,
   useAuthStore,
   useCartStore,
   useNewArrivalQuery,
@@ -11,11 +14,36 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { UnionIcon } from "@/features/icons";
+import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
+import { IApiError } from "@/utils";
 
 export function NewArrivals() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
+
+  const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
+    toast.success(data?.message);
+  };
+
+  const handleFavouriteErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { isPending, onCreateWishList } = useAddRemoveFavoriteMutation({
+    onSuccessCallback: handleFavouriteSuccessCallback,
+    onErrorCallback: handleFavouriteErrorCallback,
+  });
+
+  const toggleWishlist = (id: string, isFavorite: boolean) => {
+    const body: ICreateWishListPayload = {
+      productId: id,
+      action: isFavorite ? "remove" : "add",
+    };
+    onCreateWishList(body);
+
+    newArrivalRefetch();
+  };
 
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
@@ -28,10 +56,13 @@ export function NewArrivals() {
       : {}
   );
 
-  const { isError, isLoading, data } = useNewArrivalQuery();
+  const { isError, isLoading, data, newArrivalRefetch } = useNewArrivalQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
+  if (hasNoData) {
+    return;
+  }
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }
@@ -39,7 +70,7 @@ export function NewArrivals() {
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -79,7 +110,7 @@ export function NewArrivals() {
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle
-        title="What's New -"
+        title="What's New"
         subtitle="New Arrivals"
         products={true}
         onClick={handleMoreProduct}
@@ -91,17 +122,41 @@ export function NewArrivals() {
             key={product.id}
             className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
+            <button
+              onClick={() => toggleWishlist(product.id, product?.isFavorite)}
+              disabled={isPending}
+              className="absolute top-2 right-2 z-50 p-2 bg-white shadow-md rounded-full "
+            >
+              {product.isFavorite ? (
+                <AiFillHeart className="text-red-500 text-xl 2xl:text-[1.5vw]" />
+              ) : (
+                <AiOutlineHeart className="text-gray-500 text-xl 2xl:text-[1.5vw]" />
+              )}
+            </button>
+
             {product.discount != null && (
-              <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
-                <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
+              <div
+                className="pb-[1.7rem] absolute z-50 left-[1.5rem] flex flex-col 
+              justify-between gap-4"
+              >
+                <h5
+                  className="flex justify-center text-[1rem] 2xl:text-[1.1vw] bg-white 
+                 px-[0.7rem] 2xl:px-[0.7vw] font-semBold rounded-md"
+                >
                   New
                 </h5>
-                <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
-                  {product?.discount} %
+                <span
+                  className="flex justify-center bg-bgDiscount text-white 
+                px-[0.7rem] 2xl:px-[0.7vw] text-[1rem] 2xl:text-[1.1vw] rounded-md"
+                >
+                  {product?.discount}%
                 </span>
               </div>
             )}
-            <div className="min-w-[10rem] w-full h-[15rem] lg:h-[17rem] lg:w-[16.5rem] 2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative">
+            <div
+              className="min-w-[10rem] w-full h-[15rem] lg:h-[17rem] lg:w-[16.5rem] 
+            2xl:w-[16vw] 2xl:h-[20vw] hover:bg-white relative"
+            >
               <Image
                 src={product?.gallery[0]}
                 alt={product.name}

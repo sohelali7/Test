@@ -55,13 +55,13 @@ export const SaveCardList = ({
         return (
           <div
             key={items.id}
-            className="bg-lightGray p-4 2xl:p-[1vw] rounded-lg flex justify-between items-center"
+            className="bg-cloudMist p-4 2xl:p-[1vw] rounded-lg 2xl:rounded-[0.5vw] flex justify-between items-center"
           >
             <div>
-              <h2 className="text-[1.1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
+              <h2 className="text-[1.1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw] font-bold">
                 {items.cardType}
               </h2>
-              <p className="text-[1.2rem] 2xl:text-[1vw] 2xl:leading-[2vw] font-semibold text-textgraycolor">
+              <p className="text-[0.9rem] 2xl:text-[0.9vw] 2xl:leading-[2vw] font-semibold text-textgraycolor">
                 {formatAccountNumber(items.cardNumber)}
               </p>
             </div>

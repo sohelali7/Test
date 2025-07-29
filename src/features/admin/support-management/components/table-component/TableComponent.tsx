@@ -1,60 +1,80 @@
 import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
-import { FiEdit } from "react-icons/fi";
+
 import {
-  IDeleteProductResponse,
-  TVendorInventoryResponseData,
-  useDeleteInventoryMutation,
+ 
+  IDeleteSupportResponse,
+  TSupportResponseData,
+  
+  useDeleteAdminSupportMutation,
+  
+
 } from "@/services";
 import { IApiError } from "@/utils";
 // import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { IoEyeOutline } from "react-icons/io5";
+import { useRouter } from "next/navigation";
 
 // Define Table Props with Product Type
 interface TableProps {
-  paginatedProducts: TVendorInventoryResponseData[];
-  VendorInventoryRefetch: () => void;
+  paginatedProducts: TSupportResponseData[];
+  supportRefetch: () => void;
   shouldRenderFallback: boolean;
 }
 
 export function TableComponent({
   paginatedProducts,
-  VendorInventoryRefetch,
+  supportRefetch,
   shouldRenderFallback,
 }: TableProps) {
-  // const route = useRouter();
+  const route = useRouter();
 
   const handleDeleteProduct = (id: string) => {
-    onDeleteInventory(id);
+    onDeleteSupport(id);
   };
-  const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
+  const handleDeleteSuccessCallback = (data: IDeleteSupportResponse) => {
     toast.success(data.message);
-    VendorInventoryRefetch();
+    supportRefetch();
   };
 
   const handleDeleteErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
 
-  const { isPending: productDelete, onDeleteInventory } =
-    useDeleteInventoryMutation({
+  const { isPending: supportDelete, onDeleteSupport } =
+    useDeleteAdminSupportMutation({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
-  // const handleUpdateForm = (id: string) => {
-  //   route.push(`/admin/add-inventory/${id}`);
-  // };
+  const handleSupportView = (id: string) => {
+    route.push(`/admin/admin-support/${id}`);
+  };
 
+
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "User ID": "id",
+    "Full Name": "fullName",
+    Email: "email",
+    Mobile: "mobile",
+    Subject: "subject",
+    Message: "message",
+    // "User Type": "userType",
+    Status: "status",
+    // Action: "action",
+  };
+  
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
-        "User ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "User ID": "min-w-[15rem] 2xl:min-w-[15vw]",
         "Full Name": "min-w-[15rem] 2xl:min-w-[15vw]",
         Email: "min-w-[10rem] 2xl:min-w-[10vw]",
         Mobile: "min-w-[10rem] 2xl:min-w-[10vw]",
         Subject: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Message: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Message: "min-w-[15rem] 2xl:min-w-[15vw]",
         "User Type": "min-w-[10rem] 2xl:min-w-[10vw]",
         Status: "min-w-[10rem] 2xl:min-w-[10vw]",
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
@@ -70,60 +90,86 @@ export function TableComponent({
         "Status",
         "Action",
       ]}
+      sortable={[
+        "User ID",
+        "Full Name",
+        "Email",
+        "Mobile",
+        "Subject",
+        "Message",
+        "User Type",
+        "Status",
+        "Action",
+      ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
         if (shouldRenderFallback) {
-            return (
-              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-            );
-          }
+          return (
+            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+          );
+        }
         switch (header) {
           case "User ID":
-            return item.id;
+            return item.supportId;
           case "Full Name":
-            return item.productName;
+            return item.fullName;
           case "Email":
-            return item.category?.name;
+            return item.email;
           case "Mobile":
-            return item.stockQuantity;
+            return item.mobile;
           case "Subject":
-            return `AED ${(+item.unitPrice || 0).toFixed(2)}`;
+            return item.subject;
           case "Message":
-            return `AED ${(+item.totalValue || 0).toFixed(2)}`;
+            return item.message;
           case "User Type":
-            // If supplier is an object, extract the name or stringify it
-            return typeof item.supplier === "object"
-              ? item.supplier || "-"
-              : item.supplier;
+            return (
+              <span
+                className={
+                  item?.userType === "Customer"
+                    ? "text-darkGreen"
+                    : item?.userType === "Vendor"
+                    ? "text-freshLightPurple"
+                    : "text-gray-400"
+                }
+              >
+                {item?.userType}
+              </span>
+            );
+
           case "Status":
             return (
               <span
                 className={
-                  item?.status === "IN_STOCK"
-                    ? "text-green-500"
-                    : item.status === "OUT_OF_STOCK"
-                    ? "text-red-500"
-                    : ""
+                  item?.status === "Approved"
+                    ? "text-limeGreen"
+                    : item?.status === "Rejected"
+                    ? "text-darkRed"
+                    : item?.status === "Pending"
+                    ? "text-freshLightPurple"
+                    : "text-gray-400 "
                 }
               >
-                {item.status}
+                {item?.status}
               </span>
             );
           case "Action":
             return (
               <div className="flex justify-around items-center">
-                <div className=" flex justify-center cursor-pointer text-gray-500">
-                  <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                <div
+                  className=" flex justify-center cursor-pointer text-gray-500"
+                  onClick={() => handleSupportView(item?.id)}
+                >
+                  <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </div>
-                <button>
+                {/* <button>
                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-                </button>
+                </button> */}
 
                 <button
-                  disabled={productDelete}
+                  disabled={supportDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.7vw] 2xl:h-[1.7vw]" />
                 </button>
               </div>
             );

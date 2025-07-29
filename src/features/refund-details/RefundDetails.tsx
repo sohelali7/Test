@@ -202,7 +202,9 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
               </div>
               <div>
                 <h3 className="text-sm 2xl:text-[0.7vw]">Seller Name</h3>
-                <p className="font-semibold 2xl:text-[0.8vw]">UrbanNest</p>
+                <p className="font-semibold 2xl:text-[0.8vw]">
+                  {data?.sellerName}
+                </p>
               </div>
             </div>
           </div>
@@ -211,7 +213,7 @@ export function RefundDetails({ data }: CustomerDetailsProps) {
               Return Tracking Number:
             </span>
             <span className="font-semibold 2xl:text-[0.8vw]">
-              {data?.order?.orderNumber}
+              {data?.trackingNumber}
             </span>
           </div>
         </div>

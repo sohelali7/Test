@@ -12,7 +12,7 @@ interface Supports {
   customSize?:string
 }
 
-export const SupportLinks: Supports[] = [
+export const supportLinks: Supports[] = [
   {
     title: "Free Shipping",
     // subTitle: "Order above AED200",

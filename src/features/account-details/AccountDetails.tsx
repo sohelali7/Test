@@ -2,7 +2,10 @@
 
 import { InputField, VendorHeadingTitle } from "@/components";
 import { ImageRegistry } from "@/constants";
-import { useVendorGetAccountQuery } from "@/services";
+import {
+  useUploadImagesToS3Mutation,
+  useVendorGetAccountQuery,
+} from "@/services";
 import { useUpdateVendorAccountMutation } from "@/services/apis/clients/community-client/query-hooks/useUpdateVendorAccountMutation";
 import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
@@ -23,7 +26,7 @@ export function AccountDetails() {
   const { isError, isLoading, data } = useVendorGetAccountQuery();
   const { isPending, onUpdateAccount } = useUpdateVendorAccountMutation({
     onSuccessCallback: (data) => {
-      toast.success( data.message || "Account updated successfully!");
+      toast.success(data.message || "Account updated successfully!");
     },
     onErrorCallback: () => {
       toast.error("Failed to update account.");
@@ -38,6 +41,39 @@ export function AccountDetails() {
   const [profileImage, setProfileImage] = useState<string | StaticImageData>(
     ""
   );
+  const [selectedImage, setSelectedImage] = useState<string>("");
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const file = e.target.files[0];
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        return;
+      }
+
+      if (file.size > 1 * 1024 * 1024) {
+        alert(
+          "File size exceeds the 1MB limit. Please select a smaller image."
+        );
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("gallery", file);
+
+      onUploadImages(formData);
+    }
+  };
+
+  const { onUploadImages } = useUploadImagesToS3Mutation({
+    onSuccessCallback: (uploadedUrls) => {
+      setSelectedImage(uploadedUrls[0]);
+    },
+    onErrorCallback: (err) => {
+      toast.error(err.message);
+    },
+  });
 
   // Populate form fields with fetched data
   useEffect(() => {
@@ -46,17 +82,9 @@ export function AccountDetails() {
       setEmail(data.email || "");
       setAddress(data.address || "");
       setMobile(data.phoneNumber || "");
-      setProfileImage(data?.profileImage || ImageRegistry.profile);
+      setProfileImage(data?.photo || ImageRegistry.profile);
     }
   }, [data]);
-
-  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setProfileImage(imageUrl);
-    }
-  };
 
   const handleUpdateClick = () => {
     if (!name || !email || !address) {
@@ -64,7 +92,16 @@ export function AccountDetails() {
       return;
     }
 
-    const body = { name, email, address, profileImage, mobile };
+    const body = {
+      name,
+      email,
+      address,
+      mobile,
+      photo:
+        selectedImage ||
+        (typeof profileImage === "string" ? profileImage : profileImage.src),
+    };
+
     onUpdateAccount(body);
   };
 
@@ -81,22 +118,28 @@ export function AccountDetails() {
         buttonTitle="Save"
         disabled={isPending}
       />
-      <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[3vw]">
+      <div className="shadow-lg rounded-lg bg-white p-[2rem] 2xl:p-[2vw]">
         <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold mb-4">
           General Information
         </h2>
 
         <div className="flex flex-col items-center mb-4 relative">
-          <div className="w-[6rem] h-[6rem] 2xl:w-[6vw] 2xl:h-[6vw] border-dashed border border-gray-400 p-[1rem] bg-gray-100 rounded-full flex items-center justify-center relative">
+          <div className="w-[6rem] h-[6rem] 2xl:w-[6vw] 2xl:h-[6vw] border-dashed border border-gray-400 p-[0.5rem] bg-gray-100 rounded-full flex items-center justify-center relative">
             <Image
-              src={profileImage}
+              src={
+                selectedImage ||
+                (typeof profileImage === "string"
+                  ? profileImage
+                  : profileImage.src)
+              }
               alt="Profile"
               width={100}
               height={100}
               className="w-full h-full object-contain rounded-full"
             />
-            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer ">
-              <FaCamera className="text-purple-500 w-5 h-4 2xl:w-[1.3vw] 2xl:h-[1.3vw] " />
+
+            <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full cursor-pointer">
+              <FaCamera className="text-purple-500 w-5 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw] " />
               <input
                 type="file"
                 accept="image/*"
@@ -116,7 +159,7 @@ export function AccountDetails() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             name="fullName"
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-1 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0  text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your full name"
             required
           />
@@ -132,7 +175,7 @@ export function AccountDetails() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               name="email"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your email"
               required
             />
@@ -146,7 +189,7 @@ export function AccountDetails() {
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               name="mobile"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your mobile"
               required
               minLength={7}
@@ -163,7 +206,7 @@ export function AccountDetails() {
             name="Address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-2 focus:ring-purple-500 text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your address"
             required
           />

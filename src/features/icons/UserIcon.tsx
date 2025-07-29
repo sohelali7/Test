@@ -1,8 +1,8 @@
 import React from "react";
 
 type TUserIconProps = {
-  width?: number;
-  height?: number;
+  //width?: number;
+  //height?: number;
   stroke?: string;
   customSize?: string;
 };
@@ -11,32 +11,31 @@ type TUserIconProps = {
  * ---------------------------------------------------------------------------
  * A user icon with two main paths for the head and shoulders.
  */
-export function UserIcon({
-  // width = 20,
-  // height = 20,
-  stroke = "#ffff",
-  customSize = "",
-}: TUserIconProps) {
+export function UserIcon({ customSize = "" }: TUserIconProps) {
   return (
     <svg
-      fill="none"
       width=""
       height=""
       viewBox="0 0 16 20"
+      fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={customSize}
     >
       <path
-        d="M7.98475 13.3457C4.11713 13.3457 0.81427 13.9305 0.81427 16.2724C0.81427 18.6143 4.09617 19.22 7.98475 19.22C11.8524 19.22 15.1543 18.6343 15.1543 16.2933C15.1543 13.9524 11.8733 13.3457 7.98475 13.3457Z"
-        stroke={stroke}
-        strokeWidth={1.5}
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M11.0006 18.6426C5.60647 18.6426 0.999969 19.4581 0.999969 22.7244C0.999969 25.9907 5.57725 26.8355 11.0006 26.8355C16.3948 26.8355 21 26.0186 21 22.7536C21 19.4887 16.424 18.6426 11.0006 18.6426Z"
+        stroke="white"
+        strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M7.98477 10.0059C10.5229 10.0059 12.58 7.94779 12.58 5.40969C12.58 2.8716 10.5229 0.814453 7.98477 0.814453C5.44667 0.814453 3.38858 2.8716 3.38858 5.40969C3.38001 7.93922 5.42382 9.99731 7.95239 10.0059H7.98477Z"
-        stroke={stroke}
-        strokeWidth={1.42857}
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M11.0006 13.9839C14.5405 13.9839 17.4096 11.1134 17.4096 7.57354C17.4096 4.03365 14.5405 1.16455 11.0006 1.16455C7.46074 1.16455 4.59031 4.03365 4.59031 7.57354C4.57835 11.1015 7.42886 13.9719 10.9555 13.9839H11.0006Z"
+        stroke="white"
+        strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />

@@ -45,8 +45,40 @@ export function OrderTable({
     router.push(`/admin/orders/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Order ID": "orderNumber",
+
+    "Order Date": "created_at",
+    "Delivery Status": "orderStatus",
+    Total: "totalAmount",
+    "Payment Status": "paymentStatus",
+  };
+
+  const customSortHandlers: Record<
+    string,
+    (
+      a: (typeof paginatedProducts)[number],
+      b: (typeof paginatedProducts)[number]
+    ) => number
+  > = {
+    Customer: (a, b) =>
+      (a.customerId?.name || "").localeCompare(b.customerId?.name || ""),
+
+    Product: (a, b) =>
+      (a.orderItems?.[0]?.productId?.name || "").localeCompare(
+        b.orderItems?.[0]?.productId?.name || ""
+      ),
+
+    Quantity: (a, b) =>
+      Number(a.orderItems?.[0]?.quantity || 0) -
+      Number(b.orderItems?.[0]?.quantity || 0),
+  };
+
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      customSortHandlers={customSortHandlers}
+      variant="short"
       headerStyles={{
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -56,9 +88,20 @@ export function OrderTable({
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
         Total: "min-w-[10rem] 2xl:min-w-[10vw]",
         "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[8rem] 2xl:min-w-[10vw]",
       }}
       headers={[
+        "Order ID",
+        "Customer",
+        "Product",
+        "Quantity",
+        "Order Date",
+        "Delivery Status",
+        "Total",
+        "Payment Status",
+        "Action",
+      ]}
+      sortable={[
         "Order ID",
         "Customer",
         "Product",
@@ -123,7 +166,7 @@ export function OrderTable({
             );
           case "Action":
             return (
-              <div className="flex justify-center items-center gap-2">
+              <div className="flex justify-center items-center gap-3 2xl:gap-[1.5vw]">
                 <div
                   className=" flex justify-center cursor-pointer text-gray-500"
                   onClick={() => handleNavigate(item.id)}
@@ -135,7 +178,7 @@ export function OrderTable({
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

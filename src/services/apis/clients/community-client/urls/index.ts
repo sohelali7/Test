@@ -33,6 +33,7 @@ export const fetchAllOfferUrl = () => "/offers";
  * Fetches the URL to retrieve all services.
  * @returns {string} API endpoint for fetching services.
  */
+
 export const fetchAllServicesUrl = () => "/services";
 
 /**
@@ -87,7 +88,7 @@ export const fetchOrderHistoryListUrl = () => `orders/customerOrders`;
  * Fetches the URL to retrieve limited edition products.
  * @returns {string} API endpoint for fetching limited edition products.
  */
-export const fetchLimitedEditionListUrl = () => "/";
+export const fetchLimitedEditionListUrl = () => "/offers";
 
 /**
  * Fetches the URL to retrieve ultimate fashion products.
@@ -312,7 +313,7 @@ export const fetchAddressListUrl = (): string => "/addresses";
 export const deleteAddressUrl = (id: string): string => `/addresses/${id}`;
 
 //add address api endpoint
-export const postCreateAddressUrl = () => "/addresses/add";
+export const postCreateAddressUrl = () => "/address/add";
 
 //update address api endpoint
 export const updateAddressUrl = (id: string): string => `/addresses/${id}`;
@@ -497,7 +498,7 @@ export const getNotificationsUrl = () => "/notifications"; //Get
 
 export const markAsReadNotificationUrl = () => "/notifications/read-all"; //mark as read notification
 
-export const deleteNotificationUrl = (id: string) => `/notifications/${id}`;//delete notification url
+export const deleteNotificationUrl = (id: string) => `/notifications/${id}`; //delete notification url
 
 export const updateRegistrationStatusUrl = (id: string): string =>
   `/admin/update-user-status/${id}`;
@@ -513,4 +514,55 @@ export const updateOrderDeliveryStatusUrl = (id: string) =>
 export const CancelOrderByIdUrl = (id: string) => `/orders/${id}/cancel`;
 //create stripe payment url
 export const postCreatePaymentUrl = () => "/payment/create-checkout-session";
+
+//add address api endpoint
+export const postCreateOfferUrl = () => "/offers";
+/**
+ * post register api url.
+ * @returns url endpoint
+ */
+export const postUserRegisterUrl = () => "/auth/register-user";
+/**
+ * post register api url.
+ * @returns url endpoint
+ */
+export const postVendorRegisterUrl = () => "auth/register-vendor";
 // export const updateBookingDeliveryStatusUrl = (id: string) => `/orders/${id}`;
+
+export const adminNewRegistrationCountUrl = (): string =>
+  "admin/report/new-registrations";
+
+export const adminTotalRevenueCountUrl = (months: string): string =>
+  `admin/report/revenue?months=${months}`;
+
+export const adminReportBookingCountUrl = (): string =>
+  "admin/report/order-booking?month=2025-06";
+
+export const adminSupportUrl = (): string => "/support";
+
+export const deleteSupportUrl = (id: string) => `/support/${id}`;
+
+export const fetchSupportListByIdUrl = (id: string) => `/support/${id}`;
+
+export const getDownloadInvoiceUrl = (invoiceId: string) =>
+  `/invoices/${invoiceId}`;
+export const createDownloadInvoiceUrl = (invoiceId: string) =>
+  `invoices/generate/${invoiceId}`;
+
+export const getAllProductListingUrl = (filterData: string) =>
+  `/products/search?query=?${filterData}`;
+
+export const updateRefundStatusUrl = (id: string) => `/admin/${id}`;
+
+export const updateSupportStatusUrl = (id: string) => `/support/${id}`;
+/**
+ * Fetches the URL to retrieve all Popular tag.
+ * @returns {string} API endpoint for fetching Popular tag.
+ */
+export const fetchAllPopularTagUrl = () => "/product-tag";
+/**
+ * Fetches the URL to retrieve all Popular tag.
+ * @returns {string} API endpoint for fetching Popular tag.
+ */
+export const fetchSubcategoryFilterListingUrl = (id: string) =>
+  `/admin/subcategory/${id}`;

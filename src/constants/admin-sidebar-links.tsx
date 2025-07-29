@@ -3,12 +3,11 @@ import { ReactNode } from "react";
 
 // sidebar constant data interface
 interface ISidebarLink {
-    id: number;
-    name: string;
-    path: string;
-    grayIcon: ReactNode
-  }
-
+  id: number;
+  name: string;
+  path: string;
+  grayIcon: ReactNode;
+}
 
 // constant data for sidebar
 export const adminSidebarLinks: ISidebarLink[] = [
@@ -57,7 +56,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     name: "Products",
     path: "/admin/products",
     grayIcon: (
-      <IconRegistry.ProductIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      <IconRegistry.ProductIcon customSize="w-[1.4rem] h-[1.4rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
   {
@@ -73,7 +72,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     name: "Category",
     path: "/admin/category",
     grayIcon: (
-      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      <IconRegistry.CategoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
   {
@@ -81,7 +80,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     name: "Sub Category",
     path: "/admin/subcategory",
     grayIcon: (
-      <IconRegistry.InventoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      <IconRegistry.SubCategoryIcon customSize="w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
   {
@@ -89,7 +88,7 @@ export const adminSidebarLinks: ISidebarLink[] = [
     name: "Report",
     path: "/admin/report",
     grayIcon: (
-      <IconRegistry.ReportIcon customSize="w-[1.6rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+      <IconRegistry.ReportIcon customSize="w-[1.8rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
     ),
   },
   {

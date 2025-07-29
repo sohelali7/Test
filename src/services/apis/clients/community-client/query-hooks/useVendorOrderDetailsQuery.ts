@@ -23,6 +23,6 @@ export const useVendorOrderDetailsQuery = (id: string) => {
     data,
     isLoading,
     isPending,
-    RefetchOrderDetails: refetch,
+    refetchOrderDetails: refetch,
   };
 };

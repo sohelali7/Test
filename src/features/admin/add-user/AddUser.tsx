@@ -20,7 +20,6 @@ import { toast } from "react-toastify";
 import { IApiError } from "@/utils";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
-
 export function AddUser({
   editData,
 }: {
@@ -241,7 +240,7 @@ export function AddUser({
         </h2>
 
         <div className="flex flex-col items-center mb-8 ">
-          <div className="w-[6rem] h-[6rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
+          <div className="w-[8rem] h-[8rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
             {selectedImage.includes("https") ? (
               <Image
                 src={selectedImage}
@@ -259,7 +258,7 @@ export function AddUser({
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={handleImageChange} // 👈 connected to updated logic
+                onChange={handleImageChange}
               />
             </label>
           </div>
@@ -318,47 +317,43 @@ export function AddUser({
 
         {editData ? null : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div className="relative w-full">
-              <InputField
-                label="Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter Password"
-                {...register("password", { required: "Password is required" })}
-                error={errors.password?.message?.toString()}
-              />
-
-              <span
-                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <AiOutlineEye /> : <AiOutlineEyeInvisible />}
-              </span>
-            </div>
-
-            <div className="relative w-full">
-              <InputField
-                label="Confirm Password"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="Enter Password"
-                {...register("confirmPassword", {
-                  required: "Confirm Password is required",
-                  validate: (value) =>
-                    value === watch("password") || "Passwords do not match",
-                })}
-                error={errors.confirmPassword?.message?.toString()}
-              />
-
-              <span
-                className="absolute right-3 top-[30%] 2xl:top-[70%] transform -translate-y-1/2 text-[1.5rem] 2xl:text-[1.5vw] cursor-pointer"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                {showConfirmPassword ? (
-                  <AiOutlineEye />
+            {/* Password */}
+            <InputField
+              label="Password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter Password"
+              {...register("password", { required: "Password is required" })}
+              error={errors.password?.message?.toString()}
+              righticon={
+                showPassword ? (
+                  <AiOutlineEye className="text-[1.5rem] 2xl:text-[1.5vw]" />
                 ) : (
-                  <AiOutlineEyeInvisible />
-                )}
-              </span>
-            </div>
+                  <AiOutlineEyeInvisible className="text-[1.5rem] 2xl:text-[1.5vw]" />
+                )
+              }
+              onButtonChange={() => setShowPassword((prev) => !prev)}
+            />
+
+            {/* Confirm Password */}
+            <InputField
+              label="Confirm Password"
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Enter Password"
+              {...register("confirmPassword", {
+                required: "Confirm Password is required",
+                validate: (value) =>
+                  value === watch("password") || "Passwords do not match",
+              })}
+              error={errors.confirmPassword?.message?.toString()}
+              righticon={
+                showConfirmPassword ? (
+                  <AiOutlineEye className="text-[1.5rem] 2xl:text-[1.5vw]" />
+                ) : (
+                  <AiOutlineEyeInvisible className="text-[1.5rem] 2xl:text-[1.5vw]" />
+                )
+              }
+              onButtonChange={() => setShowConfirmPassword((prev) => !prev)}
+            />
           </div>
         )}
 
@@ -368,7 +363,7 @@ export function AddUser({
           </label>
           <textarea
             {...register("address", { required: true })}
-            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring2 focus:ringpurple-500"
             placeholder="Enter your address"
           />
         </div>

@@ -15,6 +15,13 @@ export function Electronics() {
     router.push(`/product?category=${id}`);
   };
 
+  const handleProduct = (id: string) => {
+    router.push(`/product/${id}`);
+  };
+
+  if (hasNoData) {
+    return;
+  }
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }
@@ -22,7 +29,7 @@ export function Electronics() {
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle
-        title="Gadget Heaven -"
+        title="Gadget Heaven"
         subtitle="Explore Our Electronics Range"
         products={true}
         onClick={handleMoreProduct}
@@ -48,14 +55,17 @@ export function Electronics() {
           </div>
           <div className="p-4 flex flex-col ">
             <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold pr-4">
-              {data[0].name}
+              {data[0].name?.length > 18
+                ? `${data[0].name.substring(0, 18)}...`
+                : data[0].name}
             </h2>
             <a
               className="text-customLightPurple hover:underline underline 
               underline-offset-4
              text-[1rem] 2xl:text-[1.2vw]"
+              onClick={() => handleProduct(data[0]?.id)}
             >
-              Collection →
+              Shop Now
             </a>
           </div>
         </div>
@@ -90,10 +100,10 @@ export function Electronics() {
                   </span>
                 </h2>
                 <a
-                  onClick={handleMoreProduct}
-                  className="text-customLightPurple hover:underline underline-offset-4 text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
+                  className="text-customLightPurple over:underline underline text-[1rem] 2xl:text-[1.2vw] cursor-pointer"
+                  onClick={() => handleProduct(product.id)}
                 >
-                  Collection →
+                  Shop Now
                 </a>
               </div>
             </div>

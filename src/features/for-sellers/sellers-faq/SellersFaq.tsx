@@ -1,8 +1,9 @@
 "use client";
-import React from "react";
 import { useState } from "react";
-import { faqs } from "@/constants/account-creation-login";
+
 import { HeadingTitle } from "@/components";
+import { SellerFaqs } from "@/constants";
+
 export function SellersFaq() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
@@ -14,31 +15,24 @@ export function SellersFaq() {
         products={false}
       />
 
-      {/* Account Creation and Login Section */}
       <div className="flex justify-center">
         <div className="lg:w-[80%] w-full">
-          <div>
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className=" border  mt-5 2xl:mt-[1.7vw] rounded-md"
+          {SellerFaqs.map((faq, index) => (
+            <div key={index} className="border mt-5 2xl:mt-[1.7vw] rounded-md">
+              <button
+                className="w-full text-left p-4 font-semibold text-[1.2rem] 2xl:text-[1.3vw] flex justify-between items-center"
+                onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
               >
-                <button
-                  className="w-full text-left p-4 font-semibold text-[1.2rem] 2xl:text-[1.3vw]
-                       flex justify-between items-center"
-                  onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
-                >
-                  {faq.question}
-                  <span >{openFAQ === index ? "−" : "+"}</span>
-                </button>
-                {openFAQ === index && (
-                  <p className="p-4 text-[1rem] 2xl:text-[1.1vw]  text-gray-600">
-                    {faq.answer}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+                {faq.question}
+                <span>{openFAQ === index ? "−" : "+"}</span>
+              </button>
+              {openFAQ === index && (
+                <p className="p-4 text-[1rem] 2xl:text-[1.1vw] text-gray-600">
+                  {faq.answer}
+                </p>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </div>

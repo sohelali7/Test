@@ -127,9 +127,10 @@ export * from "./AddressIcon";
 export * from "./TruckIModelcon";
 export * from "./BoxModel";
 export * from "./ProcessModelIcon";
-export * from "./SelectVendorIcon"
-export * from "./TotalIcon"
-export * from "./SalesIcon"
 export * from "./SelectVendorIcon";
 export * from "./TotalIcon";
 export * from "./EmailIcon";
+export * from "./CategoryIcon"
+export * from "./SubCategory"
+export * from "./HeaderUserIcon"
+export * from "./LoginLockIcon"

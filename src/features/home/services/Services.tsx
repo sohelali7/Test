@@ -21,7 +21,7 @@ export function Services() {
   const hasNoData = !data || data.length === 0;
 
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log("service ", data);
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }
@@ -29,7 +29,7 @@ export function Services() {
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      route.push("/sign-in");
+      route.push("/sign-in/customer");
     } else {
       if (subCategory) {
         addItem({ addServiceId: id });
@@ -49,7 +49,7 @@ export function Services() {
     <div className="bg-white px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
       <div className="">
         <HeadingTitle
-          title="Services -"
+          title="Services"
           subtitle="What Service You Want Book"
           products={true}
           buttonText="More Services"
@@ -62,7 +62,7 @@ export function Services() {
             console.log(tab);
             return (
               <div
-                key={tab.id} // id ko key me lagana sahi hai
+                key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center p-[1.3rem] xl:p-[2.5rem] 2xl:p-[3vw] rounded-2xl transition-all space-y-2 shadow-md ${
                   activeTab === tab.id
@@ -71,16 +71,16 @@ export function Services() {
                 } text-black`}
               >
                 <div
-                  className="bg-white p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md"
+                  className="bg-white lg:p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md"
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
                 >
                   <Image
                     src={tab.imageUrl}
                     alt={tab.serviceName}
-                    width={100}
-                    height={100}
-                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
-                   />
+                    width={300}
+                    height={200}
+                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw] object-fill "
+                  />
                 </div>
                 <div>
                   <p className="text-1rem 2xl:text-[1vw]">{tab.serviceName}</p>

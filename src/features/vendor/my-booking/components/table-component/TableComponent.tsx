@@ -48,16 +48,31 @@ export function TableComponent({
   const handleNavigate = (id: string) => {
     route.push(`/vendor/booking/${id}`);
   };
+
+  const columnKeyMap: Record<string, keyof (typeof myBookingListProducts)[0]> =
+    {
+      "Order Id": "orderId",
+      Customer: "customerName",
+      Service: "serviceName",
+      "Order Date": "orderDate",
+       "Booking Status":"orderBookStatus",
+      Status: "status",
+      Total: "totalAmount",
+    };
   return (
     <>
       <Table
+        columnKeyMap={columnKeyMap}
+        variant="short"
         headerStyles={{
           "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
           Service: "min-w-[15rem] 2xl:min-w-[15vw]",
           "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
-          Status: "min-w-[8rem] 2xl:min-w-[8vw]",
+          "Booking Status": "min-w-[10rem] 2xl:min-w-[10vw]",
+
           Total: "min-w-[8rem] 2xl:min-w-[8vw]",
+          Status: "min-w-[8rem] 2xl:min-w-[8vw]",
           Action: "min-w-[10rem] 2xl:min-w-[10vw]",
         }}
         headers={[
@@ -65,8 +80,19 @@ export function TableComponent({
           "Customer",
           "Service",
           "Order Date",
-          "Status",
+          "Booking Status",
           "Total",
+          "Status",
+          "Action",
+        ]}
+        sortable={[
+          "Order Id",
+          "Customer",
+          "Service",
+          "Order Date",
+          "Booking Status",
+          "Total",
+          "Status",
           "Action",
         ]}
         data={myBookingListProducts}
@@ -109,7 +135,7 @@ export function TableComponent({
 
             case "Order Date":
               return item?.orderDate;
-            case "Status":
+            case "Booking Status":
               return (
                 <span
                   className={`font-medium ${
@@ -129,6 +155,22 @@ export function TableComponent({
               );
             case "Total":
               return `AED ${item?.totalAmount}`;
+            case "Status":
+              return (
+                <span
+                  className={
+                    item?.status === "Accepted"
+                      ? "text-green-500"
+                      : item?.status === "Rejected"
+                      ? "text-red-500"
+                      : item?.status === "Pending"
+                      ? "text-yellow-500"
+                      : "text-gray-400"
+                  }
+                >
+                  {item?.status}
+                </span>
+              );
             case "Action":
               return (
                 <div className="flex justify-around items-center">

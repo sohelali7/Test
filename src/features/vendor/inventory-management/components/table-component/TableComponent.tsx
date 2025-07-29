@@ -46,8 +46,20 @@ export function TableComponent({
     route.push(`/vendor/add-inventory/${id}`);
   };
 
+  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
+    "Product ID": "id",
+    "Product Name": "productName",
+    Category: "category",
+    Quantity: "stockQuantity",
+    "Unit Price": "unitPrice",
+    "Total Value": "totalValue",
+    Supplier: "supplier",
+    Status: "status",
+  };
   return (
     <Table
+      columnKeyMap={columnKeyMap}
+      variant="short"
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
@@ -60,6 +72,17 @@ export function TableComponent({
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
+        "Product ID",
+        "Product Name",
+        "Category",
+        "Quantity",
+        "Unit Price",
+        "Total Value",
+        "Supplier",
+        "Status",
+        "Action",
+      ]}
+      sortable={[
         "Product ID",
         "Product Name",
         "Category",
@@ -113,14 +136,14 @@ export function TableComponent({
             return (
               <div className="flex justify-around items-center">
                 <div onClick={() => handleUpdateForm(item?.id)}>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </div>
 
                 <button
                   disabled={productDelete}
                   onClick={() => handleDeleteProduct(item?.id)}
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
                 </button>
               </div>
             );

@@ -95,16 +95,16 @@ export function SavedAddress({ setAddress }: Props) {
 
   return (
     <div>
-      <h2 className="text-[1rem] 2xl:text-[1.3vw] font-semibold mb-3">
+      <h2 className="text-[1.5rem] 2xl:text-[1.5vw] font-semibold mb-3 2xl:mb-[0.75vw]">
         Saved Address
       </h2>
 
       {addresses.map((address) => (
         <div
           key={address.id}
-          className="flex justify-between items-center border rounded-lg border-purple-400 bg-white mb-2 p-5"
+          className="flex justify-between items-center 2xl:rounded-[0.5vw] border rounded-lg  border-cardViolet bg-white mb-2 p-5 2xl:p-[1.25vw] 2xl:mb-[0.5vw]"
         >
-          <div className="w-full">
+          <div className="w-full  2xl:text-[1vw]">
             {editAddress === address.id ? (
               <>
                 <InputField
@@ -112,7 +112,7 @@ export function SavedAddress({ setAddress }: Props) {
                   type="text"
                   value={editedData?.name}
                   onChange={(e) => handleChange(e, "name")}
-                  className="border p-1 rounded w-full mb-1"
+                  className="border p-1 rounded w-full mb-1]"
                 />
                 <InputField
                   name=""
@@ -144,7 +144,7 @@ export function SavedAddress({ setAddress }: Props) {
                   type="checkbox"
                   checked={selectedAddressId === address.id}
                   onChange={() => handleCheckboxSelect(address.id)}
-                  className="mt-1 mr-2 w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-purple-500"
+                  className="mt-1 2xl:mt-[0.25vw] mr-2 2xl:mr-[0.5vw] w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-cardViolet"
                 />
 
                 <div className="flex flex-col">
@@ -161,11 +161,11 @@ export function SavedAddress({ setAddress }: Props) {
             )}
           </div>
 
-          <div className="text-green-600 hover:text-green-800 flex items-center gap-2 ml-3">
+          <div className="text-limeGreen hover:text-limeGreen flex items-center gap-2 ml-3">
             {editAddress === address.id ? (
               <button
                 onClick={handleSave}
-                className="text-blue-600 hover:text-blue-800"
+                className="text-darkBlue hover:text-darkBlue"
               >
                 Save
               </button>

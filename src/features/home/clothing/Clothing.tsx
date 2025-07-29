@@ -4,12 +4,20 @@ import { useState } from "react";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { SingleElectronic } from "@/constants";
-import { TClothingProduct, useAuthStore, useClothingQuery } from "@/services";
+import {
+  ICreateWishListPayload,
+  ICreateWishListResponse,
+  TClothingProduct,
+  useAddRemoveFavoriteMutation,
+  useAuthStore,
+  useClothingQuery,
+} from "@/services";
 import { useCartStore } from "@/services";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { UnionIcon } from "@/features/icons";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
+import { IApiError } from "@/utils";
 
 /**
  * Clothing Component
@@ -28,14 +36,29 @@ export function Clothing() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
-const [wishlist, setWishlist] = useState<string[]>([]);
-const toggleWishlist = (productId: string) => {
-  setWishlist((prev) =>
-    prev.includes(productId)
-      ? prev.filter((id) => id !== productId) // remove
-      : [...prev, productId] // add
-  );
-};
+
+  const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
+    toast.success(data?.message);
+  };
+
+  const handleFavouriteErrorCallback = (error: IApiError) => {
+    toast.error(error.message);
+  };
+
+  const { isPending, onCreateWishList } = useAddRemoveFavoriteMutation({
+    onSuccessCallback: handleFavouriteSuccessCallback,
+    onErrorCallback: handleFavouriteErrorCallback,
+  });
+
+  const toggleWishlist = (id: string, isFavorite: boolean) => {
+    const body: ICreateWishListPayload = {
+      productId: id,
+      action: isFavorite ? "remove" : "add",
+    };
+    onCreateWishList(body);
+    RefetchClothing();
+  };
+
   const [, setQuantities] = useState<{
     [key: string]: { productQuantity: number };
   }>(
@@ -50,11 +73,12 @@ const toggleWishlist = (productId: string) => {
   // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
 
-  const { isError, isLoading, data } = useClothingQuery();
+  const { isError, isLoading, data, RefetchClothing } = useClothingQuery();
   const hasNoData = !data || data.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  // console.log(shouldRenderFallback);
-
+  if (hasNoData) {
+    return;
+  }
   if (shouldRenderFallback) {
     return <div className="text-center py-4">Loading data...</div>;
   }
@@ -62,7 +86,7 @@ const toggleWishlist = (productId: string) => {
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in");
+      router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -103,7 +127,7 @@ const toggleWishlist = (productId: string) => {
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
       <HeadingTitle
-        title="Glam Up -"
+        title="Glam Up"
         subtitle="The Ultimate Fashion"
         products={true}
         onClick={handleMoreProduct}
@@ -142,26 +166,33 @@ const toggleWishlist = (productId: string) => {
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
               >
                 <button
-    onClick={() => toggleWishlist(product.id)}
-    className="absolute top-2 right-2 z-50 p-2 rounded-full bg-white shadow-md"
-  >
-    {wishlist.includes(product.id) ? (
-      <AiFillHeart className="text-red-500 text-xl" />
-    ) : (
-      <AiOutlineHeart className="text-gray-500 text-xl" />
-    )}
-  </button>
+                  disabled={isPending}
+                  onClick={() => toggleWishlist(product.id, product.isFavorite)}
+                  className="absolute top-2 right-2 z-50 p-2 rounded-full bg-white shadow-md"
+                >
+                  {product.isFavorite ? (
+                    <AiFillHeart className="text-red-500 text-xl" />
+                  ) : (
+                    <AiOutlineHeart className="text-gray-500 text-xl" />
+                  )}
+                </button>
                 {product.discount != null && (
-              <div className="pb-[1.5rem] absolute z-50 left-[1.5rem]">
-                <h5 className="text-[1rem] 2xl:text-[1.1vw] space-y-2 pb-4 2xl:pb-4 font-bold">
-                  New
-                </h5>
-                <span className="bg-green-600 text-white p-[0.7rem] 2xl:p-[0.5vw] text-[0.8rem] 2xl:text-[1.1vw] rounded-xl">
-                  {product?.discount} %
-                </span>
-              </div>
-            )}
-            
+                  <div className="flex flex-col justify-between gap-4 pb-[1.5rem] absolute z-50 left-[1.5rem]">
+                    <h5
+                      className="flex justify-center text-[1rem] bg-white 2xl:text-[1.1vw] 
+                     px-[0.7rem] 2xl:px-[0.7vw] space-y-2 rounded-md font-SemiBold"
+                    >
+                      New
+                    </h5>
+                    <span
+                      className="flex justify-center bg-bgDiscount text-white
+                      px-[0.7rem] 2xl:px-[0.7vw] text-[1rem] 2xl:text-[1.1vw] rounded-md"
+                    >
+                      {product?.discount}%
+                    </span>
+                  </div>
+                )}
+
                 <div className="w-[15rem] h-[20rem] 2xl:w-[15vw] 2xl:h-[20vw] relative">
                   <Image
                     src={product?.gallery[0]}

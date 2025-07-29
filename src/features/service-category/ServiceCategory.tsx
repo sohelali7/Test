@@ -24,7 +24,7 @@ export function ServiceCategory() {
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {
       toast.warning("Please log in to add service to your cart.");
-      route.push("/sign-in");
+      route.push("/sign-in/user");
     } else {
       if (subCategory) {
         addItem({ addServiceId: id });
@@ -47,11 +47,11 @@ export function ServiceCategory() {
               onClick={() => setActiveTab(tab.serviceName)}
               className={`flex flex-col items-center p-[1.3rem] md:p-[2.5rem] rounded-2xl transition-all space-y-2 shadow-md cursor-pointer ${
                 activeTab === tab.serviceName
-                  ? "border border-purple-500 bg-purple-50 text-purple-700"
+                  ? "border 2xl:border  bg-cardGray text-customLightPurple"
                   : "bg-[#FBF9FC] text-black"
               }`}
             >
-              <div className="bg-white p-[1rem] shadow-lg rounded-md">
+              <div className="bg-white lgp-[1rem] 2xl:p-[1vw] shadow-lg 2xl:rounded-[0.375vw] rounded-md">
                 <Image
                   src={`/icons/${tab.imageUrl}`}
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
@@ -62,7 +62,7 @@ export function ServiceCategory() {
                 />
               </div>
 
-              <span className="text-[1rem] 2xl:text-[1.3vw] text-center">
+              <span className="text-[1em] 2xl:text-[2vw] text-center">
                 {tab.serviceName}
               </span>
             </div>
