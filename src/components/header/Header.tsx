@@ -55,7 +55,7 @@ export function Header() {
       router.push("/wishlist");
     } else {
       toast.warning("Please log in.");
-      router.push("/sign-in/user")
+      router.push("/sign-in/user");
     }
   };
 
@@ -69,9 +69,9 @@ export function Header() {
     } else if (value === "logout") {
       removeSession();
       toast.success("Logged out successfully");
-      router.push("/sign-in/user")
+      router.push("/sign-in/user");
     } else if (value === "login") {
-      router.push("/sign-in/user")
+      router.push("/sign-in/user");
     }
     setShowOptions(false);
   };
@@ -281,16 +281,28 @@ export function Header() {
       </div>
 
       {/* Action Buttons */}
-      <div className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem] lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3 z-10 flex justify-end 2xl:mt-2">
+      <div
+        className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem]
+       lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3
+        z-10 flex justify-end 2xl:mt-2"
+      >
         <div
-          className="flex justify-center cursor-pointer items-center p-[0.5rem] mb-8 2xl:mb-[2.1vw] border rounded-lg"
+          className="flex justify-center cursor-pointer items-center p-[0.5rem]
+           mb-8 2xl:mb-[2.1vw] border rounded-lg"
           onClick={handleUserIconClick}
         >
-          <HeaderUserIcon customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw] 2xl:m-3" />
+          <HeaderUserIcon
+            customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw]
+           2xl:h-[1.5vw] 2xl:m-3"
+          />
         </div>
 
         {showOptions && (
-          <ul className="absolute z-20 mt-[2.5rem] right-[7rem]   md:w-[7rem] md:right-[7rem] 2xl:right-[7vw] 2xl:mt-[3.3vw] 2xl:w-[7vw] bg-white rounded-md shadow-lg max-h-60 overflow-auto">
+          <ul
+            className="absolute z-20 mt-[2.5rem] right-[7rem] 
+          md:w-[7rem] md:right-[7rem] 2xl:right-[7vw] 2xl:mt-[3.3vw]
+           2xl:w-[7vw] bg-white rounded-md shadow-lg max-h-60 overflow-auto"
+          >
             {activeSession?.user?.role === "user" ? (
               <>
                 <li
@@ -316,6 +328,7 @@ export function Header() {
             )}
           </ul>
         )}
+
         <Button
           variant="white-outline"
           leftIcon={<HeaderHeartIcon />}
@@ -323,8 +336,9 @@ export function Header() {
           widthClass="w-10 2xl:w-[3vw]"
           heightClass="h-10 2xl:h-[3vw]"
           onClick={handleWishlistClick}
-          customeclass=""
+          customeclass="border border-white"
         />
+
         {items?.length > 0 && (
           <div
             className="absolute right-3 lg:right-0 bottom-[3.6rem] md:bottom-[3.6rem] lg:bottom-[3.7rem] xl:bottom-[3.5rem] 
