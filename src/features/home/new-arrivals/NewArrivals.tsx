@@ -110,7 +110,7 @@ export function NewArrivals() {
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle
-        title="What's New -"
+        title="What's New"
         subtitle="New Arrivals"
         products={true}
         onClick={handleMoreProduct}

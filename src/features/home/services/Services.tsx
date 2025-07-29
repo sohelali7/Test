@@ -49,7 +49,7 @@ export function Services() {
     <div className="bg-white px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
       <div className="">
         <HeadingTitle
-          title="Services -"
+          title="Services"
           subtitle="What Service You Want Book"
           products={true}
           buttonText="More Services"

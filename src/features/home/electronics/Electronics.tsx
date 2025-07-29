@@ -18,7 +18,7 @@ export function Electronics() {
   const handleProduct = (id: string) => {
     router.push(`/product/${id}`);
   };
-  
+
   if (hasNoData) {
     return;
   }
@@ -29,7 +29,7 @@ export function Electronics() {
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle
-        title="Gadget Heaven -"
+        title="Gadget Heaven"
         subtitle="Explore Our Electronics Range"
         products={true}
         onClick={handleMoreProduct}
