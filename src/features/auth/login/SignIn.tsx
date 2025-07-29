@@ -256,7 +256,7 @@ export function SignIn({ role }: ISignUpProps) {
                     <span className="whitespace-nowrap">New here?</span>
                     <Link
                       href={
-                        role === "user" ? "/sign-up/user" : "/sign-up/vendor"
+                        role === "user" ?"/sign-up/customer" : "/sign-up/vendor"
                       }
                       className="underline font-semibold pl-1 tracking-wider break-words"
                     >
