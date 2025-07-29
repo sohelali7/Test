@@ -49,7 +49,7 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
   const total: number = subtotal - subtotal * discount;
 
   if (!data) return <div>No customer details available</div>;
-  
+
   return (
     <div className="pb-[5rem] 2xl:pb-[5vw] ">
       <div className="w-full bg-white p-4 md:p-6 2xl:rounded-[0.5vw] rounded-lg shadow-lg">
@@ -62,8 +62,8 @@ export function OrderHistoryDetails({ data }: CustomerDetailsProps) {
           </span>
         </div>
         {/* Progress bar for order status */}
-        <div className="py-4 2xl:py-[1vw]">
-          <ProgressBar />
+        <div className="py-2 2xl:py-[0.5vw]">
+          <ProgressBar data={data} />
         </div>
         {/* Order details including items list */}
         <OrderDetails orderItems={orderItem} setOrderItems={setOrderItem} />
