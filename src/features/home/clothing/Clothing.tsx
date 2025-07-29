@@ -86,7 +86,7 @@ export function Clothing() {
   const handleAddToCart = (item: TClothingProduct) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/user")
+      router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
       if (hashProductInCart) {
@@ -127,7 +127,7 @@ export function Clothing() {
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section heading with title and subtitle */}
       <HeadingTitle
-        title="Glam Up -"
+        title="Glam Up"
         subtitle="The Ultimate Fashion"
         products={true}
         onClick={handleMoreProduct}
