@@ -12,7 +12,7 @@ export interface ITableProps<T> {
   variant?: "normal" | "short";
   columnKeyMap?: Record<string, keyof T>;
   containerClassName?: string;
-  customSortHandlers?: Record<string, (a: T, b: T) => number>; // ✅ NEW
+  customSortHandlers?: Record<string, (a: T, b: T) => number>;
 }
 
 //  Generic Reusable Table Component
@@ -87,19 +87,26 @@ export function Table<T>({
     <div
       className={`table-container overflow-x-auto rounded-xl scrollbar-thin 
         scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
-        variant === "short"
-          ? "text-[1rem] 2xl:text-[1.2vw]"
-          : "text-[1rem] 2xl:text-[1.2vw]"
-      } ${containerClassName}`}
+          variant === "short"
+            ? "text-[1rem] 2xl:text-[1.2vw]"
+            : "text-[1rem] 2xl:text-[1.2vw]"
+        } ${containerClassName}`}
     >
-      <table className="min-w-full border border-gray-300 rounded-lg">
-        <thead className="bg-gray-100 border-b">
+      <table
+        className={`min-w-full ${
+          variant === "short"
+            ? "text-[1rem] 2xl:text-[1.2vw]"
+            : "text-[1rem] 2xl:text-[1.2vw]"
+        }`}
+      >
+        {/* Table Header */}
+        <thead className="bg-gray-100 border-b overflow-hidden">
           <tr>
             {headers.map((header, index) => (
               <th
                 key={index}
                 onClick={() => handleSort(header)}
-                className={`px-3 2xl:px-4 py-2 2xl:py-3 text-center select-none font-semibold ${
+                className={`px-3 2xl:px-[1vw] py-2 2xl:py-[0.75vw] text-center select-none font-medium text-[1rem] 2xl:text-[1vw] overflow-hidden ${
                   headerStyles?.[header] || ""
                 } ${
                   sortable.includes(header)
@@ -109,7 +116,7 @@ export function Table<T>({
               >
                 {header}
                 {sortable.includes(header) && sortedColumn === header && (
-                  <span className="ml-1">
+                  <span className="ml-1 2xl:ml-[0.25vw]">
                     {sortOrder === "asc" ? "▲" : "▼"}
                   </span>
                 )}
@@ -124,12 +131,15 @@ export function Table<T>({
               key={rowIndex}
               className={
                 rowIndex !== sortedData.length - 1
-                  ? "border-b border-gray-200"
+                  ? "border-b border-gray-200 text-[1rem] 2xl:text-[1vw]"
                   : ""
               }
             >
               {headers.map((header, colIndex) => (
-                <td key={colIndex} className="text-center px-3 py-2">
+                <td
+                  key={colIndex}
+                  className="text-center px-3 py-4 text-[1rem] 2xl:text-[1vw]"
+                >
                   {renderCell(item, header, rowIndex)}
                 </td>
               ))}

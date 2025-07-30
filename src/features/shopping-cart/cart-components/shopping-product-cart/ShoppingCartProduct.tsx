@@ -75,7 +75,7 @@ export function ShoppingCartProduct({
 
   return (
     <div>
-      <div className="flex flex-col md:flex-row gap-4 ">
+      <div className="flex flex-col md:flex-row gap-4 2xl:gap-[1vw]">
         <Table
           headerStyles={{
             Product: "min-w-[14rem] 2xl:min-w-[20vw]",
@@ -90,7 +90,7 @@ export function ShoppingCartProduct({
             switch (header) {
               case "Product":
                 return (
-                  <div className="flex items-center gap-2 2xl:gap-4">
+                  <div className="flex items-center gap-2 2xl:gap-[0.5vw]">
                     <div className="w-[6rem] h-[5rem] 2xl:w-[7vw] 2xl:h-[7vw]">
                       <Image
                         src={item?.gallery[0]}
@@ -107,9 +107,9 @@ export function ShoppingCartProduct({
                 return `${Number(item.price).toFixed(2)}`;
               case "Quantity":
                 return (
-                  <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full">
+                  <div className="flex justify-center p-2 2xl:p-[0.5vw] items-center gap-2 2xl:gap-[0.5vw] border border-lightGray rounded-full">
                     <div
-                      className="inline-flex justify-center items-center cursor-pointer  bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                      className="inline-flex justify-center items-center cursor-pointer  bg-slate-300 gap-x-2 2xl:gap-x-[0.5vw] 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
                       onClick={() => handleDecrement(item.id)}
                       aria-label="Decrease"
                     >
@@ -119,7 +119,7 @@ export function ShoppingCartProduct({
                       {item?.productQuantity || 1}
                     </div>
                     <div
-                      className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                      className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:gap-x-[0.5vw] 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
                       onClick={() => handleIncrement(item.id)}
                       aria-label="Increase"
                     >
@@ -148,12 +148,13 @@ export function ShoppingCartProduct({
           }}
         />
       </div>
-      <div className="flex justify-center items-center py-[1rem] border-b border-x border-gray">
+      <div className="flex justify-center items-center py-[1rem] border-b border-x border-gray rounded-b-lg">
         <Button
           customeclass=""
           variant="secondary"
           title="Return to Shop"
-          heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw]"
+          heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw] "
+          className="bg-lightGray text-textGrays px-8 2xl:px-[2vw] py-4 2xl:py-[1vw] rounded-lg 2xl:rounded-[0.5vw]"
           onClick={handleOnclick}
         />
       </div>

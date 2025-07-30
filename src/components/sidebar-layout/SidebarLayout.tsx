@@ -38,7 +38,7 @@ export function SidebarLayout({
         {isSidebarOpen ? (
           <RxCross1
             size={24}
-            className="text-xl flex lg:hidden cursor-pointer "
+            className="text-xl 2xl:text-[1.25vw] flex lg:hidden cursor-pointer "
           />
         ) : (
           <BiMenuAltRight
@@ -60,7 +60,9 @@ export function SidebarLayout({
         <Sidebar sidebarLinks={sidebarLinks} />
       </div>
       {/* Main Content */}
-      <div className="w-full lg:w-[75%] xl:w-[80%] p-4">{children}</div>
+      <div className="w-full lg:w-[75%] xl:w-[80%] p-4 2xl:p-[1vw]">
+        {children}
+      </div>
          
     </div>
   );

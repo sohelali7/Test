@@ -20,7 +20,7 @@ export function OrderDetails({ orderItems, setOrderItems }: OrderDetailsProps) {
   };
 
   return (
-    <div className="flex justify-center flex-col md:flex-row gap-4">
+    <div className="flex justify-center flex-col md:flex-row gap-4 2xl:gap-[1vw]">
       <Table
         headerStyles={{
           Product: "min-w-[14rem] 2xl:min-w-[20vw]",

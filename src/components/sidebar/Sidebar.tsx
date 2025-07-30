@@ -16,32 +16,35 @@ export function Sidebar({ sidebarLinks }: SidebarProps) {
   };
 
   return (
-    <aside className="flex flex-col gap-[3vw] w-full">
-      <ul
-        className="flex flex-col gap-4 2xl:gap-[2vw] overflow-scroll 
-      sidebar-link-container"
-      >
-        <h1 className="font-semibold text-[1.3rem] 2xl:text-[1.3vw]">
+    <aside className="flex flex-col gap-4 2xl:gap-[1vw] w-full">
+      <ul className="flex flex-col gap-4 2xl:gap-[2vw] overflow-scroll sidebar-link-container">
+        <h1 className="font-bold text-[1.5rem] 2xl:text-[2vw]">
           Navigation
         </h1>
         {sidebarLinks?.map((link, index) => {
           const isActive = pathName === link?.path;
           return (
-            <li key={index}>
+            <li
+              key={index}
+              className={`${
+                isActive
+                  ? "bg-skyBlue/10 border-l-4 border-skyBlue"
+                  : ""
+              }`}
+            >
               <button
                 onClick={() => handleRedirect(link.path)}
-                className={`w-full flex items-center gap-4 px-4 py-3  
-           2xl:px-[1vw] 2xl:py-[0.8vw] transition ${
-             isActive
-               ? "bg-[#E8F7F7] text-black font-semibold"
-               : "text-gray-700"
-           }`}
+                className={`w-full flex items-center gap-4 2xl:gap-[1vw] px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition-colors duration-300 ${
+                  isActive
+                    ? " text-black font-semibold"
+                    : "text-gray-700"
+                }`}
               >
-                <div className="w-[1.5rem] 2xl:w-[1.6vw] h-[1.5rem] 2xl:h-[1.5vw]">
+                <div className="w-[1.5rem] 2xl:w-[2vw] h-[1.5rem] 2xl:h-[2vw]">
                   {isActive ? link.blueIcon : link.hoverIcon}
                 </div>
                 <span
-                  className={`text-[1rem] 2xl:text-[1vw] ${
+                  className={`text-[1rem] 2xl:text-[1.5vw] text-gray-700 whitespace-nowrap ${
                     isActive ? "text-skyBlue" : "text-black"
                   }`}
                 >

@@ -1,20 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { toast } from "react-toastify";
+import { UploadIcon } from "lucide-react";
+
 import { Button, Dropdown } from "@/components";
 import { ReturnProductIcon, RightCircleIcon } from "@/features";
-import { UploadIcon } from "lucide-react";
 import { IApiError } from "@/utils";
-import { toast } from "react-toastify";
 import {
   TCustomerRefundResponseData,
   TgetOrderDetailResponseData,
   useCreateOrderRefundMutation,
   useUploadImagesToS3Mutation,
 } from "@/services";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
 
 interface refundSummaryprops {
   data: TgetOrderDetailResponseData;
@@ -113,7 +114,6 @@ export function ReturnProduct({ data }: refundSummaryprops) {
           requestDate: new Date().toISOString(),
         };
 
-        // console.log("Payload --->", payload);
         await onCreateRefund(payload);
       }
     } catch (error) {
@@ -159,7 +159,7 @@ export function ReturnProduct({ data }: refundSummaryprops) {
   });
 
   return (
-    <div className="p-8 space-y-6 w-full">
+    <div className="p-4 2xl:p-[1vw] space-y-6 w-full">
       {!isSubmitted && (
         <>
           <Button
@@ -172,9 +172,9 @@ export function ReturnProduct({ data }: refundSummaryprops) {
 
           {showForm && (
             <div className="space-y-6">
-              <div className="sm:flex justify-start gap-14">
-                <div className="sm:w-[40%]">
-                  <h2 className="text-[1rem] font-semibold mb-2 2xl:text-[1vw]">
+              <div className="sm:flex justify-start gap-10 2xl:gap-[2.5vw]">
+                <div className="sm:w-[40%] flex gap-2 2xl:gap-[0.5vw] flex-col">
+                  <h2 className="text-[1rem] font-semibold  2xl:text-[1vw]">
                     Reason for Return
                   </h2>
                   <Dropdown
@@ -186,12 +186,12 @@ export function ReturnProduct({ data }: refundSummaryprops) {
                     onSelect={handleSelectProduct}
                     placeholder="Product not as described"
                   />
-                  <div className="w-full pt-6">
+                  <div className="w-full pt-6 2xl:pt-[1.5vw]">
                     <h2 className="text-lg font-semibold mb-2 2xl:text-[1vw]">
                       Additional Comments
                     </h2>
                     <textarea
-                      className="w-full h-36 2xl:h-[13vw] border border-gray-300 rounded-xl p-3 2xl:text-[1vw]"
+                      className="w-full h-36 2xl:h-[13vw] border 2xl:border border-cream rounded-xl p-3 2xl:rounded-[0.75vw] 2xl:text-[1vw]"
                       placeholder="Additional Comments"
                       value={comments}
                       onChange={(e) => setComments(e.target.value)}
@@ -199,9 +199,9 @@ export function ReturnProduct({ data }: refundSummaryprops) {
                   </div>
                 </div>
 
-                <div className="flex-1 sm:w-[50%] space-y-6">
-                  <div>
-                    <h2 className="text-[1rem] font-semibold mb-2 2xl:text-[1vw]">
+                <div className="flex-1 flex gap-2 2xl:gap-[0.5vw] flex-col sm:w-[50%] space-y-6">
+                  <div >
+                    <h2 className="text-[1rem] font-semibold mb-2 2xl:mb-[0.5vw] 2xl:text-[1vw]">
                       Preferred Resolution
                     </h2>
                     <Dropdown
@@ -212,17 +212,17 @@ export function ReturnProduct({ data }: refundSummaryprops) {
                   </div>
 
                   <div className="w-full">
-                    <h2 className="text-lg 2xl:text-[1vw] font-semibold mb-2">
+                    <h2 className="text-lg 2xl:text-[1vw] font-semibold mb-2 2xl:mb-[0.5vw]">
                       Upload Image
                     </h2>
-                    <label className="relative w-full h-36 2xl:h-[13vw] border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center bg-gray-50 overflow-hidden">
+                    <label className="relative w-full h-36 2xl:h-[13vw] border-2 border-dashed border-cream rounded-xl flex flex-col items-center justify-center bg-darkGray overflow-hidden">
                       {!productImage && (
                         <>
-                          <UploadIcon className="w-6 h-6 2xl:w-8 2xl:h-8 text-gray-400 z-10" />
-                          <span className="text-gray-500 text-sm 2xl:text-[1vw] z-10">
+                          <UploadIcon className="w-6 h-6 2xl:w-8 2xl:h-8 text-mutedBlueGray z-10 " />
+                          <span className="text-paleBlue text-sm 2xl:text-[1vw] z-10 2xl:leading-[2vw]">
                             Upload your photo
                           </span>
-                          <span className="text-red-400 text-xs 2xl:text-[1vw] z-10">
+                          <span className="text-lightRed text-xs 2xl:text-[1vw] z-10">
                             Supported: JPG, PNG, PDF – Max 5MB
                           </span>
                         </>
@@ -263,9 +263,9 @@ export function ReturnProduct({ data }: refundSummaryprops) {
       )}
 
       {isSubmitted && (
-        <div className="p-5 sm:p-10 bg-[#F6F6F6] rounded-2xl border">
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-7">
+        <div className="p-5 2xl:p-[1.25vw] sm:p-10 bg-cardGray 2xl:rounded-[1vw] 2xl:border rounded-2xl border">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center 2xl:gap-[1vw] gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-7 2xl:gap-[1.75vw]">
               <div className="rounded-full h-14 w-14 flex items-center justify-center mx-auto sm:mx-0">
                 <RightCircleIcon
                   fill="#00B207"
@@ -273,15 +273,15 @@ export function ReturnProduct({ data }: refundSummaryprops) {
                 />
               </div>
               <div>
-                <h2 className="font-semibold text-xl 2xl:text-3xl text-center sm:text-left">
+                <h2 className="font-semibold text-xl 2xl:text-[1.25vw] text-center sm:text-left">
                   Refund Request Submitted Successfully
                 </h2>
-                <div className="flex flex-col sm:flex-row gap-2 sm:gap-6 items-center sm:items-start mt-2 sm:mt-0">
-                  <h2 className="underline text-[#573CF4] text-lg 2xl:text-2xl">
+                <div className="flex flex-col sm:flex-row gap-2 2xl:gap-[0.5vw] sm:gap-6 items-center sm:items-start mt-2 2xl:mt-[0.5vw]  sm:mt-0">
+                  <h2 className="underline text-blue text-lg 2xl:text-[1.125vw]">
                     Status: Pending
                   </h2>
                   <p
-                    className="underline text-[#573CF4] text-lg 2xl:text-2xl cursor-pointer"
+                    className="underline text-blue text-lg 2xl:text-[1.5vw] cursor-pointer"
                     onClick={() => handleNavigate()}
                   >
                     View
@@ -290,13 +290,13 @@ export function ReturnProduct({ data }: refundSummaryprops) {
               </div>
             </div>
 
-            <h2 className="font-semibold text-xl text-center sm:text-right 2xl:text-3xl">
+            <h2 className="font-semibold text-xl text-center sm:text-right 2xl:text-[1.875vw]">
               #RF-394820
             </h2>
           </div>
 
-          <div className="mt-5">
-            <p className="text-base sm:text-xl text-center sm:text-left 2xl:text-2xl">
+          <div className="mt-5 2xl:mt-[1.25vw]">
+            <p className="text-base sm:text-xl text-center sm:text-left 2xl:text-[1.5vw]">
               Your concern has been registered. Once the vendor confirms the
               payment, your refund will be initiated.
             </p>

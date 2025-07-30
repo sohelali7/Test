@@ -50,19 +50,19 @@ export const Button: React.FC<ButtonProps> = ({
   const variantClasses = {
     primary: "bg-backgroundlinear text-black",
     "primary-outline":
-      "border border-black text-black hover:bg-black hover:text-white",
+      " text-black hover:bg-black hover:text-white",
     secondary: "bg-gray-500 text-white hover:bg-gray-600",
     "secondary-outline":
-      "border border-gray-500 text-gray-500 hover:bg-gray-500",
+      " text-gray-500 hover:bg-gray-500",
 
     danger: "bg-red-500 text-white hover:bg-red-600",
     "danger-outline":
-      "border border-red-500 text-red-500 hover:bg-red-500 hover:text-white",
+      " text-red-500 hover:bg-red-500 hover:text-white",
     blue: "bg-blue-500 text-white hover:bg-blue-600",
-    "blue-outline": "border border-blue-500 text-blue-500 hover:bg-blue-500 ",
-    teal: "bg-teal-500 text-white hover:bg-teal-600 ",
-    "teal-outline": "border border-teal-500 text-teal-500 hover:bg-teal-500  ",
-    "white-outline": "border border-white text-white hover:text-teal-500",
+    "blue-outline": "text-blue-500 hover:bg-blue-500 ",
+    teal: "bg-skyBlue text-white hover:bg-teal-600 ",
+    "teal-outline": "text-teal-500 hover:bg-teal-500  ",
+    "white-outline": " text-white hover:text-teal-500",
     purple: "bg-purple-500 text-white hover:bg-purple-600",
 
     btnbackgroundpurple: "bg-purple-200 text-purple-500 hover:bg-purple-300",
@@ -97,7 +97,7 @@ export const Button: React.FC<ButtonProps> = ({
             </span>
           )}
           {!isIconOnly && title && (
-            <span className="text-[1rem] 2xl:text-[1.2vw] font-medium text-nowrap">
+            <span className="text-[1rem] 2xl:text-[1vw] font-medium text-nowrap">
               {title}
             </span>
           )}

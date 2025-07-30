@@ -49,7 +49,7 @@ export function Services() {
     <div className="bg-white px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
       <div className="">
         <HeadingTitle
-          title="Services -"
+          title="Services"
           subtitle="What Service You Want Book"
           products={true}
           buttonText="More Services"
@@ -71,15 +71,15 @@ export function Services() {
                 } text-black`}
               >
                 <div
-                  className="bg-white p-[0.3rem] 2xl:p-[2vw] shadow-md rounded-md"
+                  className="bg-white lg:p-[1rem] 2xl:p-[2vw] shadow-lg rounded-md"
                   onClick={() => handleNavigate(tab.id, tab.subCategory)}
                 >
                   <Image
                     src={tab.imageUrl}
                     alt={tab.serviceName}
-                    width={100}
-                    height={100}
-                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw]"
+                    width={300}
+                    height={200}
+                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw] object-fill "
                   />
                 </div>
                 <div>

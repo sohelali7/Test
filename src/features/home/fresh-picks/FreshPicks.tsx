@@ -104,7 +104,7 @@ export function FreshPicks() {
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       {/* Section Heading */}
       <HeadingTitle
-        title="Fresh Picks -"
+        title="Fresh Picks"
         subtitle="Freshness Delivered Daily!"
         products={true}
         // onClick={handleMoreProduct}
@@ -132,8 +132,8 @@ export function FreshPicks() {
                     fill="#ffff"
                   />
                 }
-                widthClass="w-40"
-                heightClass="h-12"
+                widthClass="w-40 2xl:w-[10vw]"
+                heightClass="h-12 2xl:h-[3vw]"
               />
             </div>
 
@@ -152,7 +152,7 @@ export function FreshPicks() {
                 className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
               >
                 {/* Product Image */}
-                <div className="w-20 h-14 2xl:w-[5vw] 2xl:h-[5vw] px-2">
+                <div className="w-[5rem] h-[5rem] 2xl:w-[5vw] 2xl:h-[5vw] px-2">
                   <Image
                     src={product.gallery[0]}
                     alt={product.name}

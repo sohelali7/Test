@@ -84,9 +84,13 @@ export function Product() {
 
     switch (sortOption) {
       case "price-asc":
-        return productsToSort.sort((a, b) => Number(a.price) - Number(b.price));
+        return productsToSort.sort(
+          (a, b) => Number(a.finalPrice) - Number(b.finalPrice)
+        );
       case "price-desc":
-        return productsToSort.sort((a, b) => Number(b.price) - Number(a.price));
+        return productsToSort.sort(
+          (a, b) => Number(b.finalPrice) - Number(a.finalPrice)
+        );
       case "latest":
         return productsToSort.sort(
           (a, b) =>
@@ -207,11 +211,12 @@ export function Product() {
         <div className="flex md:space-x-6">
           {/* Sidebar */}
           <div
-            className={`flex h-full lg:h-auto lg:w-1/4 md:w-1/2 w-auto p-4 lg:relative absolute top-0 left-0 bg-white rounded-lg duration-300 ${
-              isSidebarOpen
-                ? "translate-x-0"
-                : "lg:translate-x-0 translate-x-[-100%]"
-            } `}
+            className={`flex h-full lg:h-auto lg:w-1/4 md:w-1/2 w-auto p-4 
+              lg:relative absolute top-0 left-0 bg-white rounded-lg duration-300 ${
+                isSidebarOpen
+                  ? "translate-x-0"
+                  : "lg:translate-x-0 translate-x-[-100%]"
+              } `}
           >
             <ProductFilterSidebar
               defaultCategory={id ?? ""}
@@ -226,7 +231,10 @@ export function Product() {
           {/* Main Product Area */}
           <div className="flex flex-col w-full">
             {/* Sort */}
-            <div className="flex md:flex-row flex-col gap-4 items-center justify-between w-full px-2 py-2 space-x-4 sm:space-x-8 my-2">
+            <div
+              className="flex md:flex-row flex-col gap-4 items-center justify-between
+            w-full px-2 py-2 space-x-4 sm:space-x-8 my-2"
+            >
               <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
                   size={30}
@@ -245,7 +253,9 @@ export function Product() {
                     name="sort"
                     value={sortOption}
                     onChange={(e) => setSortOption(e.target.value)}
-                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1 bg-white shadow-sm focus:ring2 focus:ringpurple-500 focus:outline-none"
+                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1
+                     bg-white shadow-sm focus:ring2 focus:ringpurple-500 
+                     focus:outline-none"
                   >
                     <option value="latest">Latest</option>
                     <option value="popular">Popular</option>
@@ -255,7 +265,10 @@ export function Product() {
                 </div>
               </div>
 
-              <div className="text-[0.9rem] 2xl:text-[0.9vw] font-medium text-gray-700 whitespace-nowrap">
+              <div
+                className="text-[0.9rem] 2xl:text-[0.9vw] font-medium text-gray-700
+               whitespace-nowrap"
+              >
                 <span>{sortedProducts.length} Results Found</span>
               </div>
             </div>
@@ -274,16 +287,20 @@ export function Product() {
                 return (
                   <div
                     key={product.id}
-                    className=" relative border border-gray rounded-lg shadow-sm p-2 2xl:w-full md:w-full flex flex-col justify-center items-center cursor-pointer"
+                    className=" relative border border-gray rounded-lg shadow-sm p-3 2xl:p-8 2xl:w-full
+                     md:w-full flex flex-col justify-center items-center cursor-pointer overflow-hidden  "
                   >
-                    <div className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] flex justify-center items-center ">
+                    <div
+                      className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] 
+                    flex justify-center items-center "
+                    >
                       {product.gallery?.[0] && (
                         <Image
                           src={product.gallery[0]}
                           alt={product.name}
-                          width={400}
-                          height={400}
-                          className="w-full h-auto object-cover rounded-lg"
+                          width={300}
+                          height={150}
+                          className="w-full h-full object-cover rounded-lg"
                         />
                       )}
                     </div>
@@ -296,7 +313,7 @@ export function Product() {
                         onClick={() =>
                           toggleWishlist(product.id, product.isFavorite)
                         }
-                        className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
+                        className="p-1 2xl:p-3 bg-white rounded-full shadow hover:scale-110 transition"
                       >
                         {product.isFavorite ? (
                           <AiFillHeart className="text-red-500 text-xl 2xl:text-[1.5vw]" />
@@ -318,8 +335,11 @@ export function Product() {
                       <div className="flex justify-between items-end">
                         <div>
                           <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
-                            {product.name}
+                            {product.name?.length > 18
+                              ? `${product.name.substring(0, 18)}...`
+                              : product.name}
                           </h3>
+
                           <Rating rating={Math.round(product.rating)} />
                           <div className="flex items-center gap-4 2xl:gap-5">
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
@@ -369,7 +389,6 @@ export function Product() {
                 ) 
               })}
             </div>
-            {/* )} */}
 
             {/* PaginationControls */}
             <PaginationControls

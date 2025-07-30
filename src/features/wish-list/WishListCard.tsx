@@ -14,19 +14,13 @@ import { WishList } from "./components"; // Importing the WishList component.
  */
 export function WishListCard() {
   return (
-    <div className="pb-[15rem] 2xl:pb-[15vw]">
-      {/* Card container with styling */}
-      <div className="w-full bg-white p-6 rounded-lg shadow-lg">
-        {/* Card header */}
-        <div className="flex justify-between items-center mb-4 2xl:py-[1.5vw]">
-          <h2 className="text-lg 2xl:text-[1.5vw] font-semibold text-purple-600">
-            WishList
-          </h2>
-        </div>
+      <div className="flex flex-col gap-6 2xl:gap-[1.5vw] rounded shadow-md p-4 2xl:p-[1vw]">
+        <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold text-customLightPurple ">
+        Wishlist
+        </h2>
 
         {/* Render the WishList component */}
         <WishList />
       </div>
-    </div>
   );
 }

@@ -16,26 +16,24 @@ interface IAddress {
   phoneNumber: string;
   cityName: string;
   pincode: string;
-
 }
 export function AddressCurd() {
   //state for add address model open and close
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   //state for edit address data store
-const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
+  const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
 
   //functions for add address model open and close
   // Open Modal (for Add/Edit)
-  const handleOpenModal = (addressData : IAddress | null) => {
+  const handleOpenModal = (addressData: IAddress | null) => {
     setSelectedAddress(addressData);
     setIsModalOpen(true);
   };
 
-  const handleAddOpenModel = ()=>{
-        setIsModalOpen(true);
-
-  }
+  const handleAddOpenModel = () => {
+    setIsModalOpen(true);
+  };
   // Close Modal
   const handleCloseModal = () => {
     setIsModalOpen(false);
@@ -48,11 +46,11 @@ const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
   const customerAddressData = data ?? [];
   const hasNoData = customerAddressData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
-  
- // Function to edit an address
- const editAddress = (addressData: IAddress | null) => {
-  handleOpenModal(addressData); // Open modal with existing address data
-};
+
+  // Function to edit an address
+  const editAddress = (addressData: IAddress | null) => {
+    handleOpenModal(addressData); // Open modal with existing address data
+  };
 
   // Handle Delete Success
   const handleDeleteSuccessCallback = (data: IDeleteAddressResponse) => {
@@ -74,7 +72,7 @@ const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
   //if data is not coming then show
   if (!shouldRenderFallback) {
     return (
-      <p className="text-center mr-[10rem]">Loading data...</p>
+      <p className="text-center mr-[10rem] 2xl:mr-[2.5vw]">Loading data...</p>
     );
   }
 
@@ -90,17 +88,18 @@ const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
 
   return (
     <div className=" flex flex-col items-center  pb-[15rem] 2xl:pb-[15vw]">
-      <div className="w-full bg-white p-3 rounded-lg shadow-lg">
+      <div className="w-full bg-white p-3 2xl:p-[0.75vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg">
         {/* Address Header with Add Button */}
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw] py-4 2xl:py-[1vw] font-bold text-purple-600">
+        <div className="flex justify-between items-center mb-4 2xl:mb-[1vw]">
+          <h2 className="text-[1.2rem] 2xl:text-[1.2vw] font-semibold text-customLightPurple ">
             Address
           </h2>
+
           <Button
             customeclass=""
             title="Add Address"
             variant="teal"
-            onClick={()=>handleAddOpenModel()}
+            onClick={handleAddOpenModel}
             heightClass="h-[3.2rem] w-[7rem] 2xl:h-[3vw] 2xl:w-[9vw] 2xl:pl-[1vw]"
           />
         </div>
