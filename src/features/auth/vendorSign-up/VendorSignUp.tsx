@@ -96,9 +96,6 @@ export function VendorSignUp(): JSX.Element {
     }
   };
 
-  const handleBack = () => {
-    router.back();
-  };
   const handlePriv = () => {
     setStep((prev) => prev - 1);
   };
@@ -111,7 +108,7 @@ export function VendorSignUp(): JSX.Element {
 
   const handleSuccessCallback = (data: IRegisterResponse) => {
     toast.success(data.message);
-    router.push(`/sign-in`);
+    router.push(`/sign-in/vendor`);
   };
 
   const handleErrorCallback = (error: IApiError) => {
@@ -313,12 +310,6 @@ export function VendorSignUp(): JSX.Element {
                 />
               )}
 
-              <Button
-                customeclass="w-full "
-                variant="purpleOutline"
-                title="Back"
-                onClick={handleBack}
-              />
               <Button
                 customeclass="w-full rounded-xl "
                 variant="purple"

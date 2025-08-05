@@ -1060,6 +1060,7 @@ export interface TVendorOrderListResponseData {
   created_at: string;
   updated_at: string;
   orderNumber: string;
+  price?: number;
   totalAmount: number;
   orderStatus: string;
   paymentMethod: string;

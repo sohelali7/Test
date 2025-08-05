@@ -131,8 +131,8 @@ export const AdminSubCategory = () => {
         isOpen={isModalOpen}
         onClose={handleCancel}
         title="Add SubCategory"
-        height="h-[18rem] 2xl:h-[18vw]"
-        width="w-[30rem] 2xl:w-[30vw]"
+        height="h-[20rem] 2xl:h-[21vw]"
+        width="w-[30rem] 2xl:w-[35vw]"
       >
         <DropdownModalContent
           editSubCategoryData={editsSubCategory}

@@ -86,11 +86,11 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
           </h2>
 
           {/*  Price */}
-          <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">
-            AED {customerdata?.orderItems[0].price || "N/A"}
-          </p>
           <p className="font-light text-[1rem] 2xl:text-[1.1vw]">
             Total Amount
+          </p>
+          <p className="text-[1.1rem] 2xl:text-[1.3vw] text-purple-600 font-semibold">
+            AED {customerdata?.orderItems?.[0]?.price || "N/A"}
           </p>
 
           {/*  Assign Order Button */}

@@ -119,9 +119,9 @@ export function AdminOrderDetails({ data }: OrderDetailsProps) {
                   : currentStatus === "PROCESSING"
                   ? "text-limeGreen"
                   : currentStatus === "ON_THE_WAY"
-                  ? "text-blue-500"
+                  ? "text-darkBlue"
                   : currentStatus === "COMPLETED"
-                  ? "text-green-500"
+                  ? "text-bgDelivered"
                   : "text-gray-500"
               }`}
             >

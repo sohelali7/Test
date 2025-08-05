@@ -163,7 +163,7 @@ export const ManageUsers = () => {
             { label: "Manage User" },
           ]}
         />
-        <div className="flex flex-wrap justify-center gap-2 2xl:gap-[1vw] max-w-full">
+        <div className="flex flex-wrap justify-center items-center gap-2 2xl:gap-[1vw] max-w-full">
           {selectedOption === "Customer" && (
             <div className="relative w-[13rem] 2xl:w-[12vw]">
               {isLoading ? (
@@ -191,9 +191,9 @@ export const ManageUsers = () => {
             </div>
           )}
 
-          <div className="2xl:w-[12vw] flex justify-center">
+          <div className="2xl:w-[9vw] flex justify-center">
             <Button
-              customeclass="2xl:h-[3.6vw] h-[2.8rem] w-full"
+              customeclass="2xl:h-[3vw] h-[2.8rem] w-full"
               variant="purple"
               title={selectedOption === "Customer" ? "Add User" : "Add Vendor"}
               onClick={handleNavigate}
