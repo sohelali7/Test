@@ -45,7 +45,7 @@ export function Categories() {
       setSelectedCategoryId(id);
       refetchSubCategory();
     }
-  };
+  }; 
 
   const handleFetchProduct = (subcategoryId: string) => {
     router.push(`/product?category=${subcategoryId}`);
