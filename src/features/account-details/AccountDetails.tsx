@@ -159,7 +159,7 @@ export function AccountDetails() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             name="fullName"
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0  text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 focus:outline-none  text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your full name"
             required
           />

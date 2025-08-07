@@ -32,7 +32,7 @@ export function HeroSection() {
           customeclass=""
           variant="purple"
           title="Buy Now"
-          leftIcon={<UnionIcon customSize="" />}
+          leftIcon={<UnionIcon customSize="w-4 h-4 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />}
           onClick={handleMoreProduct}
         />
       </div>

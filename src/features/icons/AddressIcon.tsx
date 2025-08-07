@@ -28,8 +28,9 @@ export function AddressIcon({
       <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M13 8.50051C13 7.11924 11.8808 6 10.5005 6C9.11924 6 8 7.11924 8 8.50051C8 9.88076 9.11924 11 10.5005 11C11.8808 11 13 9.88076 13 8.50051Z"
+        d="M11 8.50051C11 7.11924 9.88076 6 8.50051 6C7.11924 6 6 7.11924 6 8.50051C6 9.88076 7.11924 11 8.50051 11C9.88076 11 11 9.88076 11 8.50051Z"
         stroke={stroke}
+        strokeOpacity={0.7}
         strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -37,8 +38,9 @@ export function AddressIcon({
       <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M10.4995 19C9.30104 19 3 13.8984 3 8.56329C3 4.38664 6.3571 1 10.4995 1C14.6419 1 18 4.38664 18 8.56329C18 13.8984 11.698 19 10.4995 19Z"
+        d="M8.49951 19C7.30104 19 1 13.8984 1 8.56329C1 4.38664 4.3571 1 8.49951 1C12.6419 1 16 4.38664 16 8.56329C16 13.8984 9.69799 19 8.49951 19Z"
         stroke={stroke}
+        strokeOpacity={0.7}
         strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"

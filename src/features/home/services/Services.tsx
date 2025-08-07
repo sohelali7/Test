@@ -62,10 +62,9 @@ export function Services() {
             console.log(tab);
             return (
               <div
-                key={tab.id}
+                key={tab.id} 
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex flex-col items-center p-[1.3rem] xl:p-[2.5rem] 
-                  2xl:p-[3vw] rounded-2xl transition-all space-y-2 shadow-md ${
+                className={`flex flex-col items-center p-[1.1rem] xl:p-[2.5rem] 2xl:p-[3vw] rounded-2xl transition-all space-y-2 2xl:text-[1vw] ${
                   activeTab === tab.id
                     ? "border border-purple-500 bg-purple-50"
                     : "bg-[#FBF9FC]"
