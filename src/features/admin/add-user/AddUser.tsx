@@ -95,6 +95,7 @@ export function AddUser({
 
   const handleSuccessCallback = (data: TAddVendorUserResponseData[]) => {
     toast.success(data[0]?.message || "created successfully");
+    router.push("/admin/manage-users");
   };
 
   const handleErrorCallback = (error: IApiError) => {
@@ -109,6 +110,7 @@ export function AddUser({
   ) => {
     if ("message" in data) {
       toast.success(data.message || "Updated successfully");
+      router.push("/admin/manage-users");
     } else {
       toast.success("Updated successfully");
     }
@@ -182,10 +184,8 @@ export function AddUser({
     }
     if (editData) {
       onUpdateVendorCustomerList({ id: editData.id, payload });
-      router.push("/admin/manage-users");
     } else {
       onCreateAdminAddVendorUser(payload);
-      router.push("/admin/manage-users");
     }
   };
 
@@ -240,7 +240,11 @@ export function AddUser({
         </h2>
 
         <div className="flex flex-col items-center mb-8 ">
-          <div className="w-[8rem] h-[8rem] 2xl:w-[10vw] 2xl:h-[10vw] border-dashed border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center justify-center relative">
+          <div
+            className="w-[8rem] h-[8rem] 2xl:w-[8vw] 2xl:h-[8vw] border-dashed 
+          border border-gray-400 p-2 bg-gray-100 rounded-full flex items-center 
+          justify-center relative"
+          >
             {selectedImage.includes("https") ? (
               <Image
                 src={selectedImage}
@@ -252,8 +256,8 @@ export function AddUser({
             ) : (
               <span className="text-gray-400 2xl:text-2xl">No Image</span>
             )}
-            <label className="absolute bottom-0 right-0 2xl:bottom-[1vw] bg-white p-1 2xl:p-[0.5vw] rounded-full cursor-pointer shadow-md">
-              <FaCamera className="text-purple-500  w-6 h-6 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
+            <label className="absolute bottom-0 right-0 2xl:bottom-[0.5vw] bg-white p-1 2xl:p-[0.5vw] rounded-full cursor-pointer shadow-md">
+              <FaCamera className="text-purple-500 w-6 h-6 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
               <input
                 type="file"
                 accept="image/*"
@@ -266,7 +270,6 @@ export function AddUser({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div>
-            {/* <label className="block text-gray-600">Full Name</label> */}
             <InputField
               label="Full Name"
               type="text"
@@ -298,7 +301,13 @@ export function AddUser({
             <InputField
               label="Email"
               type="email"
-              {...register("email", { required: "Email is required" })}
+              {...register("email", {
+                required: "Email is required",
+                pattern: {
+                  value: /^[a-zA-Z0-9._%+-]+@gmail\.com$/,
+                  message: "Please Email Valid Gmail addresses",
+                },
+              })}
               error={errors.email?.message?.toString()}
               placeholder="Enter your email"
             />
@@ -308,9 +317,19 @@ export function AddUser({
             <InputField
               label="Mobile"
               type="tel"
-              {...register("phoneNumber", { required: "Mobile is required" })}
+              inputMode="numeric"
+              pattern="[0-9]*"
+              {...register("phoneNumber", {
+                required: "Mobile is required",
+                pattern: {
+                  value: /^[0-9]{10}$/,
+                  message: "Enter a valid 10-digit mobile number",
+                },
+              })}
               error={errors.phoneNumber?.message?.toString()}
               placeholder="Enter your mobile number"
+              min={10}
+              max={10}
             />
           </div>
         </div>
@@ -322,7 +341,15 @@ export function AddUser({
               label="Password"
               type={showPassword ? "text" : "password"}
               placeholder="Enter Password"
-              {...register("password", { required: "Password is required" })}
+              {...register("password", {
+                required: "Password is required",
+                pattern: {
+                  value:
+                    /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{10,15}$/,
+                  message:
+                    "Password must be 10-15 characters, include at least 1 letter, 1 number, and 1 special character",
+                },
+              })}
               error={errors.password?.message?.toString()}
               righticon={
                 showPassword ? (
@@ -341,6 +368,12 @@ export function AddUser({
               placeholder="Enter Password"
               {...register("confirmPassword", {
                 required: "Confirm Password is required",
+                pattern: {
+                  value:
+                    /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{10,15}$/,
+                  message:
+                    "Password must be 10-15 characters, include at least 1 letter, 1 number, and 1 special character",
+                },
                 validate: (value) =>
                   value === watch("password") || "Passwords do not match",
               })}

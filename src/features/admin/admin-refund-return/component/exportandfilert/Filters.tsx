@@ -54,7 +54,7 @@ export function Filters({
       {/* Action Buttons: Filter and Export */}
       <div
         className="flex justify-between items-center gap-2  w-full md:w-[15.5rem]
-       2xl:w-[18vw] py-2 "
+       2xl:w-[16.5vw] py-2 "
       >
         <div className="relative">
           <select
@@ -81,7 +81,7 @@ export function Filters({
               Rejected
             </option>
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+          <div className="pointer-events-none absolute inset-y-0 right-2 2xl:right-[.5vw] flex items-center text-gray-600">
             <MdOutlineFilterList className="w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           </div>
         </div>

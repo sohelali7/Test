@@ -52,8 +52,6 @@ export const AdminSubCategory = () => {
     }));
   };
 
-
-
   const handleExport = () => {
     const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
     const workbook = XLSX.utils.book_new();
@@ -114,7 +112,6 @@ export const AdminSubCategory = () => {
           filters={filters}
           handleFilterChange={handleFilterChange}
           handleExport={handleExport}
-          
         />
 
         <SubCategoryTable
@@ -123,7 +120,11 @@ export const AdminSubCategory = () => {
           singleSubCategoryRefetch={singleSubCategoryRefetch}
         />
 
-        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
 
       {/* Modal */}
@@ -131,8 +132,8 @@ export const AdminSubCategory = () => {
         isOpen={isModalOpen}
         onClose={handleCancel}
         title="Add SubCategory"
-        height="h-[18rem] 2xl:h-[18vw]"
-        width="w-[30rem] 2xl:w-[30vw]"
+        height="h-[20rem] 2xl:h-[21vw]"
+        width="w-[30rem] 2xl:w-[35vw]"
       >
         <DropdownModalContent
           editSubCategoryData={editsSubCategory}

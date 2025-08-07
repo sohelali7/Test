@@ -24,8 +24,8 @@ export function Table<T>({
   sortable = [],
   variant = "normal",
   columnKeyMap = {},
-  containerClassName = "", // 👈 default empty
-  customSortHandlers = {}, // ✅ NEW
+  containerClassName = "",
+  customSortHandlers = {},
 }: ITableProps<T>): JSX.Element {
   const [sortedColumn, setSortedColumn] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
@@ -33,7 +33,7 @@ export function Table<T>({
   const sortedData = useMemo(() => {
     if (!sortedColumn) return [...data];
 
-    // ✅ Use custom sort handler if available
+    //  Use custom sort handler if available
     if (customSortHandlers?.[sortedColumn]) {
       return [...data].sort((a, b) =>
         sortOrder === "asc"
@@ -85,12 +85,12 @@ export function Table<T>({
 
   return (
     <div
-      className={`table-container overflow-x-auto rounded-xl scrollbar-thin 
-        scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
-          variant === "short"
-            ? "text-[1rem] 2xl:text-[1.2vw]"
-            : "text-[1rem] 2xl:text-[1.2vw]"
-        } ${containerClassName}`}
+      className={`table-container overflow-x-scroll rounded-xl scrollbar-thin 
+    scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
+      variant === "short"
+        ? "text-[1rem] 2xl:text-[1.2vw]"
+        : "text-[1rem] 2xl:text-[1.2vw]"
+    } ${containerClassName}`}
     >
       <table
         className={`min-w-full ${
@@ -106,9 +106,10 @@ export function Table<T>({
               <th
                 key={index}
                 onClick={() => handleSort(header)}
-                className={`px-3 2xl:px-[1vw] py-2 2xl:py-[0.75vw] text-center select-none font-medium text-[1rem] 2xl:text-[1vw] overflow-hidden ${
-                  headerStyles?.[header] || ""
-                } ${
+                className={`px-3 2xl:px-[1vw] py-2 2xl:py-[0.75vw] text-center
+                   select-none font-Bold text-[1rem] 2xl:text-[1vw] overflow-hidden ${
+                     headerStyles?.[header] || ""
+                   } ${
                   sortable.includes(header)
                     ? "cursor-pointer hover:bg-gray-200"
                     : ""
@@ -138,7 +139,7 @@ export function Table<T>({
               {headers.map((header, colIndex) => (
                 <td
                   key={colIndex}
-                  className="text-center px-3 py-4 text-[1rem] 2xl:text-[1vw]"
+                  className="text-center px-3 py-4 text-[1rem] 2xl:text-[1vw] capitalize"
                 >
                   {renderCell(item, header, rowIndex)}
                 </td>

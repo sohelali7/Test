@@ -54,11 +54,10 @@ export function ReportChart(): JSX.Element {
   const { data: RevenueData, totalRevenueCountRefetch } =
     useAdminTotalRevenueCountQuery(String(numeric));
 
- const {
-   data: pieChartData,
-   AdminOrderReportBookingCountRefetch: pieChartRefetch,
- } = useAdminOrderReportBookingCountQuery();
-
+  const {
+    data: pieChartData,
+    AdminOrderReportBookingCountRefetch: pieChartRefetch,
+  } = useAdminOrderReportBookingCountQuery();
 
   // Handlers
   const handleDurationSelect = (selected: string) => {
@@ -70,13 +69,12 @@ export function ReportChart(): JSX.Element {
     }, 200);
   };
 
-const handlePieSelect = (selected: string) => {
-  setSelectedPieDurationLabel(selected);
-  setTimeout(() => {
-    pieChartRefetch(); 
-  }, 200);
-};
-
+  const handlePieSelect = (selected: string) => {
+    setSelectedPieDurationLabel(selected);
+    setTimeout(() => {
+      pieChartRefetch();
+    }, 200);
+  };
 
   // Chart data
   const lineData = {
@@ -127,13 +125,13 @@ const handlePieSelect = (selected: string) => {
   return (
     <div className="flex flex-col xl:flex-row gap-4">
       {/* Line Chart Container */}
-      <div className="h-[22rem] 2xl:w-[50vw] 2xl:h-[25vw] p-4 bg-white shadow-lg rounded-lg">
+      <div className="h-[23rem] 2xl:w-[50vw] 2xl:h-[25vw] p-4 bg-white shadow-lg rounded-lg">
         <div className="flex justify-between items-center mb-2">
           <div>
             <h2 className="text-[1.5rem] 2xl:text-[1.5vw] font-bold">
               AED {total}
             </h2>
-            <p className="text-gray-500 text-[1.3rem] 2xl:text-[1.3vw]">
+            <p className="text-[1rem] 2xl:text-[1.3vw] font-semibold">
               Total Revenue
             </p>
           </div>

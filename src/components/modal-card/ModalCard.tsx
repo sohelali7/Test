@@ -39,10 +39,10 @@ export function ModalCard({
         className={`bg-white p-4 lg:p-6 rounded-lg shadow-xl ${width} ${height}`}
       >
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold">{title}</h2>
+          <h2 className="text-lg 2xl:text-[1.3vw] font-semibold">{title}</h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-black text-2xl"
+            className="text-gray-500 hover:text-black text-2xl 2xl:text-[1.8vw]"
           >
             ✖
           </button>

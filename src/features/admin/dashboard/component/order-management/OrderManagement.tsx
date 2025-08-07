@@ -31,7 +31,7 @@ export function OrderManagement() {
   const orderData = useMemo(() => orderListData || [], [orderListData]);
   const bookingData = useMemo(() => bookingListData || [], [bookingListData]);
 
-  //  Filter values stored in state
+  // Filters state
   const [filters, setFilters] = useState({
     Orderid: "",
     name: "",
@@ -45,19 +45,21 @@ export function OrderManagement() {
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
-  const [selectedOption, setSelectedOption] = useState("order");
+  // ✅ Keep capitalized value
+  const [selectedOption, setSelectedOption] = useState<"Order" | "Booking">(
+    "Order"
+  );
 
-  //  Filter logic based on selected tab (order or booking)
+  // ✅ Filtering logic
   const filteredData = useMemo(() => {
-    const dataToFilter = selectedOption === "order" ? orderData : bookingData;
+    const dataToFilter = selectedOption === "Order" ? orderData : bookingData;
 
     return dataToFilter.filter((product) => {
       const searchTerm = filters.search.toLowerCase();
       const statusFilter = filters.status.toLowerCase();
 
-      if (selectedOption === "order") {
+      if (selectedOption === "Order") {
         const order = product as TVendorOrderListResponseData;
-
         const matchesSearch =
           !searchTerm ||
           order.orderNumber?.toLowerCase().includes(searchTerm) ||
@@ -70,9 +72,8 @@ export function OrderManagement() {
         return matchesSearch && matchesStatus;
       }
 
-      if (selectedOption === "booking") {
+      if (selectedOption === "Booking") {
         const booking = product as TMyBookingListResponseData;
-
         const matchesSearch =
           !searchTerm ||
           booking.id?.toLowerCase().includes(searchTerm) ||
@@ -89,7 +90,7 @@ export function OrderManagement() {
     });
   }, [selectedOption, filters, orderData, bookingData]);
 
-  // PaginationControls Logic
+  // ✅ Pagination logic
   const paginatedProducts = useMemo(
     () => filteredData.slice((page - 1) * pageSize, page * pageSize),
     [filteredData, page]
@@ -97,7 +98,7 @@ export function OrderManagement() {
 
   const totalPages = Math.ceil(filteredData.length / pageSize);
 
-  // Input field changes for filters
+  // ✅ Filter input changes
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilters((prev) => ({
       ...prev,
@@ -105,10 +106,18 @@ export function OrderManagement() {
     }));
   };
 
-  //  Exporting filtered data as JSON file
-  // Export to Excel
+  // ✅ Status filters
+  function filterOrderStatus(status: string): void {
+    setFilters((prev) => ({ ...prev, status }));
+  }
+
+  function filterBookingStatus(status: string): void {
+    setFilters((prev) => ({ ...prev, status }));
+  }
+
+  // ✅ Excel Export
   const handleExport = () => {
-    if (selectedOption === "order") {
+    if (selectedOption === "Order") {
       const transformedData = (
         filteredData as TVendorOrderListResponseData[]
       ).map((item, index) => ({
@@ -126,7 +135,7 @@ export function OrderManagement() {
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "Order Management");
       XLSX.writeFile(workbook, "Order Management.xlsx");
-    } else if (selectedOption === "booking") {
+    } else {
       const transformedData = (
         filteredData as TMyBookingListResponseData[]
       ).map((item, index) => ({
@@ -146,29 +155,14 @@ export function OrderManagement() {
     }
   };
 
+  // ✅ Fallback states
   const orderHasNoData = !orderData;
   const shouldRenderOrderFallback =
     isOrderLoading || isOrderError || orderHasNoData;
-  console.log(shouldRenderOrderFallback);
 
   const bookingHasNoData = !bookingData;
   const shouldRenderBookingFallback =
     isBookingLoading || isBookingError || bookingHasNoData;
-  console.log(shouldRenderBookingFallback);
-
-  function filterOrderStatus(status: string): void {
-    setFilters((prev) => ({
-      ...prev,
-      status,
-    }));
-  }
-
-  function filterBookingStatus(status: string): void {
-    setFilters((prev) => ({
-      ...prev,
-      status,
-    }));
-  }
 
   return (
     <div className="bg-white rounded-lg shadow-md p-4 md:p-5 mt-5">
@@ -176,22 +170,22 @@ export function OrderManagement() {
         Order Management
       </h3>
 
-      {/*  Table Filter & Switch for Order / Booking */}
+      {/* ✅ Table Filter & Switch */}
       <TableFilterButton
         filters={filters}
         handleFilterChange={handleFilterChange}
         handleExport={handleExport}
         showSwitch={true}
-        switchOptions={["order", "booking"]}
+        switchOptions={["Order", "Booking"]} // ✅ Capitalized values
         selectedSwitch={selectedOption}
-        onSwitchChange={(val) => setSelectedOption(val.toLowerCase())}
+        onSwitchChange={(val) => setSelectedOption(val as "Order" | "Booking")} // ✅ No lowercase
         filterStatus={
-          selectedOption === "order" ? filterOrderStatus : filterBookingStatus
+          selectedOption === "Order" ? filterOrderStatus : filterBookingStatus
         }
       />
 
-      {/*  Show table based on selection */}
-      {selectedOption === "order" ? (
+      {/* ✅ Conditional Table Rendering */}
+      {selectedOption === "Order" ? (
         <OrderTable
           paginatedProducts={
             paginatedProducts as TVendorOrderListResponseData[]
@@ -207,7 +201,7 @@ export function OrderManagement() {
         />
       )}
 
-      {/*  PaginationControls Component */}
+      {/* ✅ Pagination */}
       <PaginationControls
         page={page}
         setPage={setPage}

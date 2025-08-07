@@ -37,7 +37,7 @@ export const DashboardCountCard = ({
       </span>
       <div>
      {/* Text content section */}
-        <p className="text-[0.8rem] xl:text-[1rem] 2xl:text-[1.2vw]">{label}</p>
+        <p className="text-[0.8rem] xl:text-[1rem] 2xl:text-[1.2vw] font-bold ">{label}</p>
         <p className="text-[0.9rem] xl:text-[1.2rem] 2xl:text-[1.4vw] font-semibold">{value}</p>
       </div>
     </div>
