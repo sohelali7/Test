@@ -54,7 +54,7 @@ export function Categories() {
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
       {/* Horizontal Scroll Container */}
-      <div className="relative overflow-x-hidden overflow-y-hidden">
+      <div className="relative overflow-x-auto overflow-y-hidden scrollbar-none w-full">
         {!categoryShouldRenderFallback && (
           <div className="flex gap-6 py-2 text-white w-max">
             {categoryData.map((category) => (
@@ -72,7 +72,7 @@ export function Categories() {
                 {openDropdownId === category.id && !shouldRenderFallback && (
                   <ul
                     className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
-                               shadow-xl w-[12rem] 2xl:w-[13vw] border border-gray-300"
+                             shadow-xl w-[12rem] 2xl:w-[13vw] border border-gray-300"
                   >
                     {fetchedSingleSubCategoryData[0].subcategories.map(
                       (subcategory) => (
