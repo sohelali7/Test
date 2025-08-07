@@ -30,9 +30,6 @@ export function NewRegistrationsCard() {
   const hasNoData = newRegistrationData?.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // console.log(shouldRenderFallback);
-  console.log("object", newRegistrationData);
-
   if (shouldRenderFallback) {
     return <p>loading data......</p>;
   }
@@ -78,7 +75,7 @@ export function NewRegistrationsCard() {
       },
       y: {
         ticks: {
-          callback: (value) => `AED${value}`, // add AED prefix
+          callback: (value) => `AED ${value}`, // add AED prefix
           font: { size: 16 },
         },
         beginAtZero: true,
@@ -88,7 +85,7 @@ export function NewRegistrationsCard() {
     plugins: {
       tooltip: {
         callbacks: {
-          // ✅ Correct place for `title`
+          // Correct place for `title`
           title: (tooltipItems) => {
             const index = tooltipItems[0].dataIndex;
             const dateStr = newRegistrationData?.[index]?.date;
@@ -101,7 +98,7 @@ export function NewRegistrationsCard() {
             });
           },
           // ✅ Tooltip label
-          label: (context) => `AED${context.raw}`,
+          label: (context) => `AED ${context.raw}`,
         },
         backgroundColor: "#fff",
         titleColor: "#000",

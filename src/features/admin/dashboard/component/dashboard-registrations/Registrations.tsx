@@ -58,7 +58,7 @@ export function Registrations() {
           headerStyles={{
             Id: "min-w-[8rem] 2xl:min-w-[8vw]",
             "Seller Name": "min-w-[10rem] 2xl:min-w-[15vw]",
-            "Store Name": "min-w-[10rem] 2xl:min-w-[15vw]",
+            "Store Name": "min-w-[10rem] 2xl:min-w-[18vw]",
             Email: "min-w-[10rem] 2xl:min-w-[10vw]",
             Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
@@ -74,9 +74,16 @@ export function Registrations() {
               case "Id":
                 return item.userId;
               case "Seller Name":
-                return item?.name;
+                return item?.name
+                  ? item.name.charAt(0).toUpperCase() + item.name.slice(1)
+                  : "";
+
               case "Store Name":
-                return item.storeName;
+                return item.storeName
+                  ? item.storeName.charAt(0).toUpperCase() +
+                      item.storeName.slice(1)
+                  : "";
+
               case "Email":
                 return item.email;
               case "Action":
@@ -90,10 +97,12 @@ export function Registrations() {
                           payload: { status: "inactive" },
                         })
                       }
-                      className="bg-lightRed text-white rounded-md w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                      className="bg-lightRed text-white rounded-md w-8 h-8 
+                      2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
                     >
                       <RxCross2 className=" w-[1rem] 2xl:w-[1vw]" />
                     </button>
+
                     <button
                       disabled={isPending}
                       onClick={() =>
@@ -102,7 +111,8 @@ export function Registrations() {
                           payload: { status: "active" },
                         })
                       }
-                      className="bg-green-500 text-white rounded-md w-8 h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
+                      className="bg-limeGreen text-white rounded-md w-8 
+                      h-8 2xl:h-[2vw] 2xl:w-[2vw] flex items-center justify-center"
                     >
                       <WhiteSuccessIcon customSize="w-[1rem] 2xl:w-[1vw] " />
                     </button>

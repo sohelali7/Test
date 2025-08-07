@@ -96,9 +96,6 @@ export function VendorSignUp(): JSX.Element {
     }
   };
 
-  const handleBack = () => {
-    router.back();
-  };
   const handlePriv = () => {
     setStep((prev) => prev - 1);
   };
@@ -111,11 +108,12 @@ export function VendorSignUp(): JSX.Element {
 
   const handleSuccessCallback = (data: IRegisterResponse) => {
     toast.success(data.message);
-    router.push(`/sign-in`);
+    router.push(`/sign-in/vendor`);
   };
 
   const handleErrorCallback = (error: IApiError) => {
-    toast.success(error.message);
+    console.log(error.message);
+    toast.error(error.message);
     setStep(1);
   };
 
@@ -215,7 +213,7 @@ export function VendorSignUp(): JSX.Element {
   return (
     <div className="flex h-[97vh] w-full">
       {/* Header */}
-      <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
+      <div className="hidden relative md:flex 2xl:h-[44vw] flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
         <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
             <Image
@@ -249,8 +247,8 @@ export function VendorSignUp(): JSX.Element {
             <Image
               src={ImageRegistry.AsraeLogo}
               alt="Asraq Logo"
-              width={150}
-              height={50}
+              width={300}
+              height={150}
               className="w-full h-full"
             />
           </div>
@@ -313,12 +311,6 @@ export function VendorSignUp(): JSX.Element {
                 />
               )}
 
-              <Button
-                customeclass="w-full "
-                variant="purpleOutline"
-                title="Back"
-                onClick={handleBack}
-              />
               <Button
                 customeclass="w-full rounded-xl "
                 variant="purple"

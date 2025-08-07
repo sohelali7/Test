@@ -105,7 +105,7 @@ export function DropdownModalContent({
 
   return (
     <form
-      className="space-y-4 h-[65vh] overflow-y-scroll scrollbar-hide"
+      className="space-y-4 h-[65vh] overflow-y-scroll scrollbar-hide 2xl:p-6 "
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -151,11 +151,13 @@ export function DropdownModalContent({
       </div>
 
       <div>
-        <label className="block text-gray-700 mb-1">Description</label>
+        <label className="block text-gray-700 mb-1 text-xs 2xl:text-[1.1vw] 2xl:py-[.7vw] ">
+          Description
+        </label>
         <textarea
           {...register("description", { required: "Description is required" })}
           rows={4}
-          className="w-full border border-gray-500 rounded px-3 py-2"
+          className="w-full border border-gray-500 rounded px-3 py-2 text-[1rem] 2xl:text-[1.1vw] "
           placeholder="Enter description"
         />
         {errors.description && (
@@ -183,7 +185,7 @@ export function DropdownModalContent({
                   accept="image/*"
                   ref={fileInputRef}
                   onChange={handleBarcodeUpload}
-                  className="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
+                  className="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer "
                 />
 
                 <InputField
@@ -200,19 +202,21 @@ export function DropdownModalContent({
         </div>
       </div>
 
-      <div className="flex justify-center gap-3">
+      <div className="flex justify-center gap-3 2xl:py-[1vw] ">
         <Button
           variant="btnbackgroundpurple"
           title="Cancel"
           onClick={onCancel}
-          widthClass="w-[8rem]"
+          widthClass="w-[8rem] 2xl:w-[9vw]"
+          heightClass="2xl:w-[5vw]"
           customeclass="bg-gray-300 hover:bg-gray-400"
         />
         <Button
           variant="purple"
           title="Add"
           type="submit"
-          widthClass="w-[8rem]"
+          widthClass="w-[8rem] 2xl:w-[9vw]"
+          heightClass="2xl:w-[5vw]"
           customeclass="bg-blue-600 hover:bg-blue-700 text-white"
         />
       </div>

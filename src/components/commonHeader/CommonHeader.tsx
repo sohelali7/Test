@@ -21,7 +21,10 @@ export const CommonHeader = () => {
   // };
 
   return (
-    <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center  lg:justify-end justify-start px-4  md:px-6 gap-2">
+    <div
+      className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center 
+    lg:justify-end justify-start px-4 md:px-6 gap-2 2xl:gap-6"
+    >
       {/* Left Side - Notification Dropdown */}
       <NotificationDropdown />
       {/* <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center lg:justify-end justify-start px-6 gap-2"> */}
@@ -47,7 +50,10 @@ export const CommonHeader = () => {
             <p className="text-gray-700 text-[0.8rem] md:text-[1rem] 2xl:text-[1.2vw]">
               Hello
             </p>
-            <h1 className="text-gray-900 font-semibold text-[0.9rem] md:text-[1.1rem] 2xl:text-[1.1vw]">
+            <h1
+              className="text-gray-900 font-semibold text-[0.9rem] md:text-[1.1rem] 
+            2xl:text-[1.1vw] capitalize "
+            >
               {activeSession?.user?.name}
             </h1>
           </div>
@@ -58,7 +64,10 @@ export const CommonHeader = () => {
 
         {/* Dropdown Menu */}
         {isDropdownOpen && (
-          <div className="absolute right-0 top-12 2xl:top-[3.1vw] bg-white shadow-lg rounded-lg py-2 w-40 2xl:w-[12vw] border">
+          <div
+            className="absolute right-0 top-12 2xl:top-[3.1vw] bg-white shadow-lg 
+          rounded-lg py-2 w-40 2xl:w-[12vw] border"
+          >
             <ul className="text-[1rem] 2xl:text-[1.2vw] text-gray-700 ">
               {/* <li
                 className="px-4 py-2 hover:bg-gray-100"

@@ -65,7 +65,8 @@ export function Filters({
                <select
                  value={filters.status}
                  onChange={(e) => filterStatus(e.target.value)}
-                 className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 
+                 className="appearance-none border border-gray-300 md:py-[0.5rem]
+                  p-3 pr-8 rounded 
                 2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
                 focus:outline-none focus:border-gray-500 hover:border-gray-500 
                 transition-all duration-200"

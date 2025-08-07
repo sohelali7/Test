@@ -27,8 +27,8 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
         {/* product details in table */}
         <Table
           headerStyles={{
-            "Product Name": "min-w-[8rem] 2xl:min-w-[8vw]",
-            SKU: "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Product Name": "min-w-[10rem] 2xl:min-w-[8vw]",
+            SKU: "min-w-[10rem] 2xl:min-w-[15vw]",
             Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
             "Unit Price": "min-w-[10rem] 2xl:min-w-[15vw]",
             "Sub Total": "min-w-[15rem] 2xl:min-w-[15vw]",
