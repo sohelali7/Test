@@ -2,10 +2,7 @@
 
 import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
-import {
-  VendorHeadingTitle,
-  PaginationControls,
-} from "@/components";
+import { VendorHeadingTitle, PaginationControls } from "@/components";
 import {
   TMyBookingListResponseData,
   TVendorOrderListResponseData,
@@ -121,7 +118,7 @@ export function AdminOrderManagement() {
     }));
   }
 
- const handleExport = () => {
+  const handleExport = () => {
     if (selectedOption === "Order") {
       const transformedData = (
         filteredData as TVendorOrderListResponseData[]
@@ -162,7 +159,7 @@ export function AdminOrderManagement() {
       XLSX.utils.book_append_sheet(workbook, worksheet, "Booking Management");
       XLSX.writeFile(workbook, "Booking Management.xlsx");
     }
-  }; 
+  };
 
   const selectedData = selectedOption === "Order" ? orderData : bookingData;
   const isSelectedLoading =

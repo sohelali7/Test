@@ -74,7 +74,6 @@ export function OrderTable({
       Number(b.orderItems?.[0]?.quantity || 0),
   };
 
-
   return (
     <Table
       columnKeyMap={columnKeyMap}
@@ -138,11 +137,11 @@ export function OrderTable({
                   item.orderStatus === "PENDING"
                     ? "text-lightOrange"
                     : item.orderStatus === "PROCESSING"
-                    ? "text-limeGreen"
+                    ? "text-darkGreen"
                     : item.orderStatus === "ON_THE_WAY"
                     ? "text-blue-500"
                     : item.orderStatus === "COMPLETED"
-                    ? "text-green-500"
+                    ? "text-bgDelivered"
                     : "text-gray-500"
                 }
               >

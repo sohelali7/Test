@@ -202,7 +202,7 @@ export const AdminServices = () => {
           customSortHandlers={customSortHandlers}
           variant="short"
           headerStyles={{
-            Id: "min-w-[8rem] 2xl:min-w-[10vw]",
+            "I'd": "min-w-[8rem] 2xl:min-w-[10vw]",
             Services: "min-w-[20rem] 2xl:min-w-[30vw]",
             Category: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Sub Services": "min-w-[10rem] 2xl:min-w-[12vw]",
@@ -212,7 +212,7 @@ export const AdminServices = () => {
             Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
           headers={[
-            "Id",
+            "I'd",
             "Services",
             "Category",
             "Sub Services",
@@ -222,7 +222,7 @@ export const AdminServices = () => {
             "Action",
           ]}
           sortable={[
-            "Id",
+            "I'd",
             "Services",
             "Category",
             "Sub Services",
@@ -234,7 +234,7 @@ export const AdminServices = () => {
           data={paginatedProducts}
           renderCell={(item, header) => {
             switch (header) {
-              case "Id":
+              case "I'd":
                 return item.addServiceId;
               case "Services":
                 return (

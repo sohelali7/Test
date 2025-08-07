@@ -105,7 +105,7 @@ export function TableComponent({
       ]}
       data={paginatedProducts}
       renderCell={(item, header) => {
-          console.log("data---->>>",item.status);
+        console.log("data---->>>", item.status);
         if (shouldRenderFallback) {
           return (
             <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />

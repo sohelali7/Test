@@ -63,7 +63,7 @@ export const Button: React.FC<ButtonProps> = ({
     teal: "bg-skyBlue text-white hover:bg-teal-600 ",
     "teal-outline": "text-teal-500 hover:bg-teal-500  ",
     "white-outline": " text-white hover:text-teal-500",
-    purple: "bg-purple-500 text-white hover:bg-purple-600",
+    purple: "bg-purple-500 text-white hover:bg-purple-600 ",
 
     btnbackgroundpurple: "bg-purple-200 text-purple-500 hover:bg-purple-300",
 
@@ -80,7 +80,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       className={`flex items-center justify-center rounded-md 
        ${widthClass} ${heightClass} ${
-        isIconOnly ? "p-2" : "2xl:px-[1vw] 2xl:py-[1vw] px-4 py-2"
+        isIconOnly ? "p-2" : "2xl:px-[1vw] 2xl:py-[1vw] px-4 py-2 "
       } space-x-2 ${variantClasses[variant]} ${
         disabled || isLoading ? "opacity-50 cursor-not-allowed" : ""
       } ${customeclass}`}
@@ -97,7 +97,7 @@ export const Button: React.FC<ButtonProps> = ({
             </span>
           )}
           {!isIconOnly && title && (
-            <span className="text-[1rem] 2xl:text-[1vw] font-medium text-nowrap">
+            <span className="text-[1rem] 2xl:text-[1vw] font-semibold text-nowrap">
               {title}
             </span>
           )}

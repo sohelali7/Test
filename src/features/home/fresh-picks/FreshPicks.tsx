@@ -114,8 +114,15 @@ export function FreshPicks() {
         {/* Grid for Featured and Additional Products */}
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 mb-6">
           {/* Featured Product */}
-          <div className="bg-purple-50 relative border text-center flex flex-col items-center w-full xl:w-[280px] 2xl:w-[20vw] 2xl:h-[24vw] xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] ">
-            <div className="absolute top-2 inset-0 flex flex-col items-center gap-[2rem] 2xl:gap-[2vw] justify-start">
+          <div
+            className="bg-purple-50 relative border text-center flex
+           flex-col items-center w-full xl:w-[280px] 2xl:w-[20vw] 2xl:h-[24vw]
+            xl:h-[390px] md:h-[300px] sm:h-[300px] h-[400px] "
+          >
+            <div
+              className="absolute top-2 inset-0 flex flex-col items-center
+             gap-[2rem] 2xl:gap-[2vw] justify-start"
+            >
               <p className="font-semibold text-[1rem] 2xl:text-[1.2vw]">
                 {sale}
               </p>
@@ -145,11 +152,15 @@ export function FreshPicks() {
           </div>
 
           {/* Additional Products Grid */}
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
+          <div
+            className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 
+          lg:grid-cols-3 md:grid-cols-2 gap-6"
+          >
             {productData?.slice(0, displayCount)?.map((product) => (
               <div
                 key={product.id}
-                className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw] 2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
+                className="border p-4 md:w-full lg:w-[290px] h-[120px] 2xl:w-[20vw]
+                2xl:h-[7vw] flex justify-between items-center 2xl:p-[1vw]"
               >
                 {/* Product Image */}
                 <div className="w-[5rem] h-[5rem] 2xl:w-[5vw] 2xl:h-[5vw] px-2">

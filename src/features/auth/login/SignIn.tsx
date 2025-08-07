@@ -145,19 +145,23 @@ export function SignIn({ role }: ISignUpProps) {
               className="w-full h-full"
             />
           </div>
-          <div className="mt-[12rem] md:mt-[6rem] xl:mt-[10rem] 2xl:mt-[12vw]">
+          <div className="mt-[12rem] md:mt-[6rem] xl:mt-[10rem] 2xl:mt-[12vw] relative">
             <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">Start your</h1>
             <h1 className="text-[3rem] 2xl:text-[3vw]  mb-6">
               journey with us.
             </h1>
             <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem] 2xl:leading-[2vw]">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour.
+              Welcome to our online store, where shopping meets convenience.
+              Discover the latest collections in fashion, electronics, home
+              essentials, and much more — all delivered straight to your
+              doorstep. Enjoy secure payments and fast shipping every time.
             </p>
           </div>
-          <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4 2xl:mt-[1vw]">
-            <div className="h-full bg-gray-300" style={{ width: "40%" }}></div>
+          <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4 2xl:mt-[1vw] absolute">
+            <div
+              className="h-full bg-gray-300 relative"
+              style={{ width: "40%" }}
+            ></div>
           </div>
         </div>
       </div>
@@ -256,7 +260,9 @@ export function SignIn({ role }: ISignUpProps) {
                     <span className="whitespace-nowrap">New here?</span>
                     <Link
                       href={
-                        role === "user" ?"/sign-up/customer" : "/sign-up/vendor"
+                        role === "user"
+                          ? "/sign-up/customer"
+                          : "/sign-up/vendor"
                       }
                       className="underline font-semibold pl-1 tracking-wider break-words"
                     >

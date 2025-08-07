@@ -140,7 +140,11 @@ export function AdminBookings() {
           shouldRenderFallback={shouldRenderFallback}
         />
         {/* PaginationControls Component */}
-        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
       <ToastContainer />
     </div>

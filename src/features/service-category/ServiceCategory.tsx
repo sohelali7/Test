@@ -38,7 +38,7 @@ export function ServiceCategory() {
   return (
     <div className="bg-gray-100 px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[6vw] py-4 lg:py-[2vw]">
       <div>
-        <HeadingTitle title="Services -" subtitle="Category" products={false} />
+        <HeadingTitle title="Services" subtitle="Category" products={false} />
 
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
           {data.map((tab) => (

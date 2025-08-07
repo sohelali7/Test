@@ -29,7 +29,6 @@ import {
   ProductVariants,
 } from "./components";
 
-
 const initialFormValues: ProductFormData = {
   name: "",
   description: "",

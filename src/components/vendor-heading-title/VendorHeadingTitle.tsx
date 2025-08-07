@@ -82,6 +82,8 @@ export const VendorHeadingTitle: React.FC<PageHeaderProps> = ({
             variant="purple"
             title={buttonTitle}
             onClick={onClick}
+            widthClass="2xl:w-[8vw]"
+            heightClass="2xl:h-[3vw]"
           />
         )}
       </div>

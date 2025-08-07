@@ -7,13 +7,12 @@ import {
   PaginationControls,
   VendorHeadingTitle,
 } from "@/components";
-// import { useRouter } from "next/navigation";
+
 import * as XLSX from "xlsx";
 import { TCategory, useAllCategoryQuery } from "@/services";
 import { DropdownModalContent } from "./components/dropdown-Modal-Content";
 
 export const AdminCategory = () => {
-  // const router = useRouter();
 
   const [filters, setFilters] = useState({
     Orderid: "",

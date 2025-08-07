@@ -40,7 +40,7 @@ export function DropdownModalContent({
       name: editSubCategoryData?.name || "",
     },
   });
- 
+
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
   const [selectedCategoryName, setSelectedCategoryName] = useState<string>("");
 
@@ -125,8 +125,14 @@ export function DropdownModalContent({
   };
 
   return (
-    <form onSubmit={handleSubmit(onConfirme)} className="space-y-4">
-      <div className="md:mt-1 md:mr-4 w-full">
+    <form
+      onSubmit={handleSubmit(onConfirme)}
+      className="space-y-4 2xl:py-[1vw] gap-4"
+    >
+      <div className="md:mt-1 md:mr-4 w-full 2xl:pb-3">
+        <label className="block text-black mb-1 2xl:text-[1vw]">
+        Category 
+        </label>
         <Dropdown
           options={categoryNewData}
           placeholder="Category"
@@ -137,7 +143,7 @@ export function DropdownModalContent({
 
       <div>
         <label className="block text-black mb-1 2xl:text-[1vw]">
-          Sub Category Name
+          Sub Category 
         </label>
         <InputField
           type="text"
@@ -157,7 +163,8 @@ export function DropdownModalContent({
           variant="btnbackgroundpurple"
           title="Cancel"
           onClick={onCancel}
-          widthClass="w-[8rem] 2xl:w-[10vw]"
+          widthClass="w-[8rem] 2xl:w-[9vw]"
+          heightClass="2xl:h-[3vw]"
           customeclass="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded"
         />
 
@@ -169,6 +176,7 @@ export function DropdownModalContent({
           }
           disabled={isPending}
           widthClass="w-[12rem] 2xl:w-[10vw]"
+          heightClass="2xl:h-[3vw]"
           customeclass="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
         />
       </div>
