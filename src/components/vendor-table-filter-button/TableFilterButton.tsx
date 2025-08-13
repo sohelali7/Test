@@ -35,7 +35,7 @@ export function TableFilterButton({
 }: FiltersProps) {
   return (
     <div className="flex flex-col md:flex-row justify-between mb-4 gap-4 items-center">
-      <div className="flex flex-col md:flex-row items-center gap-4">
+      <div className="flex flex-col md:flex-row items-center gap-4 ">
         {/* Reusable Switch */}
         {showSwitch && switchOptions.length > 0 && (
           <ToggleSwitch

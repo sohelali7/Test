@@ -46,7 +46,7 @@ export function OrderTable({
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    "Order ID": "orderNumber",
+    "Order i'd": "orderNumber",
 
     "Order Date": "created_at",
     "Delivery Status": "orderStatus",
@@ -80,7 +80,7 @@ export function OrderTable({
       customSortHandlers={customSortHandlers}
       variant="short"
       headerStyles={{
-        "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Order i'd": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
         Products: "min-w-[15rem] 2xl:min-w-[15vw]",
         Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
@@ -91,7 +91,7 @@ export function OrderTable({
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
-        "Order ID",
+        "Order i'd",
         "Customer",
         "Products",
         "Quantity",
@@ -102,7 +102,7 @@ export function OrderTable({
         "Action",
       ]}
       sortable={[
-        "Order ID",
+        "Order i'd",
         "Customer",
         "Products",
         "Quantity",
@@ -120,7 +120,7 @@ export function OrderTable({
           );
         }
         switch (header) {
-          case "Order ID":
+          case "Order i'd":
             return item.orderNumber;
           case "Customer":
             return item?.customerId?.name;
