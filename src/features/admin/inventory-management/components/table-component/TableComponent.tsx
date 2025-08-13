@@ -126,7 +126,7 @@ export function TableComponent({
               <span
                 className={
                   item?.status === "IN_STOCK"
-                    ? "text-green-500"
+                    ? "text-darkGreen"
                     : item.status === "OUT_OF_STOCK"
                     ? "text-red-500"
                     : ""

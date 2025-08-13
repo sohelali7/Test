@@ -301,7 +301,7 @@ export function VendorSignUp(): JSX.Element {
         ) : null}
         <div className="flex mt-2 w-[18rem] lg:w-[25rem] xl:w-full gap-4">
           {step < 3 ? (
-            <div className="flex justify-between items-center w-full gap-4 ">
+            <div className="flex justify-between items-center w-full lg:w-[25rem] gap-4 ">
               {step > 1 && (
                 <Button
                   customeclass="w-full "

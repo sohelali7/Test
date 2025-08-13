@@ -53,7 +53,7 @@ export function Electronics() {
               className="object-contain bg-center w-full h-full"
             />
           </div>
-          <div className="p-4 flex flex-col ">
+          <div className="p-4 2xl:p-[1.2vw] flex flex-col ">
             <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold pr-4">
               {data[0].name?.length > 18
                 ? `${data[0].name.substring(0, 18)}...`
@@ -91,7 +91,7 @@ export function Electronics() {
                   className="object-contain bg-center w-full h-full"
                 />
               </div>
-              <div className="p-2 flex text-start md:text-left flex-col ">
+              <div className="p-2 flex text-start md:text-left flex-col xl:w-[10rem] 2xl:w-[15vw] ">
                 <h2 className="text-[1rem] 2xl:text-[1.2vw] font-bold text-nowrap pr-4">
                   <span>
                     {product?.name?.length > 18
