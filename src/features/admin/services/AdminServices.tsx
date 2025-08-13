@@ -203,13 +203,13 @@ export const AdminServices = () => {
           variant="short"
           headerStyles={{
             "I'd": "min-w-[8rem] 2xl:min-w-[10vw]",
-            Services: "min-w-[20rem] 2xl:min-w-[30vw]",
-            Category: "min-w-[15rem] 2xl:min-w-[15vw]",
-            "Sub Services": "min-w-[10rem] 2xl:min-w-[12vw]",
-            Duration: "min-w-[10rem] 2xl:min-w-[12vw]",
-            Status: "min-w-[15rem] 2xl:min-w-[10vw]",
-            Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
-            Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+            Services: "min-w-[15rem] 2xl:min-w-[30vw]",
+            Category: "min-w-[10rem] 2xl:min-w-[15vw]",
+            "Sub Services": "min-w-[8rem] 2xl:min-w-[12vw]",
+            Duration: "min-w-[8rem] 2xl:min-w-[12vw]",
+            Status: "min-w-[7rem] 2xl:min-w-[10vw]",
+            Cost: "min-w-[7rem] 2xl:min-w-[10vw]",
+            Action: "min-w-[7rem] 2xl:min-w-[8vw]",
           }}
           headers={[
             "I'd",

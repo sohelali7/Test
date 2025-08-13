@@ -43,7 +43,7 @@ export function TableComponent({
       // Customize min-width for each column for responsiveness
       headerStyles={{
         "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
-        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+        Customer: "min-w-[5rem] 2xl:min-w-[15vw]",
         Service: "min-w-[15rem] 2xl:min-w-[15vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
         Status: "min-w-[8rem] 2xl:min-w-[8vw]",

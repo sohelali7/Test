@@ -13,7 +13,7 @@ const   ADMIN_ADD_USER_BY_ID_QUERY_KEY = "admin_add-user-by-id-query-key";
 export const useAdminAddUserbyIdQuery = (id: string) => {
   const { data, isError, error, isLoading, isPending, refetch } =
     useQueryWithUserId({
-      queryKey: [ADMIN_ADD_USER_BY_ID_QUERY_KEY],
+      queryKey: [ADMIN_ADD_USER_BY_ID_QUERY_KEY + id],
       queryFn: () => COMMUNITY_CLIENT.fetchAdminAddUserbyIdList(id),
       networkMode: "always",
     });
