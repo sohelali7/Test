@@ -56,12 +56,12 @@ export function BookingTable({
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    "Order Id":"orderId",
-    Customer:"customerName",
-    Service:"serviceName",
-    "Order Date":"orderDate",
-    Status:"status",
-    Total:"totalAmount",
+    "Order i'd": "orderId",
+    Customer: "customerName",
+    Service: "serviceName",
+    "Order Date": "orderDate",
+    Status: "status",
+    Total: "totalAmount",
   };
 
   return (
@@ -70,7 +70,7 @@ export function BookingTable({
       variant="short"
       // Column-specific style overrides
       headerStyles={{
-        "Order Id": "min-w-[12rem] 2xl:min-w-[8vw]",
+        "Order i'd": "min-w-[12rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
         Service: "min-w-[15rem] 2xl:min-w-[15vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -80,7 +80,7 @@ export function BookingTable({
       }}
       // Table column headers
       headers={[
-        "Order Id",
+        "Order i'd",
         "Customer",
         "Service",
         "Order Date",
@@ -89,7 +89,7 @@ export function BookingTable({
         "Action",
       ]}
       sortable={[
-        "Order Id",
+        "Order i'd",
         "Customer",
         "Service",
         "Order Date",
@@ -107,7 +107,7 @@ export function BookingTable({
           );
         }
         switch (header) {
-          case "Order Id":
+          case "Order i'd":
             return item?.orderId;
           case "Customer":
             return item?.customerName;

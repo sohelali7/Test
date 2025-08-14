@@ -29,15 +29,16 @@ export function AdminSupportManagement() {
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
-    const {
-      isError: isServiceError,
-      isLoading: isServiceLoading,
-      data: vendorList = [],
-    } = useGetVendorListQuery();
-     const hasServiceNoData = !vendorList;
-     const shouldServiceRenderFallback =
-       isServiceError || isServiceLoading || hasServiceNoData;
-     console.log(shouldServiceRenderFallback);
+  const {
+    isError: isServiceError,
+    isLoading: isServiceLoading,
+    data: vendorList = [],
+  } = useGetVendorListQuery();
+
+  const hasServiceNoData = !vendorList;
+  const shouldServiceRenderFallback =
+    isServiceError || isServiceLoading || hasServiceNoData;
+  console.log(shouldServiceRenderFallback);
 
   // Filtering logic
   const filteredProducts = useMemo(() => {
@@ -52,14 +53,14 @@ export function AdminSupportManagement() {
           product.email?.toLowerCase().includes(searchTerm)
         : true;
 
-  //     const matchesStatus = filters.status
-  //       ? product.status?.toLowerCase() === filters.status.toLowerCase()
-  //       : true;
+      //     const matchesStatus = filters.status
+      //       ? product.status?.toLowerCase() === filters.status.toLowerCase()
+      //       : true;
 
-  //     return matchesSearch && matchesStatus;
-  //   });
-  // }, [serviceData, filters]);
-  
+      //     return matchesSearch && matchesStatus;
+      //   });
+      // }, [serviceData, filters]);
+
       const matchesStatus = filters.status
         ? product.status?.toLowerCase() === filters.status
         : true;
@@ -71,8 +72,6 @@ export function AdminSupportManagement() {
       return matchesSearch && matchesStatus && matchesVendor;
     });
   }, [serviceData, filters, selectedVendor]);
-
-  
 
   // PaginationControls logic
   const paginatedProducts = useMemo(() => {
@@ -120,8 +119,8 @@ export function AdminSupportManagement() {
 
     const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "SupportManagement");
-    XLSX.writeFile(workbook, "SupportManagement.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Support Management");
+    XLSX.writeFile(workbook, "Support Management.xlsx");
   };
 
   //navigate page
@@ -141,9 +140,9 @@ export function AdminSupportManagement() {
 
   const shouldShowVendorListFallback =
     isVendorListLoading || isVendorListError || isVendorListEmpty;
-    console.log(shouldShowVendorListFallback);
-  
-  const vendorOptions = vendorList.map((vendor) => vendor.name);
+  console.log(shouldShowVendorListFallback);
+
+  const vendorOptions = vendorList.map((vendor) => vendor.fullName);
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
       {/* heading title and buttons */}
@@ -165,25 +164,27 @@ export function AdminSupportManagement() {
           </div>
         ) : (
           <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
-              <Dropdown
-                         options={vendorOptions}
-                         selected={
-                           vendorList.find((v) => v.id === selectedVendor)?.name || ""
-                         }
-                         placeholder="Select Vendor"
-                         onSelect={(name) => {
-                           const matchedVendor = vendorList.find((v) => v.name === name);
-                           if (matchedVendor) {
-                             setSelectedVendor(matchedVendor.id); // stores vendorId
-                           }
-                         }}
-                         leftIcon={
-                           <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
-                             <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
-                           </div>
-                         }
-                         className="w-[20%] 2xl:w-[18vw]"
-                       />
+            <Dropdown
+              options={vendorOptions}
+              selected={
+                vendorList.find((v) => v.id === selectedVendor)?.fullName || ""
+              }
+              placeholder="Select Vendor"
+              onSelect={(fullName) => {
+                const matchedVendor = vendorList.find(
+                  (v) => v.name === fullName
+                );
+                if (matchedVendor) {
+                  setSelectedVendor(matchedVendor.id); // stores vendorId
+                }
+              }}
+              leftIcon={
+                <div className="2xl:p-[0.3vw] p-1 w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw] bg-purple-200 rounded">
+                  <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
+                </div>
+              }
+              className="w-[20%] 2xl:w-[18vw]"
+            />
           </div>
         )}
       </div>

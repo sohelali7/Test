@@ -122,7 +122,7 @@ export const AdminServices = () => {
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    Id: "addServiceId",
+    "i'd": "addServiceId",
     Services: "subservices",
     Category: "serviceName",
     Status: "status",
@@ -168,11 +168,13 @@ export const AdminServices = () => {
           <Dropdown
             options={vendorOptions}
             selected={
-              vendorList.find((v) => v.id === selectedVendor)?.name || ""
+              vendorList.find((v) => v.id === selectedVendor)?.fullName || ""
             }
             placeholder="Select Vendor"
-            onSelect={(name) => {
-              const matchedVendor = vendorList.find((v) => v.name === name);
+            onSelect={(fullName) => {
+              const matchedVendor = vendorList.find(
+                (v) => v.fullName === fullName
+              );
               if (matchedVendor) {
                 setSelectedVendor(matchedVendor.id); // stores vendorId
               }
@@ -202,17 +204,17 @@ export const AdminServices = () => {
           customSortHandlers={customSortHandlers}
           variant="short"
           headerStyles={{
-            "I'd": "min-w-[8rem] 2xl:min-w-[10vw]",
-            Services: "min-w-[15rem] 2xl:min-w-[30vw]",
-            Category: "min-w-[10rem] 2xl:min-w-[15vw]",
-            "Sub Services": "min-w-[8rem] 2xl:min-w-[12vw]",
-            Duration: "min-w-[8rem] 2xl:min-w-[12vw]",
-            Status: "min-w-[7rem] 2xl:min-w-[10vw]",
-            Cost: "min-w-[7rem] 2xl:min-w-[10vw]",
-            Action: "min-w-[7rem] 2xl:min-w-[8vw]",
+            "i'd": "min-w-[8rem] 2xl:min-w-[10vw]",
+            Services: "min-w-[20rem] 2xl:min-w-[30vw]",
+            Category: "min-w-[15rem] 2xl:min-w-[15vw]",
+            "Sub Services": "min-w-[10rem] 2xl:min-w-[12vw]",
+            Duration: "min-w-[10rem] 2xl:min-w-[12vw]",
+            Status: "min-w-[15rem] 2xl:min-w-[10vw]",
+            Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
+            Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
           headers={[
-            "I'd",
+            "i'd",
             "Services",
             "Category",
             "Sub Services",
@@ -222,7 +224,7 @@ export const AdminServices = () => {
             "Action",
           ]}
           sortable={[
-            "I'd",
+            "i'd",
             "Services",
             "Category",
             "Sub Services",
@@ -234,7 +236,7 @@ export const AdminServices = () => {
           data={paginatedProducts}
           renderCell={(item, header) => {
             switch (header) {
-              case "I'd":
+              case "i'd":
                 return item.addServiceId;
               case "Services":
                 return (

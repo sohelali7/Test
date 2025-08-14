@@ -73,7 +73,7 @@ export function NotificationDropdown() {
         )}
       </button>
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-[20rem] 2xl:w-[22vw] bg-white rounded-lg shadow-lg z-50">
+        <div className="absolute md:right-0 mt-4 w-[20rem] 2xl:w-[22vw] bg-white rounded-lg shadow-lg z-50">
           <div className="py-2 pl-2 2xl:py-[1vw] 2xl:pl-[0.5vw] border-b">
             <div className="flex justify-between items-center">
               <h3 className="text-lg 2xl:text-[1.1vw] font-semibold">

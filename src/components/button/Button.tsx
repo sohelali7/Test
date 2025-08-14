@@ -88,7 +88,7 @@ export const Button: React.FC<ButtonProps> = ({
       {...props}
     >
       {isLoading ? (
-        <span className="animate-spin border-2 border-current border-r-transparent rounded-full w-4 h-4 inline-block"></span>
+        <span className="animate-spin border-2 border-current border-r-transparent rounded-full  w-4 h-4 inline-block"></span>
       ) : (
         <>
           {LeftIcon && (
@@ -97,7 +97,7 @@ export const Button: React.FC<ButtonProps> = ({
             </span>
           )}
           {!isIconOnly && title && (
-            <span className="text-[1rem] 2xl:text-[1vw] font-semibold text-nowrap">
+            <span className="text-[1rem] 2xl:text-[1vw] font-medium text-nowrap">
               {title}
             </span>
           )}

@@ -99,7 +99,7 @@ export function AccountForm(): JSX.Element {
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="example@gmail.com"
+            placeholder="Enter your email"
             labelStyle="font-medium"
           />
         </div>
@@ -109,7 +109,7 @@ export function AccountForm(): JSX.Element {
             name="address"
             value={address}
             onChange={(event) => setAddress(event.target.value)}
-            placeholder="123 Main St, City"
+            placeholder="Enter your Address"
             labelStyle="font-medium"
           />
         </div>
