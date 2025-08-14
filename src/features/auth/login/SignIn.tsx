@@ -130,7 +130,7 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   return (
-    <div className="flex h-full md:h-[35rem] xl:h-[38.5rem] 2xl:h-[42vw] w-full">
+    <div className="flex h-full md:h-[35rem] xl:h-[38.5rem] 2xl:h-[44vw] w-full">
       <div
         className="hidden relative md:flex flex-col justify-center items-start w-1/2
        bg-signupbg text-white p-8"
