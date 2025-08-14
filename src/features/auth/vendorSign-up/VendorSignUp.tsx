@@ -229,10 +229,11 @@ export function VendorSignUp(): JSX.Element {
             <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
               journey with us.
             </h1>
-            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem]">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour.
+            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem] 2xl:leading-[2vw]">
+              Welcome to our online store, where shopping meets convenience.
+              Discover the latest collections in fashion, electronics, home
+              essentials, and much more — all delivered straight to your
+              doorstep. Enjoy secure payments and fast shipping every time..
             </p>
           </div>
           <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4">
