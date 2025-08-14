@@ -169,7 +169,7 @@ export function SignIn({ role }: ISignUpProps) {
       <div className="relative w-full md:w-1/2">
         <div className="flex justify-end right-4 top-[2rem] absolute ">
           <Button
-            customeclass=""
+            customeclass="font-semibold"
             title={`Login as ${nextRole}`}
             variant="purpleOutline"
             onClick={handleSwitchRole}

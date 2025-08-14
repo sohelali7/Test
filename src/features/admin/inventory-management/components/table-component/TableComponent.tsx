@@ -65,14 +65,14 @@ export function TableComponent({
       variant="short"
       headerStyles={{
         "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        "Product Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Category: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Unit Price": "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Total Value": "min-w-[10rem] 2xl:min-w-[10vw]",
-        Supplier: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[10vw]",
+        "Product Name": "min-w-[10rem] 2xl:min-w-[15vw]",
+        Category: "min-w-[5rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[8rem] 2xl:min-w-[10vw]",
+        "Unit Price": "min-w-[7rem] 2xl:min-w-[10vw]",
+        "Total Value": "min-w-[8rem] 2xl:min-w-[10vw]",
+        Supplier: "min-w-[8rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[5rem] 2xl:min-w-[10vw]",
+        Action: "min-w-[7rem] 2xl:min-w-[10vw]",
       }}
       headers={[
         "Product ID",
@@ -126,7 +126,7 @@ export function TableComponent({
               <span
                 className={
                   item?.status === "IN_STOCK"
-                    ? "text-green-500"
+                    ? "text-darkGreen"
                     : item.status === "OUT_OF_STOCK"
                     ? "text-red-500"
                     : ""

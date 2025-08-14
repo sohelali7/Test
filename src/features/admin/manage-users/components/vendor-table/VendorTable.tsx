@@ -63,12 +63,12 @@ export function VendorTable({
       columnKeyMap={columnKeyMap}
       variant="short"
       headerStyles={{
-        Id: "min-w-[10rem] 2xl:min-w-[8vw]",
-        "Store Name": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Email: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Id: "min-w-[5rem] 2xl:min-w-[8vw]",
+        "Store Name": "min-w-[10rem] 2xl:min-w-[15vw]",
+        Email: "min-w-[8rem] 2xl:min-w-[10vw]",
         Mobile: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Created: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Status: "min-w-[10rem] 2xl:min-w-[10vw]",
+        Created: "min-w-[8rem] 2xl:min-w-[10vw]",
+        Status: "min-w-[8rem] 2xl:min-w-[10vw]",
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[

@@ -130,8 +130,8 @@ export function AdminInventoryManagement() {
             { label: "Inventory Management" },
           ]}
         />{" "}
-        <div className="flex gap-2 flex-col md:flex-row items-center justify-center pl-12  ">
-          <div className="relative w-48 2xl:w-[18vw] ">
+        <div className="flex gap-2 flex-col md:flex-row items-center justify-center w-full">
+          <div className="relative w-full md:w-48 2xl:w-[18vw]">
             {/* <select
               className="appearance-none w-full border border-gray-300 rounded px-2 2xl:px-[1vw] 
             2xl:py-[1vw] py-2 text-[1rem] 2xl:text-[1vw] text-black"
@@ -154,9 +154,9 @@ export function AdminInventoryManagement() {
                   : "No vendors available"}
               </div>
             ) : (
-              // <div className="w-full md:w-[15rem] 2xl:w-[18vw]">
+              <div className="w-full md:w-[12rem] 2xl:w-[18vw]">
               <Dropdown
-                options={vendorList?.map((vendor) => vendor.name) || []}
+                options={vendorList?.map((vendor) => vendor.fullName) || []}
                 placeholder="Select Vendor"
                 selected={selectedVendor}
                 onSelect={(value) => setSelectedVendor(value)}
@@ -165,12 +165,12 @@ export function AdminInventoryManagement() {
                     <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
                   </div>
                 }
-                className="w-[20%] 2xl:w-[18vw]"
+                className="w-full md:w-[20rem] 2xl:w-[18vw]"
               />
-              // </div>
+               </div>
             )}
           </div>
-          <div className="flex justify-center md:justify-end w-full">
+          <div className="flex justify-center md:justify-end items-center w-full">
             <Button
               customeclass="2xl:py-3"
               variant="purple"

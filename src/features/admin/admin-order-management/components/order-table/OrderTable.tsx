@@ -139,9 +139,9 @@ export function OrderTable({
                     : item.orderStatus === "PROCESSING"
                     ? "text-limeGreen"
                     : item.orderStatus === "ON_THE_WAY"
-                    ? "text-blue-500"
+                    ? "text-blue" 
                     : item.orderStatus === "COMPLETED"
-                    ? "text-green-500"
+                    ? "text-darkGreen"
                     : "text-gray-500"
                 }
               >

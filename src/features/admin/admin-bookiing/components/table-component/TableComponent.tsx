@@ -28,7 +28,7 @@ export function TableComponent({
 
   const columnKeyMap: Record<string, keyof (typeof myBookingListProducts)[0]> =
     {
-      "Order Id": "orderId",
+      "Order i'd": "orderId",
       Customer: "customerName",
       Service: "serviceName",
       "Order Date": "orderDate",
@@ -42,7 +42,7 @@ export function TableComponent({
       variant="short"
       // Customize min-width for each column for responsiveness
       headerStyles={{
-        "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
+        "Order i'd": "min-w-[12rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
         Service: "min-w-[15rem] 2xl:min-w-[15vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -52,7 +52,7 @@ export function TableComponent({
       }}
       // Table headers
       headers={[
-        "Order ID",
+        "Order i'd",
         "Customer",
         "Service",
         "Order Date",
@@ -61,7 +61,7 @@ export function TableComponent({
         "Action",
       ]}
       sortable={[
-        "Order Id",
+        "Order i'd",
         "Customer",
         "Service",
         "Order Date",
@@ -80,7 +80,7 @@ export function TableComponent({
           );
         }
         switch (header) {
-          case "Order ID":
+          case "Order i'd":
             return item?.orderId;
           case "Customer":
             return item?.customerName;

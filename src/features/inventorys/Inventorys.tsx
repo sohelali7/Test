@@ -154,6 +154,20 @@ export function Inventorys({
       status: data.status,
     };
 
+    if (
+      !data.productName ||
+      !data.categoryId ||
+      !data.status ||
+      !data.stockQuantity ||
+      !data.subcategoryId ||
+      !data.supplier ||
+      !data.totalValue ||
+      !data.unitPrice
+    ) {
+      toast.error("Fill all the input fields or dropdown.");
+      return;
+    }
+
     if (editData) {
       // Update existing inventory
       onUpdateInventory({ id: editData.id, payload });
@@ -184,7 +198,7 @@ export function Inventorys({
    * @param {string} value - The selected subcategory value.
    */
   const handleSelectSubCategory = (value: string) => {
-    const selectedSubCategory = fetchedSingleSubCategoryData?.find(
+    const selectedSubCategory = fetchedSingleSubCategoryData?.[0].subcategories?.find(
       (item) => item.name === value
     );
     if (selectedSubCategory) {

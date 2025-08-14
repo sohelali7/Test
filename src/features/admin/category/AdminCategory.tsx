@@ -13,7 +13,6 @@ import { TCategory, useAllCategoryQuery } from "@/services";
 import { DropdownModalContent } from "./components/dropdown-Modal-Content";
 
 export const AdminCategory = () => {
-
   const [filters, setFilters] = useState({
     Orderid: "",
     Customer: "",
@@ -32,8 +31,7 @@ export const AdminCategory = () => {
 
   const finalFilteredProducts = categoryData.filter((product) => {
     const matchesSearch = filters.search
-      ? product.name?.toLowerCase().includes(filters.search.toLowerCase()) ||
-        product.id?.toLowerCase().includes(filters.search.toLowerCase())
+      ? product.name?.toLowerCase().includes(filters.search.toLowerCase())
       : true;
 
     return matchesSearch;

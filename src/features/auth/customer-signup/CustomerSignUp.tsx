@@ -63,17 +63,16 @@ export function CustomerSignUp(): JSX.Element {
       onUserRegisterProfile({ ...formData }); // ✅ Only once during step 1
     }
   };
- const handleBack =()=>{
-  router.back()
- }   
-
+  const handleBack = () => {
+    router.back();
+  };
 
   const handleSubmit = (): void => {
     if (validateStep() && isOtpVerified && isCheckboxEnabled) {
       toast.success("Registration complete. Redirecting to login...");
       setTimeout(() => {
         startTransition(() => {
-          router.push("/sign-in/user")
+          router.push("/sign-in/user");
         });
       }, 300);
     }
@@ -134,7 +133,7 @@ export function CustomerSignUp(): JSX.Element {
   return (
     <div className="flex h-[97vh] w-full">
       {/* Left Graphic Section */}
-      <div className="hidden relative md:flex flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
+      <div className="hidden relative md:flex 2xl:h-[45vw] flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
         <div className="m-4 2xl:m-4">
           <div className="w-[90%] 2xl:w-[80%] absolute">
             <Image
@@ -231,7 +230,7 @@ export function CustomerSignUp(): JSX.Element {
             </div>
           </div>
         ) : (
-          <div className="flex justify-between items-center w-full gap-4 " >
+          <div className="flex justify-between items-center w-full md:w-[18rem] lg:w-[25rem] 2xl:w-[40vw] gap-4 ">
             <div className="flex gap-4 mt-4 w-full">
               <Button
                 customeclass="w-full rounded-xl"
