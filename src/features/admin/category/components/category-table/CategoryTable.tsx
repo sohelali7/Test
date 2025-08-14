@@ -60,7 +60,7 @@ export function CategoryTable({
         // Id: "min-w-[10rem] 2xl:min-w-[8vw]",
         "Category Name": "min-w-[15rem] 2xl:min-w-[10vw]",
 
-        Action: "min-w-[8rem] 2xl:min-w-[5vw]",
+        Action: "min-w-[5rem] 2xl:min-w-[5vw]",
       }}
       headers={[
         // "Id",

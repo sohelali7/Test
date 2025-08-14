@@ -64,11 +64,11 @@ export function CustomerTable({
       variant="short"
       headerStyles={{
         Id: "min-w-[25rem] 2xl:min-w-[8vw]",
-        "Full Name": "min-w-[25rem] 2xl:min-w-[8vw]",
+        "Full Name": "min-w-[10rem] 2xl:min-w-[8vw]",
         Email: "min-w-[10rem] 2xl:min-w-[10vw]",
         Mobile: "min-w-[10rem]",
-        Created: "min-w-[10rem]",
-        Status: "min-w-[10rem]",
+        Created: "min-w-[7rem]",
+        Status: "min-w-[8rem]",
         Action: "min-w-[8rem]",
       }}
       headers={[
