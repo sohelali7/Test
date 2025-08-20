@@ -37,7 +37,7 @@ export function Filters({
         }
       />
       <div
-        className="flex justify-between items-center gap-2 w-full md:w-[15.5rem]
+        className="flex justify-between items-center gap-2 w-full md:w-[17.5rem]
        2xl:w-[18vw] py-2 "
       >
         <div className="relative w-full">
@@ -47,10 +47,10 @@ export function Filters({
             className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 
            2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
            focus:outline-none focus:border-gray-500 hover:border-gray-500 
-           transition-all duration-200 w-[7rem] 2xl:w-[9vw]"
+           transition-all duration-200 w-[7rem] xl:w-[9rem] 2xl:w-[9vw]"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
-              Filter
+              All Bookings
             </option>
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="PENDING">
               Pending

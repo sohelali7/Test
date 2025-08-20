@@ -71,7 +71,7 @@ export function SignIn({ role }: ISignUpProps) {
   // const handleSuccessCallback = (data: ILoginUserResponseData) => {
   //   const userRole = data?.data?.user?.role;
 
-  //   // ✅ Correct role validation
+  //   //  Correct role validation
   //   if (role !== userRole && userRole !== "admin") {
   //     toast.error("You are trying to login with the wrong Page!!.");
   //     return;
@@ -102,13 +102,13 @@ export function SignIn({ role }: ISignUpProps) {
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
     const userRole = data?.data?.user?.role;
 
-    // ✅ Role validation (short version)
+    // Role validation (short version)
     if (role !== userRole) {
       toast.error(`Only ${role} can login here!`);
       return;
     }
 
-    // ✅ Save session
+    // Save session
     addNewSession({
       user: data.data.user,
       access_token: data?.data.access_token || "",
@@ -120,9 +120,9 @@ export function SignIn({ role }: ISignUpProps) {
       autoClose: 2000,
     });
 
-    // ✅ Navigation by role
+    // Navigation by role
     const routes: Record<string, string> = {
-      user: "/",
+      user: "/customer/account",
       vendor: "/vendor/dashboard",
       admin: "/admin/dashboard",
     };

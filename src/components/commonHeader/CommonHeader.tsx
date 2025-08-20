@@ -3,15 +3,17 @@ import { IconRegistry, ImageRegistry } from "@/constants";
 import { useAuthStore } from "@/services";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NotificationDropdown } from "../notification-dropdown";
 
 export const CommonHeader = () => {
   const router = useRouter();
   const { activeSession, removeSession } = useAuthStore();
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const handleNavigation = async () => {
+    setIsDropdownOpen(false); // ✅ logout pe bhi dropdown band ho
     await removeSession();
     router.push("/sign-in/user");
   };
@@ -20,6 +22,21 @@ export const CommonHeader = () => {
   //   router.push("/add-user");
   // };
 
+  // ✅ Outside click detection
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <div
       className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center 
@@ -27,14 +44,12 @@ export const CommonHeader = () => {
     >
       {/* Left Side - Notification Dropdown */}
       <NotificationDropdown />
-      {/* <div className="h-20 2xl:h-[5vw] bg-white shadow-md flex items-center lg:justify-end justify-start px-6 gap-2"> */}
-      {/* Left Side - Notification Icon */}
-      {/* <div className="flex items-center">
-        <IconRegistry.Notification customSize="w-[1.5rem] 2xl:w-[1.7vw]" />
-      </div> */}
 
       {/* Right Side - Profile Section */}
-      <div className="relative flex items-center gap-4 cursor-pointer">
+      <div
+        className="relative flex items-center gap-4 cursor-pointer"
+        ref={dropdownRef} // ✅ reference for outside click
+      >
         <Image
           src={ImageRegistry.Ellipse1}
           alt="Profile"
@@ -66,7 +81,7 @@ export const CommonHeader = () => {
         {isDropdownOpen && (
           <div
             className="absolute right-0 top-12 2xl:top-[3.1vw] bg-white shadow-lg 
-          rounded-lg py-2 w-40 2xl:w-[12vw] border"
+            rounded-lg py-2 w-40 2xl:w-[12vw] border"
           >
             <ul className="text-[1rem] 2xl:text-[1.2vw] text-gray-700 ">
               {/* <li
