@@ -123,7 +123,7 @@ export function OrderTable({
           case "Order ID":
             return item.orderNumber;
           case "Customer":
-            return item?.customerId?.name;
+            return item?.customerId?.fullName;
           case "Product":
             return item?.orderItems[0]?.productId?.name;
           case "Quantity":
@@ -139,7 +139,7 @@ export function OrderTable({
                     : item.orderStatus === "PROCESSING"
                     ? "text-limeGreen"
                     : item.orderStatus === "ON_THE_WAY"
-                    ? "text-blue" 
+                    ? "text-blue"
                     : item.orderStatus === "COMPLETED"
                     ? "text-darkGreen"
                     : "text-gray-500"
