@@ -23,7 +23,7 @@ export function SelectFrequency() {
   //  Use correct type
   const [selected, setSelected] = useState<FrequencyType>("One-time");
   const [location, setLocation] = useState("");
-  // const [zipcode, setZipcode] = useState("");
+
   const [note, setNote] = useState("");
 
   const handleNavigate = () => {

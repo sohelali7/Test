@@ -101,7 +101,9 @@ export const InputField: FC<InputFieldProps> = ({
         )}
       </div>
       {error && (
-        <p className="text-red-500 text-[1rem] 2xl:text-[1.1vw] mt-1">{error}</p>
+        <p className="text-red-500 text-[1rem] 2xl:text-[1.1vw] mt-1">
+          {error}
+        </p>
       )}
     </div>
   );
