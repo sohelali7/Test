@@ -31,7 +31,7 @@ export function PaginationControls({
               value={page}
               onChange={(e) => setPage(Number(e.target.value))}
               className="appearance-none border border-gray-200 p-1 2xl:p-[0.5vw]
-               pr-8 2xl:pr-[2vw] rounded-lg"
+               pr-[1.5rem] 2xl:pr-[2vw] rounded-lg "
             >
               {Array.from({ length: totalPages }, (_, i) => (
                 <option key={i + 1} value={i + 1}>

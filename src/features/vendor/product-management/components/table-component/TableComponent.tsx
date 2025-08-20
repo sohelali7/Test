@@ -70,16 +70,16 @@ export function TableComponent({
       columnKeyMap={columnKeyMap}
       variant="short"
       headerStyles={{
-        "Product ID": "min-w-[12rem] 2xl:min-w-[8vw]",
-        "Product Name": "min-w-[20rem] 2xl:min-w-[18vw]",
-        Category: "min-w-[15rem] 2xl:min-w-[15vw]",
-        Quantity: "min-w-[10rem] 2xl:min-w-[10vw]",
+        "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Product Name": "min-w-[10rem] 2xl:min-w-[18vw]",
+        Category: "min-w-[10rem] 2xl:min-w-[15vw]",
+        Quantity: "min-w-[5rem] 2xl:min-w-[10vw]",
         Price: "min-w-[10rem] 2xl:min-w-[15vw]",
-        "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Offers: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Date Added": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Status: "min-w-[8rem] 2xl:min-w-[8vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[8vw]",
+        "Delivery Status": "min-w-[10rem] 2xl:min-w-[15vw]",
+        Offers: "min-w-[5rem] 2xl:min-w-[10vw]",
+        "Date Added": "min-w-[12rem] 2xl:min-w-[15vw]",
+        Status: "min-w-[5rem] 2xl:min-w-[8vw]",
+        Action: "min-w-[10rem] 2xl:min-w-[8vw]",
       }}
       headers={[
         "Product ID",

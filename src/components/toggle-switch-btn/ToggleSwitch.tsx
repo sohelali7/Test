@@ -43,7 +43,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
 }) => {
   return (
     <div
-      className={`inline-flex border rounded-lg overflow-hidden text-[1rem] 2xl:text-[1.3vw] font-medium ${className}`}
+      className={`inline-flex border rounded-lg overflow-hidden text-[1rem] 2xl:text-[1.3vw] font-bold ${className}`}
     >
       {options.map((option) => (
         <button
