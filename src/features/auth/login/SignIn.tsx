@@ -257,14 +257,14 @@ export function SignIn({ role }: ISignUpProps) {
                 )}
                 <div className="flex flex-col justify-center items-start 2xl:py-5">
                   <div className="text-start text-[1rem] 2xl:text-[1.1vw] text-signuptext font-semibold mb-4">
-                    <span className="whitespace-nowrap">New here?</span>
+                    <span className="select-none whitespace-nowrap">New here?</span>
                     <Link
                       href={
                         role === "user"
                           ? "/sign-up/customer"
                           : "/sign-up/vendor"
                       }
-                      className="underline font-semibold pl-1 tracking-wider break-words"
+                      className="select-none underline font-semibold pl-1 tracking-wider break-words"
                     >
                       Create your account now!
                     </Link>

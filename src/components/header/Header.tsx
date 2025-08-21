@@ -29,6 +29,8 @@ export function Header() {
   const [selectedCategory, setSelectedCategory] = useState("All categories");
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
+  const authRef = useRef<HTMLDivElement>(null);
+
   /* Fetching categories */
   const { data: categoryData } = useAllCategoryQuery();
 
@@ -107,6 +109,12 @@ export function Header() {
         !locationRef.current.contains(event.target as Node)
       ) {
         setIsLocationDropdownOpen(false);
+      }
+      if (
+        authRef.current &&
+        !authRef.current.contains(event.target as Node)
+      ) {
+        setShowOptions(false)
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -282,6 +290,7 @@ export function Header() {
 
       {/* Action Buttons */}
       <div
+        ref={authRef}
         className="w-full px-4 lg:px-0 lg:w-auto absolute left-0 top-[5rem]
        lg:top-[0.7rem] pt-12 lg:pt-2 lg:bg-transparent lg:relative gap-3
         z-10 flex justify-end 2xl:mt-2"

@@ -39,6 +39,10 @@ export function AdminBookingDetails({
     setIsModalOpen(false);
   };
 
+  const handleDownloadPDF = () => {
+    
+  }
+
   if (!data || typeof data !== "object") {
     return <div>No booking data found.</div>;
   }
@@ -85,7 +89,7 @@ export function AdminBookingDetails({
           </div>
 
           {/* Invoice Download */}
-          <button className="flex items-center justify-center bg-white shadow-sm px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] rounded-lg">
+          <button onClick={handleDownloadPDF} className="flex items-center justify-center bg-white shadow-sm px-4 py-2 2xl:px-[1vw] 2xl:py-[0.5vw] rounded-lg">
             <IconRegistry.InvoiceIcon customSize="xl:w-[1.3rem] xl:h-[1.3rem] w-[1rem] h-[1rem] 2xl:w-[1vw] 2xl:h-[1vw]" />
             <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] font-medium">
               Download Invoice

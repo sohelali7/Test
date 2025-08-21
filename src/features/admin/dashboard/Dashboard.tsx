@@ -58,7 +58,7 @@ export function AdminDashBoard() {
           Welcome Back {user?.name}
         </h1>
         <p className="text-[1.1rem]  md:text-[1.5rem] 2xl:text-[1.5vw] font-medium text-textgraycolor">
-          welcome to Admin dashboard
+          Welcome to Admin Dashboard
         </p>
       </div>
 
