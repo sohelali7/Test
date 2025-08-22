@@ -1,4 +1,7 @@
-import { Table } from "@/components";
+"use client";
+
+import { useState } from "react";
+import { Table, Button } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 import {
   IDeleteProductResponse,
@@ -11,7 +14,6 @@ import { toast } from "react-toastify";
 import { formatDate } from "@/services/apis/helpers";
 import { IoEyeOutline } from "react-icons/io5";
 
-// Define Table Props with Product Type
 interface TableProps {
   paginatedProducts: TVendorOrderListResponseData[];
   RefetchGetOrder: () => void;
@@ -24,168 +26,172 @@ export function OrderTable({
   shouldRenderFallback,
 }: TableProps) {
   const router = useRouter();
-
-  const handleDeleteProduct = (id: string) => {
-    onDeleteOrder(id);
-  };
-  const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
-    toast.success(data.message);
-    RefetchGetOrder();
-  };
-
-  const handleDeleteErrorCallback = (error: IApiError) => {
-    toast.error(error.message);
-  };
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const { isPending: productDelete, onDeleteOrder } = useDeleteOrderMutation({
-    onSuccessCallback: handleDeleteSuccessCallback,
-    onErrorCallback: handleDeleteErrorCallback,
+    onSuccessCallback: (data: IDeleteProductResponse) => {
+      toast.success(data.message);
+      RefetchGetOrder();
+      setDeleteId(null);
+    },
+    onErrorCallback: (error: IApiError) => {
+      toast.error(error.message);
+      setDeleteId(null);
+    },
   });
-  const handleNavigate = (id: string) => {
-    router.push(`/admin/orders/${id}`);
+
+  const handleNavigate = (id: string) => router.push(`/admin/orders/${id}`);
+  const confirmDelete = () => {
+    if (deleteId) onDeleteOrder(deleteId);
   };
+  const cancelDelete = () => setDeleteId(null);
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
     "Order ID": "orderNumber",
-
     "Order Date": "created_at",
     "Delivery Status": "orderStatus",
     Total: "totalAmount",
     "Payment Status": "paymentStatus",
   };
 
-  const customSortHandlers: Record<
-    string,
-    (
-      a: (typeof paginatedProducts)[number],
-      b: (typeof paginatedProducts)[number]
-    ) => number
-  > = {
-    Customer: (a, b) =>
-      (a.customerId?.name || "").localeCompare(b.customerId?.name || ""),
-
-    Product: (a, b) =>
-      (a.orderItems?.[0]?.productId?.name || "").localeCompare(
-        b.orderItems?.[0]?.productId?.name || ""
-      ),
-
-    Quantity: (a, b) =>
-      Number(a.orderItems?.[0]?.quantity || 0) -
-      Number(b.orderItems?.[0]?.quantity || 0),
-  };
-
   return (
-    <Table
-      columnKeyMap={columnKeyMap}
-      customSortHandlers={customSortHandlers}
-      variant="short"
-      headerStyles={{
-        "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-        Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
-        Product: "min-w-[15rem] 2xl:min-w-[15vw]",
-        Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
-        "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
-        "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Total: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
-        Action: "min-w-[8rem] 2xl:min-w-[10vw]",
-      }}
-      headers={[
-        "Order ID",
-        "Customer",
-        "Product",
-        "Quantity",
-        "Order Date",
-        "Delivery Status",
-        "Total",
-        "Payment Status",
-        "Action",
-      ]}
-      sortable={[
-        "Order ID",
-        "Customer",
-        "Product",
-        "Quantity",
-        "Order Date",
-        "Delivery Status",
-        "Total",
-        "Payment Status",
-        "Action",
-      ]}
-      data={paginatedProducts}
-      renderCell={(item, header) => {
-        if (shouldRenderFallback) {
-          return (
-            <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-          );
-        }
-        switch (header) {
-          case "Order ID":
-            return item.orderNumber;
-          case "Customer":
-            return item?.customerId?.fullName;
-          case "Product":
-            return item?.orderItems[0]?.productId?.name;
-          case "Quantity":
-            return item.orderItems[0]?.quantity;
-          case "Order Date":
-            return formatDate(item.created_at);
-          case "Delivery Status":
+    <>
+      <Table
+        columnKeyMap={columnKeyMap}
+        variant="short"
+        headerStyles={{
+          "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
+          Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
+          Product: "min-w-[15rem] 2xl:min-w-[15vw]",
+          Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
+          "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
+          "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+          Total: "min-w-[10rem] 2xl:min-w-[10vw]",
+          "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+          Action: "min-w-[8rem] 2xl:min-w-[10vw]",
+        }}
+        headers={[
+          "Order ID",
+          "Customer",
+          "Product",
+          "Quantity",
+          "Order Date",
+          "Delivery Status",
+          "Total",
+          "Payment Status",
+          "Action",
+        ]}
+        sortable={[
+          "Order ID",
+          "Customer",
+          "Product",
+          "Quantity",
+          "Order Date",
+          "Delivery Status",
+          "Total",
+          "Payment Status",
+          "Action",
+        ]}
+        data={paginatedProducts}
+        renderCell={(item, header) => {
+          if (shouldRenderFallback) {
             return (
-              <span
-                className={
-                  item.orderStatus === "PENDING"
-                    ? "text-lightOrange"
-                    : item.orderStatus === "PROCESSING"
-                    ? "text-limeGreen"
-                    : item.orderStatus === "ON_THE_WAY"
-                    ? "text-blue"
-                    : item.orderStatus === "COMPLETED"
-                    ? "text-darkGreen"
-                    : "text-gray-500"
-                }
-              >
-                {item.orderStatus}
-              </span>
+              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
             );
-          case "Total":
-            return item.totalAmount != null
-              ? `AED ${item.totalAmount}`
-              : "Null";
-          case "Payment Status":
-            return (
-              <span
-                className={
-                  item.paymentStatus === "Paid"
-                    ? "text-green-500"
-                    : "text-red-500"
-                }
-              >
-                {item.paymentStatus}
-              </span>
-            );
-          case "Action":
-            return (
-              <div className="flex justify-center items-center gap-3 2xl:gap-[1.5vw]">
-                <div
-                  className=" flex justify-center cursor-pointer text-gray-500"
-                  onClick={() => handleNavigate(item.id)}
+          }
+          switch (header) {
+            case "Order ID":
+              return item.orderNumber;
+            case "Customer":
+              return item?.customerId?.fullName;
+            case "Product":
+              return item?.orderItems[0]?.productId?.name;
+            case "Quantity":
+              return item.orderItems[0]?.productId?.stockQuantity;
+            case "Order Date":
+              return formatDate(item.created_at);
+            case "Delivery Status":
+              return (
+                <span
+                  className={
+                    item.orderStatus === "PENDING"
+                      ? "text-lightOrange"
+                      : item.orderStatus === "PROCESSING"
+                      ? "text-limeGreen"
+                      : item.orderStatus === "ON_THE_WAY"
+                      ? "text-blue"
+                      : item.orderStatus === "COMPLETED"
+                      ? "text-darkGreen"
+                      : "text-gray-500"
+                  }
                 >
-                  <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                  {item.orderStatus}
+                </span>
+              );
+            case "Total":
+              return item.totalAmount != null
+                ? `AED ${item.totalAmount}`
+                : "Null";
+            case "Payment Status":
+              return (
+                <span
+                  className={
+                    item.paymentStatus === "Paid"
+                      ? "text-green-500"
+                      : "text-red-500"
+                  }
+                >
+                  {item.paymentStatus}
+                </span>
+              );
+            case "Action":
+              return (
+                <div className="flex justify-center items-center gap-3 2xl:gap-[1.5vw]">
+                  <div
+                    className="flex justify-center cursor-pointer text-gray-500"
+                    onClick={() => handleNavigate(item.id)}
+                  >
+                    <IoEyeOutline className="w-[1.3rem] h-[1.3rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                  </div>
+                  <button
+                    disabled={productDelete}
+                    onClick={() => setDeleteId(item.id)}
+                  >
+                    <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                  </button>
                 </div>
+              );
+          }
+        }}
+      />
 
-                <button
-                  disabled={productDelete}
-                  onClick={() => handleDeleteProduct(item.id)}
-                >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
-                </button>
-              </div>
-            );
-          default:
-            return null;
-        }
-      }}
-    />
+      {/* ✅ Delete Confirmation Modal */}
+      {deleteId && (
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+          <div className="bg-white p-6 rounded-2xl shadow-lg w-[90%] max-w-md text-center">
+            <h2 className="text-[1rem] 2xl:text-[1vw] font-semibold mb-4">
+              Are you sure you want to delete this order?
+            </h2>
+            <div className="flex justify-center gap-4">
+              <Button
+                customeclass="2xl:h-[3vw]"
+                title={productDelete ? "Deleting..." : "Confirm"}
+                onClick={confirmDelete}
+                isLoading={productDelete}
+                variant="purple"
+                widthClass="w-[8rem]"
+              />
+              <Button
+                customeclass="2xl:h-[3vw]"
+                title="Cancel"
+                onClick={cancelDelete}
+                variant="secondary"
+                widthClass="w-[8rem]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

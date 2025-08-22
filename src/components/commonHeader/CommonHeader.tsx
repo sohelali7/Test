@@ -1,7 +1,7 @@
 "use client";
-import { IconRegistry, ImageRegistry } from "@/constants";
+import { IconRegistry } from "@/constants";
 import { useAuthStore } from "@/services";
-import Image from "next/image";
+
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { NotificationDropdown } from "../notification-dropdown";
@@ -22,7 +22,7 @@ export const CommonHeader = () => {
   //   router.push("/add-user");
   // };
 
-  // ✅ Outside click detection
+  //  Outside click detection
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -47,16 +47,10 @@ export const CommonHeader = () => {
 
       {/* Right Side - Profile Section */}
       <div
-        className="relative flex items-center gap-4 cursor-pointer"
-        ref={dropdownRef} // ✅ reference for outside click
+        className="relative flex items-center gap-5"
+        ref={dropdownRef} // reference for outside click
       >
-        <Image
-          src={ImageRegistry.Ellipse1}
-          alt="Profile"
-          width={40}
-          height={40}
-          className="w-10 h-10 2xl:w-[2.7vw] 2xl:h-[2.7vw] rounded-full"
-        />
+        <div className="w-1 h-1 2xl:w-[.2vw] 2xl:h-[.2vw]" />
         <div
           className="flex items-center gap-1"
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}

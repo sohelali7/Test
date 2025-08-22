@@ -99,7 +99,7 @@ export function TableComponent({
                     : item.orderBookStatus === "ON_THE_WAY"
                     ? "text-blue-500"
                     : item.orderBookStatus === "COMPLETED"
-                    ? "text-green-500"
+                    ? "text-limeGreen"
                     : "text-gray-500"
                 }`}
               >

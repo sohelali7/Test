@@ -44,7 +44,6 @@ export function TableComponent({
   const handleUpdateForm = (id: string) => {
     route.push(`/admin/add-inventory/${id}`);
   };
-  
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
     "Product ID": "id",
@@ -56,8 +55,6 @@ export function TableComponent({
     Supplier: "supplier",
     Status: "status",
   };
-
-
 
   return (
     <Table

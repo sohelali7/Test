@@ -118,14 +118,14 @@ export function ProductManagement() {
     XLSX.utils.book_append_sheet(workbook, worksheet, "Products Management");
     XLSX.writeFile(workbook, "Products Management.xlsx");
   };
-  
-const {activeSession} = useAuthStore();
+
+  const { activeSession } = useAuthStore();
   const handleNavigate = () => {
     const role = (activeSession?.user?.role as "admin" | "vendor") || "vendor"; // fallback safe
     const basePath = role === "admin" ? "admin" : "vendor";
     route.push(`/${basePath}/add-product`);
   };
-  
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }
