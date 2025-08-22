@@ -56,13 +56,13 @@ export function Registrations() {
       <div className="h-[20rem] 2xl:h-[19vw] overflow-y-auto pr-2 scroll-smooth">
         <Table
           headerStyles={{
-           "i'd": "min-w-[8rem] 2xl:min-w-[8vw]",
+           "ID": "min-w-[8rem] 2xl:min-w-[8vw]",
             "Seller Name": "min-w-[10rem] 2xl:min-w-[15vw]",
             "Store Name": "min-w-[10rem] 2xl:min-w-[18vw]",
             Email: "min-w-[10rem] 2xl:min-w-[10vw]",
             Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
-          headers={["i'd", "Seller Name", "Store Name", "Email", "Action"]}
+          headers={["ID", "Seller Name", "Store Name", "Email", "Action"]}
           data={productData}
           renderCell={(item, header) => {
             if (shouldRenderFallback) {
@@ -71,7 +71,7 @@ export function Registrations() {
               );
             }
             switch (header) {
-              case "i'd":
+              case "ID":
                 return item.userId;
               case "Seller Name":
                 return item?.name

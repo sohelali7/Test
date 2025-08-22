@@ -52,12 +52,17 @@ export const AdminCategory = () => {
     }));
   };
 
-  const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Category");
-    XLSX.writeFile(workbook, "Category.xlsx");
-  };
+ const handleExport = () => {
+   const transformedData = finalFilteredProducts.map((item, index) => ({
+     "Sr. No": index + 1,
+     "Category Name": item?.name || "",
+   }));
+
+   const worksheet = XLSX.utils.json_to_sheet(transformedData);
+   const workbook = XLSX.utils.book_new();
+   XLSX.utils.book_append_sheet(workbook, worksheet, "Category");
+   XLSX.writeFile(workbook, "Category.xlsx");
+ };
 
   // Modal control states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -115,6 +120,8 @@ export const AdminCategory = () => {
           onEditCategory={handleEditCategory}
           paginatedProducts={paginatedProducts}
           categoryRefetch={categoryRefetch}
+          currentPage={page}
+          pageSize={pageSize}
         />
 
         <PaginationControls

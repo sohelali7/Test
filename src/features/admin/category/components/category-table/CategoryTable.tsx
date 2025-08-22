@@ -17,12 +17,16 @@ interface TableProps {
   paginatedProducts: TCategory[];
   categoryRefetch: () => void;
   onEditCategory: (item: TCategory) => void;
+  currentPage: number;
+  pageSize: number;
 }
 
 export function CategoryTable({
   paginatedProducts,
   categoryRefetch,
   onEditCategory,
+  currentPage,
+  pageSize,
 }: TableProps) {
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
@@ -57,30 +61,22 @@ export function CategoryTable({
       columnKeyMap={columnKeyMap}
       variant="short"
       headerStyles={{
-        // Id: "min-w-[10rem] 2xl:min-w-[8vw]",
-        "Category Name": "min-w-[15rem] 2xl:min-w-[10vw]",
+        "Sr. No": "min-w-[5rem] 2xl:min-w-[8vw]",
+        "Category Name": "min-w-[10rem] 2xl:min-w-[10vw]",
 
         Action: "min-w-[5rem] 2xl:min-w-[5vw]",
       }}
-      headers={[
-        // "Id",
-        "Category Name",
-        "Action",
-      ]}
-      sortable={[
-        // "Id",
-        "Category Name",
-        "Action",
-      ]}
+      headers={["Sr. No", "Category Name", "Action"]}
+      sortable={["Sr. No", "Category Name", "Action"]}
       data={paginatedProducts}
-      renderCell={(item, header) => {
+      renderCell={(item, header, index) => {
         // const isEditing = editVendorId === item.id;
 
         switch (header) {
-          // case "Id":
-          //   return item.id;
+          case "Sr. No":
+           return (currentPage - 1) * pageSize + (index + 1); 
           case "Category Name":
-            return item?.name;
+            return item?.name || "";
           case "Action":
             return (
               <div className="flex justify-center items-center gap-2">

@@ -11,7 +11,7 @@ export function Reports(): JSX.Element {
         title="Report"
         breadcrumbs={[
           { label: "Dashboard", href: "/admin/report" },
-          { label: "report" },
+          { label: "Report" },
         ]}
       />
       <div className="mb-[2rem]">
