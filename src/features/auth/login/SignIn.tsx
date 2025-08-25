@@ -130,7 +130,7 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   return (
-    <div className="flex h-full md:h-[35rem] xl:h-[38.5rem] 2xl:h-[42vw] w-full">
+    <div className="flex h-full md:h-[45rem] xl:h-[40rem] 2xl:h-[44vw] w-full">
       <div
         className="hidden relative md:flex flex-col justify-center items-start w-1/2
        bg-signupbg text-white p-8"
@@ -178,7 +178,7 @@ export function SignIn({ role }: ISignUpProps) {
         </div>
         <div
           className="flex flex-col justify-center items-center w-full 
-          pt-[6rem] xl:pt-[6rem] 2xl:pt-[5vw] p-4 xl:px-[8rem]"
+          pt-[6rem] md:pt-[8rem] xl:pt-[6rem] 2xl:pt-[5vw] p-4 xl:px-[8rem]"
         >
           <div className="w-[12rem] 2xl:w-[18vw]">
             <Image

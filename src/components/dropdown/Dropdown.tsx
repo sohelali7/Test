@@ -41,7 +41,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
       <button
         type="button"
         className={`
-          w-full 2xl:h-[3.8vw] py-3 2xl:py-[0.7vw] text-left 
+          w-full 2xl:h-[3.8vw] py-2 2xl:py-[0.7vw] text-left 
           border rounded-lg bg-white flex justify-between items-center 
           text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2 text-nowrap
           ${leftIcon ? "pl-12" : "pl-4"}
@@ -68,7 +68,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
       {isOpen && (
         <ul
           className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md 
-    z-[1000] h-[10rem] 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
+    z-[1000] h-[6rem] 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
     overflow-y-scroll scroll-smooth"
         >
           {options?.map((option, index) => (

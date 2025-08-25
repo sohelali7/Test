@@ -122,7 +122,7 @@ export const AdminServices = () => {
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    "i'd": "addServiceId",
+    "ID": "addServiceId",
     Services: "subservices",
     Category: "serviceName",
     Status: "status",
@@ -204,7 +204,7 @@ export const AdminServices = () => {
           customSortHandlers={customSortHandlers}
           variant="short"
           headerStyles={{
-            "i'd": "min-w-[8rem] 2xl:min-w-[10vw]",
+            ID: "min-w-[8rem] 2xl:min-w-[10vw]",
             Services: "min-w-[20rem] 2xl:min-w-[30vw]",
             Category: "min-w-[15rem] 2xl:min-w-[15vw]",
             "Sub Services": "min-w-[10rem] 2xl:min-w-[12vw]",
@@ -214,7 +214,7 @@ export const AdminServices = () => {
             Action: "min-w-[8rem] 2xl:min-w-[8vw]",
           }}
           headers={[
-            "i'd",
+            "ID",
             "Services",
             "Category",
             "Sub Services",
@@ -224,7 +224,7 @@ export const AdminServices = () => {
             "Action",
           ]}
           sortable={[
-            "i'd",
+            "ID",
             "Services",
             "Category",
             "Sub Services",
@@ -236,7 +236,7 @@ export const AdminServices = () => {
           data={paginatedProducts}
           renderCell={(item, header) => {
             switch (header) {
-              case "i'd":
+              case "ID":
                 return item.addServiceId;
               case "Services":
                 return (

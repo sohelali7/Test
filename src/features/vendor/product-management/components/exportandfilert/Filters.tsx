@@ -113,7 +113,7 @@ export function Filters({
         <ModalCard
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
-          title="Edit Product"
+          title="Add Offer"
           height="h-[33rem] 2xl:h-[30vw]"
           width=""
         >

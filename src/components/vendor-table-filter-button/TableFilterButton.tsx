@@ -68,8 +68,8 @@ export function TableFilterButton({
             onChange={(e) => filterStatus(e.target.value)}
             className="appearance-none border border-gray-300 md:py-[0.5rem] p-3 pr-8 rounded 
            2xl:px-[1.4vw] 2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
-           focus:outline-none focus:border-gray-500 hover:border-gray-500 
-           transition-all duration-200 w-[8rem] 2xl:w-[8vw] font-bold"
+           focus:outline-none focus:border-gray-300 hover:border-gray-500 
+           transition-all duration-200 w-[8rem] 2xl:w-[8vw]"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter
