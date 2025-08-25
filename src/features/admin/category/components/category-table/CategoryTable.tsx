@@ -16,12 +16,16 @@ interface TableProps {
   paginatedProducts: TCategory[];
   categoryRefetch: () => void;
   onEditCategory: (item: TCategory) => void;
+  currentPage: number;
+  pageSize: number;
 }
 
 export function CategoryTable({
   paginatedProducts,
   categoryRefetch,
   onEditCategory,
+  currentPage,
+  pageSize,
 }: TableProps) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -59,8 +63,7 @@ export function CategoryTable({
       onErrorCallback: handleDeleteErrorCallback,
     });
 
-  const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    // Id: "id",
+  const columnKeyMap: Record<string, keyof TCategory> = {
     "Category Name": "name",
   };
 
@@ -70,16 +73,19 @@ export function CategoryTable({
         columnKeyMap={columnKeyMap}
         variant="short"
         headerStyles={{
-          "Category Name": "min-w-[15rem] 2xl:min-w-[10vw]",
+          "Sr. No": "min-w-[5rem] 2xl:min-w-[8vw]",
+          "Category Name": "min-w-[10rem] 2xl:min-w-[10vw]",
           Action: "min-w-[5rem] 2xl:min-w-[5vw]",
         }}
-        headers={["Category Name", "Action"]}
-        sortable={["Category Name", "Action"]}
+        headers={["Sr. No", "Category Name", "Action"]}
+        sortable={["Sr. No", "Category Name", "Action"]}
         data={paginatedProducts}
-        renderCell={(item, header) => {
+        renderCell={(item, header, index) => {
           switch (header) {
+            case "Sr. No":
+              return (currentPage - 1) * pageSize + (index + 1);
             case "Category Name":
-              return item?.name;
+              return item?.name || "";
             case "Action":
               return (
                 <div className="flex justify-center items-center gap-2">

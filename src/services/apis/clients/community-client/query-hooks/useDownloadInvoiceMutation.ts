@@ -23,8 +23,8 @@ export const useDownloadInvoiceMutation = ({
 }: ICreateSubCategoryOptions) => {
   const { mutate, isPending, error } = useMutation({
     mutationKey: [MUT_VENDOR_DOWNLOAD_INVOICE_KEY],
-    networkMode: "always", // Even make calls when offline
-    retry: false, // For login Request, do not retry failed requests.
+    networkMode: "always", 
+    retry: false, 
     mutationFn: COMMUNITY_CLIENT.postDownloadInvoice,
     onSuccess: (response) => {
       onSuccessCallback(response);

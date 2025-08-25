@@ -16,12 +16,16 @@ interface TableProps {
   paginatedProducts: TSubCategory[];
   singleSubCategoryRefetch: () => void;
   onEditSubCategory: (item: TSubCategory) => void;
+  currentPage: number;
+  pageSize: number;
 }
 
 export function SubCategoryTable({
   paginatedProducts,
   singleSubCategoryRefetch,
   onEditSubCategory,
+  currentPage,
+  pageSize,
 }: TableProps) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
@@ -60,7 +64,6 @@ export function SubCategoryTable({
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    Id: "id",
     "Sub Category": "name",
     "Parent Category": "categoryId",
   };
@@ -71,21 +74,20 @@ export function SubCategoryTable({
         columnKeyMap={columnKeyMap}
         variant="short"
         headerStyles={{
-          "Sub Category": "min-w-[15rem] 2xl:min-w-[15vw]",
-          "Parent Category": "min-w-[15rem] 2xl:min-w-[15vw]",
+          "Sr. No": "min-w-[10rem] 2xl:min-w-[8vw]",
+          "Sub Category": "min-w-[10rem] 2xl:min-w-[15vw]",
+          "Parent Category": "min-w-[10rem] 2xl:min-w-[15vw]",
           Action: "min-w-[5rem] 2xl:min-w-[8vw]",
         }}
-        headers={["Sub Category", "Parent Category", "Action"]}
-        sortable={["Sub Category", "Parent Category", "Action"]}
+        headers={["Sr. No", "Sub Category", "Parent Category", "Action"]}
+        sortable={["Sr. No", "Sub Category", "Parent Category", "Action"]}
         data={paginatedProducts}
-        renderCell={(item, header) => {
+        renderCell={(item, header, index) => {
           switch (header) {
-            case "Sub Category":
-              return item?.name;
-
+            case "Sr. No":
+              return (currentPage - 1) * pageSize + (index + 1);
             case "Parent Category":
               return item?.categoryId.name;
-
             case "Action":
               return (
                 <div className="flex justify-center items-center gap-2">
@@ -104,7 +106,6 @@ export function SubCategoryTable({
         }}
       />
 
-      {/* ✅ Delete Confirmation Modal */}
       {deleteId && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
           <div className="bg-white p-6 rounded-2xl shadow-lg w-[20rem] md:w-[30rem] 2xl:w-[30vw] 2xl:h-[8vw] text-center">

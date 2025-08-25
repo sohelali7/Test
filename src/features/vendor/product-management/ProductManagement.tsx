@@ -45,9 +45,12 @@ export function ProductManagement() {
       const searchTerm = filters.search?.toLowerCase() || "";
 
       const matchesSearch = searchTerm
-        ? product.id?.toLowerCase().includes(searchTerm) ||
+        ? product.productId?.toLowerCase().includes(searchTerm) ||
           product.name?.toLowerCase().includes(searchTerm) ||
-          product.price?.toString().includes(filters.search)
+          product.price?.toString().includes(filters.search) ||
+          product.quantity?.toString().includes(filters.search) ||
+          product.offer?.toString().includes(filters.search) ||
+          product.stockQuantity?.toString().includes(filters.search)
         : true;
 
       const matchesStatus = filters.status
