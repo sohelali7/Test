@@ -47,8 +47,8 @@ export function Filters({
             value={filters.status}
             onChange={(e) => filterStatus(e.target.value)}
             className="w-full appearance-none border border-gray-300 p-3 pr-8 rounded 
-                 text-sm px-5 md:py-[0.7rem] 
-                 2xl:px-[1.4vw] 2xl:py-[1vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] 
+                 text-sm px-5 md:py-[0.7rem] 2xl:px-[1.4vw] 2xl:py-[1vw] 2xl:pr-[2vw]
+                  2xl:text-[1.1vw] 
                  focus:outline-none focus:border-gray-300 hover:border-gray-500"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
@@ -61,7 +61,7 @@ export function Filters({
               Inactive
             </option>
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+          <div className="pointer-events-none absolute inset-y-0 right-2 2xl:right-[0.5vw] flex items-center text-gray-600">
             <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
           </div>
         </div>

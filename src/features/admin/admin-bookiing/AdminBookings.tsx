@@ -16,7 +16,7 @@ import * as XLSX from "xlsx";
  * - Paginates the product list.
  * - Exports filtered products as a JSON file.
  */
-export function AdminBookings() {
+export function   AdminBookings() {
   // Fetch booking data using custom hook
   const { isError, isLoading, data, RefetchMyBooking } =
     useVendorMyBookingQuery();
@@ -120,10 +120,10 @@ export function AdminBookings() {
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       <VendorHeadingTitle
-        title="My Booking"
+        title="All Bookings"
         breadcrumbs={[
           { label: "Dashboard", href: "#" },
-          { label: "My Booking" },
+          { label: "Bookings" },
         ]}
       />
       <div className="bg-white rounded-lg shadow-md p-5">

@@ -24,7 +24,7 @@ export function Registrations() {
 
   // Check if data is missing, still loading, or failed to fetch
   const hasNoData = !productData.length;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
+  // const shouldRenderFallback = isLoading || isError || hasNoData;
 
   const { onUpdateRegistrationStatus, isPending } =
     useAdminUpdateRegistrationStatusMutation({
@@ -39,6 +39,9 @@ export function Registrations() {
     });
 
   // Show a fallback loading or error message
+  if (isLoading) return <p>Loading data...</p>;
+  if (isError) return <p className="text-red-500">Error fetching data</p>;
+  if (hasNoData) return <p>No registrations found.</p>;
 
   return (
     <div
@@ -65,11 +68,6 @@ export function Registrations() {
           headers={["ID", "Seller Name", "Store Name", "Email", "Action"]}
           data={productData}
           renderCell={(item, header) => {
-            if (shouldRenderFallback) {
-              return (
-                <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-              );
-            }
             switch (header) {
               case "ID":
                 return item.userId;

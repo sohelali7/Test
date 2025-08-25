@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, ReactNode } from "react";
+import React, { useEffect, useRef, useState, ReactNode } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 interface IDropdownProps {
@@ -21,6 +21,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
 }) => {
   const [internalSelected, setInternalSelected] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null); // ✅ Ref for dropdown container
 
   useEffect(() => {
     if (selected) {
@@ -36,8 +37,31 @@ export const Dropdown: React.FC<IDropdownProps> = ({
     setIsOpen(false);
   };
 
+  // ✅ Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
+
   return (
-    <div className={`relative inline-block w-full ${className}`}>
+    <div
+      ref={dropdownRef}
+      className={`relative inline-block w-full ${className}`}
+    >
       <button
         type="button"
         className={`

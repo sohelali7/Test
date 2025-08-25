@@ -130,8 +130,8 @@ export function AdminInventoryManagement() {
             { label: "Inventory Management" },
           ]}
         />{" "}
-        <div className="flex gap-2 flex-col md:flex-row items-center justify-center w-full">
-          <div className="relative w-full md:w-48 2xl:w-[18vw]">
+        <div className="flex gap-2 flex-col md:flex-row items-center justify-center">
+          <div className="relative w-full md:w-[14rem] 2xl:w-[18vw]">
             {shouldRenderFallback ? (
               <div className="text-[1rem] 2xl:text-[1vw] text-gray-500">
                 {isLoading
@@ -152,7 +152,7 @@ export function AdminInventoryManagement() {
                       <SelectVendorIcon customSize="w-8 h-8 2xl:w-[3vw] 2xl:h-[3vw]" />
                     </div>
                   }
-                  className="w-full md:w-[20rem] 2xl:w-[18vw]"
+                  className="w-full md:w-[14rem] 2xl:w-[18vw]"
                 />
               </div>
             )}

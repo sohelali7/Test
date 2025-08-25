@@ -114,7 +114,7 @@ export function Filters({
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
           title="Add Offer"
-          height="h-[33rem] 2xl:h-[30vw]"
+          height="h-[34rem] 2xl:h-[32vw]"
           width=""
         >
           <DropdownModalContent

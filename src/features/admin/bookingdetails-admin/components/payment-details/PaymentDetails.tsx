@@ -44,10 +44,17 @@ export function PaymentDetails({ data }: IBookingDetailsProps) {
           </div>
           <p className="text-[1rem] 2xl:text-[1.2vw]">
             Payment Status :{" "}
-            <span className="text-limeGreen font-semibold">
+            <span
+              className={`font-semibold ${
+                data?.paymentStatus === "PAID"
+                  ? "text-limeGreen"
+                  : "text-red-500"
+              }`}
+            >
               {data?.paymentStatus}
             </span>
           </p>
+
           <p className="text-[1rem] 2xl:text-[1.2vw]">
             Transaction ID :{" "}
             <span className="text-black font-bold">{data.transactionId}</span>

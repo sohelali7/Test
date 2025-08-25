@@ -25,7 +25,7 @@ type Errors = Partial<Record<keyof IRegisterCleanerRequestPayload, string>>;
 
 export function CustomerSignUp(): JSX.Element {
   const router = useRouter();
-  const [step, setStep] = useState<number>(1);
+  const [step, setStep] = useState<number>(2);
   const [errors, setErrors] = useState<Errors>({});
   const [isCheckboxEnabled, setIsCheckboxEnabled] = useState<boolean>(false);
   const [isOtpVerified, setIsOtpVerified] = useState<boolean>(false);
@@ -204,14 +204,28 @@ export function CustomerSignUp(): JSX.Element {
                 customClassName="2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                 onChange={(e) => setIsCheckboxEnabled(e.target.checked)}
               />
-              <Link
-                href="/terms-condition"
-                target="_blank"
-                className="text-[1rem] 2xl:text-[1.2vw]"
-              >
-                By signing, I agree to the privacy policy and terms and
-                conditions.
-              </Link>
+              <div>
+                <span> By signing, I agree to the </span>
+                <Link
+                  href="/"
+                  target="_blank"
+                  className="text-[1rem] 2xl:text-[1.2vw]"
+                >
+                  <span className="text-[1rem] 2xl:text-[1vw] font-bold text-black ">
+                    privacy policy
+                  </span>
+                </Link>
+                <span> and </span>
+                <Link
+                  href="/"
+                  target="_blank"
+                  className="text-[1rem] 2xl:text-[1.2vw]"
+                >
+                  <span className="text-[1rem] 2xl:text-[1vw] font-bold text-black">
+                    terms and conditions.
+                  </span>
+                </Link>
+              </div>
             </div>
 
             <div className="flex gap-4">
