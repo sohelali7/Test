@@ -3,6 +3,7 @@ import React, { ReactNode } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { ImageRegistry } from "@/constants";
+import { useAuthStore } from "@/services";
 
 // interface for sidebar links
 interface SidebarLink {
@@ -26,6 +27,7 @@ export function CommonSidebar({
   // Get the current pathname and router from Next.js
   const pathName = usePathname();
   const route = useRouter();
+  const { activeSession } = useAuthStore();
 
   /**
    * Handle navigation to the home page when the logo is clicked.
@@ -33,7 +35,9 @@ export function CommonSidebar({
    * This will push the user to the root URL (`/`).
    */
   const handleNavigation = () => {
-    route.push("/");
+    if (activeSession?.user?.role === "user") {
+      route.push("/");
+    }
   };
 
   /**
@@ -64,10 +68,7 @@ export function CommonSidebar({
         {sidebarLinks?.map((link) => {
           const isActive = pathName === link?.path;
           return (
-            <li
-              key={link.id}
-              className={`flex justify-start items-center`}
-            >
+            <li key={link.id} className={`flex justify-start items-center`}>
               <div
                 onClick={() => handleRedirect(link.path)} // Corrected event handler
                 className={`flex w-full items-center gap-4 px-4 py-3 2xl:px-[1vw] 2xl:py-[0.8vw] transition ${

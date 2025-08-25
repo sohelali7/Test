@@ -25,7 +25,7 @@ type Errors = Partial<Record<keyof IRegisterCleanerRequestPayload, string>>;
 
 export function CustomerSignUp(): JSX.Element {
   const router = useRouter();
-  const [step, setStep] = useState<number>(1);
+  const [step, setStep] = useState<number>(2);
   const [errors, setErrors] = useState<Errors>({});
   const [isCheckboxEnabled, setIsCheckboxEnabled] = useState<boolean>(false);
   const [isOtpVerified, setIsOtpVerified] = useState<boolean>(false);
@@ -131,28 +131,29 @@ export function CustomerSignUp(): JSX.Element {
   };
 
   return (
-    <div className="flex h-[97vh] w-full">
+    <div className="flex h-full md:h-[45rem] xl:h-[40rem] 2xl:h-[44vw] w-full">
       {/* Left Graphic Section */}
       <div className="hidden relative md:flex 2xl:h-[45vw] flex-col justify-center items-start w-1/2 bg-signupbg text-white p-8">
         <div className="m-4 2xl:m-4">
-          <div className="w-[90%] 2xl:w-[80%] absolute">
+          <div className="w-[90%] 2xl:w-[80%] absolute opacity-20 -z-2">
             <Image
-              src={ImageRegistry.Loginscreen}
+              src={ImageRegistry.AsraeLogo}
               alt="Asraq Logo"
               width={150}
               height={50}
               className="w-full h-full"
             />
           </div>
-          <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw]">
+          <div className="mt-[12rem] md:mt-[7rem] xl:mt-[12rem] 2xl:mt-[14vw] relative">
             <h1 className="text-[3rem] 2xl:text-[4vw] font-bold">Start your</h1>
             <h1 className="text-[4rem] 2xl:text-[3vw] font-medium mb-6">
               journey with us.
             </h1>
-            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem]">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour.
+            <p className="text-[1rem] 2xl:text-[1.2vw] opacity-80 tracking-widest leading-[2rem] 2xl:leading-[2vw]">
+              Welcome to our online store, where shopping meets convenience.
+              Discover the latest collections in fashion, electronics, home
+              essentials, and much more — all delivered straight to your
+              doorstep. Enjoy secure payments and fast shipping every time..
             </p>
           </div>
           <div className="w-[200px] h-[10px] bg-[#2c1633] rounded-full overflow-hidden mt-4">
@@ -203,14 +204,28 @@ export function CustomerSignUp(): JSX.Element {
                 customClassName="2xl:w-[1.5vw] 2xl:h-[1.5vw]"
                 onChange={(e) => setIsCheckboxEnabled(e.target.checked)}
               />
-              <Link
-                href="/terms-condition"
-                target="_blank"
-                className="text-[1rem] 2xl:text-[1.2vw]"
-              >
-                By signing, I agree to the privacy policy and terms and
-                conditions.
-              </Link>
+              <div>
+                <span> By signing, I agree to the </span>
+                <Link
+                  href="/"
+                  target="_blank"
+                  className="text-[1rem] 2xl:text-[1.2vw]"
+                >
+                  <span className="text-[1rem] 2xl:text-[1vw] font-bold text-black ">
+                    privacy policy
+                  </span>
+                </Link>
+                <span> and </span>
+                <Link
+                  href="/"
+                  target="_blank"
+                  className="text-[1rem] 2xl:text-[1.2vw]"
+                >
+                  <span className="text-[1rem] 2xl:text-[1vw] font-bold text-black">
+                    terms and conditions.
+                  </span>
+                </Link>
+              </div>
             </div>
 
             <div className="flex gap-4">

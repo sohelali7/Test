@@ -29,13 +29,17 @@ export const AdminSubCategory = () => {
     useSubCategoryQuery();
   const subCategoryData = SubcategoryListData || [];
 
-  const finalFilteredProducts = subCategoryData.filter((product) => {
-    const matchesSearch = filters.search
-      ? product.name?.toLowerCase().includes(filters.search.toLowerCase()) ||
-        product.id?.toLowerCase().includes(filters.search.toLowerCase())
-      : true;
-    return matchesSearch;
-  });
+ const finalFilteredProducts = subCategoryData.filter((product) => {
+   const search = filters.search?.trim().toLowerCase() || ""; // trim + lowercase
+
+   const matchesSearch = search
+     ? product.name?.toLowerCase().includes(search) ||
+       product.categoryId.name.toLowerCase().includes(search)
+     : true;
+
+   return matchesSearch;
+ });
+;
 
   const paginatedProducts = finalFilteredProducts.slice(
     (page - 1) * pageSize,
@@ -53,10 +57,16 @@ export const AdminSubCategory = () => {
   };
 
   const handleExport = () => {
-    const worksheet = XLSX.utils.json_to_sheet(finalFilteredProducts);
+    const transformedData = finalFilteredProducts.map((item, index) => ({
+      "Sr. No": index + 1,
+      "SubCategory Name": item.name || "",
+      "Parent Category": item?.categoryId.name||""
+    }));
+ 
+    const worksheet = XLSX.utils.json_to_sheet(transformedData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "SubCategory");
-    XLSX.writeFile(workbook, "Sub Category.xlsx");
+    XLSX.writeFile(workbook, "SubCategory.xlsx");
   };
 
   // Modal control states
@@ -118,6 +128,8 @@ export const AdminSubCategory = () => {
           onEditSubCategory={handleEditCategory}
           paginatedProducts={paginatedProducts}
           singleSubCategoryRefetch={singleSubCategoryRefetch}
+          currentPage={page} 
+          pageSize={pageSize}
         />
 
         <PaginationControls
@@ -133,7 +145,7 @@ export const AdminSubCategory = () => {
         onClose={handleCancel}
         title="Add SubCategory"
         height="h-[20rem] 2xl:h-[21vw]"
-        width="w-[30rem] 2xl:w-[35vw]"
+        width="w-[19rem] md:w-[30rem] 2xl:w-[35vw]"
       >
         <DropdownModalContent
           editSubCategoryData={editsSubCategory}

@@ -41,7 +41,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
     }
     setIsModalOpen(false);
   };
-  const vendor = customerdata?.orderItems[0]?.vendorId;
+  const vendor = customerdata?.customerId
   //  Fallback if no data is provided
   if (!customerdata) return <div>No customer details available</div>;
 
@@ -53,7 +53,7 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
         <div className="flex flex-col gap-[1rem] 2xl:gap-[1vw] pt-[1rem] 2xl:pt-[1vw]">
           <h2 className="font-light text-[1.1rem] 2xl:text-[1.3vw]">
             Customer Name:{" "}
-            <span className="font-semibold">{vendor?.name || "N/A"}</span>
+            <span className="font-semibold">{vendor?.fullName || "N/A"}</span>
           </h2>
 
           {/*  Email */}
@@ -115,7 +115,8 @@ export const CustomerDetails = ({ customerdata }: CustomerDetailsProps) => {
         isOpen={isModalOpen}
         onClose={handleCancel}
         title="Assign Order"
-        height="h-[10rem]"
+        height="h-[12rem] 2xl:h-[12vw]"
+        width=" w-[30rem] 2xl:w-[35vw]"
       >
         <DropdownModalContent
           orderId={orderId}

@@ -305,7 +305,7 @@ export function AddUser({
                 required: "Email is required",
                 pattern: {
                   value: /^[a-zA-Z0-9._%+-]+@gmail\.com$/,
-                  message: "Please Email Valid Gmail addresses",
+                  message: "Please enter a valid email address",
                 },
               })}
               error={errors.email?.message?.toString()}
@@ -396,7 +396,7 @@ export function AddUser({
           </label>
           <textarea
             {...register("address", { required: true })}
-            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring2 focus:ringpurple-500"
+            className="w-full 2xl:h-[7vw] bg-gray-100 mt-1 p-2 2xl:p-4 2xl:text-[1.1vw] rounded-lg focus:ring2  border-none outline-none"
             placeholder="Enter your address"
           />
         </div>
@@ -407,14 +407,14 @@ export function AddUser({
               Status
             </label>
             <Dropdown
-              options={["Active", "In Active"]}
+              options={["Active", "Inactive"]}
               onSelect={handleDropdownSelect}
               placeholder="Select Status"
               selected={
                 watch("status") === "Active"
                   ? "Active"
-                  : watch("status") === "inActive"
-                  ? "In Active"
+                  : watch("status") === "Inactive"
+                  ? "Inactive"
                   : ""
               }
             />

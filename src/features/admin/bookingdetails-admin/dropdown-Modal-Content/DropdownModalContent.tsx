@@ -105,14 +105,14 @@ export function DropdownModalContent({
 
   return (
     <div className="text-center space-y-6 h-full w-full">
-      <div className="flex flex-col items-center space-y-3">
-        <div className="w-12 h-12 border border-gray-500 bg-gray-200 rounded-full flex items-center justify-center">
+      <div className="flex flex-col items-center space-y-3 2xl:space-y-8">
+        <div className="w-12 h-12 2xl:w-[3vw] 2xl:h-[3vw] border border-gray-500 bg-gray-200 rounded-full flex items-center justify-center">
           {modalContent.icon}
         </div>
-        <h2 className="font-semibold text-lg 2xl:text-xl">
+        <h2 className="font-semibold text-2xl 2xl:text-[1.3vw]">
           {modalContent.title}
         </h2>
-        <p className="text-sm 2xl:text-base text-gray-600">
+        <p className="text-lg 2xl:text-[1.2vw] text-gray-600 2xl:leading-[1.5vw]">
           {modalContent.description}
         </p>
       </div>
@@ -134,7 +134,7 @@ export function DropdownModalContent({
           disabled={isPending || isSubmitting}
         />
         <Button
-          title="No"
+          title="Cancel"
           variant="btnbackgroundpurple"
           onClick={onCancel}
           customeclass="border border-purple-500 text-purple-600 px-5 py-2"

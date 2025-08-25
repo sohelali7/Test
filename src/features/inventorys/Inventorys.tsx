@@ -27,8 +27,8 @@ interface FormData {
   categoryId: string;
   subcategoryId: string;
   stockQuantity: number;
-  unitPrice: string;
-  totalValue: string;
+  unitPrice: number;
+  totalValue: number;
   status: string;
 }
 
@@ -268,12 +268,32 @@ export function Inventorys({
               type="number"
               placeholder="Enter stock quantity"
               required
+              onChange={(e) => {
+                const stockQuantity = Number(e.target.value);
+                const unitPrice = Number(
+                  document.querySelector<HTMLInputElement>(
+                    "input[name='unitPrice']"
+                  )?.value || 0
+                );
+                setValue("stockQuantity", stockQuantity);
+                setValue("totalValue", stockQuantity * unitPrice);
+              }}
             />
             <InputField
               {...register("unitPrice")}
               type="number"
               placeholder="Enter unit price"
               required
+              onChange={(e) => {
+                const unitPrice = Number(e.target.value);
+                const stockQuantity = Number(
+                  document.querySelector<HTMLInputElement>(
+                    "input[name='stockQuantity']"
+                  )?.value || 0
+                );
+                setValue("unitPrice", unitPrice);
+                setValue("totalValue", stockQuantity * unitPrice);
+              }}
             />
           </div>
 
@@ -284,6 +304,7 @@ export function Inventorys({
               type="number"
               placeholder="Enter total value"
               required
+              readOnly 
             />
             <InputField
               {...register("supplier")}

@@ -68,15 +68,47 @@ export function SignIn({ role }: ISignUpProps) {
     return Object.keys(newErrors).length === 0;
   };
 
+  // const handleSuccessCallback = (data: ILoginUserResponseData) => {
+  //   const userRole = data?.data?.user?.role;
+
+  //   //  Correct role validation
+  //   if (role !== userRole && userRole !== "admin") {
+  //     toast.error("You are trying to login with the wrong Page!!.");
+  //     return;
+  //   }
+
+  //   addNewSession({
+  //     user: data.data.user,
+  //     access_token: data?.data.access_token || "",
+  //     refresh_token: data?.data.refresh_token || "",
+  //   });
+
+  //   toast.success("Logged in successfully", {
+  //     position: "top-right",
+  //     autoClose: 2000,
+  //   });
+
+  //   if (userRole === "user") {
+  //     router.replace("/");
+  //   } else if (userRole === "vendor") {
+  //     router.replace("/vendor/dashboard");
+  //   } else if (userRole === "admin") {
+  //     router.replace("/admin/dashboard");
+  //   }
+
+  //   setRefresh(!refresh); // Keep this if other useEffect depend on it
+  // };
+
   const handleSuccessCallback = (data: ILoginUserResponseData) => {
     const userRole = data?.data?.user?.role;
 
-    // ✅ Correct role validation
-    if (role !== userRole && userRole !== "admin") {
-      toast.error("You are trying to login with the wrong Page!!.");
+    // Role validation (short version)
+    if (role !== userRole) {
+      toast.error(`Only ${role} can login here!`);
       return;
     }
 
+    // Save session
     addNewSession({
       user: data.data.user,
       access_token: data?.data.access_token || "",
@@ -88,15 +120,16 @@ export function SignIn({ role }: ISignUpProps) {
       autoClose: 2000,
     });
 
-    if (userRole === "user") {
-      router.replace("/");
-    } else if (userRole === "vendor") {
-      router.replace("/vendor/dashboard");
-    } else if (userRole === "admin") {
-      router.replace("/admin/dashboard");
-    }
+    // Navigation by role
+    const routes: Record<string, string> = {
+      user: "/customer/account",
+      vendor: "/vendor/dashboard",
+      admin: "/admin/dashboard",
+    };
 
-    setRefresh(!refresh); // Keep this if other useEffect depend on it
+    router.replace(routes[userRole] || "/");
+    setRefresh((prev) => !prev);
+    setRefresh(!refresh);
   };
 
   const handleErrorCallback = (error: IApiError) => {
@@ -130,7 +163,7 @@ export function SignIn({ role }: ISignUpProps) {
   };
 
   return (
-    <div className="flex h-full md:h-[35rem] xl:h-[38.5rem] 2xl:h-[42vw] w-full">
+    <div className="flex h-full md:h-[45rem] xl:h-[40rem] 2xl:h-[44vw] w-full">
       <div
         className="hidden relative md:flex flex-col justify-center items-start w-1/2
        bg-signupbg text-white p-8"
@@ -167,18 +200,20 @@ export function SignIn({ role }: ISignUpProps) {
       </div>
 
       <div className="relative w-full md:w-1/2">
-        <div className="flex justify-end right-4 top-[2rem] absolute ">
-          <Button
-            customeclass="font-semibold"
-            title={`Login as ${nextRole}`}
-            variant="purpleOutline"
-            onClick={handleSwitchRole}
-            widthClass="w-[10rem] 2xl:w-[13vw]"
-          />
-        </div>
+        {(role === "user" || role === "vendor") && (
+          <div className="flex justify-end right-4 top-[2rem] absolute ">
+            <Button
+              customeclass=""
+              title={`Login as ${nextRole}`}
+              variant="purpleOutline"
+              onClick={handleSwitchRole}
+              widthClass="w-[10rem] 2xl:w-[13vw]"
+            />
+          </div>
+        )}
         <div
           className="flex flex-col justify-center items-center w-full 
-          pt-[6rem] xl:pt-[6rem] 2xl:pt-[5vw] p-4 xl:px-[8rem]"
+          pt-[6rem] md:pt-[8rem] xl:pt-[6rem] 2xl:pt-[5vw] p-4 xl:px-[8rem]"
         >
           <div className="w-[12rem] 2xl:w-[18vw]">
             <Image

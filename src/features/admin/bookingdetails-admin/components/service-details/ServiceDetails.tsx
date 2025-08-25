@@ -4,7 +4,8 @@ import { Table } from "@/components";
 import { TAdminGetBookingDetailsResponseData } from "@/services";
 import { formatDate } from "@/services/apis/helpers";
 import Image from "next/image";
-import { IoIosArrowForward } from "react-icons/io";
+import { useState } from "react";
+import { IoIosArrowDown, IoIosArrowForward } from "react-icons/io";
 
 //interface for booking prop data
 interface IBookingDetailsProps {
@@ -12,6 +13,11 @@ interface IBookingDetailsProps {
 }
 //service details component
 export function ServiceDetails({ data }: IBookingDetailsProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const togglePackage = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
   return (
     <section>
       {/* heading title */}
@@ -23,10 +29,10 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
         <Table
           headerStyles={{
             "Service Name": "min-w-[14rem] 2xl:min-w-[14vw]",
-            Date: "min-w-[10rem] 2xl:min-w-[10vw]",
-            "Arrival Time": "min-w-[10rem] 2xl:min-w-[10vw]",
+            Date: "min-w-[8rem] 2xl:min-w-[10vw]",
+            "Arrival Time": "min-w-[8rem] 2xl:min-w-[10vw]",
             "Service Time": "min-w-[8rem] 2xl:min-w-[8vw]",
-            Subtotal: "min-w-[10rem] 2xl:min-w-[10vw] text-right",
+            Subtotal: "min-w-[8rem] 2xl:min-w-[10vw] ",
           }}
           headers={[
             "Service Name",
@@ -42,13 +48,15 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
                 return (
                   <div className="flex flex-col">
                     <div className="flex items-center space-x-2">
-                      <Image
-                        src={item?.subservices[0]?.image}
-                        alt={item.subservices[0]?.name}
-                        width={150}
-                        height={100}
-                        className="w-12 h-12 rounded"
-                      />
+                      <div className="w-12 h-12 2xl:w-[3vw] 2xl:h-[3vw]">
+                        <Image
+                          src={item?.subservices[0]?.image}
+                          alt={item.subservices[0]?.name}
+                          width={150}
+                          height={100}
+                          className="w-full h-full rounded object-contain"
+                        />
+                      </div>
                       <span className="font-semibold">
                         {item.subservices[0]?.name}
                       </span>
@@ -56,12 +64,37 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
                     <div className="mt-2 text-left text-gray-600">
                       <strong className="block">Packages</strong>
                       {item?.packages.map((pkg, index) => (
-                        <div
-                          key={index}
-                          className="flex items-center space-x-2 text-gray-500"
-                        >
-                          <IoIosArrowForward className="w-4 h-4 2xl:w-[1vw] 2xl:h-[1vw] text-customLightPurple font-bold" />
-                          <span>{pkg.name}</span>
+                        <div key={index} className="mb-2">
+                          {/* Header Row */}
+                          <div
+                            onClick={() => togglePackage(index)}
+                            className="flex items-center space-x-2 text-gray-500 cursor-pointer"
+                          >
+                            {openIndex === index ? (
+                              <IoIosArrowDown className="w-4 h-4 2xl:w-[1vw] 2xl:h-[1vw] text-customLightPurple font-bold" />
+                            ) : (
+                              <IoIosArrowForward className="w-4 h-4 2xl:w-[1vw] 2xl:h-[1vw] text-customLightPurple font-bold" />
+                            )}
+                            <span className="font-medium">{pkg.name}</span>
+                          </div>
+
+                          {/* Expanded Content */}
+                          {openIndex === index && (
+                            <div className="ml-6 mt-1 text-sm text-gray-600 space-y-1">
+                              <p>
+                                <strong>Description:</strong> {pkg.description}
+                              </p>
+                              <p>
+                                <strong>Rating:</strong> {pkg.rating}
+                              </p>
+                              <p>
+                                <strong>Duration:</strong> {pkg.duration}
+                              </p>
+                              <p>
+                                <strong>Price:</strong> ₹{pkg.price}
+                              </p>
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -75,7 +108,7 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
                 return item?.serviceTime;
               case "Subtotal":
                 return (
-                  <div className="text-right font-semibold text-gray-800">
+                  <div className="font-semibold text-gray-800">
                     AED {Number(item?.subtotal).toFixed(2)}
                   </div>
                 );
@@ -85,8 +118,8 @@ export function ServiceDetails({ data }: IBookingDetailsProps) {
           }}
         />
 
-        {/* ✅ Total Row */}
-        <div className="flex justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
+        {/* Total Row */}
+        <div className="flex  justify-end bg-gray-50 p-4 font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
           <span className="ml-4 text-gray-900">
             AED{" "}

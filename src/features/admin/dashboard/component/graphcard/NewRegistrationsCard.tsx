@@ -13,12 +13,14 @@ import {
 } from "chart.js";
 import { Button } from "@/components";
 import { useAdminNewRegistrationCountQuery } from "@/services";
+import { useRouter } from "next/navigation";
 
 // Register required chart elements
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip);
 
 // Component to render new registration bar chart
 export function NewRegistrationsCard() {
+  const router = useRouter();
   // Track index of hovered bar for active styling
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -28,11 +30,14 @@ export function NewRegistrationsCard() {
     isLoading,
   } = useAdminNewRegistrationCountQuery();
   const hasNoData = newRegistrationData?.length === 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  if (shouldRenderFallback) {
-    return <p>loading data......</p>;
-  }
+  if (isLoading) return <p>Loading data...</p>;
+  if (isError) return <p className="text-red-500">Error fetching data</p>;
+  if (hasNoData) return <p>No registrations found.</p>;
+
+  const handlenavigate = () => {
+    router.push("/admin/manage-users");
+  };
 
   // Format labels using short month names from dates
   const labels = newRegistrationData?.map((d) =>
@@ -130,6 +135,7 @@ export function NewRegistrationsCard() {
 
       {/* Optional Details Button */}
       <Button
+        onClick={handlenavigate}
         title="Details"
         customeclass="mt-6 w-full bg-purple-100
        text-purple-700 font-medium py-2 rounded-xl

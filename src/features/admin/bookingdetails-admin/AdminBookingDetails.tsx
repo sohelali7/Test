@@ -69,7 +69,7 @@ export function AdminBookingDetails({
             onClick={() => handleOpenModal(data?.id)}
           >
             <span className="xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] font-medium">
-              Status:
+              Status :
             </span>
             <span
               className={`font-medium xl:text-[1rem] text-[0.9rem] 2xl:text-[1vw] mx-2 ${
@@ -78,9 +78,9 @@ export function AdminBookingDetails({
                   : currentStatus === "PROCESSING"
                   ? "text-purple-600"
                   : currentStatus === "ON_THE_WAY"
-                  ? "text-blue-500"
+                  ? "text-darkBlue"
                   : currentStatus === "COMPLETED"
-                  ? "text-green-500"
+                  ? "text-limeGreen"
                   : "text-gray-500"
               }`}
             >
