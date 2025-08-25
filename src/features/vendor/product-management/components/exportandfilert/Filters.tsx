@@ -113,8 +113,8 @@ export function Filters({
         <ModalCard
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
-          title="Edit Product"
-          height="h-[33rem] 2xl:h-[30vw]"
+          title="Add Offer"
+          height="h-[34rem] 2xl:h-[32vw]"
           width=""
         >
           <DropdownModalContent

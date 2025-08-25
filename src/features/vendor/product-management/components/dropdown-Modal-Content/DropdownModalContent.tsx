@@ -151,7 +151,7 @@ export function DropdownModalContent({
       </div>
 
       <div>
-        <label className="block text-gray-700 mb-1 text-xs 2xl:text-[1.1vw] 2xl:py-[.7vw] ">
+        <label className="block text-gray-700 mb-1 text-[1rem] 2xl:text-[1.1vw] 2xl:py-[.7vw] ">
           Description
         </label>
         <textarea

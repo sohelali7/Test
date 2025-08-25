@@ -10,7 +10,6 @@ import { CleanServiceModel } from "@/features/cleaning-services-model";
 
 export function PropertyMaintenance() {
   const { addItem } = useServiceStore();
-  // const route = useRouter();
   const [selected, setSelected] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const paramId = useSearchParams().get("id") as string;
@@ -38,7 +37,7 @@ export function PropertyMaintenance() {
         {shouldRenderFallback ? (
           <p className="text-priceColor text-center">No services available</p>
         ) : (
-          // Array.isArray(data) &&
+         
           data?.subservices?.map((service) => {
             return (
               <div
@@ -70,7 +69,7 @@ export function PropertyMaintenance() {
         )}
       </div>
 
-      {/* 👇 Modal appears when isModalOpen is true */}
+      {/*Modal appears when isModalOpen is true */}
       <ModalOverlay
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

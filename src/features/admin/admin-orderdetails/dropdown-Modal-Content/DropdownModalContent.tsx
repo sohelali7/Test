@@ -44,7 +44,7 @@ export function DropdownModalContent({
       case "PENDING":
         return {
           icon: (
-            <ProcessModelIcon customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5rem] 2xl:h-[1.5rem]" />
+            <ProcessModelIcon customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           ),
           title: "Start Processing This Order?",
           description:
@@ -55,7 +55,7 @@ export function DropdownModalContent({
       case "PROCESSING":
         return {
           icon: (
-            <BoxModel customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5rem] 2xl:h-[1.5rem]" />
+            <BoxModel customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           ),
 
           title: "Start Delivery?",
@@ -67,7 +67,7 @@ export function DropdownModalContent({
       case "ON_THE_WAY":
         return {
           icon: (
-            <TruckIModelcon customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5rem] 2xl:h-[1.5rem]" />
+            <TruckIModelcon customSize="text-2xl text-purple-600 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
           ),
 
           title: "Confirm Order Delivery?",
@@ -110,8 +110,7 @@ export function DropdownModalContent({
   return (
     <div className="text-center space-y-6 h-full w-full">
       <div className="flex flex-col items-center space-y-3 2xl:space-y-8">
-        <div className="w-12 h-12 border border-gray-500 bg-gray-200 rounded-full flex items-center justify-center">
-          
+        <div className="w-12 h-12 2xl:w-[3vw] 2xl:h-[3vw] border border-gray-500 bg-gray-200 rounded-full flex items-center justify-center">
           {modalContent.icon}
         </div>
         <h2 className="font-semibold text-2xl 2xl:text-[1.3vw]">

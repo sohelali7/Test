@@ -45,7 +45,7 @@ export function DropdownModalContent({
 
   // Prepare dropdown name list
   const vendorNames: string[] =
-    data?.map((vendor: TAdminVendorListResponseData) => vendor.name) || [];
+    data?.map((vendor: TAdminVendorListResponseData) => vendor.fullName) || [];
 
   //  Final confirm click with vendor ID
   const onConfirme = () => {

@@ -105,16 +105,7 @@ export function AdminSupportManagement() {
       mobile: item.mobile || 0,
       subject: item.subject,
       message: item.message,
-      // "user Type":
-      //   typeof item.userType === "object"
-      //     ? item.supplier || "-"
-      //     : item.supplier || "-",
-      // Status:
-      //   item.status === "IN_STOCK"
-      //     ? "In Stock"
-      //     : item.status === "OUT_OF_STOCK"
-      //     ? "Out of Stock"
-      //     : item.status || "",
+     
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(transformedData);

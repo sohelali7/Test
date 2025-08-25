@@ -40,10 +40,7 @@ export function Header() {
 
   const countries = [
     { label: "Dubai", value: "Dubai" },
-    // { label: "United States", value: "US" },
-    // { label: "Canada", value: "CA" },
-    // { label: "France", value: "FR" },
-    // { label: "Germany", value: "DE" },
+   
   ];
 
   const [selected, setSelected] = useState(countries[0]);

@@ -135,6 +135,7 @@ export function Table<T>({
                   ? "border-b border-gray-200 text-[1rem] 2xl:text-[1vw]"
                   : ""
               }
+              
             >
               {headers.map((header, colIndex) => (
                 <td

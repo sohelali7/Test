@@ -45,9 +45,12 @@ export function ProductManagement() {
       const searchTerm = filters.search?.toLowerCase() || "";
 
       const matchesSearch = searchTerm
-        ? product.id?.toLowerCase().includes(searchTerm) ||
+        ? product.productId?.toLowerCase().includes(searchTerm) ||
           product.name?.toLowerCase().includes(searchTerm) ||
-          product.price?.toString().includes(filters.search)
+          product.price?.toString().includes(filters.search) ||
+          product.quantity?.toString().includes(filters.search) ||
+          product.offer?.toString().includes(filters.search) ||
+          product.stockQuantity?.toString().includes(filters.search)
         : true;
 
       const matchesStatus = filters.status
@@ -118,14 +121,14 @@ export function ProductManagement() {
     XLSX.utils.book_append_sheet(workbook, worksheet, "Products Management");
     XLSX.writeFile(workbook, "Products Management.xlsx");
   };
-  
-const {activeSession} = useAuthStore();
+
+  const { activeSession } = useAuthStore();
   const handleNavigate = () => {
     const role = (activeSession?.user?.role as "admin" | "vendor") || "vendor"; // fallback safe
     const basePath = role === "admin" ? "admin" : "vendor";
     route.push(`/${basePath}/add-product`);
   };
-  
+
   if (shouldRenderFallback) {
     return <p className="text-center py-10">Loading data...</p>;
   }

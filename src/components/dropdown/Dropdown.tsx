@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, ReactNode } from "react";
+import React, { useEffect, useRef, useState, ReactNode } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 interface IDropdownProps {
@@ -21,6 +21,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
 }) => {
   const [internalSelected, setInternalSelected] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null); // ✅ Ref for dropdown container
 
   useEffect(() => {
     if (selected) {
@@ -36,12 +37,35 @@ export const Dropdown: React.FC<IDropdownProps> = ({
     setIsOpen(false);
   };
 
+  // ✅ Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
+
   return (
-    <div className={`relative inline-block w-full ${className}`}>
+    <div
+      ref={dropdownRef}
+      className={`relative inline-block w-full ${className}`}
+    >
       <button
         type="button"
         className={`
-          w-full 2xl:h-[3.8vw] py-3 2xl:py-[0.7vw] text-left 
+          w-full 2xl:h-[3.8vw] py-2 2xl:py-[0.7vw] text-left 
           border rounded-lg bg-white flex justify-between items-center 
           text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2 text-nowrap
           ${leftIcon ? "pl-12" : "pl-4"}
@@ -68,7 +92,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
       {isOpen && (
         <ul
           className="absolute w-full mt-2 bg-goldenlite rounded-lg shadow-md 
-    z-[1000] h-[10rem] 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
+    z-[1000] h-[6rem] 2xl:h-[10vw] leading-5 2xl:leading-[2vw]
     overflow-y-scroll scroll-smooth"
         >
           {options?.map((option, index) => (

@@ -107,7 +107,7 @@ export const ManageUsers = () => {
       const transformedData = finalFilteredProducts.map((item, index) => ({
         "Sr. No": index + 1,
         ID: item?.userId || "",
-        "Full Name": item?.name || "",
+        // "Full Name": item?.fullName || "",
         "Store Name": item?.storeName || "",
         Email: item?.email || "",
         Mobile: item?.phoneNumber || "",
@@ -123,6 +123,7 @@ export const ManageUsers = () => {
       const transformedData = finalFilteredProducts.map((item, index) => ({
         "Sr. No": index + 1,
         ID: item?.userId || "",
+        "Full Name": item?.fullName || "",
         Email: item?.email || "",
         Mobile: item?.phoneNumber || "",
         Created: formatDate(item?.created_at) || "",
