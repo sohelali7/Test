@@ -2,13 +2,9 @@ import { Table } from "@/components";
 import { MdDeleteOutline } from "react-icons/md";
 
 import {
- 
   IDeleteSupportResponse,
   TSupportResponseData,
-  
   useDeleteAdminSupportMutation,
-  
-
 } from "@/services";
 import { IApiError } from "@/utils";
 // import { useRouter } from "next/navigation";
@@ -51,7 +47,6 @@ export function TableComponent({
     route.push(`/admin/admin-support/${id}`);
   };
 
-
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
     "User ID": "id",
     "Full Name": "fullName",
@@ -63,7 +58,7 @@ export function TableComponent({
     Status: "status",
     // Action: "action",
   };
-  
+
   return (
     <Table
       columnKeyMap={columnKeyMap}
