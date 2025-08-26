@@ -67,7 +67,7 @@ export function Filters({
            transition-all duration-200"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
-              Filter
+              All Orders
             </option>
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="Pending">
               Pending

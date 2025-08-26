@@ -170,7 +170,7 @@ export function DropdownModalContent({
               <div className="w-[11rem]">
                 <Image
                   src={selectBarImage}
-                  alt="Barcode"
+                  alt="image"
                   width={100}
                   height={100}
                   className="w-full h-full object-contain border p-3 rounded"
@@ -190,7 +190,7 @@ export function DropdownModalContent({
 
                 <InputField
                   name=""
-                  label="Barcode"
+                  label="Image"
                   type="text"
                   placeholder="Upload"
                   readOnly

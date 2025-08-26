@@ -16,6 +16,15 @@ export function PaginationControls({
   className = "",
   labelText = "The page on",
 }: PaginationProps) {
+  // ✅ If there are no pages, show message instead of pagination controls
+  if (!totalPages || totalPages === 0) {
+    return (
+      <div className={`flex justify-center mt-4 text-gray-500 ${className}`}>
+        No records available
+      </div>
+    );
+  }
+
   return (
     <div
       className={`flex flex-col md:flex-row justify-between mt-4 text-[1rem] 2xl:text-[1vw] font-medium ${className}`}
@@ -24,7 +33,7 @@ export function PaginationControls({
         {page} of {totalPages} Pages
       </span>
       <div className="w-[14rem] 2xl:w-[16vw] flex flex-row justify-between items-center">
-        <div className="w-[12rem] 2xl:w-[11vw] flex flex-row  items-center">
+        <div className="w-[12rem] 2xl:w-[11vw] flex flex-row items-center">
           <span className="text-textGray pr-[1rem] ">{labelText}</span>
           <div className="relative w-fit">
             <select
