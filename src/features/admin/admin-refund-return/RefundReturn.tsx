@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 export const RefundReturn = () => {
   const { isError, isLoading, data } = useAdminRefundQuery();
   const refundData = data || [];
-  const hasNoData = !refundData;
+  const hasNoData = refundData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
   // State for filtering table data
@@ -62,8 +62,6 @@ export const RefundReturn = () => {
 
           return matchesSearch && matchesStatus;
         });
-
-
 
   // Paginating the filtered data
   const paginatedProducts = useMemo(
@@ -124,7 +122,28 @@ export const RefundReturn = () => {
     // "Request Id": "id",
     // "Refund Method": "refundMethod",
   };
-  
+
+  if (shouldRenderFallback) {
+    return (
+      <div className="flex flex-col items-center justify-center py-10 text-gray-600">
+        <p className="text-lg font-semibold mb-1">
+          {isLoading
+            ? "Loading data..."
+            : isError
+            ? "Something went wrong."
+            : "No records available."}
+        </p>
+        <p className="text-sm">
+          {isLoading
+            ? "Please wait while we fetch your data."
+            : isError
+            ? "Unable to load refund & return data. Please try again."
+            : "Add a new refund or return request to see it here."}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}
@@ -188,11 +207,6 @@ export const RefundReturn = () => {
           // Rendering table cells dynamically based on column header
 
           renderCell={(item, header, index) => {
-             if (shouldRenderFallback) {
-            return (
-              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-            );
-          }
             switch (header) {
               case "Sr. No":
                 return index + 1;

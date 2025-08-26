@@ -122,7 +122,7 @@ export const AdminServices = () => {
   };
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    "ID": "addServiceId",
+    ID: "addServiceId",
     Services: "subservices",
     Category: "serviceName",
     Status: "status",
@@ -149,7 +149,6 @@ export const AdminServices = () => {
       Number(b.subservices[0]?.packages?.[0]?.price || 0),
   };
   const vendorOptions = vendorList.map((vendor) => vendor.fullName);
-  
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full ">
       {/* heading title and buttons */}

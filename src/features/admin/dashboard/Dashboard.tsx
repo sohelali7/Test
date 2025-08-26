@@ -51,7 +51,7 @@ export function AdminDashBoard() {
     },
   ];
   return (
-    <div className=" bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] h-full">
+    <div className=" bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw]">
       {/* heading title  */}
       <div>
         <h1 className="text-[1rem] md:text-[1.4rem] 2xl:text-[1.4vw] font-bold capitalize ">

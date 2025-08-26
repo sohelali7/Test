@@ -85,29 +85,25 @@ export function Table<T>({
 
   return (
     <div
-      className={`table-container overflow-x-scroll rounded-xl scrollbar-thin 
-    scrollbar-thumb-gray-400 scrollbar-track-gray-200 ${
-      variant === "short"
-        ? "text-[1rem] 2xl:text-[1.2vw]"
-        : "text-[1rem] 2xl:text-[1.2vw]"
-    } ${containerClassName}`}
+      className={`relative rounded-xl border border-gray-200 overflow-x-auto
+         overflow-y-auto ${containerClassName}`}
     >
       <table
-        className={`min-w-full ${
+        className={`min-w-full border-collapse ${
           variant === "short"
             ? "text-[1rem] 2xl:text-[1.2vw]"
             : "text-[1rem] 2xl:text-[1.2vw]"
         }`}
       >
         {/* Table Header */}
-        <thead className="bg-gray-100 border-b overflow-hidden">
+        <thead className="bg-gray-100 sticky top-0 z-10">
           <tr>
             {headers.map((header, index) => (
               <th
                 key={index}
                 onClick={() => handleSort(header)}
                 className={`px-3 2xl:px-[1vw] py-2 2xl:py-[0.75vw] text-center
-                   select-none font-Bold text-[1rem] 2xl:text-[1vw] overflow-hidden ${
+                   select-none font-bold text-[1rem] 2xl:text-[1vw] ${
                      headerStyles?.[header] || ""
                    } ${
                   sortable.includes(header)
@@ -135,7 +131,6 @@ export function Table<T>({
                   ? "border-b border-gray-200 text-[1rem] 2xl:text-[1vw]"
                   : ""
               }
-              
             >
               {headers.map((header, colIndex) => (
                 <td

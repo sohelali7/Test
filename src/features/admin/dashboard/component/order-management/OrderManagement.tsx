@@ -176,15 +176,15 @@ export function OrderManagement() {
         handleFilterChange={handleFilterChange}
         handleExport={handleExport}
         showSwitch={true}
-        switchOptions={["Order", "Booking"]} // ✅ Capitalized values
+        switchOptions={["Order", "Booking"]} 
         selectedSwitch={selectedOption}
-        onSwitchChange={(val) => setSelectedOption(val as "Order" | "Booking")} // ✅ No lowercase
+        onSwitchChange={(val) => setSelectedOption(val as "Order" | "Booking")} 
         filterStatus={
           selectedOption === "Order" ? filterOrderStatus : filterBookingStatus
         }
       />
 
-      {/* ✅ Conditional Table Rendering */}
+      {/*  Conditional Table Rendering */}
       {selectedOption === "Order" ? (
         <OrderTable
           paginatedProducts={
@@ -201,7 +201,7 @@ export function OrderManagement() {
         />
       )}
 
-      {/* ✅ Pagination */}
+      {/*  Pagination */}
       <PaginationControls
         page={page}
         setPage={setPage}

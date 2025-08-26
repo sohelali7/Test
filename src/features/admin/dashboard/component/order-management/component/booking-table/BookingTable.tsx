@@ -50,7 +50,7 @@ export function BookingTable({
   const cancelDelete = () => setDeleteId(null);
 
   const columnKeyMap: Record<string, keyof (typeof paginatedProducts)[0]> = {
-    "Order i'd": "orderId",
+    "Order ID": "orderId",
     Customer: "customerName",
     Service: "serviceName",
     "Order Date": "orderDate",
@@ -64,7 +64,7 @@ export function BookingTable({
         columnKeyMap={columnKeyMap}
         variant="short"
         headerStyles={{
-          "Order i'd": "min-w-[12rem] 2xl:min-w-[8vw]",
+          "Order ID": "min-w-[12rem] 2xl:min-w-[8vw]",
           Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
           Service: "min-w-[15rem] 2xl:min-w-[15vw]",
           "Order Date": "min-w-[10rem] 2xl:min-w-[10vw]",
@@ -73,7 +73,7 @@ export function BookingTable({
           Action: "min-w-[10rem] 2xl:min-w-[8vw]",
         }}
         headers={[
-          "Order i'd",
+          "Order ID",
           "Customer",
           "Service",
           "Order Date",
@@ -82,7 +82,7 @@ export function BookingTable({
           "Action",
         ]}
         sortable={[
-          "Order i'd",
+          "Order ID",
           "Customer",
           "Service",
           "Order Date",
@@ -98,7 +98,7 @@ export function BookingTable({
             );
           }
           switch (header) {
-            case "Order i'd":
+            case "Order ID":
               return item?.orderId;
             case "Customer":
               return item?.customerName;

@@ -79,7 +79,7 @@ export function TableComponent({
         variant="short"
         headerStyles={{
           "Product ID": "min-w-[8rem] 2xl:min-w-[8vw]",
-          "Product Name": "min-w-[10rem] 2xl:min-w-[18vw]",
+          "Product Name": "min-w-[15rem] 2xl:min-w-[18vw]",
           Category: "min-w-[10rem] 2xl:min-w-[15vw]",
           Quantity: "min-w-[5rem] 2xl:min-w-[10vw]",
           Price: "min-w-[10rem] 2xl:min-w-[15vw]",
@@ -121,7 +121,11 @@ export function TableComponent({
             case "Product ID":
               return item?.productId;
             case "Product Name":
-              return item?.name;
+              const productName = item?.name || "";
+              return productName.length > 18
+                ? productName.slice(0, 18) + "..."
+                : productName;
+
             case "Category":
               return item?.category?.name;
             case "Quantity":
