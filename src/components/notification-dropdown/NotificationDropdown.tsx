@@ -7,11 +7,16 @@ import {
   useNotificationsQuery,
 } from "@/services";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function NotificationDropdown() {
   const { activeSession } = useAuthStore();
+  const categoryRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
+  
   const { notifications, isLoading } = useNotificationsQuery();
+  console.log("notifications",notifications)
+
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const { markNotificationAsRead, isPending } =
@@ -20,7 +25,7 @@ export function NotificationDropdown() {
   const unreadCount =
     notifications?.filter((n: INotification) => n.status === "unread").length ||
     0;
-
+  console.log("unreadCount",unreadCount)
   const handleNotificationClick = (notification: INotification) => {
     if (notification.type === "booking") {
       router.push(`/vendor/bookings/${notification.metadata?.bookingId}`);
@@ -49,8 +54,29 @@ export function NotificationDropdown() {
     }
   };
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        categoryRef.current &&
+        !categoryRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+      if (
+        locationRef.current &&
+        !locationRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="relative">
+    <div ref={categoryRef} className="relative">
       <button
         onClick={handleBellClick}
         className="relative p-2 2xl:p-6 text-white rounded-lg"

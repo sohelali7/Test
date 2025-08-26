@@ -1,11 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SmallChevronDownIcon } from "@/features/icons";
 import { useAllCategoryQuery, useSingleSubCategoryQuery } from "@/services";
 import { useRouter } from "next/navigation";
 
 export function Categories() {
   const router = useRouter();
+  const categoryRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
 
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
@@ -52,12 +54,35 @@ export function Categories() {
     router.push(`/product?category=${subcategoryId}`);
   };
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        categoryRef.current &&
+        !categoryRef.current.contains(event.target as Node)
+      ) {
+        setOpenDropdownId(null);
+        setSelectedCategoryId(null);
+      }
+      if (
+        locationRef.current &&
+        !locationRef.current.contains(event.target as Node)
+      ) {
+        setOpenDropdownId(null);
+        setSelectedCategoryId(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
       {/* Horizontal scroll container */}
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (
-          <div className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap">
+          <div  ref={categoryRef} className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap">
             {categoryData.map((category) => (
               <div key={category.id} className="relative">
                 {/* Category Button */}
