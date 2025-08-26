@@ -39,7 +39,6 @@ export function ReportChart(): JSX.Element {
   // Pie chart states
   const [selectedPieDurationLabel, setSelectedPieDurationLabel] =
     useState("1 month");
-  // const [pieNumeric, setPieNumeric] = useState(1);
 
   // Common duration options
   const durationOptions = ["1 month", "3 months", "6 months", "Year"];
@@ -53,7 +52,6 @@ export function ReportChart(): JSX.Element {
   // API calls
   const { data: RevenueData, totalRevenueCountRefetch } =
     useAdminTotalRevenueCountQuery(String(numeric));
-
   const {
     data: pieChartData,
     AdminOrderReportBookingCountRefetch: pieChartRefetch,
@@ -76,13 +74,50 @@ export function ReportChart(): JSX.Element {
     }, 200);
   };
 
-  // Chart data
+  // 12 Months static array for Last Year
+  const allMonths = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+
+  // Map API data to include missing months as 0
+  const lineDataMapped =
+    selectedDurationLabel === "Year"
+      ? allMonths.map((month) => {
+          const monthData = RevenueData?.find((item) => item.month === month);
+          return {
+            month,
+            buyer: monthData?.buyer || 0,
+            seller: monthData?.seller || 0,
+            totalRevenue: monthData?.totalRevenue || 0,
+          };
+        })
+      : RevenueData || [];
+
+  // Total Revenue
+  const total = lineDataMapped
+    ? lineDataMapped
+        .map((item) => Number(item.totalRevenue) || 0)
+        .reduce((acc, val) => acc + val, 0)
+    : 0;
+
+  // Line chart data
   const lineData = {
-    labels: RevenueData?.map((item) => item.month),
+    labels: lineDataMapped.map((item) => item.month),
     datasets: [
       {
         label: "Buyer",
-        data: RevenueData?.map((item) => item.buyer),
+        data: lineDataMapped.map((item) => item.buyer),
         borderColor: "#3E00C2",
         backgroundColor: "#3E00C2",
         tension: 0.5,
@@ -91,7 +126,7 @@ export function ReportChart(): JSX.Element {
       },
       {
         label: "Seller",
-        data: RevenueData?.map((item) => item.seller),
+        data: lineDataMapped.map((item) => item.seller),
         borderColor: "#08D110",
         backgroundColor: "#08D110",
         tension: 0.5,
@@ -101,6 +136,7 @@ export function ReportChart(): JSX.Element {
     ],
   };
 
+  // Pie chart data
   const pieData = {
     labels: ["Order", "Booking"],
     datasets: [
@@ -114,13 +150,6 @@ export function ReportChart(): JSX.Element {
       },
     ],
   };
-
-  const total = RevenueData
-    ? RevenueData.map((item) => Number(item.totalRevenue) || 0).reduce(
-        (acc, val) => acc + val,
-        0
-      )
-    : 0;
 
   return (
     <div className="flex flex-col xl:flex-row gap-4">
@@ -159,27 +188,13 @@ export function ReportChart(): JSX.Element {
                   labels: {
                     usePointStyle: true,
                     pointStyle: "circle",
-                    font: {
-                      size: 18,
-                    },
+                    font: { size: 18 },
                   },
                 },
               },
               scales: {
-                x: {
-                  ticks: {
-                    font: {
-                      size: 18,
-                    },
-                  },
-                },
-                y: {
-                  ticks: {
-                    font: {
-                      size: 18,
-                    },
-                  },
-                },
+                x: { ticks: { font: { size: 18 } } },
+                y: { ticks: { font: { size: 18 } } },
               },
             }}
           />
@@ -217,9 +232,7 @@ export function ReportChart(): JSX.Element {
                     labels: {
                       usePointStyle: true,
                       pointStyle: "circle",
-                      font: {
-                        size: 18,
-                      },
+                      font: { size: 18 },
                     },
                   },
                 },

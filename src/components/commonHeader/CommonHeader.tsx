@@ -5,6 +5,7 @@ import { useAuthStore } from "@/services";
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { NotificationDropdown } from "../notification-dropdown";
+import { FaRegUser } from "react-icons/fa";
 
 export const CommonHeader = () => {
   const router = useRouter();
@@ -50,18 +51,18 @@ export const CommonHeader = () => {
         className="relative flex items-center gap-5"
         ref={dropdownRef} // reference for outside click
       >
-        <div className="w-1 h-1 2xl:w-[.2vw] 2xl:h-[.2vw]" />
+        <FaRegUser className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
         <div
           className="flex items-center gap-1"
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         >
           <div>
-            <p className="text-gray-700 text-[0.8rem] md:text-[1rem] 2xl:text-[1.2vw]">
+            <p className="text-gray-700 font-bold text-[1rem] 2xl:text-[1.2vw]">
               Hello
             </p>
             <h1
-              className="text-gray-900 font-semibold text-[0.9rem] md:text-[1.1rem] 
-            2xl:text-[1.1vw] capitalize "
+              className="text-black font-bold text-[1.1rem] 
+            2xl:text-[1.1vw] capitalize  "
             >
               {activeSession?.user?.name}
             </h1>

@@ -41,7 +41,10 @@ export function NewRegistrationsCard() {
 
   // Format labels using short month names from dates
   const labels = newRegistrationData?.map((d) =>
-    new Date(d.date).toLocaleString("en-US", { month: "short" })
+    new Date(d.date).toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+    })
   );
 
   // Define bar chart data
@@ -80,7 +83,7 @@ export function NewRegistrationsCard() {
       },
       y: {
         ticks: {
-          callback: (value) => `AED ${value}`, // add AED prefix
+          callback: (value) => `${value}`, // add AED prefix
           font: { size: 16 },
         },
         beginAtZero: true,
@@ -103,7 +106,7 @@ export function NewRegistrationsCard() {
             });
           },
           // ✅ Tooltip label
-          label: (context) => `AED ${context.raw}`,
+          label: (context) => `${context.raw}`,
         },
         backgroundColor: "#fff",
         titleColor: "#000",

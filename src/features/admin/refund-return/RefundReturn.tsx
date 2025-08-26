@@ -25,9 +25,9 @@ export const RefundReturn = () => {
 
   const router = useRouter();
 
-  const handleRefundNavigate = (id:string)=>{
+  const handleRefundNavigate = (id: string) => {
     router.push(`/admin/refund-return/${id}`);
-  }
+  };
 
   // State for pagination
   const [page, setPage] = useState(1);
@@ -54,8 +54,6 @@ export const RefundReturn = () => {
 
           return matchesSearch && matchesStatus;
         });
-
-
 
   // Paginating the filtered data
   const paginatedProducts = useMemo(
@@ -115,6 +113,26 @@ export const RefundReturn = () => {
     Status: "status",
     // "Refund Method": "refundMethod",
   };
+  if (shouldRenderFallback) {
+    return (
+      <div className="flex flex-col items-center justify-center py-10 text-gray-500">
+        <p className="text-lg font-semibold mb-2">
+          {isLoading
+            ? "Loading data..."
+            : isError
+            ? "Something went wrong. Please try again."
+            : "No data available."}
+        </p>
+        <p className="text-sm">
+          {isLoading
+            ? "Please wait while we fetch your data."
+            : isError
+            ? "There was an error fetching the information."
+            : "Try adding new records to see them here."}
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="bg-cardGray px-4 md:px-10 xl:px-[2vw] xl:py-[2vw] py-[4vw] ">
       {/* heading title and buttons */}
@@ -178,16 +196,8 @@ export const RefundReturn = () => {
           // Rendering table cells dynamically based on column header
 
           renderCell={(item, header, index) => {
-            console.log(item);
-            if (shouldRenderFallback) {
-              return (
-                <p className="text-center py-10">
-                  Loading or no data available...
-                </p>
-              );
-            }
             switch (header) {
-              case "Sr. No":
+              case "Srn. No":
                 return index + 1;
               // case "Request Id":
               //   return item.id;
@@ -237,8 +247,10 @@ export const RefundReturn = () => {
 
                 if (item.status === "Approved") {
                   return (
-                    <span className="text-purple-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer" 
-                    onClick={()=>handleRefundNavigate(item.id)}>
+                    <span
+                      className="text-purple-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer"
+                      onClick={() => handleRefundNavigate(item.id)}
+                    >
                       Process Refund
                     </span>
                   );
@@ -254,7 +266,10 @@ export const RefundReturn = () => {
 
                 if (item.status === "Pending") {
                   return (
-                    <span className="text-purple-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer" onClick={()=>handleRefundNavigate(item.id)}>
+                    <span
+                      className="text-purple-600 text-[1rem] 2xl:text-[1vw] underline cursor-pointer"
+                      onClick={() => handleRefundNavigate(item.id)}
+                    >
                       Process Refund
                     </span>
                   );
@@ -267,7 +282,11 @@ export const RefundReturn = () => {
         />
 
         {/* Pagination Component */}
-    <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );

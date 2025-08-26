@@ -21,13 +21,28 @@ export const Dropdown: React.FC<IDropdownProps> = ({
 }) => {
   const [internalSelected, setInternalSelected] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null); // ✅ Ref for dropdown container
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selected) {
       setInternalSelected(selected);
     }
   }, [selected]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const toggleDropdown = () => setIsOpen(!isOpen);
 
@@ -68,7 +83,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
           w-full 2xl:h-[3.8vw] py-2 2xl:py-[0.7vw] text-left 
           border rounded-lg bg-white flex justify-between items-center 
           text-[1rem] 2xl:text-[1vw] relative z-10 px-4 gap-2 text-nowrap
-          ${leftIcon ? "pl-12" : "pl-4"}
+          ${leftIcon ? "pl-10" : "pl-4"}
         `}
         onClick={toggleDropdown}
       >
