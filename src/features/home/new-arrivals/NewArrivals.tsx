@@ -10,7 +10,7 @@ import {
   useNewArrivalQuery,
 } from "@/services";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { UnionIcon } from "@/features/icons";
@@ -21,6 +21,17 @@ export function NewArrivals() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
   const { addItem, items, updateItemQuantity } = useCartStore();
+
+  const { isError, isLoading, data, newArrivalRefetch } = useNewArrivalQuery();
+  const hasNoData = !data || data.length === 0;
+  const shouldRenderFallback = isLoading || isError || hasNoData;
+
+  // ✅ Local state for instant UI toggle
+  const [localData, setLocalData] = useState<TNewArrival[] | undefined>(data);
+
+  useEffect(() => {
+    setLocalData(data);
+  }, [data]);
 
   const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
     toast.success(data?.message);
@@ -36,13 +47,31 @@ export function NewArrivals() {
   });
 
   const toggleWishlist = (id: string, isFavorite: boolean) => {
+    // 1️⃣ Instant UI update
+    setLocalData((prev) =>
+      prev?.map((item) =>
+        item.id === id ? { ...item, isFavorite: !isFavorite } : item
+      )
+    );
+
+    // 2️⃣ Backend call
     const body: ICreateWishListPayload = {
       productId: id,
       action: isFavorite ? "remove" : "add",
     };
-    onCreateWishList(body);
 
-    newArrivalRefetch();
+    onCreateWishList(body, {
+      onSuccess: () => {
+        newArrivalRefetch(); // backend से latest data fetch
+      },
+      onError: (error: IApiError) => {
+        toast.error(error.message);
+        // Revert UI on error
+        setLocalData((prev) =>
+          prev?.map((item) => (item.id === id ? { ...item, isFavorite } : item))
+        );
+      },
+    });
   };
 
   const [, setQuantities] = useState<{
@@ -56,16 +85,9 @@ export function NewArrivals() {
       : {}
   );
 
-  const { isError, isLoading, data, newArrivalRefetch } = useNewArrivalQuery();
-  const hasNoData = !data || data.length === 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-
-  if (hasNoData) {
-    return;
-  }
-  if (shouldRenderFallback) {
+  if (hasNoData) return null;
+  if (shouldRenderFallback)
     return <div className="text-center py-4">Loading data...</div>;
-  }
 
   const handleAddToCart = (item: TNewArrival) => {
     if (!activeSession) {
@@ -73,17 +95,14 @@ export function NewArrivals() {
       router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
-      if (hashProductInCart) {
-        // already in cart
-      } else {
+      if (!hashProductInCart) {
         handleIncrement(item.id);
-
         addItem({
           ...item,
           vendorId:
             typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
         });
-        toast.success("add to cart successfully.");
+        toast.success("Add to cart successfully.");
       }
     }
   };
@@ -92,7 +111,6 @@ export function NewArrivals() {
     setQuantities((prevState) => {
       const currentQuantity = prevState[itemId]?.productQuantity || 0;
       const newQuantity = currentQuantity + 1;
-
       updateItemQuantity(itemId, newQuantity);
       return {
         ...prevState,
@@ -101,12 +119,10 @@ export function NewArrivals() {
     });
   };
 
-  //   //function for navigate more product page
   const handleMoreProduct = () => {
-    // const id = "Clothing";
-    // router.push(`/product?category=${id}`);
     router.push("/product");
   };
+
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
       <HeadingTitle
@@ -117,9 +133,9 @@ export function NewArrivals() {
       />
 
       <div className="flex gap-4 new-arrival-container overflow-x-auto ">
-        {data?.map((product) => (
+        {localData?.map((product, index) => (
           <div
-            key={product.id}
+            key={`${product.id}-${index}`} // ✅ Duplicate key fix
             className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
             <button

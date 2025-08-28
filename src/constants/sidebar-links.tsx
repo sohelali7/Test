@@ -20,7 +20,7 @@ export const sidebarLinks = [
     path: "/customer/account",
     name: "Account",
     blueIcon: <UserIcon stroke="skyBlue" />,
-    hoverIcon: <UserIcon stroke="#000000" />,
+    hoverIcon: <UserIcon stroke="#000000"customSize="w-4 h-4" />,
   },
   {
     path: "/customer/order-history",

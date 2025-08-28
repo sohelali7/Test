@@ -33,11 +33,6 @@ export function Categories() {
     refetchSubCategory,
   } = useSingleSubCategoryQuery(selectedCategoryId || "");
 
-  const hasNoData =
-    !fetchedSingleSubCategoryData || fetchedSingleSubCategoryData.length === 0;
-  const shouldRenderFallback =
-    isSubCategoryLoading || isSubCategoryError || hasNoData;
-
   const toggleDropdown = (id: string) => {
     if (openDropdownId === id) {
       setOpenDropdownId(null);
@@ -48,9 +43,8 @@ export function Categories() {
       refetchSubCategory();
     }
   };
+
   const handleFetchProduct = (subcategoryId: string) => {
-    // const id = "Clothing";
-    // router.push(`/product?category=${id}`);
     router.push(`/product?category=${subcategoryId}`);
   };
 
@@ -82,7 +76,10 @@ export function Categories() {
       {/* Horizontal scroll container */}
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (
-          <div  ref={categoryRef} className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap">
+          <div
+            ref={categoryRef}
+            className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap"
+          >
             {categoryData.map((category) => (
               <div key={category.id} className="relative">
                 {/* Category Button */}
@@ -95,20 +92,32 @@ export function Categories() {
                 </button>
 
                 {/* Subcategory Dropdown */}
-                {openDropdownId === category.id && !shouldRenderFallback && (
+                {openDropdownId === category.id && (
                   <ul
                     className="absolute z-20 top-full left-0 mt-2 bg-white text-black rounded-md 
                                shadow-xl w-[12rem] 2xl:w-[13vw] overflow-visible border border-gray-300"
                   >
-                    {fetchedSingleSubCategoryData[0].subcategories.map(
-                      (subcategory) => (
-                        <li
-                          key={subcategory?.id}
-                          onClick={() => handleFetchProduct(subcategory?.id)}
-                          className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-wrap"
-                        >
-                          {subcategory.name}
-                        </li>
+                    {isSubCategoryLoading ? (
+                      <li className="px-4 py-2 text-gray-500">Loading...</li>
+                    ) : isSubCategoryError ? (
+                      <li className="px-4 py-2 text-red-500">
+                        Error loading data
+                      </li>
+                    ) : !fetchedSingleSubCategoryData ||
+                      fetchedSingleSubCategoryData.length === 0 ||
+                      !fetchedSingleSubCategoryData[0].subcategories.length ? (
+                      <li className="px-4 py-2 text-black">No Data</li>
+                    ) : (
+                      fetchedSingleSubCategoryData[0].subcategories.map(
+                        (subcategory) => (
+                          <li
+                            key={subcategory?.id}
+                            onClick={() => handleFetchProduct(subcategory?.id)}
+                            className="px-4 py-2 hover:bg-gray-200 cursor-pointer text-[1rem] 2xl:text-[1.2vw] text-wrap"
+                          >
+                            {subcategory.name}
+                          </li>
+                        )
                       )
                     )}
                   </ul>

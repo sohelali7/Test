@@ -17,6 +17,8 @@ TODO: add styling for dark mode later.
   }
 }
 
+
+
 body {
   color: var(--foreground);
   background: var(--background);

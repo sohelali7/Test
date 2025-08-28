@@ -149,7 +149,7 @@ export function ProductFilterSidebar({
       </div>
 
       {/* Category selection section */}
-      <div>
+      <div className="">
         <h3 className="mb-2 font-bold text-[1rem] 2xl:text-[1vw]">
           All Categories
         </h3>

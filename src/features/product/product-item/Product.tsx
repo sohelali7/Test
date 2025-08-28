@@ -1,5 +1,5 @@
 "use client";
-import { CommonHero, PaginationControls, Rating } from "@/components";
+import { CommonHero, Dropdown, PaginationControls, Rating } from "@/components";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -60,10 +60,7 @@ export function Product() {
     setIsSidebarOpen((prev) => !prev);
   };
 
-  const breadcrumbs = [
-    { label: "Categories", href: "#" },
-    { label: "Vegetables" },
-  ];
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Products" }];
 
   // Step 1: Filtered products
   const filteredProducts = useMemo(() => {
@@ -238,30 +235,39 @@ export function Product() {
               <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
                   size={30}
-                  className="cursor-pointer flex lg:hidden mt-5"
+                  className="cursor-pointer flex lg:hidden"
                   onClick={toggleSidebar}
                 />
-                <div className="md:space-x-2">
-                  <label
-                    htmlFor="sort"
-                    className="text-[1rem] 2xl:text-[1vw] text-gray-700"
-                  >
+                <div className="flex items-center gap-2 w-[20rem] 2xl:w-[20vw]">
+                  <label className="text-[1rem] 2xl:text-[1.1vw] text-gray-700 whitespace-nowrap">
                     Sort by:
                   </label>
-                  <select
-                    id="sort"
-                    name="sort"
-                    value={sortOption}
-                    onChange={(e) => setSortOption(e.target.value)}
-                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1
-                     bg-white shadow-sm focus:ring2 focus:ringpurple-500 
-                     focus:outline-none"
-                  >
-                    <option value="latest">Latest</option>
-                    <option value="popular">Popular</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                  </select>
+                  <Dropdown
+                    options={[
+                      "Latest",
+                      "Popular",
+                      "Price: Low to High",
+                      "Price: High to Low",
+                    ]}
+                    selected={
+                      sortOption === "latest"
+                        ? "Latest"
+                        : sortOption === "popular"
+                        ? "Popular"
+                        : sortOption === "price-asc"
+                        ? "Price: Low to High"
+                        : "Price: High to Low"
+                    }
+                    onSelect={(value) => {
+                      if (value === "Latest") setSortOption("latest");
+                      if (value === "Popular") setSortOption("popular");
+                      if (value === "Price: Low to High")
+                        setSortOption("price-asc");
+                      if (value === "Price: High to Low")
+                        setSortOption("price-desc");
+                    }}
+                    className="flex-1"
+                  />
                 </div>
               </div>
 
@@ -300,7 +306,7 @@ export function Product() {
                           alt={product.name}
                           width={300}
                           height={150}
-                          className="w-full h-full object-cover rounded-lg"
+                          className="w-full h-full object-contain rounded-lg"
                         />
                       )}
                     </div>
@@ -386,7 +392,7 @@ export function Product() {
                       </div>
                     </div>
                   </div>
-                ) 
+                );
               })}
             </div>
 

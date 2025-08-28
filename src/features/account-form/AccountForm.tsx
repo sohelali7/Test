@@ -140,7 +140,7 @@ export function AccountForm(): JSX.Element {
 
       {/* Buttons */}
       <div className="flex flex-col md:flex-row justify-center md:justify-end gap-4 2xl:gap-[1vw]">
-        <Button title="Cancel" type="button" customeclass={""} />
+        {/* <Button title="Cancel" type="button" customeclass={""} /> */}
         <Button
           title="Save Changes"
           disabled={isUpdating}

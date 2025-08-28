@@ -25,26 +25,25 @@ export function HeroSection() {
             SAVINGS!
           </span>
         </h1>
-        {/* <p className="lg:text-[1.5rem] text-[1rem]  2xl:text-[2vw] text-white">
-          Get Up to 50% Off on Groceries Today!
-        </p> */}
         <Button
           customeclass=""
           variant="purple"
           title="Buy Now"
-          leftIcon={<UnionIcon customSize="w-4 h-4 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />}
+          leftIcon={
+            <UnionIcon customSize="w-4 h-4 2xl:w-[1.2vw] 2xl:h-[1.2vw]" />
+          }
           onClick={handleMoreProduct}
         />
       </div>
+
       {/* Image Content Section */}
-      {/* <div className='w-full'> */}
-      <div className="relative mt-5 w-[50%] flex justify-center">
+      <div className="relative mt-5 w-[50%] flex justify-center select-none">
         {/* Discount Badge */}
         <div className="absolute left-[12%] top-[2%] w-[25%]">
           <Image
             width={100}
             height={150}
-            className="w-full h-full"
+            className="w-full h-full outline-none focus:outline-none active:outline-none [ -webkit-tap-highlight-color:transparent ]"
             src={ImageRegistry.fiftypercentoff}
             alt="image"
           />
@@ -55,13 +54,12 @@ export function HeroSection() {
           <Image
             width={360}
             height={360}
-            className="w-full h-full"
+            className="w-full h-full outline-none focus:outline-none active:outline-none [ -webkit-tap-highlight-color:transparent ]"
             src={ImageRegistry.vegatablesBucket}
             alt="image"
           />
         </div>
       </div>
-      {/* </div> */}
     </div>
   );
 }
