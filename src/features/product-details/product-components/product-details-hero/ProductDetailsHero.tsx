@@ -32,7 +32,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
   const { activeSession } = useAuthStore();
 
-  const hasProductInCart = items?.find((item) => item?.id === product?.id);
+const hasProductInCart = items?.length
+  ? items.find((item) => item?.id === product?.id)
+  : undefined;
+
 
   const [selectedImage, setSelectedImage] = useState(product?.gallery[0] || "");
 
@@ -41,7 +44,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
 
   // Calculate subtotal price
   // const subtotal: number = productData?.price || 1 * productData.quantity;
-  
+
   const handleIncrement = () => {
     const productId = product.id;
     if (hasProductInCart) {
@@ -71,7 +74,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const toggleFavorite = async () => {
     if (!activeSession?.user) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/user")
+      router.push("/sign-in/user");
       return;
     }
 
@@ -109,7 +112,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const handleAddToCart = () => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      router.push("/sign-in/user")
+      router.push("/sign-in/user");
     } else if (!hasProductInCart) {
       const cartItem: TCart = {
         id: product?.id as string,

@@ -11,6 +11,8 @@ import {
   SupportDesk,
   CommonHero,
 } from "@/components";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { sidebarLinks } from "@/constants";
 
 export function CustomerClientWrapper({
@@ -38,13 +40,13 @@ export function CustomerClientWrapper({
           />
         </div>
         <RoleRedirectWrapper allowedRoles={["user"]} redirectTo="/">
-          <SidebarLayout sidebarLinks={sidebarLinks}>
-            {children}
-          </SidebarLayout>
+          <SidebarLayout sidebarLinks={sidebarLinks}>{children}</SidebarLayout>
+
+          <ToastContainer />
         </RoleRedirectWrapper>
       </div>
       <SupportDesk />
       <Footer />
     </ReactQueryProvider>
   );
-} 
+}

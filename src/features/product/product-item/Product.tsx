@@ -60,10 +60,7 @@ export function Product() {
     setIsSidebarOpen((prev) => !prev);
   };
 
-  const breadcrumbs = [
-    { label: "Categories", href: "#" },
-    { label: "Vegetables" },
-  ];
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Products" }];
 
   // Step 1: Filtered products
   const filteredProducts = useMemo(() => {
@@ -116,6 +113,10 @@ export function Product() {
 
   const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
     toast.success(data?.message);
+    setTimeout(() => {
+      window.location.reload();
+    }, 200);
+    route.refresh();
   };
 
   const handleFavouriteErrorCallback = (error: IApiError) => {
@@ -292,7 +293,8 @@ export function Product() {
                   >
                     <div
                       className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] 
-                    flex justify-center items-center "
+                       flex justify-center items-center select-none"
+                      style={{ WebkitTapHighlightColor: "transparent" }}
                     >
                       {product.gallery?.[0] && (
                         <Image
@@ -334,7 +336,10 @@ export function Product() {
                     <div className="w-full">
                       <div className="flex justify-between items-end">
                         <div>
-                          <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                          <h3
+                            className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]"
+                            style={{ WebkitTapHighlightColor: "transparent" }}
+                          >
                             {product.name?.length > 18
                               ? `${product.name.substring(0, 18)}...`
                               : product.name}
@@ -343,11 +348,10 @@ export function Product() {
                           <Rating rating={Math.round(product.rating)} />
                           <div className="flex items-center gap-4 2xl:gap-5">
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
-                              AED {product.finalPrice}
-                            </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
                               AED {product.price}
                             </p>
+                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]"></p>
+                            AED {product.finalPrice}
                           </div>
                         </div>
                         {hasProductInCart ? null : (
@@ -386,7 +390,7 @@ export function Product() {
                       </div>
                     </div>
                   </div>
-                ) 
+                );
               })}
             </div>
 

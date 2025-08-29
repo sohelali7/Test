@@ -1,7 +1,7 @@
 "use client";
 
 import { VendorHeadingTitle } from "@/components";
-import { ReportCard, ReportChart } from "./components";
+import { ReportCard, ReportChart, } from "./components";
 
 // Component definition
 export function Reports(): JSX.Element {

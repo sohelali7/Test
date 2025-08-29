@@ -35,8 +35,7 @@ export function ProductDetails() {
   const { isError, isLoading, data } = useProductDetailsQuery(id);
 
   const product = data;
-  // console.log("vednorID", product?.vendorId?.id);
-
+  
   const hasNoData = !product;
 
   const shouldRenderFallback = isLoading || isError || hasNoData;
