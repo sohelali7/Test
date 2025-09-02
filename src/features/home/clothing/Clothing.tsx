@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button, HeadingTitle, Rating } from "@/components";
 import { SingleElectronic } from "@/constants";
@@ -19,19 +19,6 @@ import { UnionIcon } from "@/features/icons";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { IApiError } from "@/utils";
 
-/**
- * Clothing Component
- *
- * This component displays a collection of clothing items with a highlighted featured product.
- * It fetches data using `useClothingQuery` and shows a loading message if data is unavailable.
- * Users can add items to their cart, and the interface includes dynamic ratings and pricing.
- *
- * Features:
- * - Displays a highlighted product with name, season, discount, and image.
- * - Fetches and renders a list of clothing items with pricing and ratings.
- * - Implements an "Add to Cart" button that redirects users to the cart page.
- * - Responsive design using Tailwind CSS.
- */
 export function Clothing() {
   const router = useRouter();
   const { activeSession } = useAuthStore();
@@ -50,13 +37,40 @@ export function Clothing() {
     onErrorCallback: handleFavouriteErrorCallback,
   });
 
+  const { isError, isLoading, data, RefetchClothing } = useClothingQuery();
+
+  const [localData, setLocalData] = useState<TClothingProduct[] | undefined>(
+    data
+  );
+
+  useEffect(() => {
+    setLocalData(data);
+  }, [data]);
+
   const toggleWishlist = (id: string, isFavorite: boolean) => {
+    setLocalData((prev) =>
+      prev?.map((item) =>
+        item.id === id ? { ...item, isFavorite: !isFavorite } : item
+      )
+    );
+
     const body: ICreateWishListPayload = {
       productId: id,
       action: isFavorite ? "remove" : "add",
     };
-    onCreateWishList(body);
-    RefetchClothing();
+
+    onCreateWishList(body, {
+      onSuccess: () => {
+        RefetchClothing();
+      },
+      onError: (error: IApiError) => {
+        toast.error(error.message);
+
+        setLocalData((prev) =>
+          prev?.map((item) => (item.id === id ? { ...item, isFavorite } : item))
+        );
+      },
+    });
   };
 
   const [, setQuantities] = useState<{
@@ -70,11 +84,9 @@ export function Clothing() {
       : {}
   );
 
-  // Destructure properties from the highlighted product object
   const { name, season, discount, image } = SingleElectronic;
 
-  const { isError, isLoading, data, RefetchClothing } = useClothingQuery();
-  const hasNoData = !data || data.length === 0;
+  const hasNoData = !localData || localData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
   if (hasNoData) {
     return;
@@ -89,17 +101,14 @@ export function Clothing() {
       router.push("/sign-in/user");
     } else {
       const hashProductInCart = items.find((i) => i.id === item.id);
-      if (hashProductInCart) {
-        // already in cart
-      } else {
+      if (!hashProductInCart) {
         handleIncrement(item.id);
-
         addItem({
           ...item,
           vendorId:
             typeof item.vendorId === "string" ? item.vendorId : item.vendorId,
         });
-        toast.success("add to cart successfully.");
+        toast.success("Added to cart successfully.");
       }
     }
   };
@@ -117,7 +126,6 @@ export function Clothing() {
     });
   };
 
-  //   //function for navigate more product page
   const handleMoreProduct = () => {
     const id = "Clothing";
     router.push(`/product?category=${id}`);
@@ -125,7 +133,6 @@ export function Clothing() {
 
   return (
     <div className="px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[2vw]">
-      {/* Section heading with title and subtitle */}
       <HeadingTitle
         title="Glam Up"
         subtitle="The Ultimate Fashion"
@@ -133,10 +140,9 @@ export function Clothing() {
         onClick={handleMoreProduct}
       />
 
-      {/* Main content area */}
       <div className="mx-auto px-4 py-6">
         <div className="gap-6 flex lg:flex-row flex-col">
-          {/* Highlighted product card */}
+          {/* Highlighted product */}
           <div className="bg-paleBlue relative border rounded-lg shadow-md text-center">
             <div className="flex flex-col items-center justify-start pt-2">
               <p className="font-light text-[1.2rem] 2xl:text-[1.4vw]">
@@ -158,11 +164,11 @@ export function Clothing() {
             </div>
           </div>
 
-          {/* Clothing items list */}
+          {/* Clothing products */}
           <div className="flex overflow-x-auto clothing-container gap-2">
-            {data?.map((product) => (
+            {localData?.map((product, index) => (
               <div
-                key={product.id}
+                key={`${product.id}-${index}`}
                 className="border rounded-lg shadow-sm p-1 md:p-2 relative group"
               >
                 <button
@@ -176,11 +182,12 @@ export function Clothing() {
                     <AiOutlineHeart className="text-gray-500 text-xl" />
                   )}
                 </button>
+
                 {product.discount != null && (
                   <div className="flex flex-col justify-between gap-4 pb-[1.5rem] absolute z-50 left-[1.5rem]">
                     <h5
                       className="flex justify-center text-[1rem] bg-white 2xl:text-[1.1vw] 
-                     px-[0.7rem] 2xl:px-[0.7vw] space-y-2 rounded-md font-SemiBold"
+                     px-[0.7rem] 2xl:px-[0.7vw] rounded-md font-SemiBold"
                     >
                       New
                     </h5>
@@ -201,29 +208,27 @@ export function Clothing() {
                     height={150}
                     className="object-contain w-full h-full rounded-lg"
                   />
-                  {/* Add to Cart button appears on hover */}
                   <Button
                     title="Add to Cart"
                     variant="teal"
-                    leftIcon={
-                      <UnionIcon customSize="h-[1.2rem] w-[1.2rem] 2xl:w-[1.3vw] 2xl:h-[1.3vw]" />
-                    }
+                    leftIcon={<UnionIcon customSize="h-[1.2rem] w-[1.2rem]" />}
                     onClick={() => handleAddToCart(product)}
                     customeclass="absolute bottom-[6rem] left-1/2 -translate-x-1/2 px-4 py-2 opacity-0 group-hover:opacity-100 transition-all duration-300"
                   />
                 </div>
+
                 <div className="flex flex-col 2xl:gap-[0.8vw] 2xl:p-[0.5vw]">
                   <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.4vw]">
                     {product.name}
                   </h3>
                   <Rating rating={Math.round(product.rating)} />
                   <div className="flex items-center gap-4">
-                    <p className="font-semibold text-purple-600 text-[0.9rem] 2xl:text-[1.1vw]">
-                      {product.price}
+                    <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
+                      AED {product.finalPrice}
                     </p>
-                    {/* <p className="line-through text-gray-500 text-[0.9rem] 2xl:text-[1.1vw]">
-                      {product.originalPrice}
-                    </p> */}
+                    <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                      AED {product.price}
+                    </p>
                   </div>
                 </div>
               </div>

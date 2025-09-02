@@ -1,69 +1,72 @@
 "use client";
-import React, { JSX, useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Sidebar } from "@/components";
 import { ISidebarLayoutProps } from "@/constants";
-// import RootAdminLayout from "@/app/(dashboard)/admin/layout";
 import { RxCross1 } from "react-icons/rx";
 import { BiMenuAltRight } from "react-icons/bi";
-/**
- * SidebarLayout component renders a responsive layout with a toggleable sidebar.
- *
- * This component supports responsive design:
- * - The sidebar is hidden by default on smaller screens and can be toggled via a menu button.
- * - On larger screens, the sidebar is always visible.
- *
- * @param {ISidebarLayoutProps} props - Props containing children elements.
- * @returns {JSX.Element} The rendered SidebarLayout component.
- */
+
 export function SidebarLayout({
   children,
   sidebarLinks,
-}: ISidebarLayoutProps): JSX.Element {
-  //state for toggle the visibility of the sidebar
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  onLinkClick,
+}: ISidebarLayoutProps) {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const sidebarRef = useRef<HTMLDivElement>(null);
 
-  //function for toggle the visibility of the sidebar
-  const toggleSidebar = () => {
-    setIsSidebarOpen((prev) => !prev);
-  };
+  const toggleSidebar = () => setIsSidebarOpen((prev) => !prev);
+
+  // ✅ Close on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        sidebarRef.current &&
+        !sidebarRef.current.contains(e.target as Node)
+      ) {
+        setIsSidebarOpen(false);
+      }
+    };
+    if (isSidebarOpen)
+      document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isSidebarOpen]);
 
   return (
-    <div className="relative w-full flex ">
-      {/* Mobile Sidebar Toggle Button */}
-      <button
-        className="md:hidden absolute top-[0rem] left-2 z-50 p-2 bg-gray-800
-         text-white rounded-md"
-        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+    <div className="relative w-full flex">
+      {/* ✅ Mobile Hamburger Button */}
+      <div className="lg:hidden absolute -top-[5rem] left-4 z-[9999] bg-black text-white p-2 rounded-md">
+        <button onClick={toggleSidebar}>
+          <BiMenuAltRight size={24} />
+        </button>
+      </div>
+
+      {/* ✅ Sidebar */}
+      <div
+        ref={sidebarRef}
+        className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[30%] 
+          lg:w-[17.5%] xl:w-[25%] h-full z-[9999]
+          transition-transform duration-300 ease-in-out scrollbar-none
+          ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          lg:translate-x-0 lg:relative`}
       >
-        {isSidebarOpen ? (
+        {/* ✅ Close Icon for Mobile */}
+        <div className="lg:hidden flex justify-end p-4">
           <RxCross1
-            size={24}
-            className="text-xl 2xl:text-[1.25vw] flex lg:hidden cursor-pointer "
-          />
-        ) : (
-          <BiMenuAltRight
-            size={24}
-            className="cursor-pointer flex lg:hidden"
+            size={28}
+            className="cursor-pointer"
             onClick={toggleSidebar}
           />
-        )}
-      </button>
-      {/* Sidebar */}
-      <div
-        className={`fixed inset-y-0 left-0 bg-white w-[75%] md:w-[50%] 
-          lg:w-[17.5%] xl:w-[25%] h-full z-50 
-          transition-transform duration-300 ease-in-out scrollbar-none 
-          ${
-            isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-          } md:translate-x-0 md:relative`}
-      >
-        <Sidebar sidebarLinks={sidebarLinks} />
+        </div>
+        <Sidebar
+          sidebarLinks={sidebarLinks}
+          onLinkClick={(label: string) => {
+            onLinkClick?.(label); // ✅ send clicked label to parent
+            setIsSidebarOpen(false); // optional: close sidebar on mobile after click
+          }}
+        />
       </div>
-      {/* Main Content */}
-      <div className="w-full lg:w-[75%] xl:w-[80%] p-4 2xl:p-[1vw]">
-        {children}
-      </div>
-         
+
+      {/* ✅ Main Content */}
+      <div className="w-full xl:w-[75%] p-4 2xl:p-[1vw]">{children}</div>
     </div>
   );
 }

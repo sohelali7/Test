@@ -29,7 +29,7 @@ export function Services() {
   const handleNavigate = (id: string, subCategory: boolean) => {
     if (!activeSession) {
       toast.warning("Please log in to add items to your cart.");
-      route.push("/sign-in/customer");
+      route.push("/sign-in/user");
     } else {
       if (subCategory) {
         addItem({ addServiceId: id });
@@ -79,7 +79,7 @@ export function Services() {
                     alt={tab.serviceName}
                     width={300}
                     height={200}
-                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw] object-fill "
+                    className="w-[7rem] h-[5rem] 2xl:w-[10.5vw] 2xl:h-[5vw] object-contain "
                   />
                 </div>
                 <div>

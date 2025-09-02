@@ -61,7 +61,7 @@ export function Electronics() {
             </h2>
             <a
               className="text-customLightPurple hover:underline underline 
-              underline-offset-4
+              underline-offset-4 cursor-pointer
              text-[1rem] 2xl:text-[1.2vw]"
               onClick={() => handleProduct(data[0]?.id)}
             >
