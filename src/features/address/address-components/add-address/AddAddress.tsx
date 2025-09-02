@@ -215,7 +215,7 @@ export function AddAddress({
                   <option value="Canada">Canada</option>
                 </select>
                 {formik.touched.country && formik.errors.country && (
-                  <p className="text-red-500 text-sm">
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
                     {formik.errors.country}
                   </p>
                 )}
@@ -237,7 +237,9 @@ export function AddAddress({
                   <option value="CA">California</option>
                 </select>
                 {formik.touched.state && formik.errors.state && (
-                  <p className="text-red-500 text-sm">{formik.errors.state}</p>
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
+                    {formik.errors.state}
+                  </p>
                 )}
               </div>
             </div>
@@ -269,7 +271,9 @@ export function AddAddress({
                   value={formik.values.email}
                 />
                 {formik.touched.email && formik.errors.email && (
-                  <p className="text-red-500 text-sm">{formik.errors.email}</p>
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
+                    {formik.errors.email}
+                  </p>
                 )}
               </div>
             </div>
@@ -286,7 +290,9 @@ export function AddAddress({
                   value={formik.values.phone}
                 />
                 {formik.touched.phone && formik.errors.phone && (
-                  <p className="text-red-500 text-sm">{formik.errors.phone}</p>
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
+                    {formik.errors.phone}
+                  </p>
                 )}
               </div>
             </div>

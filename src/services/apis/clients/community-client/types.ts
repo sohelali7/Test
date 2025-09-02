@@ -1516,7 +1516,7 @@ export type TAddCustomerAccountResponseData = {
   otp: null;
   otpExpiresAt: null;
   isOtpVerified: false;
-  message: string;
+  message:string
 };
 
 /**

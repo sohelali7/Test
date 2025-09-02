@@ -3,7 +3,6 @@ import { NextArrowIcon } from "@/features/icons/NextArrowIcon";
 import Link from "next/link";
 import React from "react";
 
-// Array of breadcrumb links
 interface IBreadcrumbHeaderProps {
   breadcrumbs: { label: string; href?: string }[];
 }
