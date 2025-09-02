@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-// import { useRouter } from "next/navigation";
 import { MdOutlineCancel } from "react-icons/md";
 import { toast } from "react-toastify";
+import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
 import { Button, Table } from "@/components";
 import type { IWishListGetResponseData } from "@/services";
@@ -13,18 +13,14 @@ import {
   ICreateWishListPayload,
   ICreateWishListResponse,
   useAddRemoveFavoriteMutation,
-  // useAuthStore,
   useCartStore,
   useWishListQuery,
 } from "@/services";
 import { Pagination } from "../pagination";
 import { IApiError } from "@/utils";
-// your hook to check session
 
 export function WishList() {
-  // const router = useRouter();
-  // const { activeSession } = useAuthStore();
-  const { addItem } = useCartStore();
+  const { addItem, items, updateItemQuantity, removeItem } = useCartStore();
 
   const [currentPage, setCurrentPage] = useState(1);
   const entriesPerPage = 5;
@@ -55,34 +51,61 @@ export function WishList() {
     onCreateWishList(body);
   };
 
-  // Fixed handleAddToCart per row
   const handleAddToCart = (wishlistItem: IWishListGetResponseData) => {
     const product = wishlistItem.product;
 
-    const cartItem = {
-      id: product.id!,
-      vendorId: "",
-      created_at: product.created_at,
-      updated_at: product.updated_at,
-      name: product.name,
-      description: product.description || "",
-      price: product.price,
-      productQuantity: 1,
-      quantity: product.quantity,
-      discount: product.discount,
-      gallery: product.gallery || [],
-      isApproved: product.isApproved ?? false,
-      status: product.status || "",
-      isFeatured: product.isFeatured ?? false,
-      stockQuantity: product.stockQuantity,
-      finalPrice: product.finalPrice,
-      rating: product.rating,
-      offer: "",
-      popularTags: product.popularTags || [],
-    };
+    const existingItem = items.find((i) => i.id === product.id);
 
-    addItem(cartItem);
-    toast.success("Item added to cart!");
+    if (existingItem) {
+      updateItemQuantity(product.id!, existingItem.productQuantity + 1);
+      toast.success("Quantity increased!");
+    } else {
+      const cartItem = {
+        id: product.id!,
+        vendorId: "",
+        created_at: product.created_at,
+        updated_at: product.updated_at,
+        name: product.name,
+        description: product.description || "",
+        price: product.price,
+        productQuantity: 1,
+        quantity: product.quantity,
+        discount: product.discount,
+        gallery: product.gallery || [],
+        isApproved: product.isApproved ?? false,
+        status: product.status || "",
+        isFeatured: product.isFeatured ?? false,
+        stockQuantity: product.stockQuantity,
+        finalPrice: product.finalPrice,
+        rating: product.rating,
+        offer: "",
+        popularTags: product.popularTags || [],
+      };
+
+      addItem(cartItem);
+      toast.success("Item added to cart!");
+    }
+  };
+
+  const handleIncrement = (productId: string) => {
+    const existingItem = items.find((i) => i.id === productId);
+    if (existingItem) {
+      if (existingItem.productQuantity < 10) {
+        updateItemQuantity(productId, existingItem.productQuantity + 1);
+      } else {
+        toast.warning("Max 10 products allowed!");
+      }
+    }
+  };
+
+  const handleDecrement = (productId: string) => {
+    const existingItem = items.find((i) => i.id === productId);
+    if (!existingItem) return;
+    if (existingItem.productQuantity > 1) {
+      updateItemQuantity(productId, existingItem.productQuantity - 1);
+    } else {
+      removeItem(productId);
+    }
   };
 
   return (
@@ -105,51 +128,80 @@ export function WishList() {
             );
           }
 
+          const product = item.product;
+          const inCart = items.find((i) => i.id === product.id);
+
           switch (header) {
             case "PRODUCTS":
               return (
                 <div className="flex items-center gap-4 2xl:gap-[1vw]">
                   <div className="w-[5rem] h-[4rem] 2xl:w-[6vw] 2xl:h-[5vw]">
                     <Image
-                      src={item?.product?.gallery?.[0] ?? "/fallback-image.png"}
-                      alt={item.product.name}
+                      src={product?.gallery?.[0] ?? "/fallback-image.png"}
+                      alt={product.name}
                       width={150}
                       height={40}
                       className="w-full h-full object-contain"
                     />
                   </div>
-                  {item.product.name}
+                  {product.name}
                 </div>
               );
+
             case "PRICE":
-              return `AED ${item.product.price}`;
+              return `AED ${product.price}`;
+
             case "STOCK STATUS":
               return (
                 <div
                   className={`text-[1.1rem] 2xl:text-[1.1vw] py-1 2xl:py-[0.25vw] rounded-lg w-[8rem] 2xl:w-[8vw] bg-[#20B52633] ${
-                    item?.product?.status ? "text-[#2C742F]" : "text-red-500"
+                    product?.status ? "text-[#2C742F]" : "text-red-500"
                   }`}
                 >
-                  {item?.product?.status ? "In Stock" : "Out of Stock"}
+                  {product?.status ? "In Stock" : "Out of Stock"}
                 </div>
               );
+
             case "Action":
               return (
                 <div className="flex justify-center items-center gap-5 2xl:gap-[1.5vw]">
-                  <Button
-                    customeclass=""
-                    variant="teal"
-                    title="Add to Cart"
-                    onClick={() => handleAddToCart(item)}
-                  />
+                  {!inCart && (
+                    <Button
+                      customeclass=""
+                      variant="teal"
+                      title="Add to Cart"
+                      onClick={() => handleAddToCart(item)}
+                    />
+                  )}
+
+                  {inCart && (
+                    <div className="flex justify-center p-2 items-center gap-2 border border-lightGray rounded-full">
+                      <div
+                        className="inline-flex justify-center items-center cursor-pointer bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                        onClick={() => handleDecrement(product.id!)}
+                      >
+                        <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                      </div>
+                      <div className="w-4 text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
+                        {inCart.productQuantity}
+                      </div>
+                      <div
+                        className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                        onClick={() => handleIncrement(product.id!)}
+                      >
+                        <AiOutlinePlus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                      </div>
+                    </div>
+                  )}
 
                   <MdOutlineCancel
                     color="gray"
                     className="w-[2rem] h-[2rem] 2xl:w-[2vw] 2xl:h-[2vw] cursor-pointer"
-                    onClick={() => removeFromWishlist(item.product.id)}
+                    onClick={() => removeFromWishlist(product.id!)}
                   />
                 </div>
               );
+
             default:
               return null;
           }

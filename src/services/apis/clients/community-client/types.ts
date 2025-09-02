@@ -2891,7 +2891,52 @@ export interface IUpdateVendorResponse {
   data: IUpdateVendorPayload;
 }
 
-IWishListGetResponseData
+export interface IWishListGetResponseData {
+  id: string;
+  created_at?: string;
+  updated_at?: string;
+  product: {
+    id?: string;
+    created_at: string;
+    updated_at: string;
+    productId: string;
+    name: string;
+    description?: string;
+    sku: string;
+    price: number;
+    discount: number;
+    tax?: number;
+    finalPrice: number;
+    weightDimension?: string;
+    stockQuantity: number;
+    quantity: number;
+    lowStockAlert?: number;
+    manageStock?: boolean;
+    barcode?: string;
+    weight?: number;
+    length?: number;
+    material?: string;
+    color?: string;
+    width?: number;
+    height?: number;
+    packagingType?: string;
+    shippingCharges?: number;
+    deliveryAvailable?: boolean;
+    gallery: string[];
+    isApproved?: boolean;
+    status?: string;
+    isFeatured?: boolean;
+    rating: number;
+    popularTags?: string[] | null;
+    isFavorite: boolean;
+    brandName?: string;
+    type?: string;
+    variantPrices?: number | string;
+    size?: string;
+    limitedEditionConfig?: unknown;
+  };
+}
+
 export interface IWishListGetResponse {
   status: boolean;
   message: string;
