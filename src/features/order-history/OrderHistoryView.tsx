@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { Table } from "@/components";
 import { IOrderHistory, useOrderHistoryQuery } from "@/services";
 import { formatDateTime } from "@/utils";
-
 import { Pagination } from "./components";
+
 
 /**
  * OrderHistoryView component renders the order history table with pagination.

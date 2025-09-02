@@ -7,7 +7,7 @@ export default function ProductPage() {
   return (
     <div>
       <Suspense fallback={<div>Loading filters...</div>}>
-        <Product />;
+        <Product />
       </Suspense>
     </div>
   );

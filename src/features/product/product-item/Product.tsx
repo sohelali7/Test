@@ -212,12 +212,12 @@ export function Product() {
         <div className="flex md:space-x-6">
           {/* Sidebar */}
           <div
-            className={`flex h-full lg:h-auto lg:w-1/4 md:w-1/2 w-auto p-4 
-              lg:relative absolute top-0 left-0 bg-white rounded-lg duration-300 ${
-                isSidebarOpen
-                  ? "translate-x-0"
-                  : "lg:translate-x-0 translate-x-[-100%]"
-              } `}
+            className={`flex h-full lg:h-auto lg:w-1/4 md:w-[30%] w-auto p-4
+    lg:relative absolute top-0 left-0 bg-white bg-opacity-100 rounded-lg shadow-lg z-50
+    transition-transform duration-300 ease-in-out
+    ${
+      isSidebarOpen ? "translate-x-0" : "lg:translate-x-0 translate-x-[-100%]"
+    }`}
           >
             <ProductFilterSidebar
               defaultCategory={id ?? ""}
@@ -239,7 +239,7 @@ export function Product() {
               <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
                   size={30}
-                  className="cursor-pointer flex lg:hidden mt-5"
+                  className="cursor-pointer flex lg:hidden "
                   onClick={toggleSidebar}
                 />
                 <div className="md:space-x-2">

@@ -32,10 +32,9 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
   const { activeSession } = useAuthStore();
 
-const hasProductInCart = items?.length
-  ? items.find((item) => item?.id === product?.id)
-  : undefined;
-
+  const hasProductInCart = items?.length
+    ? items.find((item) => item?.id === product?.id)
+    : undefined;
 
   const [selectedImage, setSelectedImage] = useState(product?.gallery[0] || "");
 

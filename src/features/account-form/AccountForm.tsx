@@ -116,7 +116,7 @@ export function AccountForm(): JSX.Element {
         </div>
       </div>
 
-      <div className="w-full">
+      {/* <div className="w-full">
         <InputField
           label="Password Changes"
           name="password_change"
@@ -137,7 +137,7 @@ export function AccountForm(): JSX.Element {
           placeholder="Confirm New Password"
           labelStyle="font-medium"
         />
-      </div>
+      </div> */}
 
       {/* Buttons */}
       <div className="flex flex-col md:flex-row justify-center md:justify-end gap-4 2xl:gap-[1vw]">

@@ -48,14 +48,12 @@ export function Clothing() {
   }, [data]);
 
   const toggleWishlist = (id: string, isFavorite: boolean) => {
-    // ✅ 1. Instant UI update
     setLocalData((prev) =>
       prev?.map((item) =>
         item.id === id ? { ...item, isFavorite: !isFavorite } : item
       )
     );
 
-    // ✅ 2. Backend call
     const body: ICreateWishListPayload = {
       productId: id,
       action: isFavorite ? "remove" : "add",
@@ -63,11 +61,11 @@ export function Clothing() {
 
     onCreateWishList(body, {
       onSuccess: () => {
-        RefetchClothing(); // ✅ Backend से latest data fetch
+        RefetchClothing();
       },
       onError: (error: IApiError) => {
         toast.error(error.message);
-        // ❌ Revert UI on error
+
         setLocalData((prev) =>
           prev?.map((item) => (item.id === id ? { ...item, isFavorite } : item))
         );
