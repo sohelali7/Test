@@ -29,6 +29,7 @@ export function TableComponent({
   const handleDeleteProduct = (id: string) => {
     onDeleteSupport(id);
   };
+
   const handleDeleteSuccessCallback = (data: IDeleteSupportResponse) => {
     toast.success(data.message);
     supportRefetch();
@@ -43,6 +44,7 @@ export function TableComponent({
       onSuccessCallback: handleDeleteSuccessCallback,
       onErrorCallback: handleDeleteErrorCallback,
     });
+
   const handleSupportView = (id: string) => {
     route.push(`/admin/admin-support/${id}`);
   };
@@ -54,10 +56,16 @@ export function TableComponent({
     Mobile: "mobile",
     Subject: "subject",
     Message: "message",
-    // "User Type": "userType",
     Status: "status",
-    // Action: "action",
   };
+
+  if (!shouldRenderFallback && paginatedProducts.length === 0) {
+    return (
+      <div className="flex justify-center items-center py-6 text-gray-500 text-lg 2xl:text-[1.1vw] font-medium">
+        No data found
+      </div>
+    );
+  }
 
   return (
     <Table
@@ -140,7 +148,7 @@ export function TableComponent({
                     : item?.status === "Rejected"
                     ? "text-darkRed"
                     : item?.status === "Pending"
-                    ? "text-freshLightPurple"
+                    ? "text-yellow-500"
                     : "text-gray-400 "
                 }
               >
@@ -157,9 +165,8 @@ export function TableComponent({
                   <IoEyeOutline className=" flex justify-center cursor-pointer text-gray-500 w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </div>
                 {/* <button>
-                  <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+                   <FiEdit className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                 </button> */}
-
                 <button
                   disabled={supportDelete}
                   onClick={() => handleDeleteProduct(item?.id)}

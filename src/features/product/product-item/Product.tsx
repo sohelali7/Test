@@ -113,6 +113,10 @@ export function Product() {
 
   const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
     toast.success(data?.message);
+    setTimeout(() => {
+      window.location.reload();
+    }, 200);
+    route.refresh();
   };
 
   const handleFavouriteErrorCallback = (error: IApiError) => {
@@ -208,12 +212,12 @@ export function Product() {
         <div className="flex md:space-x-6">
           {/* Sidebar */}
           <div
-            className={`flex h-full lg:h-auto lg:w-1/4 md:w-1/2 w-auto p-4 
-              lg:relative absolute top-0 left-0 bg-white rounded-lg duration-300 ${
-                isSidebarOpen
-                  ? "translate-x-0"
-                  : "lg:translate-x-0 translate-x-[-100%]"
-              } `}
+            className={`flex h-full lg:h-auto lg:w-1/4 md:w-[30%] w-auto p-4
+    lg:relative absolute top-0 left-0 bg-white bg-opacity-100 rounded-lg shadow-lg z-50
+    transition-transform duration-300 ease-in-out
+    ${
+      isSidebarOpen ? "translate-x-0" : "lg:translate-x-0 translate-x-[-100%]"
+    }`}
           >
             <ProductFilterSidebar
               defaultCategory={id ?? ""}
@@ -298,7 +302,8 @@ export function Product() {
                   >
                     <div
                       className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] 
-                    flex justify-center items-center "
+                       flex justify-center items-center select-none"
+                      style={{ WebkitTapHighlightColor: "transparent" }}
                     >
                       {product.gallery?.[0] && (
                         <Image
@@ -340,7 +345,10 @@ export function Product() {
                     <div className="w-full">
                       <div className="flex justify-between items-end">
                         <div>
-                          <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                          <h3
+                            className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]"
+                            style={{ WebkitTapHighlightColor: "transparent" }}
+                          >
                             {product.name?.length > 18
                               ? `${product.name.substring(0, 18)}...`
                               : product.name}
@@ -349,11 +357,10 @@ export function Product() {
                           <Rating rating={Math.round(product.rating)} />
                           <div className="flex items-center gap-4 2xl:gap-5">
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
-                              AED {product.finalPrice}
-                            </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
                               AED {product.price}
                             </p>
+                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]"></p>
+                            AED {product.finalPrice}
                           </div>
                         </div>
                         {hasProductInCart ? null : (

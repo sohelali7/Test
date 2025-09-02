@@ -118,3 +118,16 @@ body {
   background-blend-mode: overlay;
 
 }
+
+/* Fully hide scrollbar for all browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE 10+ */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Edge */
+}

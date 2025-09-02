@@ -8,6 +8,7 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useEffect, useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
 
 /**
  * AccountForm Component
@@ -29,7 +30,7 @@ export function AccountForm(): JSX.Element {
     if (activeSession?.user) {
       const currentUser = activeSession.user;
       setUserName(currentUser.name || "");
-      setLastName(currentUser.name || "");
+      setLastName(currentUser.lastName || "");
       setEmail(currentUser.email || "");
       setAddress(currentUser.address || "");
     }
@@ -48,11 +49,11 @@ export function AccountForm(): JSX.Element {
   };
 
   const handleUpdateSuccess = (data: TAddCustomerAccountResponseData) => {
-    console.log("Update Successful:", data);
+    toast.success(data.message);
   };
 
   const handleUpdateError = (error: IApiError) => {
-    console.error("Update Error:", error);
+    toast.error(error.message);
   };
 
   // Update mutation hook
@@ -75,7 +76,7 @@ export function AccountForm(): JSX.Element {
             name="firstName"
             value={userName}
             onChange={(event) => setUserName(event.target.value)}
-            placeholder="John"
+            placeholder="Enter your Name"
             labelStyle="font-medium"
           />
         </div>
@@ -85,7 +86,7 @@ export function AccountForm(): JSX.Element {
             name="lastName"
             value={lastName}
             onChange={(event) => setLastName(event.target.value)}
-            placeholder="Doe"
+            placeholder="Enter your Last Name"
             labelStyle="font-medium"
           />
         </div>
@@ -115,7 +116,7 @@ export function AccountForm(): JSX.Element {
         </div>
       </div>
 
-      <div className="w-full">
+      {/* <div className="w-full">
         <InputField
           label="Password Changes"
           name="password_change"
@@ -136,7 +137,7 @@ export function AccountForm(): JSX.Element {
           placeholder="Confirm New Password"
           labelStyle="font-medium"
         />
-      </div>
+      </div> */}
 
       {/* Buttons */}
       <div className="flex flex-col md:flex-row justify-center md:justify-end gap-4 2xl:gap-[1vw]">
@@ -150,6 +151,7 @@ export function AccountForm(): JSX.Element {
           customeclass={""}
         />
       </div>
+      <ToastContainer />
     </div>
   );
 }

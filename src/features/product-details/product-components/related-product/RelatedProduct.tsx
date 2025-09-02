@@ -35,7 +35,7 @@ export function RelatedProduct() {
       <div className="flex flex-col md:flex-row justify-between items-center ">
         <div className="flex items-start w-full">
           <HeadingTitle
-            title="Product -"
+            title="Product"
             subtitle="Related Product"
             products={true}
           />
@@ -75,9 +75,9 @@ export function RelatedProduct() {
                 </span>
 
                 <span className="text-purple-500 text-[1.2rem] 2xl:text-[1.5vw]">
-                  AED {products.total.toFixed(2)}
+                  AED {(products?.total ?? 0).toFixed(2)}
                   <span className="text-priceColor line-through text-[1.2rem] 2xl:text-[1.5vw] ">
-                    AED {products.price.toFixed(2)}
+                    AED {(products?.price ?? 0).toFixed(2)}
                   </span>
                 </span>
               </div>

@@ -1,4 +1,10 @@
-import { AddressIcon, HeartIcon, OrderHistoryIcon, SavedCardIcon, UserIcon } from "@/features";
+import {
+  AddressIcon,
+  HeartIcon,
+  OrderHistoryIcon,
+  SavedCardIcon,
+  UserIcon,
+} from "@/features";
 import { ReactNode } from "react";
 
 export interface SidebarLink {
@@ -13,6 +19,7 @@ export interface ISidebarLayoutProps {
   sidebarLinks: SidebarLink[];
   blueIcon?: ReactNode;
   hoverIcon?: ReactNode;
+  onLinkClick?: (label: string) => void;
 }
 
 export const sidebarLinks = [
@@ -32,7 +39,7 @@ export const sidebarLinks = [
     path: "/customer/wishlist",
     name: "Wishlist",
     blueIcon: <HeartIcon fill="skyBlue" />,
-    hoverIcon: <HeartIcon fill="#000000" />
+    hoverIcon: <HeartIcon fill="#000000" />,
   },
   {
     path: "/customer/address",

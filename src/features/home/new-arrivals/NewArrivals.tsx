@@ -135,7 +135,7 @@ export function NewArrivals() {
       <div className="flex gap-4 new-arrival-container overflow-x-auto ">
         {localData?.map((product, index) => (
           <div
-            key={`${product.id}-${index}`} // ✅ Duplicate key fix
+            key={`${product.id}-${index}`} 
             className="border rounded-lg shadow-sm p-2 flex flex-col items-start relative group "
           >
             <button
@@ -199,11 +199,11 @@ export function NewArrivals() {
 
               <Rating rating={Math.round(product.rating)} />
               <div className="flex items-center gap-4">
-                <p className="font-semibold text-purple-600 text-[14px] 2xl:text-[1vw]">
-                  {`AED ${product.price}`}
+                <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
+                  AED {product.price}
                 </p>
-                <p className="line-through text-gray-500 text-[14px] 2xl:text-[1vw]">
-                  {product.originalPrice}
+                <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                  AED {product.finalPrice}
                 </p>
               </div>
             </div>

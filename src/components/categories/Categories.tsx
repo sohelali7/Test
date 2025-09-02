@@ -78,7 +78,7 @@ export function Categories() {
         {!categoryShouldRenderFallback && (
           <div
             ref={categoryRef}
-            className="flex gap-6 py-2 text-white 2xl:w-max flex-wrap"
+            className="flex gap-6 py-2 text-white 2xl:w-max flex-nowrap overflow-x-auto scrollbar-hide"
           >
             {categoryData.map((category) => (
               <div key={category.id} className="relative">

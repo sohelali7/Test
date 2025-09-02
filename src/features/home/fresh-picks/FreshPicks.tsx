@@ -182,12 +182,12 @@ export function FreshPicks() {
                   </h3>
                   <Rating rating={Math.round(product.rating)} />
                   <div className="flex items-center gap-4">
-                    <p className="text-[1rem] 2xl:text-[1.2vw] font-semibold text-purple-600">
-                      {product.price}
+                    <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
+                      AED {product.finalPrice}
                     </p>
-                    <p className="text-[1rem] 2xl:text-[1.2vw] line-through text-gray-500">
-                      {product.originalPrice}
-                    </p>
+                    {/* <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                      AED {product.price}
+                    </p> */}
                   </div>
                 </div>
 
