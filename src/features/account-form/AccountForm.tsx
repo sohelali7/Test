@@ -23,6 +23,7 @@ export function AccountForm(): JSX.Element {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
+    const [error, setError] = useState("");
 
   const { activeSession } = useAuthStore();
 
@@ -63,6 +64,15 @@ export function AccountForm(): JSX.Element {
       onErrorCallback: handleUpdateError,
     });
 
+    const validateEmail = (value: string) => {
+      const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!regex.test(value)) {
+        setError("Please enter a valid email address (e.g., abc@gmail.com)");
+      } else {
+        setError("");
+      }
+    };
+
   return (
     <div className="flex flex-col gap-4 2xl:gap-[1.5vw] bg-white px-4 2xl:p-[4vw] md:px-16 lg:px-28 xl:px-32 2xl:px-[8vw] py-8 2xl:py-[2vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg">
       <h2 className="text-[1.3rem] 2xl:text-[1.3vw] font-semibold text-[#AF5AD0] ">
@@ -99,10 +109,14 @@ export function AccountForm(): JSX.Element {
             name="email"
             type="email"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              validateEmail(e.target.value);
+            }}
             placeholder="Enter your email"
             labelStyle="font-medium"
           />
+          {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
         <div className="w-full md:w-[50%]">
           <InputField
@@ -141,7 +155,7 @@ export function AccountForm(): JSX.Element {
 
       {/* Buttons */}
       <div className="flex flex-col md:flex-row justify-center md:justify-end gap-4 2xl:gap-[1vw]">
-        <Button title="Cancel" type="button" customeclass={""} />
+        {/* <Button title="Cancel" type="button" customeclass={""} /> */}
         <Button
           title="Save Changes"
           disabled={isUpdating}

@@ -14,6 +14,8 @@ import {
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { sidebarLinks } from "@/constants";
+
+import "react-toastify/dist/ReactToastify.css";
 import { useState } from "react";
 
 export function CustomerClientWrapper({

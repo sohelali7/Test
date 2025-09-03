@@ -122,7 +122,7 @@ export function SignIn({ role }: ISignUpProps) {
 
     // Navigation by role
     const routes: Record<string, string> = {
-      user: "/customer/account",
+      user: "/",
       vendor: "/vendor/dashboard",
       admin: "/admin/dashboard",
     };
