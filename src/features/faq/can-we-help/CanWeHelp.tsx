@@ -16,7 +16,7 @@ export function CanWeHelp({ activeTab, setActiveTab }: ICanWeHelpProps) {
       <div className=" flex flex-col justify-center items-center ">
         <div className="flex justify-center items-center w-full text-[2.5rem] 2xl:text-[2.5vw] font-medium">
           <HeadingTitle
-            title="Support -"
+            title="Support"
             subtitle="How can we help?"
             products={false}
           />

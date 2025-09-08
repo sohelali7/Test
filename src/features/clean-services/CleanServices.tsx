@@ -34,7 +34,7 @@ export function CleanServices() {
         {/* Heading Section */}
         <div className="flex justify-center items-center">
           <HeadingTitle
-            title="Legal -"
+            title="Legal"
             subtitle="Cleaning Services"
             products={false}
           />

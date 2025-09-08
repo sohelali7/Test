@@ -9,7 +9,7 @@ export function ShippingPolicy() {
       {/* Centered heading title */}
       <div className="flex justify-center items-center">
         <HeadingTitle
-          title="Legal -"
+          title="Legal"
           subtitle="Shipping Policy"
           products={false}
         />

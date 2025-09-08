@@ -44,7 +44,7 @@ export function CustomerClientWrapper({
         <CommonHero breadcrumbs={breadcrumbs} />
 
         <div className="relative px-2 md:px-10 2xl:px-[2vw]">
-          <div className="py-6 2xl:py-[1.5vw]">
+          <div className="py-7 2xl:py-[1.5vw]">
             <HeadingTitle
               title="Settings"
               subtitle="Dashboard"

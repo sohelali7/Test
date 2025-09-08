@@ -32,7 +32,7 @@ export function Testimonials() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 px-[1rem] py-[1rem]">
           <div className="flex justify-center items-center">
             <HeadingTitle
-              title="Testimonials -"
+              title="Testimonials"
               subtitle="What our Customers say"
               products={false}
             />

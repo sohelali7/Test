@@ -135,19 +135,19 @@ export const privacyData = [
       },
     ],
   },
-  {
-    id: 10,
-    title: "Contact Us",
-    categories: [
-      {
-        heading:
-          "If you have questions or concerns about this privacy policy, please contact us: ",
-        items: [
-          "Email: [Insert Email Address]",
-          "Phone: [Insert Phone Number]",
-          "Address: [Insert Physical Address]",
-        ],
-      },
-    ],
-  },
+  // {
+  //   id: 10,
+  //   title: "Contact Us",
+  //   categories: [
+  //     {
+  //       heading:
+  //         "If you have questions or concerns about this privacy policy, please contact us: ",
+  //       items: [
+  //         "Email: [Insert Email Address]",
+  //         "Phone: [Insert Phone Number]",
+  //         "Address: [Insert Physical Address]",
+  //       ],
+  //     },
+  //   ],
+  // },
 ];

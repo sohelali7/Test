@@ -36,7 +36,7 @@ export function ServiceCheckout() {
   return (
     <div className="px-4 2xl:px-[1vw] md:px-10 xl:px-[6vw] py-2 2xl:py-[0.5vw] lg:py-[2vw]">
       <div className="flex justify-center items-center w-full">
-        <HeadingTitle title="Checkout -" subtitle="Checkout" products={false} />
+        <HeadingTitle title="Checkout" subtitle="Checkout" products={false} />
       </div>
 
       <div className=" w-full">
