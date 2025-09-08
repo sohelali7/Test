@@ -34,7 +34,7 @@ export const quickLinks: LinkItem[] = [
 export const infoLinks: LinkItem[] = [
   { name: "About", href: "/about-us" },
   { name: "Shipping Policy", href: "/shipping-policy" },
-  { name: "Return & Refund", href: "#" },
+  { name: "Return & Refund", href: "/return-refund-policy" },
   { name: "Support", href: "/faqs" },
   { name: "FAQs", href: "/faqs" },
 ];

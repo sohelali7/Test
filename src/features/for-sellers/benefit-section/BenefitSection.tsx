@@ -14,7 +14,7 @@ export function BenefitSection() {
   return (
     <div className="bg-mediumGray px-4 md:px-10 xl:px-[6vw] py-[5vw]">
       <HeadingTitle
-        title="Key Benefits Section -"
+        title="Key Benefits Section"
         subtitle="Why Sell On Asrae Marketplace?"
         products={false}
       />

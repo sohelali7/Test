@@ -30,7 +30,7 @@ export function CommercialCleaningService() {
       {/* Heading Section */}
       <div className="flex justify-center items-center">
         <HeadingTitle
-          title="Packages-"
+          title="Packages"
           subtitle="Commercial Cleaning Services"
           products={false}
         />

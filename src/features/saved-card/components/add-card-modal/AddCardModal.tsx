@@ -20,12 +20,10 @@ export function AddCardModal({ isOpen, onClose, refetchSaveCard }: ModalProps) {
 
   return (
     // Modal overlay with dark background
-    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[1vw] z-50">
-      
+    <div className="fixed inset-0 bg-black bg-opacity-55
+     flex items-center justify-center p-4 2xl:p-[1vw] z-[9999]">
       {/* Modal container with white background, padding, rounded corners, and shadow */}
       <div className="bg-white p-4 lg:p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-xl w-[90%] max-w-lg">
-
-
         {/* CardForm Component: Displays the form to add a new card */}
         <CardForm onCancel={onClose} refetchSaveCard={handleRefetchCards} />
       </div>

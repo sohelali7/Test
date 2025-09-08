@@ -4,12 +4,12 @@ import { ReactQueryProvider } from "@/services/react-query";
 import {
   Footer,
   Header,
-  Categories,
   HeadingTitle,
   RoleRedirectWrapper,
   SidebarLayout,
   SupportDesk,
   CommonHero,
+  Categories,
 } from "@/components";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -29,20 +29,21 @@ export function CustomerClientWrapper({
     { label: "Dashboard", href: "#" },
     { label: activeLink },
   ];
+
   return (
     <ReactQueryProvider hasDevTools={false}>
       {/* 🔹 Fixed Header */}
-      <div className="fixed top-0 left-0 w-full z-[9999] bg-white h-[4.5rem] md:h-[6rem] lg:h-[7rem] shadow">
+      <div className="fixed top-0 left-0 w-full z-[9999] bg-white h-[250px] lg:h-[110px]">
         <Header />
       </div>
 
       {/* 🔹 Page content below header */}
-      <div className="pt-[4.5rem] md:pt-[6rem] lg:pt-[7rem]">
+      <div className="pt-[250px] lg:pt-[110px]">
         <Categories />
         <CommonHero breadcrumbs={breadcrumbs} />
 
-        <div className="relative px-2 md:px-10 2xl:px-[6vw]">
-          <div className="py-[2vw]">
+        <div className="relative px-2 md:px-10 2xl:px-[2vw]">
+          <div className="py-7 2xl:py-[1.5vw]">
             <HeadingTitle
               title="Settings"
               subtitle="Dashboard"
@@ -51,13 +52,15 @@ export function CustomerClientWrapper({
           </div>
 
           <RoleRedirectWrapper allowedRoles={["user"]} redirectTo="/">
-            <SidebarLayout
-              sidebarLinks={sidebarLinks}
-              onLinkClick={(label) => setActiveLink(label)}
-            >
-              {children}
-              <ToastContainer />
-            </SidebarLayout>
+            <div className="relative flex">
+              <SidebarLayout
+                sidebarLinks={sidebarLinks}
+                onLinkClick={(label) => setActiveLink(label)}
+              >
+                {children}
+                <ToastContainer />
+              </SidebarLayout>
+            </div>
           </RoleRedirectWrapper>
         </div>
 

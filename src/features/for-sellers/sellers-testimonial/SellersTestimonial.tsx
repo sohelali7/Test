@@ -27,7 +27,7 @@ export function SellersTestimonial() {
     <div className='px-4 md:px-10 xl:px-[6vw] py-[5vw]'> <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 px-[1rem] py-[1rem]">
     <div className="flex justify-center items-center">
       <HeadingTitle
-        title="Testimonial -"
+        title="Testimonial"
         subtitle="Success Stories From Our Sellers"
         products={false}
       />
