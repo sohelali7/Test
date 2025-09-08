@@ -16,23 +16,28 @@ import "react-toastify/dist/ReactToastify.css";
 import { sidebarLinks } from "@/constants";
 
 import "react-toastify/dist/ReactToastify.css";
+import { useState } from "react";
 
 export function CustomerClientWrapper({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const breadcrumbs = [{ label: "Dashboard", href: "#" }];
-
+  const [activeLink, setActiveLink] = useState("Account");
+  // Breadcrumbs update dynamically
+  const breadcrumbs = [
+    { label: "Dashboard", href: "#" },
+    { label: activeLink },
+  ];
   return (
     <ReactQueryProvider hasDevTools={false}>
       {/* 🔹 Fixed Header */}
-      <div className="fixed top-0 left-0 w-full z-[9999] bg-white">
+      <div className="fixed top-0 left-0 w-full z-[9999] bg-white h-[4.5rem] md:h-[6rem] lg:h-[7rem] shadow">
         <Header />
       </div>
 
       {/* 🔹 Page content below header */}
-      <div className="pt-[78%] md:pt-[15rem] lg:pt-[7rem] xl:pt-[7rem] 2xl:pt-[7vw]">
+      <div className="pt-[4.5rem] md:pt-[6rem] lg:pt-[7rem]">
         <Categories />
         <CommonHero breadcrumbs={breadcrumbs} />
 
@@ -46,7 +51,10 @@ export function CustomerClientWrapper({
           </div>
 
           <RoleRedirectWrapper allowedRoles={["user"]} redirectTo="/">
-            <SidebarLayout sidebarLinks={sidebarLinks}>
+            <SidebarLayout
+              sidebarLinks={sidebarLinks}
+              onLinkClick={(label) => setActiveLink(label)}
+            >
               {children}
               <ToastContainer />
             </SidebarLayout>

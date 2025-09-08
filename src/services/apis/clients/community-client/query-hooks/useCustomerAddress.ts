@@ -15,7 +15,7 @@ export const useCustomerAddressListQuery = () => {
     queryFn:() => COMMUNITY_CLIENT.fetchAddressList(),
     networkMode: "always",
   });
-
+console.log("object",data)
   return {
     error,
     isError,
