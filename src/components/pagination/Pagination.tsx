@@ -6,7 +6,7 @@ interface PaginationProps {
   totalPages: number;
   pageSize?: number;
   className?: string;
-  hasData: boolean; // 👈 new prop
+  hasData: boolean;
 }
 
 export function PaginationControls({

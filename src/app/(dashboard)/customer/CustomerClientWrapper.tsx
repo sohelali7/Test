@@ -24,7 +24,6 @@ export function CustomerClientWrapper({
   children: React.ReactNode;
 }>) {
   const [activeLink, setActiveLink] = useState("Account");
-
   // Breadcrumbs update dynamically
   const breadcrumbs = [
     { label: "Dashboard", href: "#" },

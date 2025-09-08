@@ -1672,11 +1672,18 @@ export interface IgetOrderDetailResponse {
  */
 export type TCustomerAddressResponseData = {
   id: string;
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+  firstName: string;
+  lastName: string;
+  companyName: string;
+  streetAddress: string;
+  country: string;
+  state: string;
+  email: string;
+  phone: string;
+  addressType: "Home" | "Office"
 };
 
 //interface for fetch address data
@@ -1695,11 +1702,15 @@ export interface IDeleteAddressResponse {
 
 //interface for add address payload
 export interface ICreateAddressPayload {
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  firstName: string;
+  lastName: string;
+  companyName: string | undefined
+  streetAddress: string;
+  country: string;
+  state: string;
+  email: string;
+  phone: string;
+  addressType: "Home" | "Office"; 
 }
 
 //interface for add address api response
@@ -1712,11 +1723,15 @@ export type ICreateAddressResponseData = {
 //interface for update address payload
 export interface IUpdateAddressPayload {
   id?: string;
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  firstName?: string;
+  lastName?: string;
+  companyName?: string | undefined
+  streetAddress?: string;
+  country?:string;
+  state?: string;
+  email?: string;
+  phone?: string;
+  addressType?: "Home" | "Office";
 }
 
 //interface for update address api response

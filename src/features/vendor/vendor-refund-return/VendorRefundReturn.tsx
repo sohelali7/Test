@@ -170,11 +170,11 @@ export const VendorRefundReturn = () => {
           // Rendering table cells dynamically based on column header
 
           renderCell={(item, header, index) => {
-             if (shouldRenderFallback) {
-            return (
-              <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
-            );
-          }
+            if (shouldRenderFallback) {
+              return (
+                <div className="animate-pulse bg-gray-200 h-4 w-full rounded" />
+              );
+            }
             switch (header) {
               case "Sr. No":
                 return index + 1;

@@ -1,4 +1,5 @@
 "use client";
+
 import { AddAddress, AddressList } from "./address-components";
 import { Button } from "@/components";
 import {
@@ -8,15 +9,21 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 interface IAddress {
   id: string;
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  firstName: string;
+  lastName: string;
+  companyName: string | undefined;
+  streetAddress: string;
+  country: string;
+  state: string;
+  email: string;
+  phone: string;
+  addressType: "Home" | "Office";
 }
+
 export function AddressCurd() {
   //state for add address model open and close
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -24,8 +31,10 @@ export function AddressCurd() {
   //state for edit address data store
   const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
 
+  // ✅ delete popup state
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
   //functions for add address model open and close
-  // Open Modal (for Add/Edit)
   const handleOpenModal = (addressData: IAddress | null) => {
     setSelectedAddress(addressData);
     setIsModalOpen(true);
@@ -34,57 +43,63 @@ export function AddressCurd() {
   const handleAddOpenModel = () => {
     setIsModalOpen(true);
   };
-  // Close Modal
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setSelectedAddress(null); // Reset selected address
+    setSelectedAddress(null);
   };
-  // Fetch wishlist data using the custom hook
+
   const { isError, isLoading, data, addressListRefetch } =
     useCustomerAddressListQuery();
-  // Ensure data is always an array
+
   const customerAddressData = data ?? [];
   const hasNoData = customerAddressData.length === 0;
   const shouldRenderFallback = isLoading || isError || hasNoData;
 
-  // Function to edit an address
-  const editAddress = (addressData: IAddress | null) => {
-    handleOpenModal(addressData); // Open modal with existing address data
-  };
-
   // Handle Delete Success
   const handleDeleteSuccessCallback = (data: IDeleteAddressResponse) => {
-    alert(data.message); // Show API success message in alert
-    addressListRefetch(); // Refresh address list
+    toast.success(data.message);
+    addressListRefetch();
   };
 
   // Handle Delete Error
   const handleDeleteErrorCallback = (error: IApiError) => {
-    alert("Failed to delete address: " + error.message); // Show API error message in alert
+    toast.error("Failed to delete address: " + error.message);
   };
 
   // Delete mutation hook
-  const { onDeleteCustomerAddress } = useDeleteCustomerAddressMutation({
-    onSuccessCallback: handleDeleteSuccessCallback,
-    onErrorCallback: handleDeleteErrorCallback,
-  });
+  const { isPending: addressDelete, onDeleteCustomerAddress } =
+    useDeleteCustomerAddressMutation({
+      onSuccessCallback: handleDeleteSuccessCallback,
+      onErrorCallback: handleDeleteErrorCallback,
+    });
 
-  //if data is not coming then show
-  if (!shouldRenderFallback) {
+  // Function to edit an address
+  const editAddress = (addressData: IAddress | null) => {
+    handleOpenModal(addressData);
+  };
+
+  // ✅ Delete with popup
+  const handleDeleteAddress = (id: string) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = () => {
+    if (deleteId) {
+      onDeleteCustomerAddress(deleteId);
+      setDeleteId(null);
+    }
+  };
+
+  const cancelDelete = () => {
+    setDeleteId(null);
+  };
+
+  if (shouldRenderFallback) {
     return (
       <p className="text-center mr-[10rem] 2xl:mr-[2.5vw]">Loading data...</p>
     );
   }
-
-  // Function to delete an address with confirmation
-  const handleDeleteAddress = (id: string) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this address?"
-    );
-    if (confirmDelete) {
-      onDeleteCustomerAddress(id);
-    }
-  };
 
   return (
     <div className=" flex flex-col items-center  pb-[15rem] 2xl:pb-[15vw]">
@@ -111,14 +126,42 @@ export function AddressCurd() {
           onDelete={handleDeleteAddress}
         />
       </div>
-      {/* Modal */}
+
+      {/* Add/Edit Modal */}
       <AddAddress
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        // onSave={handleSaveCard}
         addressListRefetch={addressListRefetch}
-        address={selectedAddress} // Pass selected address for editing
+        address={selectedAddress}
       />
+
+      {/* ✅ Delete Confirmation Popup */}
+      {deleteId && (
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+          <div className="bg-white p-6 rounded-2xl shadow-lg w-[20rem] md:w-[30rem] 2xl:w-[30vw] 2xl:h-[8vw] text-center">
+            <h2 className="text-[1rem] 2xl:text-[1vw] font-semibold mb-4">
+              Are you sure you want to delete this address?
+            </h2>
+            <div className="flex justify-center gap-4">
+              <Button
+                customeclass="2xl:h-[3vw] "
+                title={addressDelete ? "Deleting..." : "Confirm"}
+                onClick={confirmDelete}
+                isLoading={addressDelete}
+                variant="purple"
+                widthClass="w-[8rem]"
+              />
+              <Button
+                customeclass="2xl:h-[3vw] "
+                title="Cancel"
+                onClick={cancelDelete}
+                variant="secondary"
+                widthClass="w-[8rem]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

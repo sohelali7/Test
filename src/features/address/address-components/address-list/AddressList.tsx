@@ -5,12 +5,15 @@ import { AddressCard } from "../address-card";
  */
 interface Address {
   id: string;
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
-
+  firstName: string;
+  lastName: string;
+  companyName: string | undefined;
+  streetAddress: string;
+  country: string;
+  state: string;
+  email: string;
+  phone: string;
+  addressType: "Home" | "Office";
 }
 
 /**
@@ -34,6 +37,7 @@ export function AddressList({
   onEdit, 
   onDelete,
 }: AddressListProps): JSX.Element {
+  console.log("o---------->>>>",data)
   return (
     <div className="space-y-4">
       {data.map((items) => (

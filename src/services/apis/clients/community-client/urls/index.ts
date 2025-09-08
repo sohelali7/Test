@@ -304,19 +304,19 @@ export const fetchVendorOrderDetailsbyIdUrl = (id: string) => `/orders/${id}`;
  * Fetches the URL to retrieve address .
  * @returns {string} API endpoint for fetching address.
  */
-export const fetchAddressListUrl = (): string => "/addresses";
+export const fetchAddressListUrl = (): string => "/address";
 
 /**
  * Fetches the URL to  remove a address from the address list.
  * @returns {string} API endpoint for modifying the address list.
  */
-export const deleteAddressUrl = (id: string): string => `/addresses/${id}`;
+export const deleteAddressUrl = (id: string): string => `/address/${id}`;
 
 //add address api endpoint
 export const postCreateAddressUrl = () => "/address/add";
 
 //update address api endpoint
-export const updateAddressUrl = (id: string): string => `/addresses/${id}`;
+export const updateAddressUrl = (id: string): string => `/address/${id}`;
 
 /**
  * Fetches the URL to retrieve dashboard count .
