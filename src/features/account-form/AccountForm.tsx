@@ -8,6 +8,7 @@ import {
 } from "@/services";
 import { IApiError } from "@/utils";
 import { useEffect, useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
 
 /**
  * AccountForm Component
@@ -22,6 +23,7 @@ export function AccountForm(): JSX.Element {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
+    const [error, setError] = useState("");
 
   const { activeSession } = useAuthStore();
 
@@ -29,7 +31,7 @@ export function AccountForm(): JSX.Element {
     if (activeSession?.user) {
       const currentUser = activeSession.user;
       setUserName(currentUser.name || "");
-      setLastName(currentUser.name || "");
+      setLastName(currentUser.lastName || "");
       setEmail(currentUser.email || "");
       setAddress(currentUser.address || "");
     }
@@ -48,11 +50,11 @@ export function AccountForm(): JSX.Element {
   };
 
   const handleUpdateSuccess = (data: TAddCustomerAccountResponseData) => {
-    console.log("Update Successful:", data);
+    toast.success(data.message);
   };
 
   const handleUpdateError = (error: IApiError) => {
-    console.error("Update Error:", error);
+    toast.error(error.message);
   };
 
   // Update mutation hook
@@ -61,6 +63,15 @@ export function AccountForm(): JSX.Element {
       onSuccessCallback: handleUpdateSuccess,
       onErrorCallback: handleUpdateError,
     });
+
+    const validateEmail = (value: string) => {
+      const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!regex.test(value)) {
+        setError("Please enter a valid email address (e.g., abc@gmail.com)");
+      } else {
+        setError("");
+      }
+    };
 
   return (
     <div className="flex flex-col gap-4 2xl:gap-[1.5vw] bg-white px-4 2xl:p-[4vw] md:px-16 lg:px-28 xl:px-32 2xl:px-[8vw] py-8 2xl:py-[2vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg">
@@ -75,7 +86,7 @@ export function AccountForm(): JSX.Element {
             name="firstName"
             value={userName}
             onChange={(event) => setUserName(event.target.value)}
-            placeholder="John"
+            placeholder="Enter your Name"
             labelStyle="font-medium"
           />
         </div>
@@ -85,7 +96,7 @@ export function AccountForm(): JSX.Element {
             name="lastName"
             value={lastName}
             onChange={(event) => setLastName(event.target.value)}
-            placeholder="Doe"
+            placeholder="Enter your Last Name"
             labelStyle="font-medium"
           />
         </div>
@@ -98,10 +109,14 @@ export function AccountForm(): JSX.Element {
             name="email"
             type="email"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              validateEmail(e.target.value);
+            }}
             placeholder="Enter your email"
             labelStyle="font-medium"
           />
+          {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
         <div className="w-full md:w-[50%]">
           <InputField
@@ -115,7 +130,7 @@ export function AccountForm(): JSX.Element {
         </div>
       </div>
 
-      <div className="w-full">
+      {/* <div className="w-full">
         <InputField
           label="Password Changes"
           name="password_change"
@@ -136,11 +151,11 @@ export function AccountForm(): JSX.Element {
           placeholder="Confirm New Password"
           labelStyle="font-medium"
         />
-      </div>
+      </div> */}
 
       {/* Buttons */}
       <div className="flex flex-col md:flex-row justify-center md:justify-end gap-4 2xl:gap-[1vw]">
-        <Button title="Cancel" type="button" customeclass={""} />
+        {/* <Button title="Cancel" type="button" customeclass={""} /> */}
         <Button
           title="Save Changes"
           disabled={isUpdating}
@@ -150,6 +165,7 @@ export function AccountForm(): JSX.Element {
           customeclass={""}
         />
       </div>
+      <ToastContainer />
     </div>
   );
 }

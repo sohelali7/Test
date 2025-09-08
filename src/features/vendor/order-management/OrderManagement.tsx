@@ -138,6 +138,7 @@ export function OrderManagement() {
           page={page}
           setPage={setPage}
           totalPages={totalPages}
+          hasData={filteredProducts.length > 0}
         />
       </div>
     </div>

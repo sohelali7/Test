@@ -40,10 +40,7 @@ export function Header() {
   const router = useRouter();
   const { activeSession, removeSession } = useAuthStore();
 
-  const countries = [
-    { label: "Dubai", value: "Dubai" },
-   
-  ];
+  const countries = [{ label: "Dubai", value: "Dubai" }];
 
   const [selected, setSelected] = useState(countries[0]);
   const [showOptions, setShowOptions] = useState(false);
@@ -107,11 +104,8 @@ export function Header() {
       ) {
         setIsLocationDropdownOpen(false);
       }
-      if (
-        authRef.current &&
-        !authRef.current.contains(event.target as Node)
-      ) {
-        setShowOptions(false)
+      if (authRef.current && !authRef.current.contains(event.target as Node)) {
+        setShowOptions(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -140,7 +134,8 @@ export function Header() {
   }, [allProductFilter]);
 
   return (
-    <div className="p-4 bg-customPurple relative lg:flex lg:justify-around gap-3 2xl:justify-between">
+    <div className="p-4 bg-customPurple relative lg:flex lg:justify-around
+     gap-3 2xl:justify-between">
       {/* Logo + Hamburger */}
       <div className="lg:flex sm:gap-5 gap-16 2xl:gap-[8vw]">
         <div className="flex justify-between items-center">
@@ -155,7 +150,7 @@ export function Header() {
             />
           </div>
 
-          <div className="lg:hidden">
+          {/* <div className="lg:hidden">
             <svg
               className="w-6 h-6 text-white"
               fill="none"
@@ -170,7 +165,7 @@ export function Header() {
                 d="M4 6h16M4 12h16M4 18h16"
               />
             </svg>
-          </div>
+          </div> */}
         </div>
 
         {/* Deliver To Dropdown */}
@@ -267,7 +262,7 @@ export function Header() {
               onKeyDown={handleKeyPress}
               onClick={handleSearch}
               className="block p-2.5 w-full lg:w-[15rem] xl:w-[25rem] 2xl:w-[28vw] text-gray-900 bg-white 
-              rounded-e-lg border border-gray-300
+              rounded-e-xl border border-gray-300
                dark:bg-gray-700 dark:border-none
                 dark:placeholder-gray-400 dark:text-white h-full focus:outline-none"
               placeholder="Search anything"
@@ -294,7 +289,7 @@ export function Header() {
       >
         <div
           className="flex justify-center cursor-pointer items-center p-[0.5rem]
-           mb-8 2xl:mb-[2.1vw] border rounded-lg"
+           mb-8 2xl:mb-[2.1vw] border rounded-lg w-[2.5rem] h-[2.5rem] 2xl:w-[3vw] 2xl:h-[3vw]"
           onClick={handleUserIconClick}
         >
           <HeaderUserIcon
@@ -407,19 +402,19 @@ export function Header() {
             </div>
           )}
         </div>
-        <div className="relative w-full h-full order-2">
+        <div className="relative w-full">
           <input
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             onKeyDown={handleKeyPress}
             onClick={handleSearch}
             type="search"
-            className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white h-full"
-            placeholder="Search anything"
+            className="block p-2.5 w-full text-gray-900 bg-gray-50 rounded-e-lg border-none focus:outline-none focus:ring-0 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white h-full"
+            placeholder="Search"
           />
           <button
             type="submit"
-            className="absolute top-[0.4rem] right-[0.4rem] text-white bg-customLightPurple p-2 rounded-lg hover:bg-purple-800"
+            className="absolute  top-1/2 -translate-y-1/2 right-[0.8rem] text-white bg-customLightPurple p-2 rounded-lg hover:bg-purple-800"
           >
             <SearchIcon customSize="w-[1.2rem] h-[1.2rem]" />
             <span className="sr-only">Search</span>

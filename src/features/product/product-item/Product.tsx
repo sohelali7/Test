@@ -1,5 +1,5 @@
 "use client";
-import { CommonHero, PaginationControls, Rating } from "@/components";
+import { CommonHero, Dropdown, PaginationControls, Rating } from "@/components";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -60,10 +60,7 @@ export function Product() {
     setIsSidebarOpen((prev) => !prev);
   };
 
-  const breadcrumbs = [
-    { label: "Categories", href: "#" },
-    { label: "Vegetables" },
-  ];
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Products" }];
 
   // Step 1: Filtered products
   const filteredProducts = useMemo(() => {
@@ -116,6 +113,10 @@ export function Product() {
 
   const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
     toast.success(data?.message);
+    setTimeout(() => {
+      window.location.reload();
+    }, 200);
+    route.refresh();
   };
 
   const handleFavouriteErrorCallback = (error: IApiError) => {
@@ -211,12 +212,12 @@ export function Product() {
         <div className="flex md:space-x-6">
           {/* Sidebar */}
           <div
-            className={`flex h-full lg:h-auto lg:w-1/4 md:w-1/2 w-auto p-4 
-              lg:relative absolute top-0 left-0 bg-white rounded-lg duration-300 ${
-                isSidebarOpen
-                  ? "translate-x-0"
-                  : "lg:translate-x-0 translate-x-[-100%]"
-              } `}
+            className={`flex h-full lg:h-auto lg:w-1/4 md:w-[30%] w-auto p-4
+    lg:relative absolute top-0 left-0 bg-white bg-opacity-100 rounded-lg shadow-lg z-50
+    transition-transform duration-300 ease-in-out
+    ${
+      isSidebarOpen ? "translate-x-0" : "lg:translate-x-0 translate-x-[-100%]"
+    }`}
           >
             <ProductFilterSidebar
               defaultCategory={id ?? ""}
@@ -238,30 +239,39 @@ export function Product() {
               <div className="flex justify-between items-center space-x-3 w-full">
                 <BiMenuAltRight
                   size={30}
-                  className="cursor-pointer flex lg:hidden mt-5"
+                  className="cursor-pointer flex lg:hidden"
                   onClick={toggleSidebar}
                 />
-                <div className="md:space-x-2">
-                  <label
-                    htmlFor="sort"
-                    className="text-[1rem] 2xl:text-[1vw] text-gray-700"
-                  >
+                <div className="flex items-center gap-2 w-[20rem] 2xl:w-[20vw]">
+                  <label className="text-[1rem] 2xl:text-[1.1vw] text-gray-700 whitespace-nowrap">
                     Sort by:
                   </label>
-                  <select
-                    id="sort"
-                    name="sort"
-                    value={sortOption}
-                    onChange={(e) => setSortOption(e.target.value)}
-                    className="text-[0.9rem] 2xl:text-[1vw] border rounded-md px-3 py-1
-                     bg-white shadow-sm focus:ring2 focus:ringpurple-500 
-                     focus:outline-none"
-                  >
-                    <option value="latest">Latest</option>
-                    <option value="popular">Popular</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                  </select>
+                  <Dropdown
+                    options={[
+                      "Latest",
+                      "Popular",
+                      "Price: Low to High",
+                      "Price: High to Low",
+                    ]}
+                    selected={
+                      sortOption === "latest"
+                        ? "Latest"
+                        : sortOption === "popular"
+                        ? "Popular"
+                        : sortOption === "price-asc"
+                        ? "Price: Low to High"
+                        : "Price: High to Low"
+                    }
+                    onSelect={(value) => {
+                      if (value === "Latest") setSortOption("latest");
+                      if (value === "Popular") setSortOption("popular");
+                      if (value === "Price: Low to High")
+                        setSortOption("price-asc");
+                      if (value === "Price: High to Low")
+                        setSortOption("price-desc");
+                    }}
+                    className="flex-1"
+                  />
                 </div>
               </div>
 
@@ -292,7 +302,8 @@ export function Product() {
                   >
                     <div
                       className="w-[10rem] h-[15rem] 2xl:w-[15vw] 2xl:h-[15vw] 
-                    flex justify-center items-center "
+                       flex justify-center items-center select-none"
+                      style={{ WebkitTapHighlightColor: "transparent" }}
                     >
                       {product.gallery?.[0] && (
                         <Image
@@ -300,7 +311,7 @@ export function Product() {
                           alt={product.name}
                           width={300}
                           height={150}
-                          className="w-full h-full object-cover rounded-lg"
+                          className="w-full h-full object-contain rounded-lg"
                         />
                       )}
                     </div>
@@ -334,7 +345,10 @@ export function Product() {
                     <div className="w-full">
                       <div className="flex justify-between items-end">
                         <div>
-                          <h3 className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]">
+                          <h3
+                            className="font-bold mt-2 text-[1rem] 2xl:text-[1.2vw]"
+                            style={{ WebkitTapHighlightColor: "transparent" }}
+                          >
                             {product.name?.length > 18
                               ? `${product.name.substring(0, 18)}...`
                               : product.name}
@@ -343,11 +357,10 @@ export function Product() {
                           <Rating rating={Math.round(product.rating)} />
                           <div className="flex items-center gap-4 2xl:gap-5">
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
-                              AED {product.finalPrice}
-                            </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
                               AED {product.price}
                             </p>
+                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]"></p>
+                            AED {product.finalPrice}
                           </div>
                         </div>
                         {hasProductInCart ? null : (
@@ -386,7 +399,7 @@ export function Product() {
                       </div>
                     </div>
                   </div>
-                ) 
+                );
               })}
             </div>
 

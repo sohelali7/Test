@@ -290,14 +290,28 @@ export function VendorSignUp(): JSX.Element {
                 setIsCheckboxEnabled(e.target.checked);
               }}
             />
-            <Link
-              href="/terms-condition"
-              target="_blank"
-              className="text-[1rem] 2xl:text-[1.2vw] "
-            >
-              By signing, I agree to the privacy policy and terms and
-              conditions.
-            </Link>
+            <div>
+              <span> By signing, I agree to the </span>
+              <Link
+                href="/privacy-policy"
+                target="_blank"
+                className="text-[1rem] 2xl:text-[1.2vw]"
+              >
+                <span className="text-[1rem] 2xl:text-[1vw] font-bold text-black ">
+                  privacy policy
+                </span>
+              </Link>
+              <span> and </span>
+              <Link
+                href="/terms-conditions"
+                target="_blank"
+                className="text-[1rem] 2xl:text-[1.2vw]"
+              >
+                <span className="text-[1rem] 2xl:text-[1vw] font-bold text-black">
+                  terms and conditions.
+                </span>
+              </Link>
+            </div>
           </div>
         ) : null}
         <div className="flex mt-2 w-[18rem] lg:w-[25rem] xl:w-full gap-4">

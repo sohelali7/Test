@@ -18,7 +18,7 @@ export function FeaturesAndTools() {
         </div>
         <div className="flex flex-col lg:items-start items-center  lg:w-[50%] w-full">
           <HeadingTitle
-            title="Features And Tools Section -"
+            title="Features And Tools Section"
             subtitle="Tools To Boost Your Sales"
             products={false}
           />

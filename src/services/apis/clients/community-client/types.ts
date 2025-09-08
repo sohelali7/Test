@@ -104,7 +104,7 @@ export type TNewArrival = {
   name: string;
   description?: string;
   price: number;
-  originalPrice?: number;
+  finalPrice?: number;
   productQuantity: number;
   quantity: number;
   discount: number;
@@ -565,6 +565,7 @@ export type TClothingProduct = {
   updated_at: string;
   name: string;
   description: string;
+  finalPrice: number;
   price: number;
   productQuantity: number;
   total: number;
@@ -1515,6 +1516,7 @@ export type TAddCustomerAccountResponseData = {
   otp: null;
   otpExpiresAt: null;
   isOtpVerified: false;
+  message:string
 };
 
 /**
@@ -1670,11 +1672,18 @@ export interface IgetOrderDetailResponse {
  */
 export type TCustomerAddressResponseData = {
   id: string;
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+  firstName: string;
+  lastName: string;
+  companyName: string;
+  streetAddress: string;
+  country: string;
+  state: string;
+  email: string;
+  phone: string;
+  addressType: "Home" | "Office"
 };
 
 //interface for fetch address data
@@ -1693,11 +1702,15 @@ export interface IDeleteAddressResponse {
 
 //interface for add address payload
 export interface ICreateAddressPayload {
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  firstName: string;
+  lastName: string;
+  companyName: string | undefined
+  streetAddress: string;
+  country: string;
+  state: string;
+  email: string;
+  phone: string;
+  addressType: "Home" | "Office"; 
 }
 
 //interface for add address api response
@@ -1710,11 +1723,15 @@ export type ICreateAddressResponseData = {
 //interface for update address payload
 export interface IUpdateAddressPayload {
   id?: string;
-  name: string;
-  address: string;
-  phoneNumber: string;
-  cityName: string;
-  pincode: string;
+  firstName?: string;
+  lastName?: string;
+  companyName?: string | undefined
+  streetAddress?: string;
+  country?:string;
+  state?: string;
+  email?: string;
+  phone?: string;
+  addressType?: "Home" | "Office";
 }
 
 //interface for update address api response
@@ -2929,10 +2946,9 @@ export interface IWishListGetResponseData {
     isFavorite: boolean;
     brandName?: string;
     type?: string;
-    variantPrices?: number | string; // You can replace `any` with the correct structure
+    variantPrices?: number | string;
     size?: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    limitedEditionConfig?: any; // Same here
+    limitedEditionConfig?: unknown;
   };
 }
 

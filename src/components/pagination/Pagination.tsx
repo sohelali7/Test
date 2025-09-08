@@ -1,21 +1,3 @@
-/**
- * PaginationControls Component
- *
- * This reusable component provides PaginationControls controls for navigating through multiple pages.
- * Users can switch pages using next/previous buttons or select a specific page from a dropdown.
- *
- * Props:
- * - page (number): Current active page number.
- * - setPage (function): Function to update the page number.
- * - totalPages (number): Total number of pages available.
- * - pageSize (number, optional): Number of items per page (not currently used in logic).
- * - className (string, optional): Additional CSS classes for styling.
- *
- * Functionality:
- * - Displays the current page and total pages.
- * - Provides a dropdown to select a page directly.
- * - Includes previous and next buttons with disabled states when at the first or last page.
- */
 import { FaAngleRight, FaAngleLeft } from "react-icons/fa6";
 
 interface PaginationProps {
@@ -24,6 +6,7 @@ interface PaginationProps {
   totalPages: number;
   pageSize?: number;
   className?: string;
+  hasData: boolean;
 }
 
 export function PaginationControls({
@@ -31,6 +14,7 @@ export function PaginationControls({
   setPage,
   totalPages,
   className = "",
+  hasData,
 }: PaginationProps) {
   return (
     <div
@@ -46,6 +30,7 @@ export function PaginationControls({
             value={page}
             onChange={(e) => setPage(Number(e.target.value))}
             className="border border-gray-200 p-1 rounded-lg"
+            disabled={!hasData}
           >
             {Array.from({ length: totalPages }, (_, i) => (
               <option key={i + 1} value={i + 1}>
@@ -57,14 +42,14 @@ export function PaginationControls({
         <div className="w-[5rem] 2xl:w-[15vw] flex flex-row justify-between items-center">
           <button
             onClick={() => setPage(Math.max(page - 1, 1))}
-            disabled={page === 1}
+            disabled={page === 1 || !hasData} 
             className="border border-gray-400 p-1 rounded-xl disabled:opacity-50"
           >
             <FaAngleLeft />
           </button>
           <button
             onClick={() => setPage(Math.min(page + 1, totalPages))}
-            disabled={page === totalPages}
+            disabled={page === totalPages || !hasData}
             className="border border-gray-400 p-1 rounded-xl disabled:opacity-50"
           >
             <FaAngleRight />

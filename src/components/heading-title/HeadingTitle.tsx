@@ -27,6 +27,7 @@ export function HeadingTitle({
           className={`${
             products ? "text-left" : "text-center"
           } text-customLightPurple font-medium text-[1.2rem] 2xl:text-[1.2vw]`}
+          style={{ WebkitTapHighlightColor: "transparent" }}
         >
           {title} -
         </p>
@@ -34,6 +35,7 @@ export function HeadingTitle({
           className={`${
             products ? "text-left" : "text-center"
           } text-[1.5rem] 2xl:text-[2.5vw] font-bold mb-6 2xl:mb-[1.5vw]`}
+          style={{ WebkitTapHighlightColor: "transparent" }}
         >
           {subtitle}
         </h1>

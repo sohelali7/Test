@@ -145,6 +145,7 @@ export function InventoryManagement() {
           page={page}
           setPage={setPage}
           totalPages={totalPages}
+          hasData={filteredProducts.length > 0}
         />
       </div>
       <ToastContainer />

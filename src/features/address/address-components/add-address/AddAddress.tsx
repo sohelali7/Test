@@ -9,6 +9,7 @@ import {
   useUpdateAddressMutation,
 } from "@/services";
 import { IApiError } from "@/utils";
+import { toast } from "react-toastify";
 
 /**
  * Props interface for the AddAddress component.
@@ -51,16 +52,17 @@ export function AddAddress({
    */
   const formik = useFormik<AddressFormValues>({
     initialValues: {
-      firstName: address?.name || "",
-      lastName: "",
-      companyName: "",
-      streetAddress: address?.address || "",
-      country: "",
-      state: "",
-      email: "",
-      phone: address?.phoneNumber || "",
-      addressType: "Home",
+      firstName: address?.firstName || "",
+      lastName: address?.lastName || "",
+      companyName: address?.companyName || "",
+      streetAddress: address?.streetAddress || "",
+      country: address?.country || "",
+      state: address?.state || "",
+      email: address?.email || "",
+      phone: address?.phone || "",
+      addressType: address?.addressType || "Home",
     },
+
     validationSchema: Yup.object({
       firstName: Yup.string().required("First name is required"),
       lastName: Yup.string().required("Last name is required"),
@@ -73,18 +75,22 @@ export function AddAddress({
         .required("Phone number is required"),
     }),
     enableReinitialize: true,
-    onSubmit: async (values) => {
-      const apiData = {
-        name: values.firstName,
-        address: values.streetAddress,
-        phoneNumber: values.phone,
-        cityName: values.country,
-        pincode: "453112",
+    onSubmit: (values) => {
+      const body = {
+        firstName: values.firstName,
+        lastName: values.lastName,
+        companyName: values.companyName,
+        streetAddress: values.streetAddress,
+        country: values.country,
+        state: values.state,
+        phone: values.phone,
+        addressType: values.addressType,
+        email: values.email,
       };
       if (isEditMode && address?.id) {
-        await onUpdateAddress({ id: address.id, payload: apiData });
+        onUpdateAddress({ id: address.id, payload: body });
       } else {
-        await onCreateAddress(apiData);
+        onCreateAddress(body);
       }
     },
   });
@@ -94,13 +100,14 @@ export function AddAddress({
    */
   const { onCreateAddress } = useAddAddressMutation({
     onSuccessCallback: (data) => {
-      alert(data.message); // Show success message
+      toast.success(data.message); // Show success message
       formik.resetForm(); // Clear form fields
       addressListRefetch(); // Refetch the address list
       onClose(); // Close modal
     },
     onErrorCallback: (error: IApiError) =>
-      console.error("Error saving address", error),
+      toast.error(error.message),
+    
   });
 
   /**
@@ -108,19 +115,19 @@ export function AddAddress({
    */
   const { onUpdateAddress } = useUpdateAddressMutation({
     onSuccessCallback: (data: IUpdateAddressResponseData) => {
-      alert(data.message);
+      toast.success(data.message);
       formik.resetForm(); // Clear form after success
       onClose();
       addressListRefetch();
     },
-    onErrorCallback: (error: IApiError) => alert("Error: " + error.message),
+    onErrorCallback: (error: IApiError) => toast.error(error.message),
   });
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[4vw] z-50">
-      <div className="bg-white p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg w-full max-w-3xl 2xl:max-w-[72vw]">
+    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[4vw] z-[9999]">
+      <div className="bg-white p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg w-full max-w-3xl 2xl:max-w-[72vw] h-[33rem] 2xl:h-[33vw] overflow-y-auto ">
         <h2 className="text-lg 2xl:text-[1.125vw] font-semibold 2xl:font-bold mb-4 2xl:mb-[1vw]">
           {isEditMode ? "Edit Address" : "Add Address"}
         </h2>
@@ -135,13 +142,13 @@ export function AddAddress({
                 <input
                   name="firstName"
                   placeholder="Your first name"
-                  className="border p-[0.5rem] 2xl:text-[1vw] rounded 2xl:rounded-[0.25vw] bg-white text-black w-full"
+                  className="border p-[0.5rem] 2xl:text-[1vw] rounded 2xl:rounded-[0.25vw] bg-white text-black w-full  focus:outline-none focus:ring-0 focus:border-gray-300"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.firstName}
                 />
                 {formik.touched.firstName && formik.errors.firstName && (
-                  <p className="text-red-500 text-sm 2xl:text-[0.875vw]">
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
                     {formik.errors.firstName}
                   </p>
                 )}
@@ -154,13 +161,13 @@ export function AddAddress({
                 <input
                   name="lastName"
                   placeholder="Your last name"
-                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full  focus:outline-none focus:ring-0 focus:border-gray-300"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.lastName}
                 />
                 {formik.touched.lastName && formik.errors.lastName && (
-                  <p className="text-red-500 text-sm">
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
                     {formik.errors.lastName}
                   </p>
                 )}
@@ -173,7 +180,7 @@ export function AddAddress({
               <input
                 name="companyName"
                 placeholder="Company name "
-                className="border p-[0.5rem] rounded w-full 2xl:text-[1vw] bg-white text-black"
+                className="border p-[0.5rem] rounded w-full 2xl:text-[1vw] bg-white text-black  focus:outline-none focus:ring-0 focus:border-gray-300"
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 value={formik.values.companyName}
@@ -186,48 +193,49 @@ export function AddAddress({
               <input
                 name="streetAddress"
                 placeholder="Email"
-                className="border p-[0.5rem] 2xl:p-[0.5vw] 2xl:text-[1vw] rounded w-full bg-white text-black"
+                className="border p-[0.5rem] 2xl:p-[0.5vw] 2xl:text-[1vw] rounded w-full bg-white text-black  focus:outline-none focus:ring-0 focus:border-gray-300"
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 value={formik.values.streetAddress}
               />
               {formik.touched.streetAddress && formik.errors.streetAddress && (
-                <p className="text-red-500 text-sm 2xl:text-lg">
+                <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
                   {formik.errors.streetAddress}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex sm:flex-row gap-[1rem] 2xl:gap-[1vw]">
-            <div>
-              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
-                <h2 className="text-[1rem] 2xl:text-[1vw]">Country / Region</h2>
+          <div className="flex flex-col sm:flex-row gap-[1rem] 2xl:gap-[1vw] w-full">
+            {/* Country/Region */}
+            <div className="flex-1">
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw] w-full">
+                <h2 className="text-[1rem] 2xl:text-[1vw]">Country/Region</h2>
                 <select
                   name="country"
-                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full  focus:outline-none focus:ring-0 focus:border-gray-300"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.country}
                 >
                   <option value="">Select</option>
-                  <option value="USA">USA</option>
-                  <option value="Canada">Canada</option>
+                  <option value="USA">Dubai</option>
                 </select>
                 {formik.touched.country && formik.errors.country && (
-                  <p className="text-red-500 text-sm">
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
                     {formik.errors.country}
                   </p>
                 )}
               </div>
             </div>
 
-            <div>
-              <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
+            {/* States */}
+            <div className="flex-1">
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw] w-full">
                 <h2 className="text-[1rem] 2xl:text-[1vw]">States</h2>
                 <select
                   name="state"
-                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full  focus:outline-none focus:ring-0 focus:border-gray-300"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.state}
@@ -237,22 +245,28 @@ export function AddAddress({
                   <option value="CA">California</option>
                 </select>
                 {formik.touched.state && formik.errors.state && (
-                  <p className="text-red-500 text-sm">{formik.errors.state}</p>
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
+                    {formik.errors.state}
+                  </p>
                 )}
               </div>
             </div>
-            <div className="flex flex-col gap-2 2xl:gap-[0.5vw] w-full">
-              <h1 className="text-[1rem] 2xl:text-[1vw]">
-                Company Name (optional)
-              </h1>
-              <input
-                name="companyName"
-                placeholder="Company Name"
-                className="border p-[0.5rem] rounded w-full bg-white text-black text-[1rem] 2xl:text-[0.9vw]"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.companyName}
-              />
+
+            {/* Company Name */}
+            <div className="flex-1">
+              <div className="flex flex-col gap-1 2xl:gap-[0.25vw] w-full">
+                <h1 className="text-[1rem] 2xl:text-[1vw]">
+                  Company Name (optional)
+                </h1>
+                <input
+                  name="companyName"
+                  placeholder="Company Name"
+                  className="border p-[0.5rem] rounded w-full bg-white text-black text-[1rem] 2xl:text-[0.9vw]  focus:outline-none focus:ring-0 focus:border-gray-300"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.companyName}
+                />
+              </div>
             </div>
           </div>
 
@@ -263,13 +277,15 @@ export function AddAddress({
                 <input
                   name="email"
                   placeholder="Email Address"
-                  className="border p-[0.5rem] rounded 2xl:rounded-[0.25vw] 2xl:text-[1vw] bg-white text-black w-full"
+                  className="border p-[0.5rem] rounded 2xl:rounded-[0.25vw] 2xl:text-[1vw] bg-white text-black w-full focus:outline-none focus:ring-0 focus:border-gray-300"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.email}
                 />
                 {formik.touched.email && formik.errors.email && (
-                  <p className="text-red-500 text-sm">{formik.errors.email}</p>
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
+                    {formik.errors.email}
+                  </p>
                 )}
               </div>
             </div>
@@ -280,13 +296,15 @@ export function AddAddress({
                 <input
                   name="phone"
                   placeholder="Phone number"
-                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full"
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full  focus:outline-none focus:ring-0 focus:border-gray-300"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.phone}
                 />
                 {formik.touched.phone && formik.errors.phone && (
-                  <p className="text-red-500 text-sm">{formik.errors.phone}</p>
+                  <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
+                    {formik.errors.phone}
+                  </p>
                 )}
               </div>
             </div>
