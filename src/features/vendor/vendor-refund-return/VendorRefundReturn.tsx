@@ -259,6 +259,7 @@ export const VendorRefundReturn = () => {
           page={page}
           setPage={setPage}
           totalPages={totalPages}
+          hasData={filteredServices.length > 0}
         />
       </div>
     </div>
