@@ -9,7 +9,7 @@ export function PrivacyPolicy() {
       {/* Centered heading title */}
       <div className="flex justify-center items-center">
         <HeadingTitle
-          title="Legal -"
+          title="Legal "
           subtitle="Privacy Policy"
           products={false}
         />

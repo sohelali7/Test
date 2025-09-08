@@ -13,7 +13,7 @@ export function Sellers() {
       <div className="px-4 md:px-10 xl:px-[6vw] py-[5vw]">
         
           <HeadingTitle
-            title="For Sellers -"
+            title="For Sellers"
             subtitle="Start Selling On Asrae Marketplace Today!"
             products={false}
           />

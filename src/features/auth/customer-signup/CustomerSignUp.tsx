@@ -207,7 +207,7 @@ export function CustomerSignUp(): JSX.Element {
               <div>
                 <span> By signing, I agree to the </span>
                 <Link
-                  href="/"
+                  href="/privacy-policy"
                   target="_blank"
                   className="text-[1rem] 2xl:text-[1.2vw]"
                 >
@@ -217,7 +217,7 @@ export function CustomerSignUp(): JSX.Element {
                 </Link>
                 <span> and </span>
                 <Link
-                  href="/"
+                  href="/terms-conditions"
                   target="_blank"
                   className="text-[1rem] 2xl:text-[1.2vw]"
                 >

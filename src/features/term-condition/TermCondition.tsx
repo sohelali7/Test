@@ -8,7 +8,7 @@ export function TermCondition() {
       {/* Centered heading title for the page */}
       <div className="flex justify-center items-center">
         <HeadingTitle
-          title="Legal -"
+          title="Legal"
           subtitle="Term & Condition"
           products={false}
         />

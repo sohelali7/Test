@@ -20,7 +20,7 @@ export function AboutUs(): JSX.Element {
         {/* Page Title Section */}
         <div className="flex justify-center items-center">
           <HeadingTitle
-            title="Cart -"
+            title="Cart"
             subtitle="My Shopping Cart"
             products={false}
           />

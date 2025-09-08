@@ -88,7 +88,10 @@ export function WishList() {
   };
 
   const handleIncrement = (productId: string) => {
-    const existingItem = items.find((i) => i.id === productId);
+    const existingItem = Array.isArray(items)
+      ? items.find((i) => i.id === productId)
+      : undefined;
+
     if (existingItem) {
       if (existingItem.productQuantity < 10) {
         updateItemQuantity(productId, existingItem.productQuantity + 1);
@@ -99,7 +102,10 @@ export function WishList() {
   };
 
   const handleDecrement = (productId: string) => {
-    const existingItem = items.find((i) => i.id === productId);
+    const existingItem = Array.isArray(items)
+      ? items.find((i) => i.id === productId)
+      : undefined;
+
     if (!existingItem) return;
     if (existingItem.productQuantity > 1) {
       updateItemQuantity(productId, existingItem.productQuantity - 1);
@@ -109,7 +115,7 @@ export function WishList() {
   };
 
   return (
-    <div className="space-y-4 overflow-x-auto">
+    <div className="space-y-4 overflow-x-auto ">
       <Table
         headerStyles={{
           PRODUCTS: "min-w-[15rem] 2xl:min-w-[20vw]",
@@ -129,7 +135,10 @@ export function WishList() {
           }
 
           const product = item.product;
-          const inCart = items.find((i) => i.id === product.id);
+          // Safe way to check
+          const inCart = Array.isArray(items)
+            ? items.find((i) => i.id === product.id)
+            : undefined;
 
           switch (header) {
             case "PRODUCTS":

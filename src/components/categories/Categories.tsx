@@ -72,7 +72,7 @@ export function Categories() {
   }, []);
 
   return (
-    <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[1vw] category-container relative">
+    <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2  category-container relative">
       {/* Horizontal scroll container */}
       <div className="relative whitespace-nowrap">
         {!categoryShouldRenderFallback && (

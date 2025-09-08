@@ -75,7 +75,7 @@ export function ShoppingCart() {
       {/* Section heading with title and subtitle */}
       <div className="flex justify-center items-center">
         <HeadingTitle
-          title="Cart -"
+          title="Cart"
           subtitle="My Shopping Cart"
           products={false}
         />

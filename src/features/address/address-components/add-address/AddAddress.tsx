@@ -119,7 +119,7 @@ export function AddAddress({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[4vw] z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-55 flex items-center justify-center p-4 2xl:p-[4vw] z-[9999]">
       <div className="bg-white p-6 2xl:p-[1.5vw] rounded-lg 2xl:rounded-[0.5vw] shadow-lg w-full max-w-3xl 2xl:max-w-[72vw]">
         <h2 className="text-lg 2xl:text-[1.125vw] font-semibold 2xl:font-bold mb-4 2xl:mb-[1vw]">
           {isEditMode ? "Edit Address" : "Add Address"}

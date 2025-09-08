@@ -17,6 +17,7 @@ export * from "./select-frequency";
 export * from "./services-date";
 export * from "./service-category";
 export * from "./service-checkout";
+export * from "./return-refund-policy";
 
 //////////customer////////////////
 
@@ -34,13 +35,12 @@ export * from "./supports";
 export * from "./inventorys";
 export * from "./servicesTime";
 export * from "./properties";
-export * from "./refund-details"
-
+export * from "./refund-details";
 
 //////////// vendor////////////////
 
 export * from "./vendor";
 
 /////// Admin////////////
-export * from "./admin"
-export * from "./shipping-policy"
+export * from "./admin";
+export * from "./shipping-policy";
