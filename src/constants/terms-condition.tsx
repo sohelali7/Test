@@ -113,12 +113,12 @@ export const termsData = [
     content:
       "These terms are governed by the laws of [Insert Jurisdiction]. Any disputes will be resolved in the courts of [Insert Jurisdiction].",
   },
-  {
-    id: 11,
-    title: "Questions or Concerns",
-    content: `For questions or concerns regarding these terms, please contact us at:
-  Email: [Insert Email Address]
-  Phone: [Insert Phone Number]
-  Address: [Insert Physical Address]`,
-  },
+  // {
+  //   id: 11,
+  //   title: "Questions or Concerns",
+  //   content: `For questions or concerns regarding these terms, please contact us at:
+  // Email: [Insert Email Address]
+  // Phone: [Insert Phone Number]
+  // Address: [Insert Physical Address]`,
+  // },
 ];

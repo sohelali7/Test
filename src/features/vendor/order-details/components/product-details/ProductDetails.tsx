@@ -1,16 +1,21 @@
 "use client";
 import { Table } from "@/components";
 import { TVendorgetOrderHistroyDetailResponseData } from "@/services";
+
 interface CustomerDetailsProps {
   customerdata: TVendorgetOrderHistroyDetailResponseData;
 }
-//product details component
+
 export function ProductDetails({ customerdata }: CustomerDetailsProps) {
-  //  Calculate total subtotal correctly
-  if (!customerdata) {
-    return null;
-  }
-  const vendorProductData = customerdata.orderItems;
+  if (!customerdata) return null;
+
+  // Remove duplicate products based on productId
+  const vendorProductData = Array.from(
+    new Map(
+      customerdata.orderItems.map((item) => [item.productId.id, item])
+    ).values()
+  );
+
   const totalSubtotal = vendorProductData.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -18,12 +23,10 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
 
   return (
     <section>
-      {/* heading title */}
       <h1 className="text-[1.2rem] 2xl:text-[1.4vw] font-bold my-[1rem] 2xl:my-[1.2vw]">
         Product Details
       </h1>
       <div className="bg-white rounded-lg shadow-md p-5 ">
-        {/* product details in table */}
         <Table
           headerStyles={{
             "Product Name": "min-w-[8rem] 2xl:min-w-[8vw]",
@@ -57,7 +60,6 @@ export function ProductDetails({ customerdata }: CustomerDetailsProps) {
             }
           }}
         />
-        {/* Total Row */}
         <div className="flex justify-end bg-gray-50 py-2 pr-[5rem] 2xl:pr-[5vw] font-semibold border-t text-[1rem] 2xl:text-[1.2vw]">
           <span>Total:</span>
           <span className="ml-4 text-gray-900">

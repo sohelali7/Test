@@ -37,7 +37,7 @@ export function Filters({
         }
       />
       <div
-        className="flex justify-between items-center gap-2 w-[15.5rem]
+        className="flex justify-between items-center gap-2 w-full
        md:w-[17rem] 2xl:w-[17vw] py-2"
       >
         <div className="relative">
@@ -46,7 +46,7 @@ export function Filters({
             onChange={(e) => filterStatus(e.target.value)}
             className="appearance-none border border-gray-300 md:py-[0.5rem] 
             p-3 pr-8 rounded 2xl:px-[1.4vw]
-             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] w-[7.5rem]"
+             2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] w-[10rem] md:w-[7.5rem] "
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
               Filter
@@ -58,12 +58,13 @@ export function Filters({
               Inactive
             </option>
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-600">
+          <div className="pointer-events-none absolute inset-y-0 right-5 md:right-2  flex items-center text-gray-600">
             <MdOutlineFilterList className="w-5 h-5 2xl:w-[1.5vw] 2xl:h-[1.4vw]" />
           </div>
         </div>
         <Button
           customeclass="py-[0.5rem]"
+          widthClass="w-[10rem] md:w-[7.5rem]"
           heightClass="md:h-[2.7rem] 2xl:h-[3.1vw]"
           title="Export"
           variant="CustomBtn"

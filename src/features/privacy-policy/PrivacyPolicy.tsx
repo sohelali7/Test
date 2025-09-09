@@ -16,12 +16,12 @@ export function PrivacyPolicy() {
       </div>
 
       {/* Effective and Last Updated dates */}
-      <p className="mb-4 text-[1.3rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ml-[1rem]">
+      {/* <p className="mb-4 text-[1.3rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ml-[1rem]">
         Effective Date: [Insert Date]
       </p>
       <p className="mb-4 text-[1.3rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ml-[1rem]">
         Last Updated: [Insert Date]
-      </p>
+      </p> */}
 
       {/* Privacy Policy introduction */}
       <p className="mb-6 text-[1.3rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ml-[1rem] text-wrap">

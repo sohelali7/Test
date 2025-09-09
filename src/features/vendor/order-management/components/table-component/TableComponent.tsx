@@ -60,11 +60,11 @@ export function TableComponent({
         "Order ID": "min-w-[8rem] 2xl:min-w-[8vw]",
         Customer: "min-w-[15rem] 2xl:min-w-[15vw]",
         Product: "min-w-[15rem] 2xl:min-w-[15vw]",
-        Quantity: "min-w-[15rem] 2xl:min-w-[10vw]",
+        Quantity: "min-w-[8rem] 2xl:min-w-[10vw]",
         "Order Date": "min-w-[10rem] 2xl:min-w-[15vw]",
         "Delivery Status": "min-w-[15rem] 2xl:min-w-[15vw]",
         Total: "min-w-[10rem] 2xl:min-w-[10vw]",
-        "Payment Status": "min-w-[15rem] 2xl:min-w-[15vw]",
+        "Payment Status": "min-w-[12rem] 2xl:min-w-[15vw]",
         Action: "min-w-[8rem] 2xl:min-w-[8vw]",
       }}
       headers={[
@@ -124,9 +124,9 @@ export function TableComponent({
                     : item.orderStatus === "PROCESSING"
                     ? "text-limeGreen"
                     : item.orderStatus === "ON_THE_WAY"
-                    ? "text-blue-500"
+                    ? "text-darkBlue"
                     : item.orderStatus === "COMPLETED"
-                    ? "text-green-500"
+                    ? "text-limeGreen"
                     : "text-gray-500"
                 }
               >
@@ -141,8 +141,9 @@ export function TableComponent({
             return (
               <span
                 className={
-                  item.paymentStatus === "Paid"
-                    ? "text-green-500"
+                  item.paymentStatus === "Paid" ||
+                  item.paymentStatus === "COMPLETED"
+                    ? "text-limeGreen"
                     : "text-red-500"
                 }
               >

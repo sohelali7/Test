@@ -154,7 +154,11 @@ export function VendorServices() {
           VendorServiceListRefetch={VendorServiceListRefetch}
           shouldRenderFallback={shouldRenderFallback}
         />
-        <PaginationControls page={page} setPage={setPage} totalPages={totalPages} />
+        <PaginationControls
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+        />
       </div>
     </div>
   );

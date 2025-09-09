@@ -1,4 +1,5 @@
-import { Table } from "@/components";
+"use client";
+import { Table, Button } from "@/components";
 import { FiEdit } from "react-icons/fi";
 import {
   IDeleteProductResponse,
@@ -25,16 +26,32 @@ export function TableComponent({
 }: TableProps) {
   const router = useRouter();
 
-  const handleDeleteProduct = (id: string) => {
-    onDeleteService(id);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
+  const handleDeleteClick = (id: string) => {
+    setDeleteId(id); // ✅ Popup open
   };
+
+  const confirmDelete = () => {
+    if (deleteId) {
+      onDeleteService(deleteId); // ✅ API call on confirm
+      setDeleteId(null);
+    }
+  };
+
+  const cancelDelete = () => {
+    setDeleteId(null);
+  };
+
   const handleDeleteSuccessCallback = (data: IDeleteProductResponse) => {
     toast.success(data.message);
     VendorServiceListRefetch();
   };
+
   const handleDeleteErrorCallback = (error: IApiError) => {
     toast.error(error.message);
   };
+
   const { isPending, onDeleteService } = useDeleteServiceMutation({
     onSuccessCallback: handleDeleteSuccessCallback,
     onErrorCallback: handleDeleteErrorCallback,
@@ -100,123 +117,147 @@ export function TableComponent({
       Number(a.subservices[0]?.packages?.[0]?.price || 0) -
       Number(b.subservices[0]?.packages?.[0]?.price || 0),
 
-    // 🆕 Packages - by first package name (if applicable)
     Packages: (a, b) =>
       (a.subservices[0]?.packages?.[0]?.name || "").localeCompare(
         b.subservices[0]?.packages?.[0]?.name || ""
       ),
   };
 
-
   return (
-    <Table
-      columnKeyMap={columnKeyMap}
-      customSortHandlers={customSortHandlers}
-      variant="short"
-      headerStyles={{
-        "Service Id": "min-w-[10rem] 2xl:min-w-[10vw]",
-        Service: "min-w-[18rem] 2xl:min-w-[20vw]",
-        "Sub Services": "min-w-[14rem] 2xl:min-w-[18vw]",
-        Packages: "min-w-[14rem] 2xl:min-w-[18vw]",
-        Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
-        Status: "min-w-[10rem] 2xl:min-w-[15vw]",
-        Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
-        Action: "min-w-[10rem] 2xl:min-w-[10vw]",
-      }}
-      headers={[
-        "Service Id",
-        "Service",
-        "Sub Services",
-        "Packages",
-        "Duration",
-        "Status",
-        "Cost",
-        "Action",
-      ]}
-      sortable={[
-        "Service Id",
-        "Services",
-        "Sub Services",
-        "Packages",
-        "Duration",
-        "Status",
-        "Cost",
-        "Action",
-      ]}
-      data={paginatedProducts}
-      renderCell={(item, header) => {
-        if (shouldRenderFallback) {
-          return <p className="text-center py-10">Loading data...</p>;
-        }
-        switch (header) {
-          case "Service Id":
-            return item?.addServiceId;
-          case "Service":
-            return (
-              <div className="flex flex-row items-center space-x-4 pl-2">
-                {/* Image Section */}
-                <div className="w-12 h-12 2xl:w-[4vw] 2xl:h-[4vw] flex-shrink-0">
-                  <Image
-                    src={item?.imageUrl}
-                    alt={item?.serviceName}
-                    className="w-full h-full rounded object-cover"
-                    width={300}
-                    height={200}
-                  />
+    <>
+      <Table
+        columnKeyMap={columnKeyMap}
+        customSortHandlers={customSortHandlers}
+        variant="short"
+        headerStyles={{
+          "Service Id": "min-w-[10rem] 2xl:min-w-[10vw]",
+          Service: "min-w-[18rem] 2xl:min-w-[20vw]",
+          "Sub Services": "min-w-[14rem] 2xl:min-w-[18vw]",
+          Packages: "min-w-[14rem] 2xl:min-w-[18vw]",
+          Duration: "min-w-[10rem] 2xl:min-w-[15vw]",
+          Status: "min-w-[10rem] 2xl:min-w-[15vw]",
+          Cost: "min-w-[10rem] 2xl:min-w-[10vw]",
+          Action: "min-w-[10rem] 2xl:min-w-[10vw]",
+        }}
+        headers={[
+          "Service Id",
+          "Service",
+          "Sub Services",
+          "Packages",
+          "Duration",
+          "Status",
+          "Cost",
+          "Action",
+        ]}
+        sortable={[
+          "Service Id",
+          "Services",
+          "Sub Services",
+          "Packages",
+          "Duration",
+          "Status",
+          "Cost",
+          "Action",
+        ]}
+        data={paginatedProducts}
+        renderCell={(item, header) => {
+          if (shouldRenderFallback) {
+            return <p className="text-center py-10">Loading data...</p>;
+          }
+          switch (header) {
+            case "Service Id":
+              return item?.addServiceId;
+            case "Service":
+              return (
+                <div className="flex flex-row items-center space-x-4 pl-2">
+                  <div className="w-12 h-12 2xl:w-[4vw] 2xl:h-[4vw] flex-shrink-0">
+                    <Image
+                      src={item?.imageUrl}
+                      alt={item?.serviceName}
+                      className="w-full h-full rounded object-contain"
+                      width={300}
+                      height={200}
+                    />
+                  </div>
+                  <span className="text-start">{item?.serviceName}</span>
                 </div>
-
-                {/* Text Section */}
-                <span className="text-start">{item?.serviceName}</span>
-              </div>
-            );
-          case "Sub Services": {
-            const subservices = item?.subservices || [];
-            const namesString = subservices.map((s) => s.name).join(", ");
-            return <RenderVisibleAndMore namesString={namesString} />;
-          }
-          case "Packages": {
-            const subservices = item.subservices[0]?.packages || [];
-            const namesString = subservices.map((s) => s.name).join(", ");
-            return <RenderVisibleAndMore namesString={namesString} />;
-          }
-          case "Duration":
-            return item?.subservices[0]?.packages[0]?.duration;
-
-          case "Status":
-            return (
-              <span
-                className={
-                  item?.status === "Active"
-                    ? "text-green-500"
-                    : item?.status === "Inactive"
-                    ? "text-red-500"
-                    : "text-yellow-500"
-                }
-              >
-                {item?.status}
-              </span>
-            );
-          case "Cost":
-            return `AED ${item?.subservices[0]?.packages[0]?.price}`;
-          case "Action":
-            return (
-              <div className="flex justify-center gap-2 items-center">
-                <FiEdit
-                  onClick={() => handleEditFormNavigate(item.id)}
-                  className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
-                />
-                <button
-                  disabled={isPending}
-                  onClick={() => handleDeleteProduct(item?.id)}
+              );
+            case "Sub Services": {
+              const subservices = item?.subservices || [];
+              const namesString = subservices.map((s) => s.name).join(", ");
+              return <RenderVisibleAndMore namesString={namesString} />;
+            }
+            case "Packages": {
+              const subservices = item.subservices[0]?.packages || [];
+              const namesString = subservices.map((s) => s.name).join(", ");
+              return <RenderVisibleAndMore namesString={namesString} />;
+            }
+            case "Duration":
+              return item?.subservices[0]?.packages[0]?.duration;
+            case "Status":
+              return (
+                <span
+                  className={
+                    item?.status === "Active"
+                      ? "text-green-500"
+                      : item?.status === "Inactive"
+                      ? "text-red-500"
+                      : "text-yellow-500"
+                  }
                 >
-                  <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
-                </button>
-              </div>
-            );
-          default:
-            return null;
-        }
-      }}
-    />
+                  {item?.status}
+                </span>
+              );
+            case "Cost":
+              return `AED ${item?.subservices[0]?.packages[0]?.price}`;
+            case "Action":
+              return (
+                <div className="flex justify-center gap-2 items-center">
+                  <FiEdit
+                    onClick={() => handleEditFormNavigate(item.id)}
+                    className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
+                  />
+                  <button
+                    disabled={isPending}
+                    onClick={() => handleDeleteClick(item?.id)} // ✅ Show confirmation popup
+                  >
+                    <MdDeleteOutline className="cursor-pointer text-gray-500 w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
+                  </button>
+                </div>
+              );
+            default:
+              return null;
+          }
+        }}
+      />
+
+      {/* ✅ Delete Confirmation Popup */}
+      {deleteId && (
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+          <div className="bg-white p-6 rounded-2xl shadow-lg w-[20rem] md:w-[30rem] 2xl:w-[30vw] 2xl:h-[8vw] text-center">
+            <h2 className="text-[1rem] 2xl:text-[1vw] font-semibold mb-4">
+              Are you sure you want to delete this record?
+            </h2>
+            <div className="flex justify-center gap-4">
+              <Button
+                customeclass="2xl:h-[3vw]"
+                title={isPending ? "Deleting..." : "Confirm"}
+                onClick={confirmDelete}
+                isLoading={isPending}
+                variant="purple"
+                widthClass="w-[8rem]"
+              />
+              <Button
+                customeclass="2xl:h-[3vw]"
+                title="Cancel"
+                onClick={cancelDelete}
+                variant="secondary"
+                widthClass="w-[8rem]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

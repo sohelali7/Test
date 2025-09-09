@@ -42,6 +42,7 @@ export const RecentOrdersList = () => {
         ? product?.customerId?.name?.toLowerCase().includes(searchTerm) ||
           product?.category?.toLowerCase().includes(searchTerm) ||
           product?.orderNumber?.toLowerCase().includes(searchTerm) ||
+          product?.orderStatus?.toLowerCase().includes(searchTerm) ||
           product?.orderItems[0]?.productId?.name
             ?.toLowerCase()
             .includes(searchTerm) ||
@@ -198,9 +199,9 @@ export const RecentOrdersList = () => {
                       : item.orderStatus === "PROCESSING"
                       ? "text-limeGreen"
                       : item.orderStatus === "ON_THE_WAY"
-                      ? "text-blue-500"
+                      ? "text-darkBlue"
                       : item.orderStatus === "COMPLETED"
-                      ? "text-green-500"
+                      ? "text-darkGreen"
                       : ""
                   }
                 >
@@ -215,8 +216,8 @@ export const RecentOrdersList = () => {
               return (
                 <span
                   className={
-                    item.paymentStatus === "Paid"
-                      ? "text-green-500"
+                    item.paymentStatus === "Paid" || item.status === "COMPLETED"
+                      ? "text-limeGreen"
                       : "text-red-500"
                   }
                 >
