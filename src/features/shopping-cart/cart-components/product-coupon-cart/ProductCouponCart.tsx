@@ -32,6 +32,7 @@ export const ProductCouponCart: React.FC<CouponSectionProps> = ({
   const handleRemoveCoupon = () => {
     setCoupon("");
     setIsApplied(false);
+    applyCoupon("");
   };
 
   return (

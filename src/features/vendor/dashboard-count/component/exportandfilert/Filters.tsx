@@ -49,7 +49,7 @@ export function Filters({
              2xl:py-[0.7vw] 2xl:pr-[2vw] 2xl:text-[1.1vw] w-[7.5rem]"
           >
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="">
-              Filter
+              All Order
             </option>
             <option className="text-[1rem] 2xl:text-[0.8vw]" value="PENDING">
               Pending

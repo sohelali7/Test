@@ -170,10 +170,10 @@ export function DashboardCount() {
               </p>
             </div>
           </div>
-          <div className="grid xl:grid-cols-3 gap-4 mt-[1rem]">
+          <div className="grid md:grid-cols-3 xl:grid-cols-3 gap-4 mt-[1rem]">
             {/* Booking Info */}
-            <div className="bg-cardGray rounded-md p-4">
-              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left w-[8rem] lg:w-[12rem] xl:w-[12.5rem] 2xl:w-[16vw]">
+            <div className="bg-cardGray rounded-md p-4 md:p-2">
+              <div className="bg-white p-3 rounded-md flex flex-col gap-2 text-left w-[12.5rem] md:w-[12rem] xl:w-[12.5rem] 2xl:w-[16vw]">
                 <div className="flex items-start gap-[0.5rem] 2xl:gap-[0.5vw] 2xl:text-[0.5vw]">
                   <span className="font-light text-[0.9rem] 2xl:text-[0.9vw]">
                     Order Id:
@@ -211,10 +211,10 @@ export function DashboardCount() {
               </p>
 
               <div className="bg-cardGray p-2 rounded-md flex items-center gap-[0.5rem]">
-                <div className="w-[4rem] 2xl:w-[5vw]">
+                <div className="w-[5rem] h-[5rem] 2xl:w-[5vw]">
                   <Image
                     src={productData[0]?.addservice.imageUrl}
-                    className="w-full h-full object-fill rounded-md"
+                    className="w-full h-full object-contain rounded-md"
                     alt="service image"
                     width={200}
                     height={100}
@@ -295,7 +295,7 @@ export function DashboardCount() {
                   <span className="bg-limeGreen p-[0.3rem] rounded-md">
                     <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[0.8vw]" />
                   </span>
-                  <span className="text-[0.9rem] 2xl:text-[0.9vw]">Accept</span>
+                  <span className="text-[0.9rem] 2xl:text-[0.9vw] ">Accept</span>
                 </button>
               </div>
             </div>

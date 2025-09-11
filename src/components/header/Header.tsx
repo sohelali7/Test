@@ -134,8 +134,10 @@ export function Header() {
   }, [allProductFilter]);
 
   return (
-    <div className="p-4 bg-customPurple relative lg:flex lg:justify-around
-     gap-3 2xl:justify-between">
+    <div
+      className="p-4 bg-customPurple relative lg:flex lg:justify-around
+     gap-3 2xl:justify-between"
+    >
       {/* Logo + Hamburger */}
       <div className="lg:flex sm:gap-5 gap-16 2xl:gap-[8vw]">
         <div className="flex justify-between items-center">
@@ -211,9 +213,9 @@ export function Header() {
           <div className="p-1">
             <button
               onClick={toggleCategoryDropdown}
-              className="whitespace-nowrap justify-between items-center rounded-xl py-2 px-4 text-[1rem] 2xl:text-[1vw]
+              className="whitespace-nowrap justify-between items-center rounded-lg py-2 px-4 text-[1rem] 2xl:text-[1vw]
                font-medium text-gray-900 bg-gray-100 border border-gray-300 
-              rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600
+               hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600
                dark:text-white dark:border-gray-600 flex h-full w-[10rem] 2xl:w-[10vw]  "
             >
               {selectedCategory}
@@ -235,7 +237,10 @@ export function Header() {
 
             {isCategoryDropdownOpen && (
               <div className="absolute z-10 mt-1 bg-white rounded-lg shadow w-44 dark:bg-gray-700">
-                <ul className="py-2 text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200">
+                <ul
+                  className="py-2 h-[8rem] text-[1rem] 2xl:text-[1vw] text-gray-700 dark:text-gray-200 
+               overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200"
+                >
                   {categoryData?.map((item) => (
                     <li key={item.id}>
                       <button

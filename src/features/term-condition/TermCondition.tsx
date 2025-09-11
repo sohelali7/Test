@@ -14,10 +14,10 @@ export function TermCondition() {
         />
       </div>
 
-      {/* Effective Date Information */}
+      {/* Effective Date Information
       <p className="mb-4 text-[1.3rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ml-[1rem]">
-        Effective Date: [Insert Date]
-      </p>
+        Effective Date
+      </p> */}
 
       {/* Introduction Paragraph */}
       <p className="mb-6 text-[1.3rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ml-[1rem] text-wrap">
