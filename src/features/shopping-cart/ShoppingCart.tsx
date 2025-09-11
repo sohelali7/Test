@@ -7,7 +7,7 @@ import {
   ProductCouponCart,
   ProductTotalPayment,
 } from "./cart-components";
-// import { initialProducts, Product } from "@/constants";
+
 import { TCart, useCartStore } from "@/services";
 
 /**
@@ -34,10 +34,9 @@ export function ShoppingCart() {
    * If the correct coupon code is entered, it applies a 30% discount.
    */
   const applyCoupon = (enteredCoupon: string): void => {
-    if (enteredCoupon === "FRENZY10") {
-      setDiscount(0.1);
+    if (enteredCoupon === "FRENZY30") {
+      setDiscount(0.3);
     } else {
-      alert("Invalid Coupon");
       setDiscount(0);
     }
   };

@@ -74,6 +74,13 @@ const config: Config = {
     "bg-cardViolet",
     "bg-cardGray",
   ],
-  plugins: [],
+  plugins: [
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    function ({ addBase }: { addBase: (styles: Record<string, any>) => void }) {
+      addBase({
+        "*": { "-webkit-tap-highlight-color": "transparent" },
+      });
+    },
+  ],
 };
 export default config;

@@ -359,8 +359,9 @@ export function Product() {
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
                               AED {product.price}
                             </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]"></p>
-                            AED {product.finalPrice}
+                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                              AED {product.finalPrice}
+                            </p>
                           </div>
                         </div>
                         {hasProductInCart ? null : (
@@ -383,12 +384,12 @@ export function Product() {
                               <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                             </div>
 
-                            <div className="w-4 text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
+                            <div className=" text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
                               {hasProductInCart?.productQuantity || 1}
                             </div>
 
                             <div
-                              className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                              className="justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
                               onClick={() => handleIncrement(product.id)}
                               aria-label="Increase"
                             >

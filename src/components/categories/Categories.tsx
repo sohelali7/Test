@@ -3,16 +3,19 @@ import { useEffect, useRef, useState } from "react";
 import { SmallChevronDownIcon } from "@/features/icons";
 import { useAllCategoryQuery, useSingleSubCategoryQuery } from "@/services";
 import { useRouter } from "next/navigation";
+import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 
 export function Categories() {
   const router = useRouter();
   const categoryRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
     null
   );
+  const [showArrows, setShowArrows] = useState(false);
 
   /* Fetching categories */
   const {
@@ -48,6 +51,27 @@ export function Categories() {
     router.push(`/product?category=${subcategoryId}`);
   };
 
+  const scrollLeft = () => {
+    scrollContainerRef.current?.scrollBy({ left: -200, behavior: "smooth" });
+  };
+
+  const scrollRight = () => {
+    scrollContainerRef.current?.scrollBy({ left: 200, behavior: "smooth" });
+  };
+
+  // ✅ Check if arrows are needed
+  useEffect(() => {
+    const checkScroll = () => {
+      if (scrollContainerRef.current) {
+        const { scrollWidth, clientWidth } = scrollContainerRef.current;
+        setShowArrows(scrollWidth > clientWidth);
+      }
+    };
+    checkScroll();
+    window.addEventListener("resize", checkScroll);
+    return () => window.removeEventListener("resize", checkScroll);
+  }, [categoryData]);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -72,16 +96,34 @@ export function Categories() {
   }, []);
 
   return (
-    <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2  category-container relative">
+    <div className="bg-customLightPurple px-4 md:px-10 xl:px-[6vw] py-2 category-container relative">
+      {/* ✅ Arrows only visible if needed */}
+      {showArrows && (
+        <>
+          <button
+            onClick={scrollLeft}
+            className="hidden md:flex absolute cursor-pointer left-0 top-1/2 -translate-y-1/2 z-30"
+          >
+            <MdChevronLeft className="text-white w-8 h-8 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          </button>
+          <button
+            onClick={scrollRight}
+            className="hidden md:flex absolute cursor-pointer right-0 top-1/2 -translate-y-1/2 z-30"
+          >
+            <MdChevronRight className="text-white w-8 h-8 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
+          </button>
+        </>
+      )}
+
       {/* Horizontal scroll container */}
-      <div className="relative whitespace-nowrap">
+      <div className="relative whitespace-nowrap overflow-hidden">
         {!categoryShouldRenderFallback && (
           <div
-            ref={categoryRef}
-            className="flex gap-6 py-2 text-white 2xl:w-max flex-nowrap overflow-x-auto scrollbar-hide"
+            ref={scrollContainerRef}
+            className="flex gap-6 py-2 text-white 2xl:w-max flex-nowrap overflow-x-auto scrollbar-hide scroll-smooth"
           >
             {categoryData.map((category) => (
-              <div key={category.id} className="relative">
+              <div key={category.id} className="relative shrink-0">
                 {/* Category Button */}
                 <button
                   onClick={() => toggleDropdown(category.id)}
