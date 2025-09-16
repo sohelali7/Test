@@ -3,12 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import AshraeLogo from "../../../public/images/home/asrae-logo.png";
-import {
-  DeliverTOIcon,
-  HeaderUserIcon,
-  SearchIcon,
-  UnionIcon,
-} from "@/features/icons";
+import { DeliverTOIcon, SearchIcon, UnionIcon } from "@/features/icons";
 import { Button } from "../button";
 import { ChevronDownIcon } from "lucide-react";
 
@@ -21,6 +16,7 @@ import {
 
 import { toast } from "react-toastify";
 import { HeaderHeartIcon } from "@/features/icons/HeaderHeartIcon";
+import { FaRegUser } from "react-icons/fa";
 
 export function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -276,7 +272,7 @@ export function Header() {
               onClick={handleSearch}
               type="submit"
               className="absolute top-[0.4rem] right-[0.4rem] text-white bg-customLightPurple
-               p-2 2xl:p-[0.7vw] rounded-lg hover:bg-purple-800"
+               p-2 2xl:p-[0.6vw] rounded-lg hover:bg-purple-800"
             >
               <SearchIcon customSize="w-[1.2rem] 2xl:w-[1.2vw] h-[1.2rem] 2xl:h-[1.2vw]" />
               <span className="sr-only">Search</span>
@@ -294,13 +290,10 @@ export function Header() {
       >
         <div
           className="flex justify-center cursor-pointer items-center p-[0.5rem]
-           mb-8 2xl:mb-[2.1vw] border rounded-lg w-[2.5rem] h-[2.5rem] 2xl:w-[3vw] 2xl:h-[3vw]"
+           mb-8 2xl:mb-[2.1vw] border rounded-lg w-[2.5rem] h-[2.5rem] 2xl:w-[3vw] 2xl:h-[3vw] text-white font-medium "
           onClick={handleUserIconClick}
         >
-          <HeaderUserIcon
-            customSize="w-[1.2rem] h-[1.2rem] 2xl:w-[1.5vw]
-           2xl:h-[1.5vw] 2xl:m-3"
-          />
+          <FaRegUser className="w-[1.2rem] h-[1.5rem] sm:w-[2rem] sm:h-[2rem] xl:w-[2.2rem] xl:h-[2.2rem] 2xl:w-[2vw] 2xl:h-[2vw]" />
         </div>
 
         {showOptions && (

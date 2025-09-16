@@ -5,8 +5,7 @@ import { productImageData } from "@/constants/product-details-hero";
 import { Icons } from "@/constants/product-details-hero";
 import { Button, Rating } from "@/components";
 import { RiShoppingBag3Fill } from "react-icons/ri";
-import { HeartIcon } from "@/features/icons";
-import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
+import { AiFillHeart, AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import {
   ICreateWishListPayload,
@@ -101,8 +100,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
 
   const handleNavigateToCart = () => {
     if (hasProductInCart) {
-      router.push("/shopping-cart");
       toast.success("Item added to cart!");
+      setTimeout(() => {
+        router.push("/shopping-cart"); // ✅ App Router navigation
+      }, 200);
     } else {
       handleAddToCart();
     }
@@ -156,7 +157,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
       {/* Images Section */}
       <div className="flex flex-col md:flex-row-reverse justify-around items-center lg:w-1/2">
         {/* Main product image */}
-        <div className=" w-[20rem] h-[20rem] 2xl:w-[20vw] 2xl:h-[20vw] ">
+        <div className=" w-[20rem] h-[20rem] 2xl:w-[20vw] 2xl:h-[20vw] [ -webkit-tap-highlight-color:transparent ]">
           {selectedImage && (
             <Image
               src={selectedImage}
@@ -170,7 +171,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
 
         {/* Thumbnail images */}
         <div className="flex flex-row md:flex-col justify-center gap-2 mt-4">
-          <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center cursor-pointer ">
             <IoIosArrowUp
               color="gray"
               className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
@@ -178,7 +179,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
           </div>
 
           {product?.gallery?.map((img, index) => (
-            <div key={index} className="h-16 w-full 2xl:h-[4vw]">
+            <div
+              key={index}
+              className="h-16 w-full 2xl:h-[4vw] [ -webkit-tap-highlight-color:transparent ]"
+            >
               <Image
                 src={img}
                 alt="Thumbnail"
@@ -192,7 +196,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
             </div>
           ))}
 
-          <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center cursor-pointer ">
             <IoIosArrowDown
               color="gray"
               className="w-5 h-5 2xl:w-[3vw] 2xl:h-[2vw]"
@@ -202,10 +206,10 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
       </div>
 
       {/* Product Info Section */}
-      <div className="lg:w-1/2 space-y-4">
+      <div className="lg:w-1/2 space-y-4 ">
         {/* Product Name and Stock Status */}
         <div className="flex items-center gap-4">
-          <h1 className="text-[1.2rem] 2xl:text-[1.8vw] font-bold">
+          <h1 className="text-[1.2rem] 2xl:text-[1.8vw] font-bold [ -webkit-tap-highlight-color:transparent ]">
             {product?.name}
           </h1>
           <p className="text-green-600 bg-green-100 rounded-md p-1 text-[1.2rem] 2xl:text-[1vw]">
@@ -223,17 +227,17 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
             </p>
           </div>
           <p className="text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            SKU:{product?.sku}
+            SKU: {product?.sku}
           </p>
         </div>
 
         {/* Pricing Section */}
         <div className="flex items-center gap-2">
-          <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
-            AED {Number(product?.oldPrice || 0).toFixed(2)}
-          </span>
           <span className="font-semibold text-purple-500 text-[1rem] 2xl:text-[1.2vw]">
             AED {Number(product?.price || 0).toFixed(2)}
+          </span>
+          <span className="line-through text-priceColor text-[1rem] 2xl:text-[1.2vw]">
+            AED {Number(product?.finalPrice || 0).toFixed(2)}
           </span>
           <span className="text-red-500 text-[1rem] 2xl:text-[1vw] bg-red-50 px-2 py-1 rounded-xl">
             {product?.discount ?? "0"}% OFF
@@ -323,9 +327,11 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
               disabled={isPending}
               color={isFavorite ? "bg-red-600" : "#1dc4c4"}
               leftIcon={
-                <HeartIcon
-                  fill={isFavorite ? "#dc2626" : "skyBlue"}
-                  customSize="text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw]"
+                <AiFillHeart
+                  // fill={isFavorite ? "#dc2626" : "skyBlue"}
+                  className={`text-2xl w-[1.5rem] h-[1.5rem] 2xl:w-[2vw] 2xl:h-[2vw] ${
+                    isFavorite ? "text-sky-400" : "text-[#dc2626]"
+                  }`}
                 />
               }
             />

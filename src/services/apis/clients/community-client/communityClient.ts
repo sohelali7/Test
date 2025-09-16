@@ -1470,7 +1470,6 @@ export class CommunityClient extends ApiClient {
     if (!response?.success) {
       console.log("object", response);
       throw response?.errorData;
-    
     }
     return response?.data?.data;
   };
@@ -2276,7 +2275,7 @@ change password for user
       throw response?.errorData;
     }
 
-    return response?.data?.data;
+    return response?.data;
   };
 
   // create stripe payment function

@@ -461,6 +461,7 @@ export type IProductDetails = {
   id: string;
   name: string;
   price: number;
+  finalPrice: number;
   oldPrice: number;
   discount: number;
   weight: string;

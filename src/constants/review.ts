@@ -12,7 +12,7 @@ type Review = {
 export const reviews: Review[] = [
   {
     name: "Kristin Watson",
-    date: "2 min ago",
+    date: "20 Oct, 2025",
     rating: 5,
     text: "Duis at ullamcorper nulla, eu dictum eros.",
     image: ImageRegistry.profile1,
@@ -26,14 +26,14 @@ export const reviews: Review[] = [
   },
   {
     name: "Jacob Jones",
-    date: "2 min ago",
+    date: "20 Oct, 2024",
     rating: 3,
     text: "Vivamus eget euismod magna. Nam sed lacinia nibh, et lacinia lacus.",
     image: ImageRegistry.profile3,
   },
   {
     name: "Ralph Edwards",
-    date: "2 min ago",
+    date: "20 Oct, 2020",
     rating: 5,
     text: "200+ Canton Pak Choi Bok Choy Chinese Cabbage Seeds Heirloom Non-GMO Productive Brassica rapa VAR. chinensis.",
     image: ImageRegistry.profile4,

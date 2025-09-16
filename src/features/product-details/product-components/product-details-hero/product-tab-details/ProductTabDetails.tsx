@@ -29,7 +29,7 @@ interface IProductCardProps {
 
 export function ProductTabDetails({ product }: IProductCardProps) {
   const [activeTab, setActiveTab] = useState(1);
- console.log("kkkkk-->",product)
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-[2rem]">
       <div>
@@ -64,13 +64,13 @@ export function ProductTabDetails({ product }: IProductCardProps) {
               )
           )}
         </div> */}
-        {activeTab===1? 
-        <Description product={product!}/>:
-        activeTab===2?
-        <Additional product={product!}/>:
-        activeTab===3?
-        <Reviews/>:
-        null }
+        {activeTab === 1 ? (
+          <Description product={product!} />
+        ) : activeTab === 2 ? (
+          <Additional product={product!} />
+        ) : activeTab === 3 ? (
+          <Reviews />
+        ) : null}
       </div>
       <div>
         {/* Video and Offers Section */}
