@@ -159,7 +159,7 @@ export function AccountDetails() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             name="fullName"
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 focus:outline-none  text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 focus:outline-none text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your full name"
             required
           />
@@ -175,7 +175,7 @@ export function AccountDetails() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               name="email"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw] focus:outline-none "
               placeholder="Enter your email"
               required
             />
@@ -189,7 +189,7 @@ export function AccountDetails() {
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               name="mobile"
-              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
+              className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 focus:outline-none  text-[1rem] 2xl:text-[1vw]"
               placeholder="Enter your mobile"
               required
               minLength={7}
@@ -206,7 +206,7 @@ export function AccountDetails() {
             name="Address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 text-[1rem] 2xl:text-[1vw]"
+            className="w-full bg-gray-100 mt-1 p-2 rounded-lg focus:ring-0 focus:outline-none  text-[1rem] 2xl:text-[1vw]"
             placeholder="Enter your address"
             required
           />

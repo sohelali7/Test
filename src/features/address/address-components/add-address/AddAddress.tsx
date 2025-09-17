@@ -294,13 +294,18 @@ export function AddAddress({
               <div className="flex flex-col gap-1 2xl:gap-[0.25vw]">
                 <h2 className="text-[1rem] 2xl:text-[1vw]">Phone</h2>
                 <input
+                  type="text"
                   name="phone"
                   placeholder="Phone number"
-                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full  focus:outline-none focus:ring-0 focus:border-gray-300"
-                  onChange={formik.handleChange}
+                  className="border p-[0.5rem] rounded 2xl:text-[1vw] bg-white text-black w-full focus:outline-none focus:ring-0 focus:border-gray-300"
+                  onChange={(e) => {
+                    const onlyNumbers = e.target.value.replace(/\D/g, ""); 
+                    formik.setFieldValue("phone", onlyNumbers.slice(0, 10)); 
+                  }}
                   onBlur={formik.handleBlur}
                   value={formik.values.phone}
                 />
+
                 {formik.touched.phone && formik.errors.phone && (
                   <p className="text-red-500 text-[1rem] 2xl:text-[1vw]">
                     {formik.errors.phone}

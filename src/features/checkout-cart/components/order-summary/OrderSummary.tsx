@@ -110,6 +110,7 @@ export function OrderSummary({ info, address }: Props) {
                 state: info?.state || "",
                 postalCode: info?.zipCode?.toString() || "",
               },
+             
               orderItems: orderData.map((item) => ({
                 quantity: item.quantity || 1,
                 price: Math.round(Number(item.price)),

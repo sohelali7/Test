@@ -69,6 +69,7 @@ export interface IActiveSession {
  * These types are used for tracking stateful logic for the Auth Session Store
  */
 export interface IAuthState {
+  userType: "Vendor" | "Customer";
   // allUsers: IUserRegister[] | null;
   activeSession: IActiveSession | null;
   // addUserRegister: (newUsers: IUserRegister | IUserRegister[]) => void; // Updated type

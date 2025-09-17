@@ -134,13 +134,15 @@ export function Header() {
   }, [allProductFilter]);
 
   return (
-    <div className="p-4 bg-customPurple relative lg:flex lg:justify-around
-     gap-3 2xl:justify-between">
+    <div
+      className="p-4 bg-customPurple relative lg:flex lg:justify-around
+     gap-3 2xl:justify-between"
+    >
       {/* Logo + Hamburger */}
       <div className="lg:flex sm:gap-5 gap-16 2xl:gap-[8vw]">
         <div className="flex justify-between items-center">
           <div
-            className="w-[10rem] lg:w-[12vw] cursor-pointer"
+            className="w-[10rem] lg:w-[12vw] cursor-pointer active:scale-95 transition-transform duration-150 hover:opacity-80"
             onClick={handleNavigateHome}
           >
             <Image
@@ -271,7 +273,7 @@ export function Header() {
               onClick={handleSearch}
               type="submit"
               className="absolute top-[0.4rem] right-[0.4rem] text-white bg-customLightPurple
-               p-2 2xl:p-[0.7vw] rounded-lg hover:bg-purple-800"
+               p-2 2xl:p-[0.6vw] rounded-lg hover:bg-purple-800"
             >
               <SearchIcon customSize="w-[1.2rem] 2xl:w-[1.2vw] h-[1.2rem] 2xl:h-[1.2vw]" />
               <span className="sr-only">Search</span>

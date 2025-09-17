@@ -1,10 +1,8 @@
 import React from "react";
 
 type TUserIconProps = {
-  //width?: number;
-  //height?: number;
   stroke?: string;
-  customSize?: string;
+  customSize?: string; 
 };
 
 /**
@@ -12,35 +10,29 @@ type TUserIconProps = {
  * A user icon with two main paths for the head and shoulders.
  */
 export function UserIcon({
-  // width = 20,
-  // height = 20,
   stroke = "#000",
-  customSize = "",
+  customSize = "w-6 h-6 2xl:w-[2vw] 2xl:h-[2vw]",
 }: TUserIconProps) {
   return (
     <svg
-      width=""
-      height=""
-      viewBox="0 0 16 20"
+      viewBox="0 0 24 24" 
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={customSize}
+      className={customSize} 
     >
+      {/* shoulders */}
       <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M11.0006 18.6426C5.60647 18.6426 0.999969 19.4581 0.999969 22.7244C0.999969 25.9907 5.57725 26.8355 11.0006 26.8355C16.3948 26.8355 21 26.0186 21 22.7536C21 19.4887 16.424 18.6426 11.0006 18.6426Z"
+        d="M12 14C8.13 14 5 17.13 5 21H19C19 17.13 15.87 14 12 14Z"
         stroke={stroke}
-        strokeWidth={2}
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      {/* head */}
       <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M11.0006 13.9839C14.5405 13.9839 17.4096 11.1134 17.4096 7.57354C17.4096 4.03365 14.5405 1.16455 11.0006 1.16455C7.46074 1.16455 4.59031 4.03365 4.59031 7.57354C4.57835 11.1015 7.42886 13.9719 10.9555 13.9839H11.0006Z"
+        d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12Z"
         stroke={stroke}
-        strokeWidth={2}
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
