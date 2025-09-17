@@ -1,20 +1,32 @@
 import {
   FacebookIcon,
   InstagramIcon,
-  PinterestIcon,
+  // PinterestIcon,
   TwitterIcon,
 } from "@/features/icons";
 import { ImageRegistry } from "./images-registry";
 
 export const Icons = [
-  { component: FacebookIcon, props: { width: 20, height: 20 } },
-  { component: TwitterIcon, props: { fill: "black", width: 20, height: 20 } },
-  { component: PinterestIcon, props: { fill: "black", width: 20, height: 20 } },
-  { component: InstagramIcon, props: { fill: "black", width: 20, height: 20 } },
+  {
+    name: "facebook",
+    component: FacebookIcon,
+    props: { fill: "black", width: 20, height: 20 },
+  },
+  {
+    name: "twitter",
+    component: TwitterIcon,
+    props: { fill: "black", width: 20, height: 20 },
+  },
+  // { name: "pinterest", component: PinterestIcon, props: { fill: "black", width: 20, height: 20 } },
+  {
+    name: "instagram",
+    component: InstagramIcon,
+    props: { fill: "black", width: 20, height: 20 },
+  },
 ];
 
 export const productImageData = {
-  id:2,
+  id: 2,
   name: "Chinese Cabbage",
   price: 17.28,
   oldPrice: 48.0,
@@ -23,7 +35,7 @@ export const productImageData = {
   sku: "2,51,594",
   rating: 5,
   review: 4,
-  brand: {logo: ImageRegistry.farmary },
+  brand: { logo: ImageRegistry.farmary },
   images: [
     ImageRegistry.cabbage,
     ImageRegistry.cabbage1,

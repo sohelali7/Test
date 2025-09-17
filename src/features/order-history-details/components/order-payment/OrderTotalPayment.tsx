@@ -38,13 +38,21 @@ export function OrderTotalPayment({
     <div className="w-full md:px-4 bg-white">
       <div className="mt-4 flex justify-between border-b 2xl:border-b">
         <div className="flex justify-center flex-col items-start gap-1 p-2 2xl:gap-[0.25vw] 2xl:p-[0.5vw]">
-          <p className="text-priceColor font-medium text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">ORDER ID:</p>
-          <p className=" font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">#{data.orderNumber}</p>
+          <p className="text-priceColor font-medium text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
+            ORDER ID:
+          </p>
+          <p className=" font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">
+            #{data.orderNumber}
+          </p>
         </div>
         <div className="border-r" />
         <div className="flex justify-center flex-col items-start gap-1 p-2 2xl:gap-[0.25vw] 2xl:p-[0.5vw]">
-          <p className="text-priceColor font-medium text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">PAYMENT METHOD:</p>
-          <p className="font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">Credit Card</p>
+          <p className="text-priceColor font-medium text-wrap md:text-nowrap text-[1rem] 2xl:text-[1.1vw] 2xl:leading-[2vw]">
+            PAYMENT METHOD:
+          </p>
+          <p className="font-semibold text-[1rem] 2xl:text-[1.2vw] 2xl:leading-[2vw]">
+            {data.paymentMethod}
+          </p>
         </div>
       </div>
 

@@ -241,19 +241,26 @@ export function OrderSummary({ info, address }: Props) {
               </div>
 
               <div className="flex justify-center items-center font-semibold text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[1vw]">
-                AED{Number(item.price).toFixed(2)}
+                AED {Number(item.price).toFixed(2)}
               </div>
             </div>
           </div>
         ))}
-
+        <hr />
         <div className="flex justify-between">
           <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] ">
             Subtotal:
           </span>
           <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
-            AED{subtotal?.toFixed(2)}
+            AED {subtotal?.toFixed(2)}
           </span>
+        </div>
+        <hr />
+        <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
+          <span className="text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw]">
+            Discount
+          </span>
+          <span>- AED {discountAmount?.toFixed(2)}</span>
         </div>
         <hr />
         <div className="flex justify-between">
@@ -267,10 +274,10 @@ export function OrderSummary({ info, address }: Props) {
         <hr />
         <div className="flex justify-between text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] font-bold">
           <span className="font-bold">Total:</span>
-          <span>AED{total?.toFixed(2)}</span>
+          <span>AED {total?.toFixed(2)}</span>
         </div>
       </div>
-
+      <hr />
       <div className="mt-4 2xl:mt-[1vw]">
         <h3 className="text-lg text-[1rem] 2xl:text-[1.3vw] 2xl:leading-[2vw] mb-4 2xl:mb-[1vw]">
           Payment Method
@@ -306,9 +313,8 @@ export function OrderSummary({ info, address }: Props) {
           disabled={isPending || isPaymentPending}
           leftIcon={
             <RiShoppingBag3Fill
-              size={20}
               fill="#ffff"
-              className="2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
+              className=" w-8 h-8 2xl:w-10 2xl:h-10 2xl:relative 2xl:bottom-3 2xl:z-10 2xl:right-6"
             />
           }
         />

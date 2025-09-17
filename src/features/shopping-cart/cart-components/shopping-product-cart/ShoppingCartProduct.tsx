@@ -154,7 +154,7 @@ export function ShoppingCartProduct({
           variant="secondary"
           title="Return to Shop"
           heightClass="h-[3.2rem] w-[7rem] 2xl:h-[4vw] 2xl:w-[9vw] "
-          className="bg-lightGray text-textGrays px-8 2xl:px-[2vw] py-4 2xl:py-[1vw] rounded-lg 2xl:rounded-[0.5vw]"
+          className="bg-lightGray text-textGrays hover:bg-slate-200 px-8 2xl:px-[2vw] py-4 2xl:py-[1vw] rounded-lg 2xl:rounded-[0.5vw] border border-gray-800 shadow-xl"
           onClick={handleOnclick}
         />
       </div>

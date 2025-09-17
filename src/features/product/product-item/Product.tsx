@@ -1,4 +1,5 @@
 "use client";
+
 import { CommonHero, Dropdown, PaginationControls, Rating } from "@/components";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
@@ -29,7 +30,7 @@ export function Product() {
   const id = useSearchParams().get("category");
   const subcategoryid = useSearchParams().get("category");
 
-  const route = useRouter();
+  const router = useRouter();
   const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
   const [page, setPage] = useState(1);
   const pageSize = 15;
@@ -51,10 +52,6 @@ export function Product() {
     data: SubcategoryData,
     subcategoryFilterRefetch,
   } = useSubcategoryFilterQuery(id as string);
-
-  const hasNoData = !data || data.length === 0;
-  const shouldRenderFallback = isLoading || isError || hasNoData;
-  console.log(shouldRenderFallback);
 
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
@@ -108,7 +105,8 @@ export function Product() {
   const totalPages = Math.ceil(sortedProducts.length / pageSize);
 
   const handleProduct = (id: string) => {
-    route.push(`/product/${id}`);
+    console.log("check Product id ", id);
+    router.push(`/product/${id}`);
   };
 
   const handleFavouriteSuccessCallback = (data: ICreateWishListResponse) => {
@@ -116,7 +114,7 @@ export function Product() {
     setTimeout(() => {
       window.location.reload();
     }, 200);
-    route.refresh();
+    router.refresh();
   };
 
   const handleFavouriteErrorCallback = (error: IApiError) => {
@@ -204,6 +202,13 @@ export function Product() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subcategoryid]);
+
+  if (isLoading) return <p className="text-center py-10">Loading...</p>;
+  if (isError)
+    return (
+      <p className="text-center py-10 text-red-500">Something went wrong!</p>
+    );
+  if (!data) return <p className="text-center py-10">No products found.</p>;
 
   return (
     <div>
@@ -333,11 +338,16 @@ export function Product() {
                         )}
                       </button>
 
-                      <button className="p-1 bg-white rounded-full shadow hover:scale-110 transition">
+                      <button
+                        onClick={() => {
+                          handleProduct(product?.id);
+                          console.log("Navigate to:", product?.id);
+                        }}
+                        className="p-1 bg-white rounded-full shadow hover:scale-110 transition"
+                      >
                         <Eye
                           size={20}
                           className="text-gray-600 w-6 h-6 2xl:w-[1.5vw] 2xl:h-[1.5vw]"
-                          onClick={() => handleProduct(product.id)}
                         />
                       </button>
                     </div>
@@ -359,8 +369,9 @@ export function Product() {
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
                               AED {product.price}
                             </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]"></p>
-                            AED {product.finalPrice}
+                            {/* <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                              AED {product.finalPrice}
+                            </p> */}
                           </div>
                         </div>
                         {hasProductInCart ? null : (
@@ -383,12 +394,12 @@ export function Product() {
                               <AiOutlineMinus className="w-[1.3rem] h-[1.3rem] 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
                             </div>
 
-                            <div className="w-4 text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
+                            <div className=" text-[1.2rem] 2xl:text-[1.5vw] px-[0.3rem] 2xl:px-[0.5vw]">
                               {hasProductInCart?.productQuantity || 1}
                             </div>
 
                             <div
-                              className="inline-flex justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50"
+                              className="justify-center cursor-pointer items-center bg-slate-300 gap-x-2 2xl:p-[0.5vw] p-[0.5rem] rounded-full text-gray-800 shadow-sm hover:bg-gray-50 "
                               onClick={() => handleIncrement(product.id)}
                               aria-label="Increase"
                             >

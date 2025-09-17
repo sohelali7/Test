@@ -43,12 +43,16 @@ export const CustomerDetails = ({
   };
 
   const handleMarkAsClick = (id: string) => {
-    const next = getNextStatus();
-    if (!next) return;
+    console.log("handleMarkAsClick", id);
 
     setOrderId(id);
-    setNextStatus(next);
+    handleNext();
     setIsModalOpen(true);
+  };
+
+  const handleNext = () => {
+    const next = getNextStatus();
+    setNextStatus(next);
   };
 
   const handleCancel = () => {
@@ -101,9 +105,9 @@ export const CustomerDetails = ({
                   : currentStatus === "PROCESSING"
                   ? "text-limeGreen"
                   : currentStatus === "ON_THE_WAY"
-                  ? "text-blue-500"
+                  ? "text-darkBlue"
                   : currentStatus === "COMPLETED"
-                  ? "text-green-500"
+                  ? "text-limeGreen"
                   : "text-gray-500"
               }`}
             >
@@ -150,16 +154,17 @@ export const CustomerDetails = ({
               {formatDateTime(customerdata?.created_at, "date") || "N/A"}
             </span>
           </h2>
+          <p className="font-light 2xl:text-[1.2vw]">Total Amount</p>
+
           <p className="text-purple-600 font-semibold 2xl:text-[1.2vw]">
             AED {customerdata?.orderItems[0].price || "N/A"}
           </p>
-          <p className="font-light 2xl:text-[1.2vw]">Total Amount</p>
         </div>
 
         <div className="flex flex-col gap-2 mt-2 w-[14rem] 2xl:w-[15vw]">
           <button
             className="backdrop-blur-sm bg-limeGreen/20 text-white py-2 px-4 2xl:py-[0.7vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2 2xl:gap-[0.5vw]"
-            onClick={() => handleMarkAsClick(customerdata.id)}
+            onClick={() => handleMarkAsClick(customerdata?.id)}
           >
             <span className="bg-limeGreen p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
               <WhiteSuccessIcon customSize="w-[0.8rem] 2xl:w-[1vw] 2xl:h-[1vw]" />
@@ -172,7 +177,7 @@ export const CustomerDetails = ({
           <button
             className="backdrop-blur-sm bg-lightRed/20 text-white py-2 px-4 2xl:py-[0.5vw] 2xl:px-[1vw] rounded flex justify-center items-center gap-2"
             disabled={isPending}
-            onClick={() => onCancelOrderByVendor(customerdata.id)}
+            onClick={() => onCancelOrderByVendor(customerdata?.id)}
           >
             <span className="p-[0.3rem] 2xl:p-[0.3vw] rounded-md">
               <RxCross2 className="text-lightRed font-bold text-[1.3rem] 2xl:text-[1.5vw]" />
@@ -181,7 +186,7 @@ export const CustomerDetails = ({
               Cancel Order
             </span>
           </button>
-        </div> 
+        </div>
       </div>
 
       {/* Modal for Status Update */}
@@ -189,23 +194,23 @@ export const CustomerDetails = ({
         isOpen={isModalOpen}
         onClose={handleCancel}
         title=""
-        height="h-[25rem] md:h-[23rem] 2xl:h-[20vw]"
-        width="w-[28rem] 2xl:w-[30vw]"
+        height="h-[30rem] md:h-[23rem] 2xl:h-[20vw]"
+        width="w-[28rem]  2xl:w-[30vw]"
       >
-        {orderId && (
-          <DropdownModalContent
-            orderId={orderId}
-            status={
-              (nextStatus?.toUpperCase() || currentStatus?.toUpperCase()) as
-                | "PENDING"
-                | "PROCESSING"
-                | "ON_THE_WAY"
-                | "COMPLETED"
-            }
-            onCancel={handleCancel}
-            onSuccess={RefetchOrderDetails}
-          />
-        )}
+        <DropdownModalContent
+          orderId={orderId || ""}
+          status={
+            (nextStatus?.toUpperCase() ||
+              currentStatus?.toUpperCase() ||
+              "PENDING") as
+              | "PENDING"
+              | "PROCESSING"
+              | "ON_THE_WAY"
+              | "COMPLETED"
+          }
+          onCancel={handleCancel}
+          onSuccess={RefetchOrderDetails}
+        />
       </ModalCard>
     </section>
   );

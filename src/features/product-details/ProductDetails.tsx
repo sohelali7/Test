@@ -7,8 +7,11 @@ import {
   RelatedProduct,
 } from "./product-components";
 import { useProductDetailsQuery } from "@/services";
-import { useParams } from "next/navigation";
+// import { useParams } from "next/navigation";
 
+interface IProductCardProps {
+  productId: string;
+}
 /**
  * ProductDetails Component
  *
@@ -23,19 +26,21 @@ import { useParams } from "next/navigation";
  * Styling:
  * - Uses responsive padding for different screen sizes.
  */
-export function ProductDetails() {
+
+export function ProductDetails({ productId }: IProductCardProps) {
   const breadcrumbs = [
     { label: "Categories", href: "#" },
     { label: "Chinese Cabbage" },
   ];
 
-  const { productId } = useParams<{ productId: string }>();
-  const id = productId as string;
+  // const { productId } = useParams<{ productId: string }>();
+  const id = productId;
+  console.log("product Details id ", id);
 
   const { isError, isLoading, data } = useProductDetailsQuery(id);
-
+  console.log("useProductDetailsQuery product Details id ", data);
   const product = data;
-  
+
   const hasNoData = !product;
 
   const shouldRenderFallback = isLoading || isError || hasNoData;

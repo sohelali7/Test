@@ -21,7 +21,7 @@ export default function ProductDetailsPage() {
 
   return (
     <div className="flex flex-col gap-[3vw]">
-      <ProductDetails />
+      <ProductDetails productId={productId} />
     </div>
   );
 }

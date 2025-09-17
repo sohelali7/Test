@@ -1,4 +1,5 @@
-import { InputField } from "@/components";
+"use client";
+import { Dropdown, InputField } from "@/components";
 import { useForm, useWatch } from "react-hook-form";
 import { useMemo } from "react";
 
@@ -23,7 +24,9 @@ interface Props {
 }
 
 export function BillingInformation({ setInfo }: Props) {
-  const { register, control, handleSubmit } = useForm<BillingFormInputs>();
+  const { register, control, handleSubmit, setValue } =
+    useForm<BillingFormInputs>();
+
   const state = [
     "Deira",
     "Bur Dubai",
@@ -78,12 +81,12 @@ export function BillingInformation({ setInfo }: Props) {
 
   return (
     <form onSubmit={handleSubmit(() => {})}>
-      {/* Same JSX UI code here, unchanged */}
       <div className="bg-white">
         <h2 className="text-[1rem] 2xl:text-[1.3vw] font-semibold mb-4 2xl:mb-[1vw]">
           Billing Information
         </h2>
 
+        {/* Name Fields */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 2xl:gap-[1vw] ">
           <InputField
             label="First name"
@@ -102,6 +105,7 @@ export function BillingInformation({ setInfo }: Props) {
           />
         </div>
 
+        {/* Address */}
         <div className="mt-2 2xl:mt-[0.5vw]">
           <InputField
             label="Street Address"
@@ -110,38 +114,36 @@ export function BillingInformation({ setInfo }: Props) {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 2xl:gap-[1vw] mt-4 2xl;mt-[1vw]">
-          <div className="flex flex-col my-1 2xl:my-[0.25vw]">
-            <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
+        {/* Country / State / Zip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 2xl:gap-[1vw] mt-4">
+          {/* ✅ Custom Dropdown for Country */}
+          <div className="flex flex-col my-1">
+            <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700 mb-1">
               Country / Region
             </label>
-            <select
-              {...register("country")}
-              className="mt-1 2xl:mt-[0.25vw] p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md 2xl:rounded-[0.375vw] text-[1rem] 2xl:text-[1.1vw]"
-            >
-              <option value="">Select</option>
-              <option value="Dubai">Dubai</option>
-              {/* <option value="India">India</option>
-              <option value="USA">USA</option> */}
-            </select>
+            <Dropdown
+              options={["Dubai"]} // you can add more countries later
+              placeholder="Select Country"
+              selected={watchedFields.country}
+              onSelect={(value) => setValue("country", value)}
+              className="h-[5rem] "
+            />
           </div>
 
-          <div className="flex flex-col my-1 2xl:my-[0.25vw]">
-            <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700">
+          {/* ✅ Custom Dropdown for State */}
+          <div className="flex flex-col my-1">
+            <label className="text-[1rem] 2xl:text-[1.1vw] font-medium text-gray-700 mb-1">
               State
             </label>
-            <select
-              {...register("state")}
-              className="mt-1 2xl:mt-[0.25vw] p-2 2xl:p-[0.5vw] border border-[#7a7878] rounded-md  2xl:rounded-[0.375vw] text-[1rem] 2xl:text-[1.1vw]"
-            >
-              <option value="">Select</option>
-              {state.map((area) => (
-                <option key={area} value={area}>
-                  {area}
-                </option>
-              ))}
-            </select>
+            <Dropdown
+              options={state}
+              placeholder="Select State"
+              selected={watchedFields.state}
+              onSelect={(value) => setValue("state", value)}
+              className="h-20 2xl:h-[5vw]"
+            />
           </div>
+
           <div>
             <InputField
               label="Zip Code"
@@ -149,33 +151,13 @@ export function BillingInformation({ setInfo }: Props) {
               type="text"
               maxLength={6}
               inputMode="numeric"
-              {...register("zipCode", {
-                maxLength: {
-                  value: 6,
-                  message: "Zip Code must be at most 6 digits",
-                },
-                pattern: {
-                  value: /^[0-9]*$/,
-                  message: "Only digits are allowed",
-                },
-              })}
-              onKeyDown={(e) => {
-                if (
-                  !/[0-9]/.test(e.key) &&
-                  e.key !== "Backspace" &&
-                  e.key !== "Delete" &&
-                  e.key !== "ArrowLeft" &&
-                  e.key !== "ArrowRight" &&
-                  e.key !== "Tab"
-                ) {
-                  e.preventDefault();
-                }
-              }}
+              {...register("zipCode")}
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 2xl:gap-[1vw] mt-4 2xl:mt-[1vw]">
+        {/* Email & Phone */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <InputField
             label="Email"
             placeholder="Email Address"
@@ -187,61 +169,7 @@ export function BillingInformation({ setInfo }: Props) {
             placeholder="Phone number"
             type="tel"
             inputMode="numeric"
-            maxLength={12}
-            {...register("phoneNumber", {
-              required: "Phone number is required",
-              minLength: {
-                value: 7,
-                message: "Phone number must be at least 7 digits",
-              },
-              maxLength: {
-                value: 12,
-                message: "Phone number must be at most 12 digits",
-              },
-              pattern: {
-                value: /^[0-9]+$/,
-                message: "Only digits are allowed",
-              },
-            })}
-            onKeyDown={(e) => {
-              if (
-                !/[0-9]/.test(e.key) &&
-                e.key !== "Backspace" &&
-                e.key !== "Delete" &&
-                e.key !== "ArrowLeft" &&
-                e.key !== "ArrowRight" &&
-                e.key !== "Tab"
-              ) {
-                e.preventDefault();
-              }
-            }}
-          />
-        </div>
-
-        <div className="flex items-center mt-3 2xl:mt-[0.75vw] gap-1 2xl:gap-[0.25vw]  ">
-          <InputField
-            type="checkbox"
-            customClassName="mr-2 2xl:mr-[0.5vw] mt-5 2xl:mt-[1.25vw]  w-5 h-5 2xl:w-[1.3vw] 2xl:h-[1.3vw] accent-purple-500"
-            {...register("shipToDifferentAddress")}
-          />
-          <span className="text-[1rem] 2xl:text-[1.1vw] font-semibold text-gray-700 mt-3 2xl:mt-[0.75vw]">
-            Ship to a different address
-          </span>
-        </div>
-
-        <div className="mt-6 2xl:mt-[1.5vw]">
-          <h2 className="text-[1rem] 2xl:text-[1.5vw] font-semibold mb-2 2xl:mb-[0.5vw]">
-            Additional Info
-          </h2>
-          <div className="pb-2 2xl:pb-[0.5vw]">
-            <label className="  text-lg 2xl:text-[1.125vw] 2xl:mb-[0.5vw]">
-              Order Note (optional)
-            </label>
-          </div>
-          <textarea
-            placeholder="Notes about your order, e.g. special notes for delivery"
-            className="w-full px-4 2xl:px-[1vw] py-2 2xl:py-[0.5vw] border rounded-md 2xl:rounded-[0.375vw] h-24 2xl:h-[6vw] border-gray-500 focus:border-green-500 focus:ring-green-500 text-[1rem] 2xl:text-[1.1vw]"
-            {...register("orderNote")}
+            {...register("phoneNumber")}
           />
         </div>
       </div>
