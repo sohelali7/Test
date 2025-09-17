@@ -1,4 +1,5 @@
 "use client";
+
 import { CommonHero, Dropdown, PaginationControls, Rating } from "@/components";
 import { ShoppingIcon } from "@/features";
 import Image from "next/image";
@@ -368,9 +369,9 @@ export function Product() {
                             <p className="font-semibold text-purple-600 text-[1rem] 2xl:text-[1.2vw]">
                               AED {product.price}
                             </p>
-                            <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
+                            {/* <p className="line-through text-gray-500 text-[1rem] 2xl:text-[1vw]">
                               AED {product.finalPrice}
-                            </p>
+                            </p> */}
                           </div>
                         </div>
                         {hasProductInCart ? null : (

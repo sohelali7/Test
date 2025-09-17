@@ -7,7 +7,7 @@ import { useState } from "react";
 import { tabData } from "@/constants/product-tab-details";
 // import { PriceIcon, ProductLeafIcon } from "@/features/icons";
 import { IProductDetails } from "@/services";
-import { Additional, Description, Reviews } from "./components";
+import { Additional, Description, } from "./components";
 // import { PriceTagIcon } from "@/features/icons";
 /**
  * ProductTabDetails Component
@@ -68,9 +68,11 @@ export function ProductTabDetails({ product }: IProductCardProps) {
           <Description product={product!} />
         ) : activeTab === 2 ? (
           <Additional product={product!} />
-        ) : activeTab === 3 ? (
-          <Reviews />
-        ) : null}
+        ) : 
+        // activeTab === 3 ? (
+        //   <Reviews />
+        // )  : 
+        null}
       </div>
       <div>
         {/* Video and Offers Section */}

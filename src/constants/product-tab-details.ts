@@ -1,4 +1,4 @@
-import { Additional, Description, Reviews } from "@/features/product-details/product-components";
+import { Additional, Description } from "@/features/product-details/product-components";
 
 export const tabData = [
   {
@@ -11,9 +11,9 @@ export const tabData = [
     title: "Additional Information",
     content: Additional ,
   },
-  {
-    id: 3,
-    title: "Customer Feedback",
-    content: Reviews ,
-  },
+  // {
+  //   id: 3,
+  //   title: "Customer Feedback",
+  //   content: Reviews ,
+  // },
 ];

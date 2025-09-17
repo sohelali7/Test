@@ -31,6 +31,8 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
   const { addItem, items, removeItem, updateItemQuantity } = useCartStore();
   const { activeSession } = useAuthStore();
 
+  const [activeIcon, setActiveIcon] = useState<string | null>(null);
+
   const hasProductInCart = items?.length
     ? items.find((item) => item?.id === product?.id)
     : undefined;
@@ -102,7 +104,7 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
     if (hasProductInCart) {
       toast.success("Item added to cart!");
       setTimeout(() => {
-        router.push("/shopping-cart"); // ✅ App Router navigation
+        router.push("/shopping-cart");
       }, 200);
     } else {
       handleAddToCart();
@@ -147,6 +149,44 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
       setSelectedImage(product.gallery[0]);
     }
   }, [product]);
+
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+
+  const handleClick = (name: string) => {
+    setActiveIcon(name);
+    handleShare(name);
+  };
+  const handleShare = (platform: string) => {
+    let shareUrl = "";
+
+    switch (platform) {
+      case "facebook":
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+          currentUrl
+        )}`;
+        break;
+      case "twitter":
+        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(
+          currentUrl
+        )}&text=${encodeURIComponent("Check this out!")}`;
+        break;
+      case "instagram":
+        navigator.clipboard.writeText(currentUrl);
+        alert("Link copied! Share it on Instagram manually.");
+        break;
+      case "pinterest":
+        shareUrl = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
+          currentUrl
+        )}`;
+        break;
+      default:
+        break;
+    }
+
+    if (shareUrl) {
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
+    }
+  };
 
   // if (shouldRenderFallback) {
   //   return <p className="text-center py-10">Loading or no data available...</p>;
@@ -260,12 +300,23 @@ export function ProductDetailsHero({ product }: IProductCardProps) {
             <span className="text-[1rem] 2xl:text-[1.2vw]">Share item:</span>
             {Icons.map((icon, index) => {
               const IconComponent = icon.component;
+
+              // agar icon active hai to fill white use karega
+              const iconProps = {
+                ...icon.props,
+                fill:
+                  activeIcon === icon.name
+                    ? "white"
+                    : icon.props.fill || "black",
+              };
+
               return (
                 <div
                   key={index}
-                  className="p-[0.7rem] rounded-full bg-teal-500"
+                  className="p-[0.7rem] rounded-full bg-teal-500 cursor-pointer"
+                  onClick={() => handleClick(icon.name)}
                 >
-                  <IconComponent {...icon.props} />
+                  <IconComponent {...iconProps} />
                 </div>
               );
             })}

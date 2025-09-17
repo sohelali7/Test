@@ -14,12 +14,14 @@ import { ArrowRightIcon } from "@/features";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { validateEmail } from "@/utils";
+import React from "react";
 
 export function Footer() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
+  const [activeIcon, setActiveIcon] = useState<string | null>(null);
   //for get email value function
   const handleSubmit = () => {
     if (!email.trim()) {
@@ -43,6 +45,44 @@ export function Footer() {
   const handleNavigateTerms = () => {
     router.push("/terms-conditions");
   };
+
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+
+  const handleClick = (name: string) => {
+    setActiveIcon(name);
+    handleShare(name);
+  };
+  const handleShare = (platform: string) => {
+    let shareUrl = "";
+
+    switch (platform) {
+      case "facebook":
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+          currentUrl
+        )}`;
+        break;
+      case "twitter":
+        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(
+          currentUrl
+        )}&text=${encodeURIComponent("Check this out!")}`;
+        break;
+      case "instagram":
+        navigator.clipboard.writeText(currentUrl);
+        alert("Link copied! Share it on Instagram manually.");
+        break;
+      case "pinterest":
+        shareUrl = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
+          currentUrl
+        )}`;
+        break;
+      default:
+        break;
+    }
+
+    if (shareUrl) {
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
+    }
+  };
   return (
     <footer className="bg-bgFooter text-white px-4 md:px-10 2xl:px-[6vw] py-[5vw]">
       <div className="flex flex-wrap xl:flex-nowrap justify-between gap-10">
@@ -55,15 +95,27 @@ export function Footer() {
             />
           </div>
           <div className="flex space-x-4">
-            {socialMedia.map((social, index) => (
-              <Link
-                key={index}
-                href={social.href}
-                className="hover:bg-primary p-2 2xl:p-[0.5vw] rounded-full duration-300"
-              >
-                <span>{social.icon}</span>
-              </Link>
-            ))}
+            {socialMedia.map((social, index) => {
+              const isActive = activeIcon === social.name;
+
+              return (
+                <Link
+                  key={index}
+                  href={social.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleClick(social.name);
+                  }}
+                  className="hover:bg-primary p-2 2xl:p-[0.5vw] rounded-full duration-300"
+                >
+                  <span>
+                    {React.cloneElement(social.icon, {
+                      fill: isActive ? "customLightPurple" : "white",
+                    })}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
