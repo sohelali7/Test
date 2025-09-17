@@ -1,1 +1,1 @@
-import {ReturnRefundPolicy} from "./ReturnRefundPolicy";
+export { ReturnRefundPolicy } from "./ReturnRefundPolicy";
