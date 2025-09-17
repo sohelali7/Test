@@ -85,8 +85,10 @@ export function updateActiveSessionCallback(set: TSetAuthState) {
       const updatedActiveSession: IActiveSession = {
         ...state.activeSession,
         ...updatedData,
-        access_token: updatedData.access_token || state.activeSession?.access_token || "",
-        refresh_token: updatedData.refresh_token || state.activeSession?.refresh_token || "",
+        access_token:
+          updatedData.access_token || state.activeSession?.access_token || "",
+        refresh_token:
+          updatedData.refresh_token || state.activeSession?.refresh_token || "",
         user: updatedData.user || state.activeSession?.user || null,
       };
 
