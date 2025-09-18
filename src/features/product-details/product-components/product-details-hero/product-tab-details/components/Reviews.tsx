@@ -8,8 +8,7 @@ export function Reviews() {
     <div className="w-full ">
       <div className="flex flex-col space-y-4">
         {reviews.map((review, index) => (
-          <div key={index} className="flex flex-col items-start  ">
-            {/* Avatar */}
+          <div key={index} className="flex flex-col items-start">
 
             <div className="flex justify-between items-center flex-row w-full h-[5rem] py-[1rem] 2xl:py-[2.5vw]">
               <div className="flex justify-center items-center flex-row space-x-3">

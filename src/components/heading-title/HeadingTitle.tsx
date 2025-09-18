@@ -5,7 +5,7 @@ interface HeadingTitleProps {
   title: string;
   subtitle: string;
   products: boolean;
-  onClick?: () => void; // Optional click handler
+  onClick?: () => void; 
   buttonText?: string;
 }
 
@@ -41,21 +41,24 @@ export function HeadingTitle({
         </h1>
       </div>
 
-      <div>
+      <div
+        className="
+          w-full flex justify-end      
+          sm:w-auto sm:justify-start  
+        "
+      >
         {products && onClick && (
           <button
             onClick={onClick}
-            className="flex items-center justify-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 2xl:gap-[0.25vw] gap-1"
+            className="flex items-center text-[1.2rem] 2xl:text-[1.5vw] text-customLightPurple font-bold underline underline-offset-4 gap-1 2xl:gap-[0.25vw]"
           >
             {buttonText || "More Products"}
-            <span>
-              <ArrowRightIcon
-                customMargin={2}
-                width={18}
-                height={18}
-                fill="#AF5AD0"
-              />
-            </span>
+            <ArrowRightIcon
+              customMargin={2}
+              width={18}
+              height={18}
+              fill="#AF5AD0"
+            />
           </button>
         )}
       </div>

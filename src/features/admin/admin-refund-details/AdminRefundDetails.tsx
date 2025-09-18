@@ -32,7 +32,7 @@ export function AdminRefundDetails({ data }: CustomerDetailsProps) {
     const statusOptions = ["Pending", "Approved", "Rejected"] as const;
     type StatusType = (typeof statusOptions)[number];
   
-    // ✅ Step 2: Enforce correct typing on state
+    
     const [status, setStatus] = useState<StatusType>(data.status as StatusType);
 
   const handleDownloadSuccessCallback = (data: IInvoice) => {
@@ -76,10 +76,10 @@ export function AdminRefundDetails({ data }: CustomerDetailsProps) {
       {/* Header */}
       <div className="flex justify-between">
         <VendorHeadingTitle
-          title={`Request ID  : - #${data.order.orderNumber}`}
+          title={`Request ID : - #${data?.order?.orderNumber ?? "N/A"}`}
           breadcrumbs={[
             { label: "Dashboard", href: "#" },
-            { label: `Request ID  : - #${data.order.orderNumber}` },
+            { label: `Request ID : - #${data?.order?.orderNumber ?? "N/A"}` },
           ]}
         />
 
@@ -104,7 +104,9 @@ export function AdminRefundDetails({ data }: CustomerDetailsProps) {
             onClick={handleDownloadInvoice}
           >
             <IconRegistry.InvoiceIcon customSize="w-4 h-4 2xl:w-[1.5vw] 2xl:h-[1.5vw]" />
-            <span className="text-[1rem] 2xl:text-[1vw] font-medium">Download Invoice</span>
+            <span className="text-[1rem] 2xl:text-[1vw] font-medium">
+              Download Invoice
+            </span>
           </button>
         </div>
       </div>
@@ -267,7 +269,7 @@ export function AdminRefundDetails({ data }: CustomerDetailsProps) {
               Return Tracking Number:
             </span>
             <span className="font-semibold ml-1 2xl:text-[0.8vw]">
-              {data.order.orderNumber}
+              {data?.order?.orderNumber ?? "N/A"}
             </span>
           </div>
         </div>

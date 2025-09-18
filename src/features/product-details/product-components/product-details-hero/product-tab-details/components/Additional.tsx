@@ -6,7 +6,7 @@ interface IProductCardProps {
   product: IProductDetails;
 }
 export function Additional({ product }: IProductCardProps) {
-  console.log("oooo-->>>",product)
+ 
   return (
     <div className=" flex items-start justify-center bg-gray-50 ">
       {/* Container with max width, white background, and shadow */}
@@ -58,9 +58,9 @@ export function Additional({ product }: IProductCardProps) {
         </ul>
 
         {/* Tags row */}
-        <div className="flex mt-4">
-          <span className="font-semibold text-[1.2rem] 2xl:text-[1.5vw]">
-            Tags:
+        <div className="flex mt-4 text-[1.2rem] 2xl:text-[1.5vw]">
+          <span className="font-semibold">
+            Tags: 
           </span>
           <div className="flex flex-wrap gap-2">
             <span className="text-priceColor underline">

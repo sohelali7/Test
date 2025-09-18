@@ -98,17 +98,19 @@ export function Supports() {
    *
    * @param {React.FormEvent<HTMLFormElement>} e - The form submission event.
    */
-  const handleSubmit = () => {
-    const body: ICreateSupportPayload = {
-      fullName: formData.fullName,
-      email: formData.email,
-      mobile: formData.mobile,
-      subject: formData.subject,
-      message: formData.message,
-    };
-    console.log("Form Data Submitted:", body);
-    onCreateSupport(body);
-  };
+ const handleSubmit = (e?: React.FormEvent<HTMLFormElement>) => {
+   if (e) e.preventDefault();
+   const body: ICreateSupportPayload = {
+     fullName: formData.fullName,
+     email: formData.email,
+     mobile: formData.mobile,
+     subject: formData.subject,
+     message: formData.message,
+   };
+   console.log("Form Data Submitted:", body);
+   onCreateSupport(body);
+ };
+
 
   return (
     <div className="px-4 md:px-10 xl:px-[4vw] py-2 lg:py-[2vw] bg-[#f8f7fa] ">
@@ -206,7 +208,7 @@ export function Supports() {
             <Button
               customeclass=""
               variant="purple"
-              onClick={handleSubmit}
+              type="submit"
               disabled={isPending}
               title="send"
               heightClass="h-[3rem] 2xl:h-[3vw]"

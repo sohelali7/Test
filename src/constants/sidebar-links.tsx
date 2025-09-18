@@ -26,32 +26,32 @@ export const sidebarLinks = [
   {
     path: "/customer/account",
     name: "Account",
-    blueIcon: <UserIcon stroke="skyBlue" customSize="w-4 h-4" />,
-    hoverIcon: <UserIcon stroke="#000000" customSize="w-4 h-4" />,
+    blueIcon: <UserIcon stroke="skyBlue" />,
+    hoverIcon: <UserIcon stroke="#808080" />,
   },
   {
     path: "/customer/order-history",
     name: "Order History",
     blueIcon: <OrderHistoryIcon fill="skyBlue" />,
-    hoverIcon: <OrderHistoryIcon fill="#000000" />,
+    hoverIcon: <OrderHistoryIcon fill="#808080" />,
   },
   {
     path: "/customer/wishlist",
     name: "Wishlist",
     blueIcon: <HeartIcon fill="skyBlue" />,
-    hoverIcon: <HeartIcon fill="#000000" />,
+    hoverIcon: <HeartIcon fill="#808080" />,
   },
   {
     path: "/customer/address",
     name: "Address",
     blueIcon: <AddressIcon stroke="skyBlue" />,
-    hoverIcon: <AddressIcon stroke="#000000" />,
+    hoverIcon: <AddressIcon stroke="#808080" />,
   },
   {
     path: "/customer/saved-card",
     name: "Saved Card",
     blueIcon: <SavedCardIcon fill="skyBlue" />,
-    hoverIcon: <SavedCardIcon fill="#000000" />,
+    hoverIcon: <SavedCardIcon fill="#808080" />,
   },
   // {
   //   path: "/customer/logout",

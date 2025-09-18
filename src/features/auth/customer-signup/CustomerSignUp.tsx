@@ -25,7 +25,7 @@ type Errors = Partial<Record<keyof IRegisterCleanerRequestPayload, string>>;
 
 export function CustomerSignUp(): JSX.Element {
   const router = useRouter();
-  const [step, setStep] = useState<number>(2);
+  const [step, setStep] = useState<number>(1);
   const [errors, setErrors] = useState<Errors>({});
   const [isCheckboxEnabled, setIsCheckboxEnabled] = useState<boolean>(false);
   const [isOtpVerified, setIsOtpVerified] = useState<boolean>(false);

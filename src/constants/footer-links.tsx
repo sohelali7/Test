@@ -2,11 +2,11 @@ import { ImageRegistry } from "@/constants";
 import {
   FacebookIcon,
   InstagramIcon,
-  PinterestIcon,
+  // PinterestIcon,
   TwitterIcon,
 } from "@/features";
 import { StaticImageData } from "next/image";
-import { ReactNode } from "react";
+// import { ReactNode } from "react";
 
 interface LinkItem {
   name: string;
@@ -14,7 +14,8 @@ interface LinkItem {
 }
 
 interface SocialMediaItem {
-  icon: ReactNode;
+  name: string;
+  icon: JSX.Element;
   href: string;
 }
 
@@ -40,10 +41,10 @@ export const infoLinks: LinkItem[] = [
 ];
 
 export const socialMedia: SocialMediaItem[] = [
-  { icon: <FacebookIcon />, href: "#" },
-  { icon: <TwitterIcon />, href: "#" },
-  { icon: <PinterestIcon />, href: "#" },
-  { icon: <InstagramIcon />, href: "#" },
+  { name: "facebook", icon: <FacebookIcon />, href: "#" },
+  { name: "twitter", icon: <TwitterIcon />, href: "#" },
+  { name: "instagram", icon: <InstagramIcon />, href: "#" },
+  // { name: "pinterest", icon: <PinterestIcon />, href: "#" },
 ];
 
 export const paymentIcons: PaymentIcon[] = [
