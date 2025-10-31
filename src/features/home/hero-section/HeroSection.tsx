@@ -12,21 +12,21 @@ export function HeroSection() {
     router.push(`/product`);
   };
   return (
-    <div className="main-hero-section flex flex-col md:flex-row items-center justify-between lg:flex sm:row px-4 md:px-10 xl:px-[6vw] py-2 lg:py-[5vw]">
+    <div className="main-hero-section flex flex-col md:flex-row items-center justify-between px-4 md:px-10 xl:px-[6vw] py-8 lg:py-[5vw]">
       {/* Text Content Section */}
-      <div className=" w-max flex  flex-col items-center justify-center text-center gap-2">
+      <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left gap-2">
         {/* Headline */}
-        <h1 className="text-[1.5rem] xl:text-[4rem] lg:text-[3rem] md:text-[2.2rem] 2xl:text-[4vw]  text-white font-light ">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-light">
           FRESH DEALS
         </h1>
-        <h1 className="text-[1.5rem] xl:text-[4rem] lg:text-[3rem] md:text-[2.2rem] 2xl:text-[4vw] text-white font-extrabold">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-extrabold">
           FRESH{" "}
           <span className="bg-deepTeal text-skyBlue rounded px-2">
             SAVINGS!
           </span>
         </h1>
         <Button
-          customeclass=""
+          customeclass="mt-4"
           variant="purple"
           title="Buy Now"
           leftIcon={
@@ -37,9 +37,9 @@ export function HeroSection() {
       </div>
 
       {/* Image Content Section */}
-      <div className="relative mt-5 w-[50%] flex justify-center select-none">
+      <div className="relative mt-8 md:mt-0 w-full md:w-1/2 flex justify-center select-none">
         {/* Discount Badge */}
-        <div className="absolute left-[12%] top-[2%] w-[25%]">
+        <div className="absolute -top-4 -left-4 w-1/4 sm:w-1/5 md:w-1/4 lg:w-1/5 xl:w-1/6">
           <Image
             width={100}
             height={150}
@@ -50,7 +50,7 @@ export function HeroSection() {
         </div>
 
         {/* Product Display */}
-        <div className="w-[80%] ">
+        <div className="w-3/4 sm:w-2/3 md:w-4/5 lg:w-3/4 xl:w-2/3">
           <Image
             width={360}
             height={360}
